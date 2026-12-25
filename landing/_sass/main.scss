@@ -269,14 +269,19 @@ body {
 
 // ── SCREENSHOTS ──────────────────────────────────────────────────────────────
 .screenshots-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
-  @media (max-width: 640px) { gap: .75rem; }
+  display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: space-between; gap: 1.5rem;
 }
-.shot-placeholder {
-  aspect-ratio: 9/19; background: var(--bg-alt);
-  border: 2px dashed var(--border); border-radius: 1.5rem;
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: center; color: var(--text-3); font-size: .82rem; gap: .5rem;
+.shot {
+  padding: .5rem; background: #04163c; border-radius: 2.4rem;
+  box-shadow: 0 24px 48px -20px rgba(4,22,60,.45);
+  img { display: block; width: 100%; height: auto; border-radius: 1.95rem; }
+}
+@media (max-width: 640px) {
+  .screenshots-grid {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-inline: -1.25rem; padding: 0 1.25rem 2rem;
+  }
+  .shot { flex: 0 0 min(72vw, 290px); scroll-snap-align: center; }
 }
 
 // ── CARDS ────────────────────────────────────────────────────────────────────

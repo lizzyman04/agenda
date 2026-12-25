@@ -115,27 +115,13 @@ dispositivo."
     <h2 class="section-title">{{ t["screenshots-title"] }}</h2>
     <p class="section-sub">{{ t["screenshots-sub"] }}</p>
     <div class="screenshots-grid">
-      <div class="shot-placeholder">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="5" y="2" width="14" height="20" rx="2" />
-          <circle cx="12" cy="17" r=".5" fill="currentColor" />
-        </svg>
-        <span>{{ t["screenshot-soon"] }}</span>
-      </div>
-      <div class="shot-placeholder">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="5" y="2" width="14" height="20" rx="2" />
-          <circle cx="12" cy="17" r=".5" fill="currentColor" />
-        </svg>
-        <span>{{ t["screenshot-soon"] }}</span>
-      </div>
-      <div class="shot-placeholder">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="5" y="2" width="14" height="20" rx="2" />
-          <circle cx="12" cy="17" r=".5" fill="currentColor" />
-        </svg>
-        <span>{{ t["screenshot-soon"] }}</span>
-      </div>
+      {% assign shots = "today,matrix,finance" | split: "," %}
+      {% for shot in shots %}
+      {% assign alt = "shot-" | append: shot %}
+      <figure class="shot">
+        <img src="{{ '/assets/img/screens/' | append: shot | append: '-' | append: site.active_lang | append: '.webp' | relative_url }}" alt="{{ t[alt] }}" width="786" height="1704" loading="lazy" />
+      </figure>
+      {% endfor %}
     </div>
   </div>
 </section>
