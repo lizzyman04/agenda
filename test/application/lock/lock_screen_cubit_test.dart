@@ -4,6 +4,7 @@ import 'package:agenda/application/lock/lock_screen_cubit.dart';
 import 'package:agenda/application/lock/lock_screen_state.dart';
 import 'package:agenda/application/lock/pin_verifier.dart';
 import 'package:agenda/core/failures/result.dart';
+import 'package:agenda/domain/lock/device_auth_gateway.dart';
 import 'package:agenda/domain/lock/lock_attempts.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -75,9 +76,62 @@ void main() {
       await pumpEventQueue();
       verify(() => verifier.verify('1234', clock())).called(1);
       verify(() => appLock.unlock()).called(1);
+      expect(cubit.state, ready);
+      cubit.addDigit(5);
+      expect(cubit.state.digitCount, 1);
       await cubit.close();
     },
   );
+
+  group('biometrics', () {
+    late MockLockDeviceAuth auth;
+
+    setUp(() {
+      auth = MockLockDeviceAuth();
+      when(auth.biometricOffered).thenAnswer((_) async => true);
+      when(
+        () => auth.unlockWithBiometrics(any()),
+      ).thenAnswer((_) async => DeviceAuthResult.success);
+    });
+
+    Future<LockScreenCubit> offered() async {
+      final cubit = LockScreenCubit(
+        verifier,
+        appLock,
+        auth,
+        clock: clock.call,
+      );
+      await cubit.start();
+      return cubit;
+    }
+
+    test('a verified PIN leaves the biometric key working', () async {
+      when(
+        () => verifier.verify(any(), any()),
+      ).thenAnswer((_) async => const PinVerified());
+      when(
+        () => auth.unlockWithBiometrics(any()),
+      ).thenAnswer((_) async => DeviceAuthResult.cancelled);
+      final cubit = await offered();
+      enter(cubit, [1, 2, 3, 4]);
+      await pumpEventQueue();
+      await cubit.requestBiometric(fakeAuthPrompt);
+      verify(() => auth.unlockWithBiometrics(any())).called(1);
+      await cubit.close();
+    });
+
+    test('a success that ends after close never unlocks', () async {
+      final reset = Completer<void>();
+      when(() => verifier.resetAttempts()).thenAnswer((_) => reset.future);
+      final cubit = await offered();
+      final request = cubit.requestBiometric(fakeAuthPrompt);
+      await pumpEventQueue();
+      await cubit.close();
+      reset.complete();
+      await request;
+      verifyNever(() => appLock.unlock());
+    });
+  });
 
   for (final outcome in <PinVerifyOutcome>[
     const PinRejected(4),

@@ -13,10 +13,9 @@ import 'package:agenda/domain/lock/pin_hasher.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
-/// Drives the lock-screen keypad (DATA-05), biometrics (DATA-06) and the
-/// forgot-PIN check (D-06); state holds the digit count, never the digits.
-/// Only [PinVerified] or a biometric success unlocks, a throw never does
-/// (T-05-20, T-05-33). A D-07 cooldown blocks digits, nothing else.
+/// Drives the lock-screen keypad (DATA-05), biometrics (DATA-06) and forgot
+/// PIN (D-06); state never holds the digits. Only [PinVerified] or a biometric
+/// success unlocks (T-05-20, T-05-33). A D-07 cooldown blocks only digits.
 @injectable
 class LockScreenCubit extends Cubit<LockScreenState> {
   LockScreenCubit(
@@ -92,7 +91,7 @@ class LockScreenCubit extends Cubit<LockScreenState> {
     if (isClosed) return;
     if (result == DeviceAuthResult.success) {
       await guarded<void>(_verifier.resetAttempts, null);
-      _appLock.unlock();
+      if (!isClosed) _appLock.unlock();
     } else if (result == DeviceAuthResult.unavailable) {
       _offered = false;
       emit(state.copyWith(biometricOffered: false));
@@ -121,6 +120,7 @@ class LockScreenCubit extends Cubit<LockScreenState> {
     switch (outcome) {
       case PinVerified():
         _appLock.unlock();
+        _show(LockEntryPhase.ready, state.errorTick);
       case PinCoolingDown(:final attempts):
         _coolDown(attempts, tick);
       case PinRejected() || PinCheckFailed():
