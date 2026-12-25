@@ -193,6 +193,34 @@ void main() {
       expect(categories.where((c) => c.namePtBr == 'Salario B'), hasLength(2));
     });
 
+    test('an edited amount or category name wins', () async {
+      await seedDatabase(isar, seedSnapshot());
+      const csv =
+          'id,type,amount,amount_cents,category_id,category_name,date\r\n'
+          '1,expense,25.00,1000,101,Mercado B,2026-01-01\r\n'
+          '2,expense,10.00,1000,101,Pets,2026-01-02\r\n'
+          '3,expense,,1000,101,,2026-01-03\r\n';
+      ok(await repository.prepareImport([fileOfText(csv)]));
+      ok(await repository.commitImport());
+
+      final rows = await dao.readAll();
+      expect(rows.transactions.map((t) => t.amountCents), [2500, 1000, 1000]);
+      final pets = rows.categories.singleWhere((c) => c.namePtBr == 'Pets');
+      expect(rows.transactions.map((t) => t.categoryId), [101, pets.id, 101]);
+    });
+
+    test('two budgets edited to one category are refused', () async {
+      await seedDatabase(isar, seedSnapshot());
+      final before = (await dao.readAll()).budgets.length;
+      const csv =
+          'id,month,year,limit,limit_cents,category_id,category_name\r\n'
+          '1,1,2026,10.00,1000,101,Mercado B\r\n'
+          '2,1,2026,20.00,2000,102,Mercado B\r\n';
+      final result = await repository.prepareImport([fileOfText(csv)]);
+      expect(result, isA<Err<Object?>>());
+      expect((await dao.readAll()).budgets, hasLength(before));
+    });
+
     test('a row with neither a known id nor a name is invalid', () async {
       const csv =
           'id,type,amount_cents,category_id,date\r\n'

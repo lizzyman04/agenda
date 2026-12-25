@@ -136,8 +136,8 @@ void main() {
       );
     });
 
-    test('amountCents prefers the integer column', () {
-      expect(_row({'c': '1250', 'a': '99,00'}).amountCents('c', 'a'), 1250);
+    test('amountCents prefers the amount column', () {
+      expect(_row({'c': '1250', 'a': '99,00'}).amountCents('c', 'a'), 9900);
       expect(_row({'c': '', 'a': '12,50'}).amountCents('c', 'a'), 1250);
       expect(_row({'a': '1.250,50'}).amountCents('c', 'a'), 125050);
       expect(_row({'c': '', 'a': ''}).amountCents('c', 'a'), isNull);
@@ -224,6 +224,22 @@ void main() {
         ),
         _formatError('row 5, column type:'),
       );
+    });
+
+    test('the edited amount wins; a broken one is refused', () {
+      int cents(String amount) =>
+          mapper
+              .fromRow(
+                _row({...base, 'amount': amount, 'amount_cents': '1250'}),
+                now: now,
+              )
+              .model
+              .amountCents;
+      expect(cents('12,50'), 1250);
+      expect(cents('12.5'), 1250);
+      expect(cents('99.90'), 9990);
+      expect(cents(''), 1250);
+      expect(() => cents('abc'), _formatError('column amount:'));
     });
 
     test('requires an amount and a category', () {

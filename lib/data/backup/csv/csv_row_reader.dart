@@ -92,13 +92,16 @@ final class CsvRowReader {
     return values.asNameMap()[v] ?? fallback ?? fail(column, 'unknown value');
   }
 
-  /// Integer cents: the integer [centsColumn] is authoritative; otherwise the
-  /// strictly parsed [amountColumn]; null when both are blank.
+  /// Integer cents from [amountColumn], the one people edit, or from
+  /// [centsColumn] when it is blank or unchanged; null when both are blank.
   int? amountCents(String? centsColumn, String amountColumn) {
     final cents = centsColumn == null ? null : optInt(centsColumn);
-    if (cents != null) return cents;
     final amount = _raw(amountColumn);
-    if (amount == null) return null;
+    if (amount == null) return cents;
+    if (cents != null &&
+        amount.trim().replaceAll(',', '.') == formatAmountCell(cents, '.')) {
+      return cents;
+    }
     return parseAmountCell(amount) ??
         fail(amountColumn, 'expected an amount such as 12,50 or 1.250,50');
   }

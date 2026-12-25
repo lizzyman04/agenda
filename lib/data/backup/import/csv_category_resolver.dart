@@ -31,17 +31,22 @@ final class CategoryResolution {
 
 /// Resolves the categories of CSV rows against [existing] without writing.
 ///
-/// Per row: keep a known `categoryId`; else match the category name
-/// (trimmed, case-insensitive, `namePtBr` or `nameEn`) among categories of
-/// the compatible type (transactions use their own type, budgets and
-/// payments are expense); else create a custom category, de-duplicated by
-/// lower-cased name and type; else the row is invalid.
+/// Per row: keep a known `categoryId` unless the name was edited to another
+/// one; else match the category name (trimmed, case-insensitive, `namePtBr`
+/// or `nameEn`) among categories of the compatible type (transactions use
+/// their own type, budgets and payments are expense); else create a custom
+/// category, de-duplicated by lower-cased name and type; else the row is
+/// invalid. Two budgets of one month that end on the same category are
+/// invalid too.
 CategoryResolution resolveCsvCategories(
   BackupSnapshot snapshot,
   List<TransactionCategoryModel> existing, {
   required DateTime now,
 }) {
-  final known = existing.map((c) => c.id).toSet();
+  final known = {for (final c in existing) c.id: c};
+  bool named(TransactionCategoryModel c, String lower) =>
+      c.namePtBr.trim().toLowerCase() == lower ||
+      c.nameEn?.trim().toLowerCase() == lower;
   final created = <TransactionCategoryModel>[];
   final createdIndex = <String, int>{};
 
@@ -52,23 +57,20 @@ CategoryResolution resolveCsvCategories(
     String? rawName,
     TransactionType type,
   ) {
-    if (categoryId > 0 && known.contains(categoryId)) {
+    final name = rawName?.trim() ?? '';
+    final lower = name.toLowerCase();
+    final byId = known[categoryId];
+    if (byId != null && (name.isEmpty || named(byId, lower))) {
       return CategoryRef.existing(categoryId);
     }
-    final name = rawName?.trim() ?? '';
     if (name.isEmpty) {
       throw BackupImportException(
         ImportErrorCode.invalid,
         '$entity row ${row + 2}: unknown category',
       );
     }
-    final lower = name.toLowerCase();
     for (final c in existing) {
-      if (c.type != type) continue;
-      if (c.namePtBr.trim().toLowerCase() == lower ||
-          c.nameEn?.trim().toLowerCase() == lower) {
-        return CategoryRef.existing(c.id);
-      }
+      if (c.type == type && named(c, lower)) return CategoryRef.existing(c.id);
     }
     final key = '${type.name}|$lower';
     final index = createdIndex.putIfAbsent(key, () {
@@ -87,6 +89,26 @@ CategoryResolution resolveCsvCategories(
   final transactions = snapshot.transactions;
   final budgets = snapshot.budgets;
   final payments = snapshot.recurringPayments;
+  final budgetRefs = [
+    for (var i = 0; i < (budgets?.length ?? 0); i++)
+      resolve(
+        'budgets',
+        i,
+        budgets![i].categoryId,
+        snapshot.budgetCategoryNames?[i],
+        TransactionType.expense,
+      ),
+  ];
+  final months = <(int, int, int?, int?)>{};
+  for (final (i, ref) in budgetRefs.indexed) {
+    final b = budgets![i];
+    if (!months.add((b.year, b.month, ref.id, ref.createdIndex))) {
+      throw BackupImportException(
+        ImportErrorCode.invalid,
+        'budgets row ${i + 2}: duplicate month, year and category',
+      );
+    }
+  }
   return CategoryResolution(
     transactions: [
       for (var i = 0; i < (transactions?.length ?? 0); i++)
@@ -98,16 +120,7 @@ CategoryResolution resolveCsvCategories(
           transactions[i].type,
         ),
     ],
-    budgets: [
-      for (var i = 0; i < (budgets?.length ?? 0); i++)
-        resolve(
-          'budgets',
-          i,
-          budgets![i].categoryId,
-          snapshot.budgetCategoryNames?[i],
-          TransactionType.expense,
-        ),
-    ],
+    budgets: budgetRefs,
     payments: [
       for (var i = 0; i < (payments?.length ?? 0); i++)
         resolve(
