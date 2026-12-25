@@ -1,4 +1,5 @@
 import 'package:agenda/application/tasks/day_planner/day_planner_cubit.dart';
+import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -16,17 +17,17 @@ class WarningBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      color: Colors.amber.shade200,
+      color: AgendaColors.of(context).sun,
       child: Row(
         children: [
           Icon(Icons.warning_amber_rounded,
-              color: Colors.amber.shade900, size: 20),
+              color: AgendaColors.of(context).onBlock, size: 20),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               l10n.slotLimitWarning,
               style: TextStyle(
-                color: Colors.amber.shade900,
+                color: AgendaColors.of(context).onBlock,
                 fontWeight: FontWeight.w600,
               ),
             ),

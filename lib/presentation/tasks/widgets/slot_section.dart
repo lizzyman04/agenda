@@ -1,3 +1,4 @@
+import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -50,22 +51,22 @@ class SlotSection extends StatelessWidget {
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: Colors.amber.shade100,
-              border: Border.all(color: Colors.amber.shade700),
+              color: AgendaColors.of(context).sun,
+              border: Border.all(color: AgendaColors.of(context).onBlock),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
               children: [
                 Icon(
                   Icons.warning_amber_rounded,
-                  color: Colors.amber.shade800,
+                  color: AgendaColors.of(context).onBlock,
                   size: 18,
                 ),
                 const SizedBox(width: 6),
                 Text(
                   l10n.slotLimitExceeded,
                   style: TextStyle(
-                    color: Colors.amber.shade900,
+                    color: AgendaColors.of(context).onBlock,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),

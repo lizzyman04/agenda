@@ -44,7 +44,7 @@ class DebtCard extends StatelessWidget {
           color: cs.error,
           borderRadius: BorderRadius.circular(12),
         ),
-        child: const Icon(Icons.delete, color: Colors.white),
+        child: Icon(Icons.delete, color: cs.onError),
       ),
       onDismissed: (_) => onDelete(),
       child: Card(

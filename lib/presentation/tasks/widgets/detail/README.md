@@ -13,7 +13,7 @@ delete actions are callbacks the screen supplies.
 | File | Lines | Role |
 |------|------:|------|
 | `task_detail_sections.dart` | 24 | `TaskDetailBody` — the scrollable body: hero card, then the conditional info cards |
-| `task_detail_hero_card.dart` | 92 | Status/priority/size chip row, title, and optional description |
+| `task_detail_hero_card.dart` | 101 | Status/priority/size chip row, title, and optional description |
 | `task_detail_info_cards.dart` | 27 | `TaskDetailInfoCards` — the conditional Dates/Flags/GTD cards plus the finance chip; each child decides for itself whether it has anything to show |
 | `task_detail_dates_card.dart` | 77 | Due date/time and recurrence; renders nothing when the task carries no dates |
 | `task_detail_flags_gtd.dart` | 115 | `TaskDetailFlagsCard` (urgent / important / next-action) and `TaskDetailGtdCard` (context tag and waiting-for) |

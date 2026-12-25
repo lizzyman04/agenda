@@ -1,4 +1,4 @@
-import 'package:agenda/core/constants/finance_colors.dart';
+import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/core/utils/amount_formatter.dart';
 import 'package:agenda/domain/finance/transaction/transaction.dart';
 import 'package:agenda/domain/finance/transaction/transaction_type.dart';
@@ -8,7 +8,7 @@ import 'package:intl/intl.dart';
 /// Card widget displaying a single financial transaction.
 ///
 /// Supports swipe-to-delete via [Dismissible] and tap-to-edit via [onTap].
-/// Uses [FinanceColors] for income/expense semantic colors.
+/// Uses [AgendaColors] for income/expense semantic colors.
 ///
 /// No Isar imports — only domain types.
 class TransactionCard extends StatelessWidget {
@@ -36,7 +36,9 @@ class TransactionCard extends StatelessWidget {
 
     final isIncome = transaction.type == TransactionType.income;
     final amountColor =
-        isIncome ? FinanceColors.incomeGreen : FinanceColors.expenseRed;
+        isIncome
+            ? AgendaColors.of(context).ok
+            : AgendaColors.of(context).bad;
     final typeIcon = isIncome ? Icons.arrow_upward : Icons.arrow_downward;
 
     final formattedAmount = formatAmount(
@@ -60,7 +62,7 @@ class TransactionCard extends StatelessWidget {
           color: cs.error,
           borderRadius: BorderRadius.circular(12),
         ),
-        child: const Icon(Icons.delete, color: Colors.white),
+        child: Icon(Icons.delete, color: cs.onError),
       ),
       onDismissed: (_) => onDelete(),
       child: Card(

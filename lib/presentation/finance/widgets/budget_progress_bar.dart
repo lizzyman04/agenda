@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:agenda/core/constants/finance_colors.dart';
+import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/core/utils/amount_formatter.dart';
 import 'package:flutter/material.dart';
 
@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 ///
 /// Shows current spend vs. limit with a three-state color:
 /// - 0–79%: cs.primary (normal)
-/// - 80–99%: [FinanceColors.warningAmber] (approaching limit)
+/// - 80–99%: [AgendaColors.warn] (approaching limit)
 /// - ≥100%: cs.error (over limit)
 ///
 /// Per Phase 3 UI-SPEC Budget Progress Card Contract.
@@ -35,7 +35,7 @@ class BudgetProgressBar extends StatelessWidget {
   Color _progressColor(BuildContext context, double ratio) {
     final cs = Theme.of(context).colorScheme;
     if (ratio >= 1.0) return cs.error;
-    if (ratio >= 0.80) return FinanceColors.warningAmber;
+    if (ratio >= 0.80) return AgendaColors.of(context).warn;
     return cs.primary;
   }
 

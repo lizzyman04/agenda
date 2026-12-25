@@ -29,4 +29,4 @@ Render the debt list row and form fields. The `Debt` to persist is built by
 
 `domain/finance/debt/` (`Debt`, `DebtDirection`) ·
 `../finance_form_primitives.dart` · `core/utils/amount_formatter.dart` ·
-`core/constants/finance_colors.dart` · `generated/l10n/`.
+`config/theme/agenda_colors.dart` · `generated/l10n/`.

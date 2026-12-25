@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:agenda/core/constants/finance_colors.dart';
+import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/core/utils/amount_formatter.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
 import 'package:flutter/material.dart';
@@ -72,9 +72,9 @@ class GoalProgressCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   if (goal.isCompleted)
-                    const Icon(
+                    Icon(
                       Icons.check_circle,
-                      color: FinanceColors.incomeGreen,
+                      color: AgendaColors.of(context).ok,
                       size: 20,
                     )
                   else

@@ -1,3 +1,4 @@
+import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/priority.dart';
 import 'package:agenda/domain/tasks/size_category.dart';
@@ -34,13 +35,17 @@ class TaskDetailHeroCard extends StatelessWidget {
                   label: item.isCompleted
                       ? l10n.statusCompleted
                       : l10n.statusPending,
-                  color: item.isCompleted ? Colors.green : cs.outline,
+                  color: item.isCompleted ? AgendaColors.of(context).ok : cs.outline,
                   filled: item.isCompleted,
                 ),
                 const SizedBox(width: 8),
                 PriorityChip(
                   label: _priorityLabel(item.priority, l10n),
-                  color: _priorityColor(item.priority, cs),
+                  color: _priorityColor(
+                    item.priority,
+                    cs,
+                    AgendaColors.of(context),
+                  ),
                 ),
                 const SizedBox(width: 8),
                 SizeChip(
@@ -84,9 +89,13 @@ String _sizeLabel(SizeCategory s, AppLocalizations l10n) => switch (s) {
       SizeCategory.none => l10n.sizeNone,
     };
 
-Color _priorityColor(Priority p, ColorScheme cs) => switch (p) {
+Color _priorityColor(
+  Priority p,
+  ColorScheme cs,
+  AgendaColors colors,
+) => switch (p) {
       Priority.urgent || Priority.critical => cs.error,
-      Priority.high => Colors.orange,
+      Priority.high => colors.warn,
       Priority.medium => cs.primary,
       Priority.low => cs.outline,
     };

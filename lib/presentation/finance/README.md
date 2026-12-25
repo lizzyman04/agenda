@@ -59,5 +59,5 @@ Every subdirectory has its own README with a file/role table.
 
 `application/finance/` (all six cubit families and their states) ·
 `domain/finance/` (all six entity folders) · `core/utils/`
-(amount parser/formatter) · `core/constants/finance_colors.dart` ·
+(amount parser/formatter) · `config/theme/agenda_colors.dart` ·
 `generated/l10n/` · `config/di/injection.dart`.

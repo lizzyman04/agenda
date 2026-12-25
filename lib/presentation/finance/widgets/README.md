@@ -30,7 +30,7 @@ widgets/
 | `finance_form_primitives.dart` | 63 | `FormCard`, `FieldRow`, `FieldDivider` — the layout atoms shared by all four finance forms |
 | `category_picker_sheet.dart` | 97 | `CategoryPickerSheet` — one picker shared by the transaction and recurring payment forms |
 | `finance_empty_state.dart` | 49 | Empty state for every finance list — body text plus a required CTA `FilledButton`. Keeps its constructor but its `build` returns the shared `presentation/shared/widgets/AppEmptyState`, so finance and task empty states render from one layout |
-| `transaction_card.dart` | 116 | One transaction row. Layout contract: the title is the category name, the subtitle is the date, and the note appears exactly once as a chip. Swipe-to-delete via `Dismissible`, tap to edit, income/expense colours from `FinanceColors` |
+| `transaction_card.dart` | 118 | One transaction row. Layout contract: the title is the category name, the subtitle is the date, and the note appears exactly once as a chip. Swipe-to-delete via `Dismissible`, tap to edit, income/expense colours from `AgendaColors` |
 | `budget_progress_bar.dart` | 114 | Spend-vs-limit bar for one category, with a three-state colour ramp |
 | `dashboard_summary_card.dart` | 84 | The Resumo anchor: lifetime balance (D-07) in `displaySmall`, net worth (D-08) below |
 | `spending_pie_chart.dart` | 135 | Donut chart of expense spend by category, with a legend |
@@ -45,7 +45,7 @@ widgets/
   cents). They never sum transactions themselves; that is the dashboard
   aggregator's job.
 - **Colour is semantic, not literal.** Income/expense colours come from
-  `core/constants/finance_colors.dart`, and both charts share one palette
+  `config/theme/agenda_colors.dart`, and both charts share one palette
   so the pie and the bar agree.
 - **Eight files against a ten-file cap.** The next shared widget is fine;
   the one after that means splitting by entity rather than growing this
@@ -54,6 +54,6 @@ widgets/
 ## Upstream dependencies
 
 `domain/finance/` (`Transaction`, `TransactionCategory`,
-`TransactionType`) · `core/constants/finance_colors.dart` ·
+`TransactionType`) · `config/theme/agenda_colors.dart` ·
 `core/utils/amount_formatter.dart` · `presentation/shared/widgets/`
 (`AppEmptyState`) · `fl_chart` · `generated/l10n/`.
