@@ -33,7 +33,7 @@ There is one design, not variants: the user delegated the choice.
 - **English:** `en.js` translates the screens; add `?lang=en`.
 
 ## Landing Page Copy
-`landing/assets/demo/` holds a copy for the site's Demo section. Change this folder first, then copy the files over; only the stylesheet paths in `index.html` differ, and `fonts.css` there keeps just the two fonts in use.
+The site has a separate Demo page (`landing/demo/`) that frames `landing/assets/demo/`, a copy of this sketch. It shows one screen at a time with the screen switcher; "Todas as telas" is left out on purpose (user, 2026-12-25). Change this folder first, then copy `app.css`, `app.js`, `data.js`, `en.js` and `screens.js` over. `index.html` there differs: local stylesheet paths, `embed` on the body, no view toggle.
 
 ## Not Drawn
 Project screen, finance link sheet, goal link picker, editing for finance records, loading and load-failure states, and backup import details.

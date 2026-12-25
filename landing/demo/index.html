@@ -1,0 +1,15 @@
+---
+layout: default
+title: "Demo"
+title_pt: "Demo"
+description: "Try the new AGENDA design in your browser, one screen at a time."
+description_pt: "Experimente o novo design do AGENDA no navegador, uma tela de cada vez."
+---
+{% assign t = site.data.translations[site.active_lang] %}
+<main class="demo-page">
+  <header class="demo-head">
+    <h1>{{ t["demo-title"] }}</h1>
+    <p>{{ t["demo-sub"] }}</p>
+  </header>
+  <iframe class="demo-frame" src="{{ '/assets/demo/index.html' | relative_url }}?lang={{ site.active_lang }}" title="{{ t["demo-title"] }}"></iframe>
+</main>

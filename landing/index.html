@@ -16,91 +16,96 @@ dispositivo."
   <p class="hero-sub">{{ t["hero-sub"] }}</p>
   <p class="privacy-badge"><i class="fa-solid fa-lock"></i> <span>{{ t["hero-privacy"] }}</span></p>
   <br />
-  <button class="cta-btn" disabled>{{ t["hero-cta"] }}</button>
-</section>
-
-<!-- DEMO -->
-<section class="section" id="demo">
-  <div class="inner">
-    <p class="section-label">{{ t["demo-label"] }}</p>
-    <h2 class="section-title">{{ t["demo-title"] }}</h2>
-    <p class="section-sub">{{ t["demo-sub"] }}</p>
-    <iframe class="demo-frame" src="{{ '/assets/demo/index.html' | relative_url }}?embed&lang={{ site.active_lang }}" title="{{ t["demo-title"] }}" loading="lazy"></iframe>
-    <p class="demo-open"><a {% static_href %}href="{{ '/assets/demo/index.html' | relative_url }}?lang={{ site.active_lang }}"{% endstatic_href %} target="_blank" rel="noopener">{{ t["demo-open"] }}</a></p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="{{ '/demo/' | relative_url }}">{{ t["hero-demo"] }}</a>
+    <button class="cta-btn" disabled>{{ t["hero-cta"] }}</button>
   </div>
 </section>
 
 <!-- FEATURES -->
-<section class="section" id="features">
+<section class="section feats" id="features">
   <div class="inner">
-    <p class="section-label">{{ t["features-label"] }}</p>
-    <h2 class="section-title">{{ t["features-title"] }}</h2>
+    <h2 class="feats-title">{{ t["features-title"] }}</h2>
     <p class="section-sub">{{ t["features-sub"] }}</p>
-    <div class="cards-grid">
+    <div class="bento">
 
-      <div class="card">
-        <div class="card-icon"><i class="fa-solid fa-clipboard-list"></i></div>
-        <h3>{{ t["feat-tasks-title"] }}</h3>
-        <p>{{ t["feat-tasks-desc"] }}</p>
-        <ul>
-          <li>{{ t["feat-tasks-li1"] }}</li>
-          <li>{{ t["feat-tasks-li2"] }}</li>
-          <li>{{ t["feat-tasks-li3"] }}</li>
-          <li>{{ t["feat-tasks-li4"] }}</li>
-          <li>{{ t["feat-tasks-li5"] }}</li>
-          <li>{{ t["feat-tasks-li6"] }}</li>
-        </ul>
-      </div>
+      <article class="b b-tasks">
+        <h3>{{ t["f-tasks-title"] }}</h3>
+        <p>{{ t["f-tasks-desc"] }}</p>
+        <fieldset class="methods">
+          <legend>{{ t["f-method"] }}</legend>
+          <input type="radio" name="method" id="m-135" checked /><label for="m-135">1-3-5</label>
+          <input type="radio" name="method" id="m-mx" /><label for="m-mx">{{ t["f-matrix"] }}</label>
+          <input type="radio" name="method" id="m-gtd" /><label for="m-gtd">GTD</label>
+          <div class="mini mini-135">
+            <div class="mb big">{{ t["x-t1"] }}<i class="ck"></i></div>
+            <div class="mb sun">{{ t["x-t2"] }}<i class="ck"></i></div>
+            <div class="mb mint">{{ t["x-t3"] }}<i class="ck"></i></div>
+            <div class="mb coral">{{ t["x-t4"] }}<i class="ck"></i></div>
+            <div class="ml"><i class="ck on"></i>{{ t["x-t5"] }}</div>
+            <div class="ml"><i class="ck"></i>{{ t["x-t6"] }}</div>
+          </div>
+          <div class="mini mini-mx">
+            <div class="mb blue"><b>{{ t["x-q1"] }}</b><span>{{ t["x-t1"] }}</span></div>
+            <div class="mb sun"><b>{{ t["x-q2"] }}</b><span>{{ t["x-t3"] }}</span></div>
+            <div class="mb mint"><b>{{ t["x-q3"] }}</b><span>{{ t["x-t4"] }}</span></div>
+            <div class="mb plain"><b>{{ t["x-q4"] }}</b><span>{{ t["x-t7"] }}</span></div>
+          </div>
+          <div class="mini mini-gtd">
+            <b>{{ t["x-c1"] }}</b>
+            <div class="ml"><i class="ck"></i>{{ t["x-t1"] }}</div>
+            <div class="ml"><i class="ck"></i>{{ t["x-t3"] }}</div>
+            <b>{{ t["x-c2"] }}</b>
+            <div class="ml"><i class="ck"></i>{{ t["x-t2"] }}</div>
+            <div class="ml"><i class="ck on"></i>{{ t["x-t5"] }}</div>
+          </div>
+        </fieldset>
+      </article>
 
-      <div class="card">
-        <div class="card-icon"><i class="fa-solid fa-wallet"></i></div>
-        <h3>{{ t["feat-finance-title"] }}</h3>
-        <p>{{ t["feat-finance-desc"] }}</p>
-        <ul>
-          <li>{{ t["feat-finance-li1"] }}</li>
-          <li>{{ t["feat-finance-li2"] }}</li>
-          <li>{{ t["feat-finance-li3"] }}</li>
-          <li>{{ t["feat-finance-li4"] }}</li>
-          <li>{{ t["feat-finance-li5"] }}</li>
-          <li>{{ t["feat-finance-li6"] }}</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
-        <h3>{{ t["feat-privacy-title"] }}</h3>
-        <p>{{ t["feat-privacy-desc"] }}</p>
-        <div class="principles">
-          <div class="principle">
-            <span class="p-icon"><i class="fa-solid fa-ban"></i></span>
-            <h4>{{ t["priv-p1-title"] }}</h4>
-            <p>{{ t["priv-p1-desc"] }}</p>
-          </div>
-          <div class="principle">
-            <span class="p-icon"><i class="fa-solid fa-plug-circle-xmark"></i></span>
-            <h4>{{ t["priv-p2-title"] }}</h4>
-            <p>{{ t["priv-p2-desc"] }}</p>
-          </div>
-          <div class="principle">
-            <span class="p-icon"><i class="fa-solid fa-database"></i></span>
-            <h4>{{ t["priv-p3-title"] }}</h4>
-            <p>{{ t["priv-p3-desc"] }}</p>
-          </div>
-          <div class="principle">
-            <span class="p-icon"><i class="fa-brands fa-github"></i></span>
-            <h4>{{ t["priv-p4-title"] }}</h4>
-            <p>{{ t["priv-p4-desc"] }}</p>
-          </div>
-          <div class="principle">
-            <span class="p-icon"><i class="fa-solid fa-user-slash"></i></span>
-            <h4>{{ t["priv-p5-title"] }}</h4>
-            <p>{{ t["priv-p5-desc"] }}</p>
-          </div>
+      <article class="b b-money">
+        <h3>{{ t["f-money-title"] }}</h3>
+        <p>{{ t["f-money-desc"] }}</p>
+        <div class="money" aria-hidden="true">
+          <span class="money-n">48 250 <small>MT</small></span>
+          <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 34 L4 5 L26 8 L46 9 L66 10 L80 14 L90 15 L100 20 V40 H0Z" fill="#0366ff" opacity=".45" /><path d="M0 34 L4 5 L26 8 L46 9 L66 10 L80 14 L90 15 L100 20" fill="none" stroke="#86b4ff" stroke-width="2.5" vector-effect="non-scaling-stroke" /></svg>
+          <div class="bud"><span>{{ t["x-b1"] }}</span><span>8 400 / 12 000</span><i style="--w:70%"></i></div>
+          <div class="bud over"><span>{{ t["x-b2"] }}</span><span>4 000 / 3 500</span><i style="--w:100%"></i></div>
         </div>
-      </div>
+      </article>
+
+      <article class="b b-sub">
+        <h3>{{ t["f-sub-title"] }}</h3>
+        <p>{{ t["f-sub-desc"] }}</p>
+        <div class="steps" aria-hidden="true"><i></i><i></i><i class="off"></i><span>2/3</span></div>
+      </article>
+
+      <article class="b b-goal">
+        <h3>{{ t["f-goal-title"] }}</h3>
+        <p>{{ t["f-goal-desc"] }}</p>
+        <div class="goal" aria-hidden="true"><span>60%</span><i></i></div>
+      </article>
+
+      <article class="b b-debt">
+        <h3>{{ t["f-debt-title"] }}</h3>
+        <p>{{ t["f-debt-desc"] }}</p>
+        <div class="debts" aria-hidden="true"><div><span>{{ t["x-pay"] }}</span><b>18 850</b></div><div><span>{{ t["x-rec"] }}</span><b>4 500</b></div></div>
+      </article>
+
+      <article class="b b-priv">
+        <div>
+          <h3>{{ t["f-priv-title"] }}</h3>
+          <p>{{ t["f-priv-desc"] }}</p>
+          <a href="https://github.com/lizzyman04/agenda" target="_blank" rel="noopener">{{ t["contrib-cta"] }}</a>
+        </div>
+        <dl>
+          {% for n in (1..5) %}{% assign kt = "priv-p" | append: n | append: "-title" %}{% assign kd = "priv-p" | append: n | append: "-desc" %}
+          <div><dt>{{ t[kt] }}</dt><dd>{{ t[kd] }}</dd></div>
+          {% endfor %}
+        </dl>
+      </article>
 
     </div>
-    <p class="section-sub" style="margin-top: 1.5rem;">{{ t["features-planned"] }}</p>
+    <p class="feats-next">{{ t["features-planned"] }}</p>
   </div>
 </section>
 
