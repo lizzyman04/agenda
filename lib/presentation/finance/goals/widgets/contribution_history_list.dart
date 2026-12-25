@@ -12,13 +12,11 @@ import 'package:intl/intl.dart';
 class ContributionHistoryList extends StatelessWidget {
   const ContributionHistoryList({
     required this.contributions,
-    required this.currencySymbol,
     required this.locale,
     super.key,
   });
 
   final List<SavingsGoalContribution> contributions;
-  final String currencySymbol;
   final Locale locale;
 
   @override
@@ -40,7 +38,6 @@ class ContributionHistoryList extends StatelessWidget {
         ...contributions.reversed.map(
           (c) => _ContributionTile(
             contribution: c,
-            currencySymbol: currencySymbol,
             locale: locale,
           ),
         ),
@@ -52,12 +49,10 @@ class ContributionHistoryList extends StatelessWidget {
 class _ContributionTile extends StatelessWidget {
   const _ContributionTile({
     required this.contribution,
-    required this.currencySymbol,
     required this.locale,
   });
 
   final SavingsGoalContribution contribution;
-  final String currencySymbol;
   final Locale locale;
 
   @override
@@ -76,7 +71,6 @@ class _ContributionTile extends StatelessWidget {
           shownAmount(
             context,
             contribution.amountCents,
-            currencySymbol,
             locale,
           ),
           style: theme.textTheme.bodyLarge,

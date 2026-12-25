@@ -17,7 +17,6 @@ class BudgetProgressBar extends StatelessWidget {
     required this.categoryName,
     required this.spentCents,
     required this.limitCents,
-    required this.currencySymbol,
     required this.locale,
     super.key,
     this.noLimitLabel = 'Sem limite definido',
@@ -26,7 +25,6 @@ class BudgetProgressBar extends StatelessWidget {
   final String categoryName;
   final int spentCents;
   final int limitCents;
-  final String currencySymbol;
   final Locale locale;
 
   /// Label shown when [limitCents] == 0. Defaults to PT string.
@@ -84,13 +82,13 @@ class BudgetProgressBar extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                shownAmount(context, spentCents, currencySymbol, locale),
+                shownAmount(context, spentCents, locale),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: cs.onSurfaceVariant,
                 ),
               ),
               Text(
-                shownAmount(context, limitCents, currencySymbol, locale),
+                shownAmount(context, limitCents, locale),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: cs.onSurfaceVariant,
                 ),

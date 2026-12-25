@@ -34,7 +34,6 @@ Widget _app({required Transaction transaction, required String categoryName}) {
       body: TransactionCard(
         transaction: transaction,
         categoryName: categoryName,
-        currencySymbol: 'MT',
         locale: const Locale('pt', 'BR'),
         onDelete: () {},
         onTap: () {},

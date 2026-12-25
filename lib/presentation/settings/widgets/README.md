@@ -15,6 +15,7 @@ switch the app language and appearance.
 | `settings_section_header.dart` | 18 | `SettingsSectionHeader` — `Padding(fromLTRB(16, 16, 16, 4))` around a `titleMedium` title, default `onSurface`, no divider |
 | `language_dialog.dart` | 75 | `LanguageTile` (`Icons.language`, `languageLabel`, current endonym watched from `LocaleCubit`, chevron) and `showLanguageDialog` — an `AlertDialog` whose two `RadioListTile<Locale>` sit under one `RadioGroup<Locale>` (no deprecated per-tile `groupValue`/`onChanged`). Selecting calls `LocaleCubit.setLocale` and pops at once; the only action is Cancel |
 | `appearance_dialog.dart` | 76 | `AppearanceTile` (`appearanceLabel`, current choice watched from `AppearanceCubit`, chevron) and `showAppearanceDialog` — system, light or dark, applied at once like the language |
+| `currency_tile.dart` | 30 | `CurrencyTile` — the current currency; opens `CurrencyScreen` |
 | `daily_quote_tile.dart` | 24 | `DailyQuoteTile` — the switch of the quote of the day |
 
 ## Conventions in this slice

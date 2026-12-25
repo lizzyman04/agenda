@@ -48,7 +48,6 @@ class _GoalListScreenState extends State<GoalListScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    const currencySymbol = 'MT';
     final locale = Localizations.localeOf(context);
 
     return BlocBuilder<GoalListCubit, GoalListState>(
@@ -76,7 +75,6 @@ class _GoalListScreenState extends State<GoalListScreen> {
                     return GoalProgressCard(
                       goal: goal,
                       taggedTransactionsCents: 0, // full in detail screen
-                      currencySymbol: currencySymbol,
                       locale: locale,
                       onTap: () => _openDetail(goal.id),
                     );

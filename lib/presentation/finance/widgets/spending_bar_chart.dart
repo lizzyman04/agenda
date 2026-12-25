@@ -18,7 +18,6 @@ class SpendingBarChart extends StatelessWidget {
   const SpendingBarChart({
     required this.categorySpend,
     required this.categories,
-    required this.currencySymbol,
     required this.locale,
     required this.emptyChartMessage,
     super.key,
@@ -30,8 +29,6 @@ class SpendingBarChart extends StatelessWidget {
   /// All categories used to resolve short labels for the bottom axis.
   final List<TransactionCategory> categories;
 
-  /// Currency symbol of the tooltip.
-  final String currencySymbol;
 
   /// Locale of the tooltip.
   final Locale locale;
@@ -86,7 +83,6 @@ class SpendingBarChart extends StatelessWidget {
                     shownAmount(
                       context,
                       entries[index].value,
-                      currencySymbol,
                       locale,
                     ),
                     TextStyle(color: cs.onInverseSurface),

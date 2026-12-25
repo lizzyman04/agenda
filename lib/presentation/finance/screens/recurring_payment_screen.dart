@@ -43,7 +43,6 @@ class _RecurringPaymentScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    const currencySymbol = 'MT';
     final locale = Localizations.localeOf(context);
 
     return BlocBuilder<RecurringPaymentCubit, RecurringPaymentState>(
@@ -70,7 +69,6 @@ class _RecurringPaymentScreenState
                     final payment = payments[i];
                     return RecurringPaymentCard(
                       payment: payment,
-                      currencySymbol: currencySymbol,
                       locale: locale,
                       onTap: () => _openForm(payment: payment),
                       onToggleActive: () => ctx

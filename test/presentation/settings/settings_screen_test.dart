@@ -1,6 +1,7 @@
 import 'package:agenda/application/lock/app_lock_cubit.dart';
 import 'package:agenda/application/settings/security_settings_cubit.dart';
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart';
+import 'package:agenda/application/shared/currency/currency_cubit.dart';
 import 'package:agenda/application/shared/daily_quote/daily_quote_cubit.dart';
 import 'package:agenda/application/shared/locale/locale_cubit.dart';
 import 'package:agenda/application/shared/locale/locale_state.dart';
@@ -15,6 +16,7 @@ import 'package:agenda/infrastructure/lock/excursion_guard_impl.dart';
 import 'package:agenda/presentation/backup/screens/backup_screen.dart';
 import 'package:agenda/presentation/notifications/screens/notification_settings_screen.dart';
 import 'package:agenda/presentation/onboarding/screens/privacy_statement_screen.dart';
+import 'package:agenda/presentation/settings/screens/currency_screen.dart';
 import 'package:agenda/presentation/settings/screens/settings_screen.dart';
 import 'package:agenda/presentation/settings/widgets/settings_section_header.dart';
 import 'package:agenda/presentation/today/widgets/today_header.dart';
@@ -43,6 +45,7 @@ class _RecordingObserver extends NavigatorObserver {
 
 late AppearanceCubit appearanceCubit;
 late DailyQuoteCubit quoteCubit;
+late CurrencyCubit currencyCubit;
 
 /// The cubits sit above MaterialApp, so a change rebuilds the app.
 Widget _app(
@@ -56,6 +59,7 @@ Widget _app(
       BlocProvider<LocaleCubit>.value(value: localeCubit),
       BlocProvider<AppearanceCubit>.value(value: appearanceCubit),
       BlocProvider<DailyQuoteCubit>.value(value: quoteCubit),
+      BlocProvider<CurrencyCubit>.value(value: currencyCubit),
     ],
     child: BlocBuilder<LocaleCubit, LocaleState>(
       builder:
@@ -96,6 +100,7 @@ void main() {
     localeCubit = LocaleCubit(prefs);
     appearanceCubit = AppearanceCubit(prefs);
     quoteCubit = DailyQuoteCubit(prefs);
+    currencyCubit = CurrencyCubit(prefs);
     appLock = AppLockCubit(prefs, ExcursionGuardImpl());
     gateway = MockDeviceAuthGateway();
     when(
@@ -163,6 +168,35 @@ void main() {
       expect(Theme.of(context).brightness, Brightness.dark);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString('appearance'), 'dark');
+    });
+
+    testWidgets('the currency is found by search and applied', (tester) async {
+      await tester.pumpWidget(_app(localeCubit, const SettingsScreen()));
+      expect(find.text('Metical moçambicano (MT)'), findsOneWidget);
+      await tester.tap(find.text('Moeda'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'xyz');
+      await tester.pumpAndSettle();
+      expect(find.text('Nenhuma moeda encontrada'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'dolar can');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Dólar canadense'));
+      await tester.pumpAndSettle();
+      expect(find.text(r'Dólar canadense (C$)'), findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('currency'), 'CAD');
+    });
+
+    testWidgets('the currency list fits 320 px at 200% text', (tester) async {
+      tester.view
+        ..physicalSize = const Size(320, 568)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _app(localeCubit, const CurrencyScreen(), textScale: 2),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('the quote of the day can be switched off', (tester) async {
@@ -321,6 +355,8 @@ void main() {
       );
       await tester.scrollUntilVisible(find.text(rowTitle), 100);
       final before = observer.pushed.length;
+      await tester.ensureVisible(find.text(rowTitle));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(rowTitle));
 
       expect(observer.pushed.length, before + 1);

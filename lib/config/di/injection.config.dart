@@ -38,6 +38,8 @@ import 'package:agenda/application/settings/security_settings_cubit.dart'
     as _i459;
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart'
     as _i988;
+import 'package:agenda/application/shared/currency/currency_cubit.dart'
+    as _i998;
 import 'package:agenda/application/shared/daily_quote/daily_quote_cubit.dart'
     as _i999;
 import 'package:agenda/application/shared/hide_amounts/hide_amounts_cubit.dart'
@@ -301,6 +303,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i988.AppearanceCubit>(
       () => _i988.AppearanceCubit(gh<_i460.SharedPreferences>()),
+    );
+    gh.factory<_i998.CurrencyCubit>(
+      () => _i998.CurrencyCubit(gh<_i460.SharedPreferences>()),
     );
     gh.factory<_i999.DailyQuoteCubit>(
       () => _i999.DailyQuoteCubit(gh<_i460.SharedPreferences>()),

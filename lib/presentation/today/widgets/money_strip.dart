@@ -45,7 +45,7 @@ class MoneyStrip extends StatelessWidget {
     final ink = dark ? cs.onSurface : cs.onInverseSurface;
     final large = MediaQuery.textScalerOf(context).scale(10) > 14;
     final locale = Localizations.localeOf(context);
-    String money(int cents) => shownAmount(context, cents, 'MT', locale);
+    String money(int cents) => shownAmount(context, cents, locale);
 
     final balance = _Figure(
       label: l10n.currentBalance,

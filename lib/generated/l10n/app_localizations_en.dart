@@ -313,6 +313,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayDone => 'Day complete';
 
   @override
+  String get currencyLabel => 'Currency';
+
+  @override
+  String get currencySearchHint => 'Search by name or code';
+
+  @override
+  String get currencyNotFound => 'No currency found';
+
+  @override
   String get dailyQuoteLabel => 'Quote of the day';
 
   @override

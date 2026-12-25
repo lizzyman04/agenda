@@ -681,6 +681,24 @@ abstract class AppLocalizations {
   /// **'Dia concluído'**
   String get todayDone;
 
+  /// Configuração da moeda do app
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Moeda'**
+  String get currencyLabel;
+
+  /// Pesquisa na lista de moedas
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pesquisar por nome ou código'**
+  String get currencySearchHint;
+
+  /// Pesquisa de moeda sem resultados
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nenhuma moeda encontrada'**
+  String get currencyNotFound;
+
   /// Configuração: frase ao abrir o app
   ///
   /// In pt_BR, this message translates to:

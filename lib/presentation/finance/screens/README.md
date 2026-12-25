@@ -15,12 +15,12 @@ files in `../`.
 |------|------:|------|
 | `finance_overview_screen.dart` | 108 | The Finanças tab: `DashboardFigures` and the list of sections, which stays usable while the figures load or fail |
 | `finance_section_screen.dart` | 62 | `FinanceSection` and `FinanceSectionScreen` — one finance list as a page with a title |
-| `transaction_list_screen.dart` | 148 | The transaction list — resolves each `categoryId` to a localized name via `resolveCategoryDisplay`; swipe-to-delete (via `TransactionCard`'s `Dismissible`) with an `AppConstants.undoSnackbarDuration` undo snackbar that hides the previous one before showing itself, tap to edit |
+| `transaction_list_screen.dart` | 146 | The transaction list — resolves each `categoryId` to a localized name via `resolveCategoryDisplay`; swipe-to-delete (via `TransactionCard`'s `Dismissible`) with an `AppConstants.undoSnackbarDuration` undo snackbar that hides the previous one before showing itself, tap to edit |
 | `transaction_form_screen.dart` | 149 | Create/edit a transaction; owns the controllers and `TransactionFormModel`, delegates loading, submission and pickers |
-| `budget_overview_screen.dart` | 126 | Per-category budget vs. spend, with the limit sheet |
-| `debt_list_screen.dart` | 130 | Debts to pay and to receive, with the paid toggle; swipe-to-delete (via `DebtCard`'s `Dismissible`) with the same hide-then-show undo snackbar the transaction list uses |
+| `budget_overview_screen.dart` | 124 | Per-category budget vs. spend, with the limit sheet |
+| `debt_list_screen.dart` | 128 | Debts to pay and to receive, with the paid toggle; swipe-to-delete (via `DebtCard`'s `Dismissible`) with the same hide-then-show undo snackbar the transaction list uses |
 | `debt_form_screen.dart` | 150 | Create/edit a debt |
-| `recurring_payment_screen.dart` | 98 | The recurring payments list, paused rows included |
+| `recurring_payment_screen.dart` | 96 | The recurring payments list, paused rows included |
 | `recurring_payment_form_screen.dart` | 147 | Create/edit a recurring payment |
 
 ## Conventions in this slice

@@ -59,7 +59,6 @@ class _BudgetOverviewScreenState extends State<BudgetOverviewScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    const currencySymbol = 'MT';
     final locale = Localizations.localeOf(context);
 
     return BlocBuilder<BudgetCubit, BudgetState>(
@@ -111,7 +110,6 @@ class _BudgetOverviewScreenState extends State<BudgetOverviewScreen> {
                       categoryName: catName,
                       spentCents: budgetData.spentCents,
                       limitCents: budgetData.limitCents,
-                      currencySymbol: currencySymbol,
                       locale: locale,
                       noLimitLabel: l10n.noLimitSet,
                     ),

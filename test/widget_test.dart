@@ -415,6 +415,17 @@ void main() {
       expect(getIt<SharedPreferences>().getBool('hide_amounts'), isFalse);
     });
 
+    testWidgets('amounts use the stored currency everywhere', (tester) async {
+      await getIt<SharedPreferences>().setString('currency', 'EUR');
+      await tester.pumpWidget(const AgendaApp());
+      await tester.pumpAndSettle();
+      expect(find.text('€ 0,00'), findsOneWidget);
+      appTab.value = AppTab.finance;
+      await tester.pumpAndSettle();
+      expect(find.text('€ 0,00'), findsWidgets);
+      expect(find.textContaining('MT'), findsNothing);
+    });
+
     testWidgets('system back returns to Hoje first', (tester) async {
       await tester.pumpWidget(const AgendaApp());
       appTab.value = AppTab.finance;

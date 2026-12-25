@@ -8,10 +8,6 @@ import 'package:agenda/presentation/finance/widgets/spending_pie_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Dev-default currency symbol (MZN per D-16). Matches the hardcoded symbol
-/// used by every other finance screen until a currency setting exists.
-const String _currencySymbol = 'MT';
-
 /// The figures of the finance overview: balance and net worth, the month,
 /// and the spending charts. Lays out at its own height; the page scrolls.
 class DashboardFigures extends StatelessWidget {
@@ -34,7 +30,6 @@ class DashboardFigures extends StatelessWidget {
         DashboardSummaryCard(
           balanceCents: state.balanceCents,
           netWorthCents: state.netWorthCents,
-          currencySymbol: _currencySymbol,
           locale: locale,
         ),
         const SizedBox(height: 24),
@@ -61,7 +56,6 @@ class DashboardFigures extends StatelessWidget {
           SpendingPieChart(
             categorySpend: state.categorySpend,
             categories: state.categories,
-            currencySymbol: _currencySymbol,
             locale: locale,
             emptyChartMessage: '',
           ),
@@ -69,7 +63,6 @@ class DashboardFigures extends StatelessWidget {
           SpendingBarChart(
             categorySpend: state.categorySpend,
             categories: state.categories,
-            currencySymbol: _currencySymbol,
             locale: locale,
             emptyChartMessage: '',
           ),

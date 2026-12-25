@@ -15,6 +15,9 @@ abstract final class StorageKeys {
   /// Whether amounts are hidden on screen (UX-08). Absent means shown.
   static const String hideAmounts = 'hide_amounts';
 
+  /// ISO 4217 code of the app-wide currency. Absent means MZN.
+  static const String currency = 'currency';
+
   /// Whether the app opens with a quote once a day (UX-10). Absent means yes.
   static const String dailyQuoteEnabled = 'daily_quote_enabled';
 

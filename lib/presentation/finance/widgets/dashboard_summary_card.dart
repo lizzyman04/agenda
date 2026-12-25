@@ -16,7 +16,6 @@ class DashboardSummaryCard extends StatelessWidget {
   const DashboardSummaryCard({
     required this.balanceCents,
     required this.netWorthCents,
-    required this.currencySymbol,
     required this.locale,
     super.key,
   });
@@ -27,8 +26,6 @@ class DashboardSummaryCard extends StatelessWidget {
   /// Net worth (D-08) shown below the balance.
   final int netWorthCents;
 
-  /// Currency symbol prepended to amounts (e.g. 'MT').
-  final String currencySymbol;
 
   /// Locale used by [shownAmount] for separators.
   final Locale locale;
@@ -57,7 +54,7 @@ class DashboardSummaryCard extends StatelessWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              shownAmount(context, balanceCents, currencySymbol, locale),
+              shownAmount(context, balanceCents, locale),
               style: agendaNumbers(
                 TextStyle(fontSize: 38, color: ink, height: 1.2),
               ).copyWith(fontWeight: FontWeight.w600),
@@ -72,7 +69,7 @@ class DashboardSummaryCard extends StatelessWidget {
                 style: text.bodyMedium?.copyWith(color: ink),
               ),
               Text(
-                shownAmount(context, netWorthCents, currencySymbol, locale),
+                shownAmount(context, netWorthCents, locale),
                 style: agendaNumbers(text.bodyMedium!.copyWith(color: ink)),
               ),
             ],

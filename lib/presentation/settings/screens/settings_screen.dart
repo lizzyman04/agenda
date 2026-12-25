@@ -9,6 +9,7 @@ import 'package:agenda/presentation/notifications/screens/notification_settings_
 import 'package:agenda/presentation/onboarding/screens/privacy_statement_screen.dart';
 import 'package:agenda/presentation/settings/security/security_section.dart';
 import 'package:agenda/presentation/settings/widgets/appearance_dialog.dart';
+import 'package:agenda/presentation/settings/widgets/currency_tile.dart';
 import 'package:agenda/presentation/settings/widgets/daily_quote_tile.dart';
 import 'package:agenda/presentation/settings/widgets/language_dialog.dart';
 import 'package:agenda/presentation/settings/widgets/settings_section_header.dart';
@@ -17,9 +18,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// One scrollable Settings list (D-10), opened from the gear on Hoje.
 ///
-/// Sections, top to bottom: General, Security, Notifications, Data, About.
-/// Feature pages are mounted unchanged; the screen owns only the
-/// [SecuritySettingsCubit] of the Security section.
+/// General, Security, Notifications, Data, About. Feature pages are mounted
+/// unchanged; the screen owns only the [SecuritySettingsCubit].
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -63,6 +63,7 @@ class _SettingsScreenState extends State<SettingsScreen>
         children: [
           SettingsSectionHeader(l10n.settingsSectionGeneral),
           const LanguageTile(),
+          const CurrencyTile(),
           const AppearanceTile(),
           const DailyQuoteTile(),
           BlocProvider<SecuritySettingsCubit>.value(

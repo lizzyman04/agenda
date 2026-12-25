@@ -17,7 +17,6 @@ class TransactionCard extends StatelessWidget {
     required this.onDelete,
     required this.onTap,
     required this.categoryName,
-    required this.currencySymbol,
     required this.locale,
     super.key,
   });
@@ -26,7 +25,6 @@ class TransactionCard extends StatelessWidget {
   final VoidCallback onDelete;
   final VoidCallback onTap;
   final String categoryName;
-  final String currencySymbol;
   final Locale locale;
 
   @override
@@ -44,7 +42,6 @@ class TransactionCard extends StatelessWidget {
     final formattedAmount = shownAmount(
       context,
       transaction.amountCents,
-      currencySymbol,
       locale,
     );
     final formattedDate = DateFormat('dd/MM/yyyy').format(transaction.date);

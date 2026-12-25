@@ -325,6 +325,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get todayDone => 'Dia concluído';
 
   @override
+  String get currencyLabel => 'Moeda';
+
+  @override
+  String get currencySearchHint => 'Pesquisar por nome ou código';
+
+  @override
+  String get currencyNotFound => 'Nenhuma moeda encontrada';
+
+  @override
   String get dailyQuoteLabel => 'Frase do dia';
 
   @override
@@ -1871,6 +1880,15 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get todayDone => 'Dia concluído';
+
+  @override
+  String get currencyLabel => 'Moeda';
+
+  @override
+  String get currencySearchHint => 'Pesquisar por nome ou código';
+
+  @override
+  String get currencyNotFound => 'Nenhuma moeda encontrada';
 
   @override
   String get dailyQuoteLabel => 'Frase do dia';

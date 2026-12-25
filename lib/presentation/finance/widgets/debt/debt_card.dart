@@ -9,7 +9,6 @@ import 'package:intl/intl.dart';
 class DebtCard extends StatelessWidget {
   const DebtCard({
     required this.debt,
-    required this.currencySymbol,
     required this.locale,
     required this.onTap,
     required this.onTogglePaid,
@@ -18,7 +17,6 @@ class DebtCard extends StatelessWidget {
   });
 
   final Debt debt;
-  final String currencySymbol;
   final Locale locale;
   final VoidCallback onTap;
   final VoidCallback onTogglePaid;
@@ -77,7 +75,6 @@ class DebtCard extends StatelessWidget {
                       shownAmount(
                         context,
                         debt.amountCents,
-                        currencySymbol,
                         locale,
                       ),
                       style: theme.textTheme.bodyLarge

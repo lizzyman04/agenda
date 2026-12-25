@@ -27,7 +27,6 @@ void main() {
         body: SpendingPieChart(
           categorySpend: categorySpend,
           categories: categories,
-          currencySymbol: 'MT',
           locale: locale,
           emptyChartMessage: emptyChartMessage,
         ),

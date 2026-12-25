@@ -104,7 +104,6 @@ class _TransactionListScreenState extends State<TransactionListScreen> {
     AppLocalizations l10n,
   ) {
     // Use MT as dev default; production reads from SharedPreferences
-    const currencySymbol = 'MT';
     // Built once per state, not once per itemBuilder call.
     final categoryById = {for (final c in categories) c.id: c};
     final preferEnglish = locale.languageCode == 'en';
@@ -126,7 +125,6 @@ class _TransactionListScreenState extends State<TransactionListScreen> {
                 preferEnglish: preferEnglish,
                 fallback: '#${tx.categoryId}',
               ),
-              currencySymbol: currencySymbol,
               locale: locale,
               onDelete: () => _handleDelete(context, tx),
               onTap: () => _openForm(transaction: tx),

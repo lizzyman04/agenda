@@ -38,6 +38,7 @@ class _HostState extends State<_Host> {
     supportedLocales: AppLocalizations.supportedLocales,
     builder:
         (context, child) => AmountVisibility(
+          currencySymbol: 'MT',
           hidden: _hidden,
           onToggle: () => setState(() => _hidden = !_hidden),
           child: child!,
@@ -49,27 +50,23 @@ class _HostState extends State<_Host> {
           const DashboardSummaryCard(
             balanceCents: 4825050,
             netWorthCents: 6000000,
-            currencySymbol: 'MT',
             locale: _pt,
           ),
           const BudgetProgressBar(
             categoryName: 'Comida',
             spentCents: 123400,
             limitCents: 567800,
-            currencySymbol: 'MT',
             locale: _pt,
           ),
           SpendingPieChart(
             categorySpend: const {1: 98700},
             categories: [_food],
-            currencySymbol: 'MT',
             locale: _pt,
             emptyChartMessage: '',
           ),
           SpendingBarChart(
             categorySpend: const {1: 98700},
             categories: [_food],
-            currencySymbol: 'MT',
             locale: _pt,
             emptyChartMessage: '',
           ),

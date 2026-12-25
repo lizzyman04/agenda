@@ -17,7 +17,6 @@ class GoalProgressCard extends StatelessWidget {
     required this.goal,
     required this.taggedTransactionsCents,
     required this.onTap,
-    required this.currencySymbol,
     required this.locale,
     super.key,
   });
@@ -28,7 +27,6 @@ class GoalProgressCard extends StatelessWidget {
   final int taggedTransactionsCents;
 
   final VoidCallback onTap;
-  final String currencySymbol;
   final Locale locale;
 
   @override
@@ -40,11 +38,10 @@ class GoalProgressCard extends StatelessWidget {
     final cappedRatio = min(1.0, progressRatio);
     final percentText = '${(cappedRatio * 100).toStringAsFixed(0)}%';
     final savedCents = goal.amountSavedCents(taggedTransactionsCents);
-    final savedLabel = shownAmount(context, savedCents, currencySymbol, locale);
+    final savedLabel = shownAmount(context, savedCents, locale);
     final targetLabel = shownAmount(
       context,
       goal.targetAmountCents,
-      currencySymbol,
       locale,
     );
 

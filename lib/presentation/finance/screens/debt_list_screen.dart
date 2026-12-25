@@ -76,7 +76,6 @@ class _DebtListScreenState extends State<DebtListScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    const currencySymbol = 'MT';
     final locale = Localizations.localeOf(context);
 
     return BlocBuilder<DebtCubit, DebtState>(
@@ -103,7 +102,6 @@ class _DebtListScreenState extends State<DebtListScreen> {
                     final debt = debts[i];
                     return DebtCard(
                       debt: debt,
-                      currencySymbol: currencySymbol,
                       locale: locale,
                       onTap: () => _openForm(debt: debt),
                       onTogglePaid: () =>

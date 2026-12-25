@@ -15,7 +15,6 @@ import 'package:intl/intl.dart';
 class RecurringPaymentCard extends StatelessWidget {
   const RecurringPaymentCard({
     required this.payment,
-    required this.currencySymbol,
     required this.locale,
     required this.onTap,
     required this.onToggleActive,
@@ -23,7 +22,6 @@ class RecurringPaymentCard extends StatelessWidget {
   });
 
   final RecurringPayment payment;
-  final String currencySymbol;
   final Locale locale;
   final VoidCallback onTap;
   final VoidCallback onToggleActive;
@@ -71,7 +69,6 @@ class RecurringPaymentCard extends StatelessWidget {
                   shownAmount(
                     context,
                     payment.amountCents,
-                    currencySymbol,
                     locale,
                   ),
                   style: theme.textTheme.bodyLarge?.copyWith(

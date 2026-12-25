@@ -47,7 +47,7 @@ Goal progress = Σ(manual contributions) + Σ(tagged transaction amounts).
 
 **D-14:** **One currency per user, app-wide.** All transactions, goals, debts, budgets, and displayed amounts use the same currency. Multi-currency is v2 scope (FIN-V2-02 in REQUIREMENTS.md).
 
-**D-15:** Currency is **manually selected** by the user — no automatic locale detection. Stored in **SharedPreferences** under a `userCurrency` key (code + symbol + name).
+**D-15:** Currency is **manually selected** by the user — no automatic locale detection. Stored in **SharedPreferences** under the `currency` key (ISO code).
 
 **D-16:** The stored currency preference formats every amount. The default is MZN (symbol MT).
 

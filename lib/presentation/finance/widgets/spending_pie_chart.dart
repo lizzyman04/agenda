@@ -19,7 +19,6 @@ class SpendingPieChart extends StatelessWidget {
   const SpendingPieChart({
     required this.categorySpend,
     required this.categories,
-    required this.currencySymbol,
     required this.locale,
     required this.emptyChartMessage,
     super.key,
@@ -31,8 +30,6 @@ class SpendingPieChart extends StatelessWidget {
   /// All categories used to resolve display names for the legend.
   final List<TransactionCategory> categories;
 
-  /// Currency symbol prepended to formatted amounts (e.g. 'MT').
-  final String currencySymbol;
 
   /// Locale used by [shownAmount] for thousands/decimal separators.
   final Locale locale;
@@ -122,7 +119,7 @@ class SpendingPieChart extends StatelessWidget {
                 Expanded(
                   child: Text(
                     '${_categoryName(e.key)} · '
-                    '${shownAmount(context, e.value, currencySymbol, locale)}',
+                    '${shownAmount(context, e.value, locale)}',
                     style: theme.textTheme.bodySmall,
                   ),
                 ),

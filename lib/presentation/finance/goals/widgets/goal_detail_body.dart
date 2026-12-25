@@ -26,7 +26,6 @@ class GoalDetailBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
-    const currencySymbol = 'MT';
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -34,7 +33,6 @@ class GoalDetailBody extends StatelessWidget {
         GoalProgressCard(
           goal: goal,
           taggedTransactionsCents: taggedTransactionsCents,
-          currencySymbol: currencySymbol,
           locale: locale,
           onTap: () {}, // already on detail screen
         ),
@@ -46,7 +44,6 @@ class GoalDetailBody extends StatelessWidget {
         const SizedBox(height: 16),
         ContributionHistoryList(
           contributions: goal.contributions,
-          currencySymbol: currencySymbol,
           locale: locale,
         ),
       ],
