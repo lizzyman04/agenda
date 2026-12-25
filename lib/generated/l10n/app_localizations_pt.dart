@@ -768,7 +768,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Não foi possível salvar. Verifique os campos e tente novamente.';
 
   @override
-  String get errorAmountRequired => 'Informe um valor maior que zero.';
+  String get errorAmountRequired => 'Informe um valor válido, maior que zero.';
 
   @override
   String get errorTitleRequired => 'O título é obrigatório.';
@@ -2307,7 +2307,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Não foi possível salvar. Verifique os campos e tente novamente.';
 
   @override
-  String get errorAmountRequired => 'Informe um valor maior que zero.';
+  String get errorAmountRequired => 'Informe um valor válido, maior que zero.';
 
   @override
   String get errorTitleRequired => 'O título é obrigatório.';

@@ -752,7 +752,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save. Check the fields and try again.';
 
   @override
-  String get errorAmountRequired => 'Enter an amount greater than zero.';
+  String get errorAmountRequired => 'Enter a valid amount greater than zero.';
 
   @override
   String get errorTitleRequired => 'Title is required.';

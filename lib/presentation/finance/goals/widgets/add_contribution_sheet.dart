@@ -1,3 +1,4 @@
+import 'package:agenda/core/utils/amount_parser.dart';
 import 'package:agenda/domain/finance/goal/savings_goal_contribution.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -14,9 +15,10 @@ import 'package:intl/intl.dart';
 /// `InheritedElement._dependents.isEmpty` assertion on the overlay. Same defect
 /// and same fix as the budget limit sheet in `budget_overview_screen.dart`.
 ///
-/// Returns the built [SavingsGoalContribution] via `Navigator.pop`, or `null`
-/// when the amount is empty/invalid. The caller applies the mutation once the
-/// sheet has closed, so no cubit emit races the teardown.
+/// Returns the built [SavingsGoalContribution] via `Navigator.pop`. An empty
+/// or unclear amount keeps the sheet open with an error on the field. The
+/// caller applies the mutation once the sheet has closed, so no cubit emit
+/// races the teardown.
 ///
 /// Presentation-only: takes no cubit and performs no persistence.
 class AddContributionSheet extends StatefulWidget {
@@ -30,6 +32,7 @@ class _AddContributionSheetState extends State<AddContributionSheet> {
   final _amountCtrl = TextEditingController();
   final _noteCtrl = TextEditingController();
   DateTime _selectedDate = DateTime.now();
+  bool _invalid = false;
 
   @override
   void dispose() {
@@ -39,18 +42,15 @@ class _AddContributionSheetState extends State<AddContributionSheet> {
   }
 
   void _submit() {
-    final raw = _amountCtrl.text
-        .replaceAll(',', '.')
-        .replaceAll(RegExp(r'[^\d.]'), '');
-    final parsed = double.tryParse(raw);
-    if (parsed == null || parsed <= 0) {
-      Navigator.of(context).pop();
+    final amountCents = parseAmountCentsOrNull(_amountCtrl.text);
+    if (amountCents == null) {
+      setState(() => _invalid = true);
       return;
     }
     final note = _noteCtrl.text.trim();
     Navigator.of(context).pop(
       SavingsGoalContribution(
-        amountCents: (parsed * 100).round(),
+        amountCents: amountCents,
         date: _selectedDate,
         note: note.isNotEmpty ? note : null,
       ),
@@ -107,8 +107,12 @@ class _AddContributionSheetState extends State<AddContributionSheet> {
             decoration: InputDecoration(
               labelText: l10n.fieldAmount,
               hintText: '0,00',
+              errorText: _invalid ? l10n.errorAmountRequired : null,
               border: const OutlineInputBorder(),
             ),
+            onChanged: (_) {
+              if (_invalid) setState(() => _invalid = false);
+            },
             onSubmitted: (_) => _submit(),
           ),
           const SizedBox(height: 8),

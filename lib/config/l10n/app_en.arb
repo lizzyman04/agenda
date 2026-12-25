@@ -595,7 +595,7 @@
   "@errorLoadFailed": {"description": "Error message when data load fails"},
   "errorSaveFailed": "Could not save. Check the fields and try again.",
   "@errorSaveFailed": {"description": "Error message when save fails"},
-  "errorAmountRequired": "Enter an amount greater than zero.",
+  "errorAmountRequired": "Enter a valid amount greater than zero.",
   "@errorAmountRequired": {"description": "Validation error when amount is zero or empty"},
   "errorTitleRequired": "Title is required.",
   "@errorTitleRequired": {"description": "Validation error when title is empty (finance)"},

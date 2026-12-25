@@ -1,3 +1,4 @@
+import 'package:agenda/core/utils/amount_parser.dart';
 import 'package:agenda/domain/finance/transaction/transaction_type.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/widgets/finance_form_primitives.dart';
@@ -66,13 +67,7 @@ class TransactionTypeAmountFields extends StatelessWidget {
                 isDense: true,
               ),
               validator: (val) {
-                if (val == null || val.trim().isEmpty) {
-                  return l10n.errorAmountRequired;
-                }
-                final cleaned =
-                    val.replaceAll(',', '.').replaceAll(RegExp(r'[^\d.]'), '');
-                final parsed = double.tryParse(cleaned);
-                if (parsed == null || parsed <= 0) {
+                if (parseAmountCentsOrNull(val ?? '') == null) {
                   return l10n.errorAmountRequired;
                 }
                 return null;

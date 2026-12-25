@@ -1,42 +1,37 @@
-/// Parses and formats currency amount strings for the finance forms.
-///
-/// Deduplicates the identical amount-cents parsing expression and pre-fill
-/// formatting expression previously re-implemented inline in
-/// `transaction_form_screen.dart`, `recurring_payment_form_screen.dart`,
-/// `debt_form_screen.dart`, and `goal_form_screen.dart`.
-///
-/// This preserves the *exact* pre-existing parsing behavior of those 4
-/// forms, quirks included — it is not an idealized re-design. Notably:
-/// - Input is not locale-strict: both `,` and `.` are accepted as the
-///   decimal separator, matching the app's PT-first, EN-toggle input.
-/// - Thousands separators are NOT supported. An input like `'1.250,50'`
-///   converts its comma to a dot (yielding `'1.250.50'`, two dots), which
-///   is not valid `double` syntax and parses to `null`. This mirrors what
-///   happens today if a user types a thousands separator into any of the
-///   4 forms — it is not new breakage introduced by this extraction.
-/// - Non-digit, non-dot characters (including a leading `-`) are stripped
-///   before parsing, so a value like `'-5'` becomes `'5'` and parses as a
-///   positive amount rather than being rejected.
+/// Parses and formats the amounts typed in the finance forms.
 library;
 
-/// Parses a raw, user-typed amount string into integer cents.
+// 1.250 or 1,250,000, with an optional decimal part after the other mark.
+final RegExp _grouped = RegExp(
+  r'^([1-9]\d{0,2}(?:([.,])\d{3})(?:\2\d{3})*)(?:(?!\2)[.,](\d{1,2}))?$',
+);
+
+// 1250, 1250,5 or ,50.
+final RegExp _plain = RegExp(r'^(\d*)(?:[.,](\d{0,2}))?$');
+
+/// Parses a typed amount into integer cents, or null when it is not a clear
+/// amount above zero.
 ///
-/// Returns `null` if the string is empty, not a valid number after
-/// cleaning, or parses to a value `<= 0`.
+/// `,` and `.` both work as the decimal mark, in either language. A mark
+/// followed by exactly three digits separates thousands, so `1.250` is one
+/// thousand two hundred and fifty. Anything ambiguous, such as `0.125` or
+/// `1.250,505`, is refused rather than guessed. Other characters, a minus
+/// sign included, are ignored.
 ///
-/// Example:
 /// ```dart
-/// parseAmountCentsOrNull('12,50'); // 1250
-/// parseAmountCentsOrNull('12.50'); // 1250
-/// parseAmountCentsOrNull('abc');   // null
+/// parseAmountCentsOrNull('12,50');    // 1250
+/// parseAmountCentsOrNull('1.250,50'); // 125050
+/// parseAmountCentsOrNull('abc');      // null
 /// ```
 int? parseAmountCentsOrNull(String raw) {
-  final cleaned = raw.replaceAll(',', '.').replaceAll(RegExp(r'[^\d.]'), '');
-  final parsed = double.tryParse(cleaned);
-  if (parsed == null || parsed <= 0) {
-    return null;
-  }
-  return (parsed * 100).round();
+  final text = raw.replaceAll(RegExp('[^0-9.,]'), '');
+  final grouped = _grouped.firstMatch(text);
+  final match = grouped ?? _plain.firstMatch(text);
+  if (match == null) return null;
+  final whole = match.group(1)!.replaceAll(RegExp('[.,]'), '');
+  final decimals = match.group(grouped == null ? 2 : 3) ?? '';
+  final cents = int.tryParse('$whole${decimals.padRight(2, '0')}');
+  return cents == null || cents <= 0 ? null : cents;
 }
 
 /// Formats integer cents back into the comma-decimal string used to

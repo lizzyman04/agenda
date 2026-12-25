@@ -161,14 +161,15 @@ Plans:
 
 Known points to settle before the first release, in no fixed phase:
 
-- Amount fields reject a thousands separator: `1.250,50` is refused (`lib/core/utils/amount_parser.dart`)
 - Some labels are Portuguese only: paid and pending debts, payment cycles, the goal delete dialog, "Sem vínculo" and the GTD guide button
 - A recurring payment can be paused but not deleted
 - The currency has no picker; amounts use the default
 - CSV import trusts `category_id` over `category_name`, and `amount_cents` over an edited `amount`
 - Two quick taps on the PIN switch can open two setup screens
 - `go_router` is declared and unused; the task DAO has no test against a real database
-- Android release builds are signed with the debug key
+- The upload key does not exist yet, so release builds use the debug key (`docs/DEVELOPMENT.md`)
+- The app icon is not the AGENDA blue and has no adaptive version
+- The privacy policy has no page of its own
 
 ## Progress
 

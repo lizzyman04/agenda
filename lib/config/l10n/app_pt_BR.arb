@@ -595,7 +595,7 @@
   "@errorLoadFailed": {"description": "Mensagem de erro ao falhar o carregamento"},
   "errorSaveFailed": "Não foi possível salvar. Verifique os campos e tente novamente.",
   "@errorSaveFailed": {"description": "Mensagem de erro ao falhar o salvamento"},
-  "errorAmountRequired": "Informe um valor maior que zero.",
+  "errorAmountRequired": "Informe um valor válido, maior que zero.",
   "@errorAmountRequired": {"description": "Erro de validação quando o valor é zero ou vazio"},
   "errorTitleRequired": "O título é obrigatório.",
   "@errorTitleRequired": {"description": "Erro de validação quando o título está vazio (finanças)"},

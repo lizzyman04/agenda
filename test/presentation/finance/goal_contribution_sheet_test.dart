@@ -132,26 +132,39 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('dismissing the sheet with an empty amount saves nothing',
+  testWidgets('an unclear amount keeps the sheet open and says why',
       (tester) async {
     await tester.pumpWidget(harness());
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
-
     await tester.tap(find.widgetWithText(FilledButton, addLabel));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
+    final error =
+        AppLocalizations.of(tester.element(find.byType(GoalDetailScreen)))
+            .errorAmountRequired;
 
-    // Submit with an empty amount — sheet closes, nothing is written.
-    await tester
-        .tap(find.widgetWithText(FilledButton, addLabel).last);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-
-    expect(tester.takeException(), isNull);
+    for (final text in ['', '1.250,505']) {
+      await tester.enterText(find.byType(TextField).first, text);
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilledButton, addLabel).last);
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text(error), findsOneWidget, reason: text);
+      expect(find.byType(TextField), findsNWidgets(2));
+    }
     verifyNever(() => goalRepo.addContribution(any(), any()));
-    expect(find.byType(TextField), findsNothing);
 
+    await tester.enterText(find.byType(TextField).first, '1.250');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text(error), findsNothing);
+    await tester.tap(find.widgetWithText(FilledButton, addLabel).last);
+    await tester.pump();
+    final saved = verify(
+      () => goalRepo.addContribution(1, captureAny()),
+    ).captured.single as SavingsGoalContribution;
+    expect(saved.amountCents, 125000);
+
+    await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpWidget(const SizedBox());
   });
 }

@@ -52,11 +52,6 @@ class BudgetLimitSheetState extends State<BudgetLimitSheet> {
   }
 
   void _submit() {
-    // Shared parser, not a sixth inline copy. Note: `parseAmountCentsOrNull`
-    // currently rejects a PT thousands separator — '1.250,00' becomes
-    // '1.250.50' (two dots) and parses to null. That is a known,
-    // deliberately deferred defect in amount_parser.dart, not fixed here;
-    // this call site's job is only to stop swallowing the rejection.
     final limitCents = parseAmountCentsOrNull(_controller.text);
     if (limitCents == null) {
       ScaffoldMessenger.of(context).showSnackBar(

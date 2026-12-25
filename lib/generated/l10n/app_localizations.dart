@@ -1524,7 +1524,7 @@ abstract class AppLocalizations {
   /// Erro de validação quando o valor é zero ou vazio
   ///
   /// In pt_BR, this message translates to:
-  /// **'Informe um valor maior que zero.'**
+  /// **'Informe um valor válido, maior que zero.'**
   String get errorAmountRequired;
 
   /// Erro de validação quando o título está vazio (finanças)

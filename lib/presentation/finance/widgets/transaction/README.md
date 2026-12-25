@@ -16,7 +16,7 @@ Render and assist the transaction form. Pure construction logic lives in
 | `transaction_form_scaffold.dart` | 43 | Chrome: surface colour, app bar, and the scrolling `Form` that hosts the fields. Owns no state |
 | `transaction_form_app_bar.dart` | 35 | The form's `AppBar`; title switches add/edit, trailing action triggers save |
 | `transaction_form_fields.dart` | 67 | Composes the body from the two field groups below |
-| `transaction_type_amount_fields.dart` | 86 | Income/expense toggle plus the amount input; `amountController` is owned by the caller |
+| `transaction_type_amount_fields.dart` | 81 | Income/expense toggle plus the amount input; `amountController` is owned by the caller |
 | `transaction_category_date_note_fields.dart` | 137 | Category, date, note, and the conditional goal-link field; every value arrives pre-resolved and every interaction routes through an `onPick*` callback |
 | `transaction_form_pickers.dart` | 85 | `BuildContext`-driven category/date/goal picker helpers, extracted from the screen's `_showSheet`/`_pickCategory`/`_pickDate`/`_pickGoal`. Mirrors `../recurring/recurring_payment_form_pickers.dart` |
 | `transaction_form_submit.dart` | 60 | Validates, builds the `Transaction`, and persists it through the cubit passed in |

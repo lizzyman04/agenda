@@ -17,7 +17,7 @@ Render goals. Nothing here owns a cubit; progress arithmetic lives in
 | `goal_progress_card.dart` | 122 | Progress header — amount saved, target, percentage |
 | `goal_form_fields.dart` | 115 | `GoalFormFields` — the goal form's title/target/date fields; controllers are owned by `goal_form_screen.dart` |
 | `contribution_history_list.dart` | 98 | `ContributionHistoryList` and its `_ContributionTile` — newest-first list of manual contributions |
-| `add_contribution_sheet.dart` | 140 | Bottom sheet that builds a `SavingsGoalContribution`; owns and disposes its own controllers |
+| `add_contribution_sheet.dart` | 144 | Bottom sheet that builds a `SavingsGoalContribution`; owns and disposes its own controllers |
 | `delete_goal_dialog.dart` | 42 | Confirmation dialog before soft delete |
 
 ## Conventions in this slice
