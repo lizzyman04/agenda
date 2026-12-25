@@ -38,7 +38,11 @@ class TodayBoard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (big != null)
-          TaskBlock.big(item: big, onOpen: onOpen, onToggle: _toggleOf(big))
+          TaskBlock.big(
+            item: big,
+            onOpen: onOpen,
+            onToggle: _toggleOf(big),
+          )
         else
           EmptySlot(
             label: l10n.todayPickBig,

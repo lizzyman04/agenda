@@ -1,7 +1,7 @@
 import 'package:agenda/config/theme/agenda_colors.dart';
-import 'package:agenda/core/utils/amount_formatter.dart';
 import 'package:agenda/domain/finance/transaction/transaction.dart';
 import 'package:agenda/domain/finance/transaction/transaction_type.dart';
+import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -41,7 +41,8 @@ class TransactionCard extends StatelessWidget {
             : AgendaColors.of(context).bad;
     final typeIcon = isIncome ? Icons.arrow_upward : Icons.arrow_downward;
 
-    final formattedAmount = formatAmount(
+    final formattedAmount = shownAmount(
+      context,
       transaction.amountCents,
       currencySymbol,
       locale,

@@ -1,7 +1,7 @@
-import 'package:agenda/core/utils/amount_formatter.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/widgets/recurring/recurring_payment_schedule_fields.dart';
+import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -68,7 +68,12 @@ class RecurringPaymentCard extends StatelessWidget {
                   ),
                 ),
                 trailing: Text(
-                  formatAmount(payment.amountCents, currencySymbol, locale),
+                  shownAmount(
+                    context,
+                    payment.amountCents,
+                    currencySymbol,
+                    locale,
+                  ),
                   style: theme.textTheme.bodyLarge?.copyWith(
                     fontWeight: FontWeight.w500,
                   ),

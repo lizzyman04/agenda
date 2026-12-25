@@ -37,6 +37,8 @@ import 'package:agenda/application/settings/security_settings_cubit.dart'
     as _i459;
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart'
     as _i988;
+import 'package:agenda/application/shared/hide_amounts/hide_amounts_cubit.dart'
+    as _i104;
 import 'package:agenda/application/shared/locale/locale_cubit.dart' as _i101;
 import 'package:agenda/application/tasks/day_planner/day_planner_cubit.dart'
     as _i1073;
@@ -296,6 +298,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i988.AppearanceCubit>(
       () => _i988.AppearanceCubit(gh<_i460.SharedPreferences>()),
+    );
+    gh.factory<_i104.HideAmountsCubit>(
+      () => _i104.HideAmountsCubit(gh<_i460.SharedPreferences>()),
     );
     gh.factory<_i101.LocaleCubit>(
       () => _i101.LocaleCubit(gh<_i460.SharedPreferences>()),

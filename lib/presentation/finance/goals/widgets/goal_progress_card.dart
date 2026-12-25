@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:agenda/config/theme/agenda_colors.dart';
-import 'package:agenda/core/utils/amount_formatter.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
+import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -40,8 +40,9 @@ class GoalProgressCard extends StatelessWidget {
     final cappedRatio = min(1.0, progressRatio);
     final percentText = '${(cappedRatio * 100).toStringAsFixed(0)}%';
     final savedCents = goal.amountSavedCents(taggedTransactionsCents);
-    final savedLabel = formatAmount(savedCents, currencySymbol, locale);
-    final targetLabel = formatAmount(
+    final savedLabel = shownAmount(context, savedCents, currencySymbol, locale);
+    final targetLabel = shownAmount(
+      context,
       goal.targetAmountCents,
       currencySymbol,
       locale,

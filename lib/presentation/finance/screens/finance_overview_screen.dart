@@ -5,6 +5,7 @@ import 'package:agenda/application/finance/dashboard/home_dashboard_state.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/screens/finance_section_screen.dart';
 import 'package:agenda/presentation/finance/widgets/dashboard/dashboard_figures.dart';
+import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -35,10 +36,20 @@ class _FinanceOverviewScreenState extends State<FinanceOverviewScreen> {
           padding: const EdgeInsets.fromLTRB(14, 20, 14, 24),
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 0, 8, 14),
-              child: Semantics(
-                header: true,
-                child: Text(l10n.financeTabLabel, style: text.headlineLarge),
+              padding: const EdgeInsets.fromLTRB(8, 0, 0, 14),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        l10n.financeTabLabel,
+                        style: text.headlineLarge,
+                      ),
+                    ),
+                  ),
+                  const HideAmountsButton(),
+                ],
               ),
             ),
             BlocBuilder<HomeDashboardCubit, HomeDashboardState>(

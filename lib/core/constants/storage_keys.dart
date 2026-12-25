@@ -12,6 +12,9 @@ abstract final class StorageKeys {
   /// Chosen appearance, a ThemeMode name (UX-07). Absent means system.
   static const String appearance = 'appearance';
 
+  /// Whether amounts are hidden on screen (UX-08). Absent means shown.
+  static const String hideAmounts = 'hide_amounts';
+
   /// Whether the first-launch privacy statement has been shown (UX-03).
   static const String privacyStatementShown = 'privacy_statement_shown';
 

@@ -52,7 +52,7 @@ void main() {
 
   TodayLoaded loaded() => cubit.state as TodayLoaded;
 
-  test('loads the day once per task and always asks for a closed range', () async {
+  test('loads each task once and asks for closed ranges', () async {
     await cubit.start();
 
     expect(loaded().plan.total, 1);

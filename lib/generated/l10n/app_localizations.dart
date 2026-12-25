@@ -519,6 +519,18 @@ abstract class AppLocalizations {
   /// **'Hoje'**
   String get navToday;
 
+  /// Botão que oculta todos os valores
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Ocultar valores'**
+  String get hideAmounts;
+
+  /// Botão que mostra todos os valores
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Mostrar valores'**
+  String get showAmounts;
+
   /// Nome da barra de abas para leitores de tela
   ///
   /// In pt_BR, this message translates to:

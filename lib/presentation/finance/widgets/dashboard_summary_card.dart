@@ -1,8 +1,8 @@
 import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:agenda/config/theme/agenda_type.dart';
-import 'package:agenda/core/utils/amount_formatter.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 
 /// Primary visual anchor of the dashboard Resumo tab.
@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 /// Shows the lifetime balance (D-07) in `displaySmall` as the dominant value,
 /// with net worth (D-08) below it in `bodyLarge`.
 ///
-/// Pure presentation widget — both amounts are formatted via [formatAmount]
+/// Pure presentation widget — both amounts are formatted via [shownAmount]
 /// and displayed read-only.
 class DashboardSummaryCard extends StatelessWidget {
   const DashboardSummaryCard({
@@ -30,7 +30,7 @@ class DashboardSummaryCard extends StatelessWidget {
   /// Currency symbol prepended to amounts (e.g. 'MT').
   final String currencySymbol;
 
-  /// Locale used by [formatAmount] for separators.
+  /// Locale used by [shownAmount] for separators.
   final Locale locale;
 
   @override
@@ -57,7 +57,7 @@ class DashboardSummaryCard extends StatelessWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              formatAmount(balanceCents, currencySymbol, locale),
+              shownAmount(context, balanceCents, currencySymbol, locale),
               style: agendaNumbers(
                 TextStyle(fontSize: 38, color: ink, height: 1.2),
               ).copyWith(fontWeight: FontWeight.w600),
@@ -72,7 +72,7 @@ class DashboardSummaryCard extends StatelessWidget {
                 style: text.bodyMedium?.copyWith(color: ink),
               ),
               Text(
-                formatAmount(netWorthCents, currencySymbol, locale),
+                shownAmount(context, netWorthCents, currencySymbol, locale),
                 style: agendaNumbers(text.bodyMedium!.copyWith(color: ink)),
               ),
             ],

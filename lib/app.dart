@@ -6,6 +6,7 @@ import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dar
 import 'package:agenda/application/finance/transaction/transaction_cubit.dart';
 import 'package:agenda/application/lock/app_lock_cubit.dart';
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart';
+import 'package:agenda/application/shared/hide_amounts/hide_amounts_cubit.dart';
 import 'package:agenda/application/shared/locale/locale_cubit.dart';
 import 'package:agenda/application/shared/locale/locale_state.dart';
 import 'package:agenda/application/tasks/day_planner/day_planner_cubit.dart';
@@ -17,6 +18,7 @@ import 'package:agenda/domain/notifications/notification_reconciler.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/lock/widgets/lock_gate.dart';
 import 'package:agenda/presentation/onboarding/widgets/onboarding_gate.dart';
+import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:agenda/presentation/shell/app_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,6 +41,9 @@ class AgendaApp extends StatelessWidget {
         BlocProvider<LocaleCubit>(create: (_) => getIt<LocaleCubit>()),
         BlocProvider<AppearanceCubit>(
           create: (_) => getIt<AppearanceCubit>(),
+        ),
+        BlocProvider<HideAmountsCubit>(
+          create: (_) => getIt<HideAmountsCubit>(),
         ),
         // `.value`: the app-wide lock singleton must never be closed by a
         // provider. Its state is seeded synchronously, so the first frame
@@ -81,7 +86,12 @@ class AgendaApp extends StatelessWidget {
               themeMode: context.watch<AppearanceCubit>().state,
               // The lock layer sits above the app Navigator, so no route,
               // dialog or sheet can draw over it (DATA-05).
-              builder: (context, child) => LockGate(child: child!),
+              builder:
+                  (context, child) => AmountVisibility(
+                    hidden: context.watch<HideAmountsCubit>().state,
+                    onToggle: context.read<HideAmountsCubit>().toggle,
+                    child: LockGate(child: child!),
+                  ),
               // The task cubits are created only after the privacy
               // statement is accepted (UX-03), so no Isar-backed cubit
               // starts under the first-launch screen.

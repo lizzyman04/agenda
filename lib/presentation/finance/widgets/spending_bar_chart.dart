@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:agenda/domain/finance/category/transaction_category.dart';
 import 'package:agenda/presentation/finance/widgets/spending_pie_chart.dart';
+import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
@@ -29,10 +30,10 @@ class SpendingBarChart extends StatelessWidget {
   /// All categories used to resolve short labels for the bottom axis.
   final List<TransactionCategory> categories;
 
-  /// Currency symbol — kept for API parity with [SpendingPieChart].
+  /// Currency symbol of the tooltip.
   final String currencySymbol;
 
-  /// Locale — kept for API parity with [SpendingPieChart].
+  /// Locale of the tooltip.
   final Locale locale;
 
   /// Centered message shown when [categorySpend] is empty.
@@ -76,6 +77,22 @@ class SpendingBarChart extends StatelessWidget {
       height: 180,
       child: BarChart(
         BarChartData(
+          // The default tooltip prints the raw number, even when hidden.
+          barTouchData: BarTouchData(
+            touchTooltipData: BarTouchTooltipData(
+              getTooltipColor: (_) => cs.inverseSurface,
+              getTooltipItem:
+                  (_, index, _, _) => BarTooltipItem(
+                    shownAmount(
+                      context,
+                      entries[index].value,
+                      currencySymbol,
+                      locale,
+                    ),
+                    TextStyle(color: cs.onInverseSurface),
+                  ),
+            ),
+          ),
           barGroups: [
             for (final indexed in entries.asMap().entries)
               BarChartGroupData(

@@ -221,6 +221,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navToday => 'Hoje';
 
   @override
+  String get hideAmounts => 'Ocultar valores';
+
+  @override
+  String get showAmounts => 'Mostrar valores';
+
+  @override
   String get navLabel => 'Navegação principal';
 
   @override
@@ -1679,6 +1685,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get navToday => 'Hoje';
+
+  @override
+  String get hideAmounts => 'Ocultar valores';
+
+  @override
+  String get showAmounts => 'Mostrar valores';
 
   @override
   String get navLabel => 'Navegação principal';

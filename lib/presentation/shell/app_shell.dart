@@ -6,8 +6,8 @@ import 'package:agenda/presentation/finance/screens/transaction_form_screen.dart
 import 'package:agenda/presentation/notifications/routing/notification_tap_listener.dart';
 import 'package:agenda/presentation/shell/shell_nav_bar.dart';
 import 'package:agenda/presentation/shell/shell_navigation.dart';
-import 'package:agenda/presentation/tasks/task_routes.dart';
 import 'package:agenda/presentation/tasks/screens/tasks_screen.dart';
+import 'package:agenda/presentation/tasks/task_routes.dart';
 import 'package:agenda/presentation/today/screens/today_screen.dart';
 import 'package:flutter/material.dart';
 

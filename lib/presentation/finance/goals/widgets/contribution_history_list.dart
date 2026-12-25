@@ -1,5 +1,5 @@
-import 'package:agenda/core/utils/amount_formatter.dart';
 import 'package:agenda/domain/finance/goal/savings_goal_contribution.dart';
+import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -73,7 +73,12 @@ class _ContributionTile extends StatelessWidget {
       child: ListTile(
         leading: const Icon(Icons.add_circle_outline),
         title: Text(
-          formatAmount(contribution.amountCents, currencySymbol, locale),
+          shownAmount(
+            context,
+            contribution.amountCents,
+            currencySymbol,
+            locale,
+          ),
           style: theme.textTheme.bodyLarge,
         ),
         subtitle: Text(

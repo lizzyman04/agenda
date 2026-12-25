@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:agenda/config/theme/agenda_colors.dart';
-import 'package:agenda/core/utils/amount_formatter.dart';
+import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 
 /// Progress bar widget for a single expense budget category.
@@ -84,13 +84,13 @@ class BudgetProgressBar extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                formatAmount(spentCents, currencySymbol, locale),
+                shownAmount(context, spentCents, currencySymbol, locale),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: cs.onSurfaceVariant,
                 ),
               ),
               Text(
-                formatAmount(limitCents, currencySymbol, locale),
+                shownAmount(context, limitCents, currencySymbol, locale),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: cs.onSurfaceVariant,
                 ),

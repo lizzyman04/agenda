@@ -1,8 +1,8 @@
 import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/config/theme/agenda_type.dart';
-import 'package:agenda/core/utils/amount_formatter.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 
 /// The balance and the payment that is due, on one dark strip.
@@ -45,7 +45,7 @@ class MoneyStrip extends StatelessWidget {
     final ink = dark ? cs.onSurface : cs.onInverseSurface;
     final large = MediaQuery.textScalerOf(context).scale(10) > 14;
     final locale = Localizations.localeOf(context);
-    String money(int cents) => formatAmount(cents, 'MT', locale);
+    String money(int cents) => shownAmount(context, cents, 'MT', locale);
 
     final balance = _Figure(
       label: l10n.currentBalance,

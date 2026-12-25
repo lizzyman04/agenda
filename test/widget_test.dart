@@ -400,6 +400,21 @@ void main() {
       expect(find.byType(TransactionFormScreen), findsOneWidget);
     });
 
+    testWidgets('hidden amounts stay hidden from the first frame', (
+      tester,
+    ) async {
+      await getIt<SharedPreferences>().setBool('hide_amounts', true);
+      await tester.pumpWidget(const AgendaApp());
+      await tester.pumpAndSettle();
+      expect(find.text('MT •••••'), findsOneWidget);
+      expect(find.textContaining('0,00'), findsNothing);
+
+      await tester.tap(find.byTooltip(l10n.showAmounts));
+      await tester.pumpAndSettle();
+      expect(find.text('MT 0,00'), findsOneWidget);
+      expect(getIt<SharedPreferences>().getBool('hide_amounts'), isFalse);
+    });
+
     testWidgets('system back returns to Hoje first', (tester) async {
       await tester.pumpWidget(const AgendaApp());
       appTab.value = AppTab.finance;

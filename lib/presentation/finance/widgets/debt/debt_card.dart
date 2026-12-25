@@ -1,7 +1,7 @@
-import 'package:agenda/core/utils/amount_formatter.dart';
 import 'package:agenda/domain/finance/debt/debt.dart';
 import 'package:agenda/domain/finance/debt/debt_direction.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -74,7 +74,12 @@ class DebtCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      formatAmount(debt.amountCents, currencySymbol, locale),
+                      shownAmount(
+                        context,
+                        debt.amountCents,
+                        currencySymbol,
+                        locale,
+                      ),
                       style: theme.textTheme.bodyLarge
                           ?.copyWith(fontWeight: FontWeight.w500),
                     ),

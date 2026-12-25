@@ -1,5 +1,5 @@
-import 'package:agenda/core/utils/amount_formatter.dart';
 import 'package:agenda/domain/finance/category/transaction_category.dart';
+import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
@@ -34,7 +34,7 @@ class SpendingPieChart extends StatelessWidget {
   /// Currency symbol prepended to formatted amounts (e.g. 'MT').
   final String currencySymbol;
 
-  /// Locale used by [formatAmount] for thousands/decimal separators.
+  /// Locale used by [shownAmount] for thousands/decimal separators.
   final Locale locale;
 
   /// Centered message shown when [categorySpend] is empty.
@@ -122,7 +122,7 @@ class SpendingPieChart extends StatelessWidget {
                 Expanded(
                   child: Text(
                     '${_categoryName(e.key)} · '
-                    '${formatAmount(e.value, currencySymbol, locale)}',
+                    '${shownAmount(context, e.value, currencySymbol, locale)}',
                     style: theme.textTheme.bodySmall,
                   ),
                 ),
