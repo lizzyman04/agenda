@@ -1017,7 +1017,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get notifSettingsQuoteDaily => 'Diária';
 
   @override
-  String get notifSettingsQuoteWeekly => 'Semanal (segundas-feiras)';
+  String get notifSettingsQuoteWeekly => 'Às segundas';
 
   @override
   String get notifSettingsQuoteRandom => 'Aleatória';
@@ -2556,7 +2556,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get notifSettingsQuoteDaily => 'Diária';
 
   @override
-  String get notifSettingsQuoteWeekly => 'Semanal (segundas-feiras)';
+  String get notifSettingsQuoteWeekly => 'Às segundas';
 
   @override
   String get notifSettingsQuoteRandom => 'Aleatória';

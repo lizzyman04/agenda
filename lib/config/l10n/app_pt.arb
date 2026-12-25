@@ -791,7 +791,7 @@
   "@notifSettingsQuoteFrequency": {"description": "Rótulo do controle de frequência das frases"},
   "notifSettingsQuoteDaily": "Diária",
   "@notifSettingsQuoteDaily": {"description": "Opção de frequência das frases: todos os dias"},
-  "notifSettingsQuoteWeekly": "Semanal (segundas-feiras)",
+  "notifSettingsQuoteWeekly": "Às segundas",
   "@notifSettingsQuoteWeekly": {"description": "Opção de frequência das frases: uma vez por semana, às segundas"},
   "notifSettingsQuoteRandom": "Aleatória",
   "@notifSettingsQuoteRandom": {"description": "Opção de frequência das frases: dias e horários variados"},

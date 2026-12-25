@@ -998,7 +998,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifSettingsQuoteDaily => 'Daily';
 
   @override
-  String get notifSettingsQuoteWeekly => 'Weekly (Mondays)';
+  String get notifSettingsQuoteWeekly => 'On Mondays';
 
   @override
   String get notifSettingsQuoteRandom => 'Random';

@@ -1956,7 +1956,7 @@ abstract class AppLocalizations {
   /// Opção de frequência das frases: uma vez por semana, às segundas
   ///
   /// In pt_BR, this message translates to:
-  /// **'Semanal (segundas-feiras)'**
+  /// **'Às segundas'**
   String get notifSettingsQuoteWeekly;
 
   /// Opção de frequência das frases: dias e horários variados

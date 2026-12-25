@@ -791,7 +791,7 @@
   "@notifSettingsQuoteFrequency": {"description": "Label of the quote frequency control"},
   "notifSettingsQuoteDaily": "Daily",
   "@notifSettingsQuoteDaily": {"description": "Quote frequency option: every day"},
-  "notifSettingsQuoteWeekly": "Weekly (Mondays)",
+  "notifSettingsQuoteWeekly": "On Mondays",
   "@notifSettingsQuoteWeekly": {"description": "Quote frequency option: once a week on Mondays"},
   "notifSettingsQuoteRandom": "Random",
   "@notifSettingsQuoteRandom": {"description": "Quote frequency option: varying days and hours"},

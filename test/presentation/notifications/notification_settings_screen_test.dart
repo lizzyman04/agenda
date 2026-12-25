@@ -253,7 +253,7 @@ void main() {
       ) async {
         await pumpScreen(tester, loadedState(prefs: quotesOn));
 
-        await tester.tap(find.text('Semanal (segundas-feiras)'));
+        await tester.tap(find.text('Às segundas'));
         verify(() => cubit.setQuoteFrequency(QuoteFrequency.weekly)).called(1);
       });
 
