@@ -1,6 +1,5 @@
 # Requirements: AGENDA
 
-**Defined:** 2026-04-13
 **Core Value:** A user should be able to open AGENDA at any moment and immediately see what needs doing and where their money stands, without ever needing an internet connection.
 
 ## v1 Requirements
@@ -58,10 +57,15 @@
 
 ### Experience
 
-- [ ] **UX-01**: App supports English and Portuguese (user-toggled in Settings)
+- [x] **UX-01**: App supports English and Portuguese (user-toggled in Settings)
 - [x] **UX-02**: App is fully functional offline — no feature requires internet access
-- [ ] **UX-03**: App displays a privacy statement on first launch ("Your data never leaves this device")
+- [x] **UX-03**: App displays a privacy statement on first launch ("Your data never leaves this device")
 - [x] **UX-04**: All screens display meaningful empty states with action prompts when no data exists
+- [ ] **UX-05**: The app opens on Hoje, which shows the day's tasks, the balance and what is due on one screen
+- [ ] **UX-06**: The app has three tabs (Hoje, Tarefas, Finanças); every other section opens from one of them
+- [ ] **UX-07**: User can choose light, dark or system appearance
+- [ ] **UX-08**: User can hide balances
+- [ ] **UX-09**: User can move a task between Eisenhower quadrants, with undo
 
 ## v2 Requirements
 
@@ -89,7 +93,7 @@
 | Cloud sync / backend server | Privacy-first; MVP is local-only by design. v2 candidate only if E2E encrypted. |
 | User accounts / authentication | No accounts exist; optional local PIN only |
 | Collaboration / shared tasks | Personal use only |
-| Web app | Migrated away from web; native notifications require Flutter mobile |
+| Web app | Reminders need a mobile app |
 | Bank integrations / open finance | Manual entry only; API integrations raise privacy concerns |
 | Multi-currency UI | Data model supports currency code storage; UI deferred to v2 |
 | Natural language task input | v2 — NLP complexity not justified for MVP |
@@ -102,55 +106,51 @@
 |-------------|-------|--------|
 | DATA-01 | Phase 1: Foundation | Complete |
 | UX-02 | Phase 1: Foundation | Complete |
-| TASK-01 | Phase 2: Task Core | Complete |
-| TASK-02 | Phase 2: Task Core | Complete |
-| TASK-03 | Phase 2: Task Core | Complete |
-| TASK-04 | Phase 2: Task Core | Complete |
-| TASK-05 | Phase 2: Task Core | Complete |
-| TASK-06 | Phase 2: Task Core | Complete |
-| TASK-07 | Phase 2: Task Core | Complete |
-| TASK-08 | Phase 2: Task Core | Complete |
-| TASK-09 | Phase 2: Task Core | Complete |
-| TASK-10 | Phase 2: Task Core | Complete |
-| TASK-11 | Phase 2: Task Core | Complete |
-| TASK-12 | Phase 2: Task Core | Complete |
-| FIN-01 | Phase 3: Finance Core | Complete |
-| FIN-02 | Phase 3: Finance Core | Complete |
-| FIN-03 | Phase 3: Finance Core | Complete |
-| FIN-04 | Phase 3: Finance Core | Complete |
-| FIN-05 | Phase 3: Finance Core | Complete |
-| FIN-06 | Phase 3: Finance Core | Complete |
-| FIN-07 | Phase 3: Finance Core | Complete |
-| FIN-08 | Phase 3: Finance Core | Complete |
-| FIN-09 | Phase 3: Finance Core | Complete |
-| FIN-10 | Phase 3: Finance Core | Complete |
-| UX-04 | Phase 3: Finance Core | Complete |
-| NOTF-01 | Phase 4: Notifications + Backup | Complete |
-| NOTF-02 | Phase 4: Notifications + Backup | Complete |
-| NOTF-03 | Phase 4: Notifications + Backup | Complete |
-| NOTF-04 | Phase 4: Notifications + Backup | Complete |
-| NOTF-05 | Phase 4: Notifications + Backup | Complete |
-| NOTF-06 | Phase 4: Notifications + Backup | Complete |
-| NOTF-07 | Phase 4: Notifications + Backup | Complete |
-| NOTF-08 | Phase 4: Notifications + Backup | Complete |
-| NOTF-09 | Phase 4: Notifications + Backup | Complete |
-| NOTF-10 | Phase 4: Notifications + Backup | Complete |
-| NOTF-11 | Phase 4: Notifications + Backup | Complete |
-| DATA-02 | Phase 4: Notifications + Backup | Complete |
-| DATA-03 | Phase 4: Notifications + Backup | Complete |
-| DATA-04 | Phase 4: Notifications + Backup | Complete |
-| DATA-05 | Phase 5: App Lock + Settings + Polish | Gaps Found |
-| DATA-06 | Phase 5: App Lock + Settings + Polish | Gaps Found |
-| UX-01 | Phase 5: App Lock + Settings + Polish | Gaps Found |
-| UX-03 | Phase 5: App Lock + Settings + Polish | Gaps Found |
+| TASK-01 | Phase 2: Tasks | Complete |
+| TASK-02 | Phase 2: Tasks | Complete |
+| TASK-03 | Phase 2: Tasks | Complete |
+| TASK-04 | Phase 2: Tasks | Complete |
+| TASK-05 | Phase 2: Tasks | Complete |
+| TASK-06 | Phase 2: Tasks | Complete |
+| TASK-07 | Phase 2: Tasks | Complete |
+| TASK-08 | Phase 2: Tasks | Complete |
+| TASK-09 | Phase 2: Tasks | Complete |
+| TASK-10 | Phase 2: Tasks | Complete |
+| TASK-11 | Phase 2: Tasks | Complete |
+| TASK-12 | Phase 2: Tasks | Complete |
+| FIN-01 | Phase 3: Finances | Complete |
+| FIN-02 | Phase 3: Finances | Complete |
+| FIN-03 | Phase 3: Finances | Complete |
+| FIN-04 | Phase 3: Finances | Complete |
+| FIN-05 | Phase 3: Finances | Complete |
+| FIN-06 | Phase 3: Finances | Complete |
+| FIN-07 | Phase 3: Finances | Complete |
+| FIN-08 | Phase 3: Finances | Complete |
+| FIN-09 | Phase 3: Finances | Complete |
+| FIN-10 | Phase 3: Finances | Complete |
+| UX-04 | Phase 3: Finances | Complete |
+| NOTF-01 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| NOTF-02 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| NOTF-03 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| NOTF-04 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| NOTF-05 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| NOTF-06 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| NOTF-07 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| NOTF-08 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| NOTF-09 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| NOTF-10 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| NOTF-11 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| DATA-02 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| DATA-03 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| DATA-04 | Phase 4: Notifications and Backup | Built, phone checks pending |
+| DATA-05 | Phase 5: App Lock and Settings | In Progress |
+| DATA-06 | Phase 5: App Lock and Settings | In Progress |
+| UX-01 | Phase 5: App Lock and Settings | Complete |
+| UX-03 | Phase 5: App Lock and Settings | Complete |
+| UX-05 | Phase 6: Interface | Pending |
+| UX-06 | Phase 6: Interface | Pending |
+| UX-07 | Phase 6: Interface | Pending |
+| UX-08 | Phase 6: Interface | Pending |
+| UX-09 | Phase 6: Interface | Pending |
 
-**Coverage:**
-
-- v1 requirements: 44 total
-- Mapped to phases: 44
-- Unmapped: 0
-- Complete: 14 (DATA-01, UX-02, TASK-01 through TASK-12)
-
----
-*Requirements defined: 2026-04-13*
-*Last updated: 2026-04-21 — Phase 2 complete; TASK-01–12, DATA-01, UX-02 marked complete*
+**Coverage:** 48 v1 requirements, all mapped to a phase.
