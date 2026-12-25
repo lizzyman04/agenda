@@ -8,8 +8,8 @@ status: executing
 progress:
   total_phases: 6
   completed_phases: 3
-  total_plans: 8
-  completed_plans: 8
+  total_plans: 16
+  completed_plans: 9
 ---
 
 # Project State
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md
 ## Current Position
 
 Phase: 06 (Interface)
-Plan: not planned yet
-Status: Gathering context
+Plan: 2 of 8
+Status: Executing
 
-**Next:** plan and build Phase 6
+**Next:** finish the three tabs (06-02) and Hoje (06-03)
 
 ## Accumulated Context
 

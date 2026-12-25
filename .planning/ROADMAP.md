@@ -144,11 +144,18 @@ Plans:
   6. All screens work in PT-BR and EN, at 320 px width and 200% text, with 44 px touch targets and reduced motion respected
   7. The full test suite passes and the lock guarantees of Phase 5 still hold
 
-**Plans**: 0 plans
+**Plans**: 1/8 plans executed
 
 Plans:
 
-- [ ] TBD (run /gsd-discuss-phase 6, then /gsd-plan-phase 6)
+- [x] 06-01-PLAN.md — Theme, fonts and the appearance setting
+- [ ] 06-02 — Three tabs, task views, finance overview, notification routing
+- [ ] 06-03 — Hoje, and hiding balances
+- [ ] 06-04 — Matriz with drag, "Mover" and undo
+- [ ] 06-05 — Task list, 1-3-5, GTD, detail, forms and project
+- [ ] 06-06 — Finance screens and forms
+- [ ] 06-07 — Settings, lock, welcome, notifications and backup
+- [ ] 06-08 — Whole-app check: small screens, large text, touch targets, both languages
 
 ## Before Release
 
@@ -172,4 +179,4 @@ Known points to settle before the first release, in no fixed phase:
 | 3. Finances | 1/1 | Complete |
 | 4. Notifications and Backup | 1/1 | Phone checks pending |
 | 5. App Lock and Settings | 4/4 | Phone checks pending |
-| 6. Interface | 0/0 | Not started |
+| 6. Interface | 1/8 | In Progress |
