@@ -71,3 +71,26 @@ switch (await repository.getItems()) {
 | `@LazySingleton(as: Interface)` | Repository implementations |
 | `@module` | Objects built by hand, such as DAOs and plugins |
 | `@preResolve` | Async objects needed at startup |
+
+## Signing a release
+
+Google Play needs a build signed with the upload key. Create it once, outside
+the project folder:
+
+```bash
+keytool -genkeypair -v -keystore ~/agenda-upload.jks -alias upload \
+  -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Then write `android/key.properties`, which git ignores:
+
+```properties
+storeFile=/home/you/agenda-upload.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+`flutter build appbundle --release` now signs with that key. Without the file,
+release builds use the debug key and only serve for testing. Keep a copy of the
+key and its password somewhere safe, and never commit them.
