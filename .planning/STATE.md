@@ -9,7 +9,7 @@ progress:
   total_phases: 6
   completed_phases: 3
   total_plans: 16
-  completed_plans: 11
+  completed_plans: 12
 ---
 
 # Project State
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md
 ## Current Position
 
 Phase: 06 (Interface)
-Plan: 4 of 8
+Plan: 5 of 8
 Status: Executing
 
-**Next:** 06-04, the matrix
+**Next:** 06-05, the other task screens
 
 ## Accumulated Context
 

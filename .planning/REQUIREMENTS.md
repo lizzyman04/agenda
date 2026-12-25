@@ -65,7 +65,7 @@
 - [x] **UX-06**: The app has three tabs (Hoje, Tarefas, Finanças); every other section opens from one of them
 - [x] **UX-07**: User can choose light, dark or system appearance
 - [x] **UX-08**: User can hide balances
-- [ ] **UX-09**: User can move a task between Eisenhower quadrants, with undo
+- [x] **UX-09**: User can move a task between Eisenhower quadrants, with undo
 
 ## v2 Requirements
 
@@ -151,6 +151,6 @@
 | UX-06 | Phase 6: Interface | Complete |
 | UX-07 | Phase 6: Interface | Complete |
 | UX-08 | Phase 6: Interface | Complete |
-| UX-09 | Phase 6: Interface | Pending |
+| UX-09 | Phase 6: Interface | Complete |
 
 **Coverage:** 48 v1 requirements, all mapped to a phase.
