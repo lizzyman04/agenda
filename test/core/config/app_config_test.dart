@@ -7,8 +7,8 @@ void main() {
       expect(AppConfig.appName, 'AGENDA');
     });
 
-    test('packageName is com.omeu.space.agenda', () {
-      expect(AppConfig.packageName, 'com.omeu.space.agenda');
+    test('packageName is com.lizzyman04.agenda', () {
+      expect(AppConfig.packageName, 'com.lizzyman04.agenda');
     });
 
     test(

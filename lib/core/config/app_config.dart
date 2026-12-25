@@ -6,7 +6,7 @@ abstract final class AppConfig {
   static const String appName = 'AGENDA';
 
   /// Reverse-DNS package identifier.
-  static const String packageName = 'com.omeu.space.agenda';
+  static const String packageName = 'com.lizzyman04.agenda';
 
   /// Human-readable version string shown in Settings.
   static const String version = '1.0.0';

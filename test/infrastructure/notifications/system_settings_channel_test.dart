@@ -106,7 +106,7 @@ void main() {
         'notification_permission_service_impl.dart',
       );
       kotlin = _read(
-        'android/app/src/main/kotlin/com/omeu/space/agenda/MainActivity.kt',
+        'android/app/src/main/kotlin/com/lizzyman04/agenda/MainActivity.kt',
       );
       swift = _read('ios/Runner/AppDelegate.swift');
     });

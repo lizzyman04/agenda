@@ -6,7 +6,7 @@ Package versions are in `pubspec.yaml`, and lint rules are in
 ## App identity
 
 `lib/core/config/app_config.dart` holds the name, the version, the schema
-version and the package id `com.omeu.space.agenda`. Keep the version equal to
+version and the package id `com.lizzyman04.agenda`. Keep the version equal to
 the one in `pubspec.yaml`.
 
 ## Android

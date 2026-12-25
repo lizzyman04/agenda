@@ -39,7 +39,7 @@ void main() {
 
   test('the channel and method names match both native hosts', () {
     for (final path in [
-      'android/app/src/main/kotlin/com/omeu/space/agenda/MainActivity.kt',
+      'android/app/src/main/kotlin/com/lizzyman04/agenda/MainActivity.kt',
       'ios/Runner/AppDelegate.swift',
     ]) {
       final source = File(path).readAsStringSync();

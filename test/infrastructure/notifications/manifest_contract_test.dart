@@ -136,7 +136,7 @@ void main() {
 
     test('MainActivity is still a FlutterFragmentActivity', () {
       final kt = _read(
-        'android/app/src/main/kotlin/com/omeu/space/agenda/MainActivity.kt',
+        'android/app/src/main/kotlin/com/lizzyman04/agenda/MainActivity.kt',
       );
       expect(kt, contains('class MainActivity : FlutterFragmentActivity()'));
     });

@@ -1,4 +1,4 @@
-package com.omeu.space.agenda
+package com.lizzyman04.agenda
 
 import android.content.ActivityNotFoundException
 import android.content.Intent

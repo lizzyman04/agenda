@@ -115,7 +115,7 @@ void main() {
 
     test('MainActivity is still a FlutterFragmentActivity', () {
       final kt = _read(
-        'android/app/src/main/kotlin/com/omeu/space/agenda/MainActivity.kt',
+        'android/app/src/main/kotlin/com/lizzyman04/agenda/MainActivity.kt',
       );
       expect(kt, contains('class MainActivity : FlutterFragmentActivity()'));
     });
@@ -126,7 +126,7 @@ void main() {
 
     setUpAll(() {
       kt = _read(
-        'android/app/src/main/kotlin/com/omeu/space/agenda/MainActivity.kt',
+        'android/app/src/main/kotlin/com/lizzyman04/agenda/MainActivity.kt',
       );
     });
 
@@ -207,7 +207,7 @@ void main() {
   });
 
   group('device_credential channel, Android', () {
-    const dir = 'android/app/src/main/kotlin/com/omeu/space/agenda';
+    const dir = 'android/app/src/main/kotlin/com/lizzyman04/agenda';
     late String kt;
 
     setUpAll(() => kt = _read('$dir/DeviceCredentialPrompt.kt'));

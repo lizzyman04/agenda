@@ -7,7 +7,7 @@ A runnable app with the layers, database, dependency injection, two languages an
 ## Decisions
 
 ### App Identity
-- **D-01:** Package name: `com.omeu.space.agenda`
+- **D-01:** Package name: `com.lizzyman04.agenda`
 - **D-02:** Display name: `AGENDA` (all caps)
 - **D-03:** Scaffold for Android + iOS only — no web or desktop directories
 - **D-04:** Minimum Flutter SDK: 3.38.1 (required by flutter_local_notifications v21)
