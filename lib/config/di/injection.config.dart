@@ -43,7 +43,7 @@ import 'package:agenda/application/tasks/day_planner/day_planner_cubit.dart'
 import 'package:agenda/application/tasks/project/project_cubit.dart' as _i646;
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart'
     as _i726;
-import 'package:agenda/application/tasks/today/today_cubit.dart' as _i103;
+import 'package:agenda/application/tasks/today/today_cubit.dart' as _i859;
 import 'package:agenda/config/di/backup_module.dart' as _i180;
 import 'package:agenda/config/di/core_module.dart' as _i84;
 import 'package:agenda/config/di/finance_module.dart' as _i650;
@@ -375,9 +375,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i646.ProjectCubit>(
       () => _i646.ProjectCubit(gh<_i565.ItemRepository>()),
     );
-    gh.factory<_i103.TodayCubit>(
-      () => _i103.TodayCubit(gh<_i565.ItemRepository>()),
-    );
     gh.factory<_i726.TaskListCubit>(
       () => _i726.TaskListCubit(
         gh<_i565.ItemRepository>(),
@@ -395,6 +392,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i944.DeviceAuthGateway>(),
         gh<_i460.SharedPreferences>(),
       ),
+    );
+    gh.factory<_i859.TodayCubit>(
+      () => _i859.TodayCubit(gh<_i565.ItemRepository>()),
     );
     gh.factory<_i1065.TransactionCubit>(
       () => _i1065.TransactionCubit(
