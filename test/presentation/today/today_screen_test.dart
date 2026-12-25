@@ -21,7 +21,7 @@ import 'package:agenda/presentation/shell/shell_nav_bar.dart';
 import 'package:agenda/presentation/shell/shell_navigation.dart';
 import 'package:agenda/presentation/tasks/screens/task_detail_screen.dart';
 import 'package:agenda/presentation/today/screens/today_screen.dart';
-import 'package:agenda/presentation/today/widgets/task_check.dart';
+import 'package:agenda/presentation/tasks/widgets/task_check.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

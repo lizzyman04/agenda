@@ -17,7 +17,7 @@ no business rules live here.
 | `task_detail_screen.dart` | 107 | One task, read-only, composed from `../widgets/detail/` |
 | `project_screen.dart` | 115 | A project's subtasks with a completion progress bar and an add-subtask FAB; `projectId` comes from the route path parameter |
 | `day_planner_screen.dart` | 118 | 1-3-5 planner: three `SlotSection`s driven by `DayPlannerCubit`, plus the over-capacity warning banner |
-| `eisenhower_screen.dart` | 90 | 2x2 matrix board; partitions `TaskListCubit`'s items by `Item.eisenhowerQuadrant` |
+| `eisenhower_screen.dart` | 96 | The Matriz view: which quadrant is open, moving a task and undoing it |
 | `gtd_filter_screen.dart` | 132 | Lists the distinct GTD context tags from `ItemRepository` and filters the task list by one (TASK-09), then calls `onDone` to show the list. With no contexts it renders the shared `AppEmptyState` (`label_outline`, `noGtdContexts`, `gtdEmptyBody`, no CTA) |
 
 ## Conventions in this slice

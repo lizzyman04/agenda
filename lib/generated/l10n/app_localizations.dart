@@ -531,6 +531,120 @@ abstract class AppLocalizations {
   /// **'Mostrar valores'**
   String get showAmounts;
 
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Urgente'**
+  String get matrixUrgent;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Não urgente'**
+  String get matrixNotUrgent;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Importante'**
+  String get matrixImportant;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Não importante'**
+  String get matrixNotImportant;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Urgente e importante'**
+  String get matrixDoNowMeaning;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Importante, sem pressa'**
+  String get matrixScheduleMeaning;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Urgente, mas não importante'**
+  String get matrixDelegateMeaning;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nem urgente nem importante'**
+  String get matrixEliminateMeaning;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nada urgente agora'**
+  String get matrixDoNowEmpty;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nada para agendar'**
+  String get matrixScheduleEmpty;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nada para delegar'**
+  String get matrixDelegateEmpty;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nada para eliminar'**
+  String get matrixEliminateEmpty;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Segure e arraste uma tarefa para mudar de quadrante, ou abra o quadrante e use Mover.'**
+  String get matrixHint;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{count, plural, =1{Mais 1} other{Mais {count}}}'**
+  String matrixMore(int count);
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Abrir {name}, {count}'**
+  String matrixOpenQuadrant(String name, int count);
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Ver os quatro quadrantes'**
+  String get matrixShowAll;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Mover {title}'**
+  String matrixMoveTask(String title);
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Mover tarefa'**
+  String get matrixMoveTitle;
+
+  /// Matriz de Eisenhower
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Movida para {name}'**
+  String matrixMoved(String name);
+
   /// Nome da barra de abas para leitores de tela
   ///
   /// In pt_BR, this message translates to:

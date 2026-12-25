@@ -227,6 +227,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showAmounts => 'Show amounts';
 
   @override
+  String get matrixUrgent => 'Urgent';
+
+  @override
+  String get matrixNotUrgent => 'Not urgent';
+
+  @override
+  String get matrixImportant => 'Important';
+
+  @override
+  String get matrixNotImportant => 'Not important';
+
+  @override
+  String get matrixDoNowMeaning => 'Urgent and important';
+
+  @override
+  String get matrixScheduleMeaning => 'Important, no rush';
+
+  @override
+  String get matrixDelegateMeaning => 'Urgent, but not important';
+
+  @override
+  String get matrixEliminateMeaning => 'Neither urgent nor important';
+
+  @override
+  String get matrixDoNowEmpty => 'Nothing urgent now';
+
+  @override
+  String get matrixScheduleEmpty => 'Nothing to schedule';
+
+  @override
+  String get matrixDelegateEmpty => 'Nothing to delegate';
+
+  @override
+  String get matrixEliminateEmpty => 'Nothing to eliminate';
+
+  @override
+  String get matrixHint =>
+      'Hold and drag a task to change its quadrant, or open the quadrant and use Move.';
+
+  @override
+  String matrixMore(int count) {
+    return '$count more';
+  }
+
+  @override
+  String matrixOpenQuadrant(String name, int count) {
+    return 'Open $name, $count';
+  }
+
+  @override
+  String get matrixShowAll => 'Show all four quadrants';
+
+  @override
+  String matrixMoveTask(String title) {
+    return 'Move $title';
+  }
+
+  @override
+  String get matrixMoveTitle => 'Move task';
+
+  @override
+  String matrixMoved(String name) {
+    return 'Moved to $name';
+  }
+
+  @override
   String get navLabel => 'Main navigation';
 
   @override

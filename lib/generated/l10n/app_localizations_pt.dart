@@ -227,6 +227,78 @@ class AppLocalizationsPt extends AppLocalizations {
   String get showAmounts => 'Mostrar valores';
 
   @override
+  String get matrixUrgent => 'Urgente';
+
+  @override
+  String get matrixNotUrgent => 'Não urgente';
+
+  @override
+  String get matrixImportant => 'Importante';
+
+  @override
+  String get matrixNotImportant => 'Não importante';
+
+  @override
+  String get matrixDoNowMeaning => 'Urgente e importante';
+
+  @override
+  String get matrixScheduleMeaning => 'Importante, sem pressa';
+
+  @override
+  String get matrixDelegateMeaning => 'Urgente, mas não importante';
+
+  @override
+  String get matrixEliminateMeaning => 'Nem urgente nem importante';
+
+  @override
+  String get matrixDoNowEmpty => 'Nada urgente agora';
+
+  @override
+  String get matrixScheduleEmpty => 'Nada para agendar';
+
+  @override
+  String get matrixDelegateEmpty => 'Nada para delegar';
+
+  @override
+  String get matrixEliminateEmpty => 'Nada para eliminar';
+
+  @override
+  String get matrixHint =>
+      'Segure e arraste uma tarefa para mudar de quadrante, ou abra o quadrante e use Mover.';
+
+  @override
+  String matrixMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mais $count',
+      one: 'Mais 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String matrixOpenQuadrant(String name, int count) {
+    return 'Abrir $name, $count';
+  }
+
+  @override
+  String get matrixShowAll => 'Ver os quatro quadrantes';
+
+  @override
+  String matrixMoveTask(String title) {
+    return 'Mover $title';
+  }
+
+  @override
+  String get matrixMoveTitle => 'Mover tarefa';
+
+  @override
+  String matrixMoved(String name) {
+    return 'Movida para $name';
+  }
+
+  @override
   String get navLabel => 'Navegação principal';
 
   @override
@@ -1691,6 +1763,78 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get showAmounts => 'Mostrar valores';
+
+  @override
+  String get matrixUrgent => 'Urgente';
+
+  @override
+  String get matrixNotUrgent => 'Não urgente';
+
+  @override
+  String get matrixImportant => 'Importante';
+
+  @override
+  String get matrixNotImportant => 'Não importante';
+
+  @override
+  String get matrixDoNowMeaning => 'Urgente e importante';
+
+  @override
+  String get matrixScheduleMeaning => 'Importante, sem pressa';
+
+  @override
+  String get matrixDelegateMeaning => 'Urgente, mas não importante';
+
+  @override
+  String get matrixEliminateMeaning => 'Nem urgente nem importante';
+
+  @override
+  String get matrixDoNowEmpty => 'Nada urgente agora';
+
+  @override
+  String get matrixScheduleEmpty => 'Nada para agendar';
+
+  @override
+  String get matrixDelegateEmpty => 'Nada para delegar';
+
+  @override
+  String get matrixEliminateEmpty => 'Nada para eliminar';
+
+  @override
+  String get matrixHint =>
+      'Segure e arraste uma tarefa para mudar de quadrante, ou abra o quadrante e use Mover.';
+
+  @override
+  String matrixMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mais $count',
+      one: 'Mais 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String matrixOpenQuadrant(String name, int count) {
+    return 'Abrir $name, $count';
+  }
+
+  @override
+  String get matrixShowAll => 'Ver os quatro quadrantes';
+
+  @override
+  String matrixMoveTask(String title) {
+    return 'Mover $title';
+  }
+
+  @override
+  String get matrixMoveTitle => 'Mover tarefa';
+
+  @override
+  String matrixMoved(String name) {
+    return 'Movida para $name';
+  }
 
   @override
   String get navLabel => 'Navegação principal';

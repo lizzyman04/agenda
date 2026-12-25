@@ -11,7 +11,7 @@ Render the debt list row and form fields. The `Debt` to persist is built by
 
 | File | Lines | Role |
 |------|------:|------|
-| `debt_card.dart` | 115 | One list row: swipe-to-delete, tap to edit, paid-status toggle |
+| `debt_card.dart` | 120 | One list row: swipe-to-delete, tap to edit, paid-status toggle |
 | `debt_form_fields.dart` | 125 | Title, amount, counterparty and due-date card. Controllers are owned by the caller, not created or disposed here |
 | `debt_direction_toggle.dart` | 42 | The "to pay" / "to receive" direction card |
 

@@ -1,7 +1,7 @@
 import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/presentation/today/widgets/task_block.dart';
-import 'package:agenda/presentation/today/widgets/task_check.dart';
+import 'package:agenda/presentation/tasks/widgets/task_check.dart';
 import 'package:flutter/material.dart';
 
 /// A small task: a check and a title on a card.

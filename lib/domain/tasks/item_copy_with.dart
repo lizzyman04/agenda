@@ -1,3 +1,4 @@
+import 'package:agenda/domain/tasks/eisenhower_quadrant.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/domain/tasks/priority.dart';
@@ -105,4 +106,14 @@ extension ItemCopyWith on Item {
           : linkedDebtId as int?,
     );
   }
+
+  /// This item with the urgency and importance of [quadrant].
+  Item inQuadrant(EisenhowerQuadrant quadrant) => copyWith(
+    isUrgent:
+        quadrant == EisenhowerQuadrant.doNow ||
+        quadrant == EisenhowerQuadrant.delegate,
+    isImportant:
+        quadrant == EisenhowerQuadrant.doNow ||
+        quadrant == EisenhowerQuadrant.schedule,
+  );
 }
