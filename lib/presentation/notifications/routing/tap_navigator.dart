@@ -6,17 +6,11 @@ import 'package:agenda/domain/finance/goal/goal_repository.dart';
 import 'package:agenda/domain/notifications/rules/tap_target.dart';
 import 'package:agenda/domain/tasks/item_repository.dart';
 import 'package:agenda/presentation/finance/goals/screens/goal_detail_screen.dart';
+import 'package:agenda/presentation/finance/screens/finance_section_screen.dart';
 import 'package:agenda/presentation/shell/shell_navigation.dart';
 import 'package:agenda/presentation/tasks/screens/task_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-const int _tasksTab = 0;
-const int _financeTab = 4;
-const int _budgetsSubTab = 2;
-const int _goalsSubTab = 3;
-const int _debtsSubTab = 4;
-const int _paymentsSubTab = 5;
 
 /// Moves the app to the screen a notification [target] points at.
 ///
@@ -34,18 +28,18 @@ Future<void> openTapTarget(
     case AppOnly():
       return;
     case OpenBriefing():
-      _showTab(navigator, _tasksTab);
+      _showTab(navigator, AppTab.today);
     case OpenBudgets():
-      _showTab(navigator, _financeTab, subTab: _budgetsSubTab);
+      _showSection(navigator, FinanceSection.budgets);
     case OpenDebts():
-      _showTab(navigator, _financeTab, subTab: _debtsSubTab);
+      _showSection(navigator, FinanceSection.debts);
     case OpenPayments():
-      _showTab(navigator, _financeTab, subTab: _paymentsSubTab);
+      _showSection(navigator, FinanceSection.recurring);
     case OpenTask(:final taskId):
       final cubit = context.read<TaskListCubit>();
       final result = await items.getItem(taskId);
       if (!context.mounted) return;
-      _showTab(navigator, _tasksTab);
+      _showTab(navigator, AppTab.tasks);
       if (result case Success(:final value) when value.deletedAt == null) {
         unawaited(
           navigator.push(
@@ -62,7 +56,7 @@ Future<void> openTapTarget(
     case OpenGoal(:final goalId):
       final result = await goals.getGoal(goalId);
       if (!context.mounted) return;
-      _showTab(navigator, _financeTab, subTab: _goalsSubTab);
+      _showSection(navigator, FinanceSection.goals);
       if (result case Success(:final value) when value.deletedAt == null) {
         unawaited(
           navigator.push(
@@ -75,8 +69,13 @@ Future<void> openTapTarget(
   }
 }
 
-void _showTab(NavigatorState navigator, int tab, {int? subTab}) {
+void _showTab(NavigatorState navigator, AppTab tab) {
   navigator.popUntil((route) => route.isFirst);
-  appTabIndex.value = tab;
-  financeSubTabRequest.value = subTab;
+  appTab.value = tab;
+}
+
+/// Finanças with [section] open on top, so back leads to the overview.
+void _showSection(NavigatorState navigator, FinanceSection section) {
+  _showTab(navigator, AppTab.finance);
+  FinanceSectionScreen.open(navigator, section);
 }

@@ -16,7 +16,7 @@ import 'package:agenda/presentation/notifications/screens/notification_settings_
 import 'package:agenda/presentation/onboarding/screens/privacy_statement_screen.dart';
 import 'package:agenda/presentation/settings/screens/settings_screen.dart';
 import 'package:agenda/presentation/settings/widgets/settings_section_header.dart';
-import 'package:agenda/presentation/tasks/screens/task_list_screen.dart';
+import 'package:agenda/presentation/today/widgets/today_header.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -110,7 +110,7 @@ void main() {
   });
 
   group('Settings entry point (D-09)', () {
-    testWidgets('the Tasks AppBar gear opens Settings', (tester) async {
+    testWidgets('the gear on Hoje opens Settings', (tester) async {
       final taskCubit = MockTaskListCubit();
       when(taskCubit.start).thenAnswer((_) async {});
       whenListen(
@@ -124,7 +124,9 @@ void main() {
           localeCubit,
           BlocProvider<TaskListCubit>.value(
             value: taskCubit,
-            child: const TaskListScreen(),
+            child: Scaffold(
+              body: TodayHeader(day: DateTime(2026, 3, 10), plan: null),
+            ),
           ),
         ),
       );

@@ -34,7 +34,7 @@ widgets/
 | `budget_progress_bar.dart` | 114 | Spend-vs-limit bar for one category, with a three-state colour ramp |
 | `dashboard_summary_card.dart` | 84 | The Resumo anchor: lifetime balance (D-07) in `displaySmall`, net worth (D-08) below |
 | `spending_pie_chart.dart` | 135 | Donut chart of expense spend by category, with a legend |
-| `spending_bar_chart.dart` | 127 | Bar chart of the same data, same colour palette |
+| `spending_bar_chart.dart` | 126 | Bar chart of the same data, same colour palette |
 
 ## Conventions in this slice
 

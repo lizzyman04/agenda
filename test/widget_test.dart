@@ -23,9 +23,14 @@ import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_repository.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/finance/screens/finance_section_screen.dart';
+import 'package:agenda/presentation/finance/screens/transaction_form_screen.dart';
 import 'package:agenda/presentation/lock/screens/lock_screen.dart';
 import 'package:agenda/presentation/settings/widgets/settings_section_header.dart';
+import 'package:agenda/presentation/shared/widgets/view_switcher.dart';
 import 'package:agenda/presentation/shell/shell_navigation.dart';
+import 'package:agenda/presentation/tasks/form/screens/task_form_screen.dart';
+import 'package:agenda/presentation/tasks/screens/tasks_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -104,8 +109,8 @@ class _StubItemRepository implements ItemRepository {
 
 /// Stub finance repositories that never touch Isar.
 ///
-/// The home shell uses an [IndexedStack], so every tab — including the finance
-/// dashboard and its six sub-tabs — mounts eagerly on first frame. Each finance
+/// The home shell uses an [IndexedStack], so every tab, the finance overview
+/// included, mounts eagerly on first frame. Each finance
 /// cubit calls into its repository on `start()`, which would otherwise hit the
 /// uninitialised `IsarService` in VM test mode. List/stream reads return empty
 /// so the dashboard settles into a loaded (empty) state; single-entity writes
@@ -277,13 +282,13 @@ class _StubTransactionCategoryRepository
 
 void main() {
   setUp(() async {
-    appTabIndex.value = 0;
+    appTab.value = AppTab.today;
     // The privacy statement was already accepted, so the shell is the
     // first frame (Pitfall 1). First-launch tests clear this flag.
     SharedPreferences.setMockInitialValues({'privacy_statement_shown': true});
     await configureDependencies();
     // The home shell mounts every tab eagerly (IndexedStack), including the
-    // finance dashboard and its sub-tabs, so each cubit resolves its repo on
+    // finance overview, so each cubit resolves its repo on
     // start. Swap every Isar-backed repo for a stub that returns empty data
     // instead of hitting libisar.so (unavailable in VM tests).
     getIt
@@ -326,19 +331,85 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
-  testWidgets('A Finance sub-tab request moves the tab bar and resets', (
-    tester,
-  ) async {
-    await tester.pumpWidget(const AgendaApp());
-    appTabIndex.value = 4;
-    financeSubTabRequest.value = 4;
-    await tester.pumpAndSettle();
+  group('Three tabs (UX-06)', () {
+    final l10n = lookupAppLocalizations(const Locale('pt', 'BR'));
 
-    final controller = DefaultTabController.of(
-      tester.element(find.byType(TabBar)),
-    );
-    expect(controller.index, 4);
-    expect(financeSubTabRequest.value, isNull);
+    testWidgets('opens on Hoje and switches to Tarefas and Finanças', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const AgendaApp());
+      await tester.pumpAndSettle();
+      expect(find.byType(NavigationDestination), findsNWidgets(3));
+      expect(find.text(l10n.todayEmptyTitle), findsOneWidget);
+
+      await tester.tap(find.text(l10n.navTasks));
+      await tester.pumpAndSettle();
+      expect(find.byType(ViewSwitcher<TasksView>), findsOneWidget);
+      expect(find.text(l10n.todayEmptyTitle), findsNothing);
+
+      await tester.tap(find.text(l10n.financeTabLabel));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.debtsTabLabel), findsOneWidget);
+    });
+
+    testWidgets('every task view and finance section opens', (tester) async {
+      await tester.pumpWidget(const AgendaApp());
+      appTab.value = AppTab.tasks;
+      await tester.pumpAndSettle();
+      for (final label in [
+        l10n.navEisenhower,
+        l10n.tasksViewPlanner,
+        l10n.navGtd,
+        l10n.tasksViewList,
+      ]) {
+        await tester.tap(find.text(label).first);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: label);
+      }
+
+      appTab.value = AppTab.finance;
+      await tester.pumpAndSettle();
+      for (final section in FinanceSection.values) {
+        final row = find.widgetWithText(ListTile, section.title(l10n));
+        await tester.ensureVisible(row);
+        await tester.pumpAndSettle();
+        await tester.tap(row);
+        await tester.pumpAndSettle();
+        expect(find.byType(FinanceSectionScreen), findsOneWidget);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+      }
+      expect(find.byType(FinanceSectionScreen), findsNothing);
+    });
+
+    testWidgets('the add button adds a task, or a transaction on Finanças', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const AgendaApp());
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(l10n.navAddTask));
+      await tester.pumpAndSettle();
+      expect(find.byType(TaskFormScreen), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      appTab.value = AppTab.finance;
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(l10n.addTransaction));
+      await tester.pumpAndSettle();
+      expect(find.byType(TransactionFormScreen), findsOneWidget);
+    });
+
+    testWidgets('system back returns to Hoje first', (tester) async {
+      await tester.pumpWidget(const AgendaApp());
+      appTab.value = AppTab.finance;
+      await tester.pumpAndSettle();
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(appTab.value, AppTab.today);
+    });
   });
 
   group('First launch (UX-03)', () {

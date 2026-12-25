@@ -4,7 +4,7 @@ The Settings entry point and the list's building blocks.
 
 ## Responsibility
 
-Open Settings from the Tasks AppBar, title each section, and let the user
+Open Settings from Hoje, title each section, and let the user
 switch the app language and appearance.
 
 ## Files

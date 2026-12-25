@@ -1,3 +1,5 @@
+import 'package:agenda/application/finance/debt/debt_cubit.dart';
+import 'package:agenda/application/finance/debt/debt_state.dart';
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
 import 'package:agenda/application/tasks/task_list/task_list_state.dart';
 import 'package:agenda/core/failures/failure.dart';
@@ -9,6 +11,7 @@ import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_repository.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/finance/screens/finance_section_screen.dart';
 import 'package:agenda/presentation/notifications/routing/notification_tap_listener.dart';
 import 'package:agenda/presentation/shell/shell_navigation.dart';
 import 'package:agenda/presentation/tasks/screens/task_detail_screen.dart';
@@ -24,6 +27,8 @@ import '../../infrastructure/notifications/fake_notification_gateway.dart';
 
 class MockTaskListCubit extends MockCubit<TaskListState>
     implements TaskListCubit {}
+
+class MockDebtCubit extends MockCubit<DebtState> implements DebtCubit {}
 
 class MockItemRepository extends Mock implements ItemRepository {}
 
@@ -49,12 +54,15 @@ void main() {
   late MockItemRepository items;
   late MockGoalRepository goals;
   late FakeNotificationGateway gateway;
+  late MockDebtCubit debts;
 
   setUp(() {
-    appTabIndex.value = 0;
-    financeSubTabRequest.value = null;
+    appTab.value = AppTab.today;
     cubit = MockTaskListCubit();
     items = MockItemRepository();
+    debts = MockDebtCubit();
+    when(() => debts.start()).thenAnswer((_) async {});
+    when(() => debts.state).thenReturn(const DebtLoaded(debts: []));
     goals = MockGoalRepository();
     gateway = FakeNotificationGateway();
     when(() => cubit.start()).thenAnswer((_) async {});
@@ -72,7 +80,9 @@ void main() {
 
   tearDown(() => gateway.dispose());
 
-  Widget build() => MaterialApp(
+  Widget build() => BlocProvider<DebtCubit>.value(
+    value: debts,
+    child: MaterialApp(
     localizationsDelegates: const [
       AppLocalizations.delegate,
       GlobalMaterialLocalizations.delegate,
@@ -87,6 +97,7 @@ void main() {
         goalRepository: goals,
         child: const TaskListScreen(),
       ),
+    ),
     ),
   );
 
@@ -103,14 +114,14 @@ void main() {
   testWidgets('a tap for a missing task stays on the tasks tab', (
     tester,
   ) async {
-    appTabIndex.value = 3;
+    appTab.value = AppTab.finance;
     await tester.pumpWidget(build());
     gateway.tap(_taskPayload(99));
     await tester.pumpAndSettle();
 
     expect(find.byType(TaskDetailScreen), findsNothing);
     expect(find.byType(TaskListScreen), findsOneWidget);
-    expect(appTabIndex.value, 0);
+    expect(appTab.value, AppTab.tasks);
   });
 
   testWidgets('a soft-deleted task is not opened', (tester) async {
@@ -138,7 +149,7 @@ void main() {
   testWidgets('invalid payloads change nothing and throw nothing', (
     tester,
   ) async {
-    appTabIndex.value = 2;
+    appTab.value = AppTab.finance;
     await tester.pumpWidget(build());
     gateway
       ..tap('garbage')
@@ -148,11 +159,11 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.byType(TaskDetailScreen), findsNothing);
-    expect(appTabIndex.value, 2);
+    expect(appTab.value, AppTab.finance);
     verifyNever(() => items.getItem(any()));
   });
 
-  testWidgets('a debt payload selects Finance on the Debts sub-tab', (
+  testWidgets('a debt payload opens Debts on top of Finance', (
     tester,
   ) async {
     await tester.pumpWidget(build());
@@ -164,9 +175,13 @@ void main() {
         exact: false,
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
 
-    expect(appTabIndex.value, 4);
-    expect(financeSubTabRequest.value, 4);
+    expect(appTab.value, AppTab.finance);
+    final page = tester.widget<FinanceSectionScreen>(
+      find.byType(FinanceSectionScreen),
+    );
+    expect(page.section, FinanceSection.debts);
   });
 }

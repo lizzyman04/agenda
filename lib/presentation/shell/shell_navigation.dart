@@ -1,13 +1,10 @@
 import 'package:flutter/foundation.dart';
 
-/// Selected bottom-navigation index: 0 Tasks, 1 Eisenhower, 2 Day planner,
-/// 3 GTD, 4 Finance.
-///
-/// Shared so a notification tap can change tabs from outside the shell.
-final ValueNotifier<int> appTabIndex = ValueNotifier<int>(0);
+/// The bottom-navigation tabs, in display order.
+enum AppTab { today, tasks, finance }
 
-/// One-shot request for a Finance sub-tab (0..5: summary, transactions,
-/// budgets, goals, debts, recurring).
+/// The selected tab.
 ///
-/// The Finance screen consumes the request and resets it to null.
-final ValueNotifier<int?> financeSubTabRequest = ValueNotifier<int?>(null);
+/// Shared so a notification tap, or a shortcut on Hoje, can change tabs from
+/// outside the shell.
+final ValueNotifier<AppTab> appTab = ValueNotifier<AppTab>(AppTab.today);

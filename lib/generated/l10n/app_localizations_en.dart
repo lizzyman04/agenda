@@ -218,6 +218,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearFilter => 'Clear';
 
   @override
+  String get navToday => 'Today';
+
+  @override
+  String get navLabel => 'Main navigation';
+
+  @override
+  String get navAddTask => 'Add task';
+
+  @override
+  String get tasksViewList => 'List';
+
+  @override
+  String get tasksViewPlanner => '1-3-5';
+
+  @override
+  String todayLeft(int left, int total) {
+    return '$left of $total left';
+  }
+
+  @override
+  String get todayDone => 'Day complete';
+
+  @override
+  String get todayEmptyTitle => 'What matters today?';
+
+  @override
+  String get todayPickBig => 'Pick a big one';
+
+  @override
+  String get todayPickMedium => 'Pick a medium one';
+
+  @override
+  String get todayAddSmall => 'Small one';
+
+  @override
+  String get todayMore => 'More for today';
+
+  @override
+  String todayComplete(String title) {
+    return 'Complete $title';
+  }
+
+  @override
+  String todayReopen(String title) {
+    return 'Reopen $title';
+  }
+
+  @override
+  String todayPaymentDue(String title) {
+    return '$title is due today';
+  }
+
+  @override
+  String todayPaymentLate(String title) {
+    return '$title is overdue';
+  }
+
+  @override
+  String todayPaymentsMore(int count) {
+    return 'and $count more';
+  }
+
+  @override
   String get navTasks => 'Tasks';
 
   @override

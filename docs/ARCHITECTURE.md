@@ -116,8 +116,8 @@ it and add a case to `MigrationRunner`.
 
 ## Navigation
 
-`AppShell` holds the tabs in an `IndexedStack`. Other screens are pushed with
-`Navigator`. `go_router` is declared in `pubspec.yaml` but not used yet.
+`AppShell` holds the three tabs (Hoje, Tarefas, Finanças) in an `IndexedStack`,
+and `appTab` holds the selected one. Other screens are pushed with `Navigator`. `go_router` is declared in `pubspec.yaml` but not used yet.
 
 ## Errors
 

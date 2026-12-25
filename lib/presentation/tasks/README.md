@@ -16,6 +16,7 @@ tasks/
 ├── screens/   route-level widgets; each owns (or reads) a cubit
 ├── widgets/   presentation-only pieces shared across those screens
 │   └── detail/  the task detail screen's cards and chips
+├── task_routes.dart  opens the form, a task or a project from any tab
 └── form/      the create/edit form and its GTD clarification guide —
                 a self-contained sub-slice with its own README
 ```

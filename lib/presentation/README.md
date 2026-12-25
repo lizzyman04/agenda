@@ -14,16 +14,17 @@ form-logic helper.
 
 ```
 presentation/
+├── today/          the Hoje tab: the day's tasks, the balance, what is due
 ├── tasks/          the productivity half: list, detail, planner, matrix, form
 ├── finance/        the money half: dashboard, transactions, budgets, debts,
 │                   recurring payments, savings goals
 ├── backup/         export and import of a backup file, and the import review
 ├── notifications/  notification-tap routing and the notification settings page
-├── shell/          the bottom-navigation frame holding the five tabs
+├── shell/          the bottom-navigation frame holding the three tabs
 ├── lock/           the app-lock layer: lock screen, PIN setup, keypad and
 │                   the privacy overlay
 ├── settings/       the one Settings list (General, Security, Notifications,
-│                   Data, About) reached from the Tasks AppBar gear
+│                   Data, About) reached from the gear on Hoje
 ├── onboarding/     the first-launch privacy statement and its gate
 └── shared/         widgets two or more slices render (no cubit imports)
 ```

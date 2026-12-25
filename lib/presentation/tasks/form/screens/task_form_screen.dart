@@ -14,9 +14,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class TaskFormScreen extends StatefulWidget {
-  const TaskFormScreen({super.key, this.item});
+  const TaskFormScreen({super.key, this.item, this.draft});
 
+  /// The task to edit, or null to create one.
   final Item? item;
+
+  /// Starting values for a new task.
+  final Item? draft;
 
   @override
   State<TaskFormScreen> createState() => _TaskFormScreenState();
@@ -43,7 +47,7 @@ class _TaskFormScreenState extends State<TaskFormScreen>
     );
     _gtdContextController = TextEditingController(text: item?.gtdContext ?? '');
     _waitingForController = TextEditingController(text: item?.waitingFor ?? '');
-    _f = TaskFormFieldsModel.fromItem(item);
+    _f = TaskFormFieldsModel.fromItem(item ?? widget.draft);
     loadFinanceLinks(
       getIt<GoalRepository>(),
       getIt<DebtRepository>(),

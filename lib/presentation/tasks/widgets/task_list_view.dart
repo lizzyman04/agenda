@@ -62,6 +62,7 @@ class TaskSearchBar extends StatelessWidget implements PreferredSizeWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: SearchBar(
         hintText: hintText,
+        elevation: const WidgetStatePropertyAll(0),
         leading: const Icon(Icons.search),
         onChanged: onChanged,
       ),

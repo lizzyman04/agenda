@@ -14,7 +14,7 @@ import 'package:agenda/presentation/settings/widgets/settings_section_header.dar
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// One scrollable Settings list (D-10), opened from the Tasks AppBar gear.
+/// One scrollable Settings list (D-10), opened from the gear on Hoje.
 ///
 /// Sections, top to bottom: General, Security, Notifications, Data, About.
 /// Feature pages are mounted unchanged; the screen owns only the

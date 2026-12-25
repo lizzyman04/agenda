@@ -1,7 +1,7 @@
 # presentation/settings
 
 Presentation slice for the **Settings screen** (D-09, D-10, D-11, UX-01): one
-scrollable list reached from the gear in the Tasks AppBar.
+scrollable list reached from the gear on Hoje.
 
 ## Responsibility
 
@@ -30,7 +30,7 @@ settings/
 - **Settings owns no feature state**, except the Security section's
   `SecuritySettingsCubit`. The language row reads and writes the app-wide
   `LocaleCubit`. PIN changes always go through `PinSetupScreen`.
-- **One entry point.** Only the Tasks AppBar carries the gear; Settings is
+- **One entry point.** Only Hoje carries the gear; Settings is
   not a shell tab (D-09).
 - **Exactly two languages** (D-11): PT-BR and English, shown as endonyms.
   There is no "follow system" option.

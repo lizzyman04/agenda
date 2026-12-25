@@ -13,7 +13,7 @@ construction logic in `../task_form_logic.dart`.
 
 | File | Lines | Role |
 |------|------:|------|
-| `task_form_screen.dart` | 144 | `TaskFormScreen` — create/edit a task or project; owns the controllers and the field model, wires save, the GTD guide, and the finance link |
+| `task_form_screen.dart` | 148 | `TaskFormScreen` — create/edit a task or project; owns the controllers and the field model, wires save, the GTD guide, and the finance link |
 
 ## Conventions in this slice
 

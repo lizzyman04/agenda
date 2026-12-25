@@ -513,6 +513,108 @@ abstract class AppLocalizations {
   /// **'Limpar'**
   String get clearFilter;
 
+  /// Aba Hoje
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Hoje'**
+  String get navToday;
+
+  /// Nome da barra de abas para leitores de tela
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Navegação principal'**
+  String get navLabel;
+
+  /// Botão de adicionar tarefa na barra de abas
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Adicionar tarefa'**
+  String get navAddTask;
+
+  /// Vista em lista das tarefas
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Lista'**
+  String get tasksViewList;
+
+  /// Vista 1-3-5 das tarefas
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'1-3-5'**
+  String get tasksViewPlanner;
+
+  /// Tarefas que faltam no dia
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{left, plural, =1{Falta 1 de {total}} other{Faltam {left} de {total}}}'**
+  String todayLeft(int left, int total);
+
+  /// Título quando todas as tarefas do dia estão feitas
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Dia concluído'**
+  String get todayDone;
+
+  /// Título quando o dia não tem tarefas
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'O que importa hoje?'**
+  String get todayEmptyTitle;
+
+  /// Espaço livre para a tarefa grande
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Escolher grande'**
+  String get todayPickBig;
+
+  /// Espaço livre para uma tarefa média
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Escolher média'**
+  String get todayPickMedium;
+
+  /// Espaço livre para uma tarefa pequena
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pequena'**
+  String get todayAddSmall;
+
+  /// Tarefas do dia além do limite 1-3-5
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Mais para hoje'**
+  String get todayMore;
+
+  /// Ação de concluir uma tarefa, para leitores de tela
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Concluir {title}'**
+  String todayComplete(String title);
+
+  /// Ação de reabrir uma tarefa, para leitores de tela
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Reabrir {title}'**
+  String todayReopen(String title);
+
+  /// Pagamento que vence hoje
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{title} vence hoje'**
+  String todayPaymentDue(String title);
+
+  /// Pagamento em atraso
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{title} em atraso'**
+  String todayPaymentLate(String title);
+
+  /// Outros pagamentos por pagar
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'e mais {count}'**
+  String todayPaymentsMore(int count);
+
   /// Rótulo da nav inferior para lista de tarefas
   ///
   /// In pt_BR, this message translates to:

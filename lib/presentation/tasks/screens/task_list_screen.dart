@@ -1,21 +1,13 @@
-import 'package:agenda/application/tasks/project/project_cubit.dart';
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
 import 'package:agenda/application/tasks/task_list/task_list_state.dart';
-import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/core/constants/app_constants.dart';
-import 'package:agenda/domain/tasks/item.dart';
-import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
-import 'package:agenda/presentation/settings/widgets/settings_gear_button.dart';
-import 'package:agenda/presentation/tasks/screens/gtd_filter_screen.dart';
-import 'package:agenda/presentation/tasks/screens/project_screen.dart';
-import 'package:agenda/presentation/tasks/screens/task_detail_screen.dart';
-import 'package:agenda/presentation/tasks/form/screens/task_form_screen.dart';
+import 'package:agenda/presentation/tasks/task_routes.dart';
 import 'package:agenda/presentation/tasks/widgets/task_list_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Task list screen — the primary entry point for task management.
+/// The Lista view of the Tarefas tab, with the search field.
 ///
 /// Uses [BlocConsumer] to both rebuild the list and respond to
 /// [TaskListWithPendingUndo] state by showing a 5-second undo [SnackBar].
@@ -33,74 +25,14 @@ class _TaskListScreenState extends State<TaskListScreen> {
     context.read<TaskListCubit>().start();
   }
 
-  void _navigateToCreate() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => BlocProvider.value(
-          value: context.read<TaskListCubit>(),
-          child: const TaskFormScreen(),
-        ),
-      ),
-    );
-  }
-
-  void _navigateToItem(Item item) {
-    if (item.type == ItemType.project) {
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => BlocProvider<ProjectCubit>(
-            create: (_) => getIt<ProjectCubit>(),
-            child: ProjectScreen(projectId: item.id),
-          ),
-        ),
-      );
-    } else {
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => BlocProvider.value(
-            value: context.read<TaskListCubit>(),
-            child: TaskDetailScreen(item: item),
-          ),
-        ),
-      );
-    }
-  }
-
-  void _navigateToGtdFilter() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => BlocProvider.value(
-          value: context.read<TaskListCubit>(),
-          child: const GtdFilterScreen(),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.tasksScreenTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.filter_list),
-            tooltip: l10n.gtdFilterTitle,
-            onPressed: _navigateToGtdFilter,
-          ),
-          const SettingsGearButton(),
-        ],
-        bottom: TaskSearchBar(
-          hintText: l10n.searchTasks,
-          onChanged: (query) => context.read<TaskListCubit>().search(query),
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _navigateToCreate,
-        tooltip: l10n.addTask,
-        child: const Icon(Icons.add),
+      appBar: TaskSearchBar(
+        hintText: l10n.searchTasks,
+        onChanged: (query) => context.read<TaskListCubit>().search(query),
       ),
       body: BlocConsumer<TaskListCubit, TaskListState>(
         listener: (context, state) {
@@ -134,11 +66,13 @@ class _TaskListScreenState extends State<TaskListScreen> {
               TaskListEmptyState(
                 l10n: l10n,
                 searchQuery: searchQuery,
-                onCreate: _navigateToCreate,
+                onCreate: () => openTaskForm(context),
               ),
             TaskListLoaded(:final items) ||
-            TaskListWithPendingUndo(:final items) =>
-              TaskListView(items: items, onEdit: _navigateToItem),
+            TaskListWithPendingUndo(:final items) => TaskListView(
+              items: items,
+              onEdit: (item) => openItem(context, item),
+            ),
           };
         },
       ),

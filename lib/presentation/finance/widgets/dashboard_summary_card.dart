@@ -1,3 +1,6 @@
+import 'package:agenda/config/theme/agenda_colors.dart';
+import 'package:agenda/config/theme/agenda_theme.dart';
+import 'package:agenda/config/theme/agenda_type.dart';
 import 'package:agenda/core/utils/amount_formatter.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -32,52 +35,49 @@ class DashboardSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
+    final text = Theme.of(context).textTheme;
+    final colors = AgendaColors.of(context);
     final l10n = AppLocalizations.of(context);
+    final ink = colors.onFill;
 
-    return Card(
-      elevation: 1,
-      color: cs.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: colors.fill,
+        borderRadius: BorderRadius.circular(AgendaRadii.hero),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.currentBalance,
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: cs.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.currentBalance,
+            style: text.bodyLarge?.copyWith(color: ink),
+          ),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
               formatAmount(balanceCents, currencySymbol, locale),
-              style: theme.textTheme.displaySmall,
+              style: agendaNumbers(
+                TextStyle(fontSize: 38, color: ink, height: 1.2),
+              ).copyWith(fontWeight: FontWeight.w600),
             ),
-            const SizedBox(height: 16),
-            const Divider(height: 1),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Text(
-                  l10n.netWorth,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: cs.onSurfaceVariant,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  formatAmount(netWorthCents, currencySymbol, locale),
-                  style: theme.textTheme.bodyLarge,
-                ),
-              ],
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            children: [
+              Text(
+                l10n.netWorth,
+                style: text.bodyMedium?.copyWith(color: ink),
+              ),
+              Text(
+                formatAmount(netWorthCents, currencySymbol, locale),
+                style: agendaNumbers(text.bodyMedium!.copyWith(color: ink)),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

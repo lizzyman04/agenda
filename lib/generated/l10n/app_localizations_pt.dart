@@ -218,6 +218,75 @@ class AppLocalizationsPt extends AppLocalizations {
   String get clearFilter => 'Limpar';
 
   @override
+  String get navToday => 'Hoje';
+
+  @override
+  String get navLabel => 'Navegação principal';
+
+  @override
+  String get navAddTask => 'Adicionar tarefa';
+
+  @override
+  String get tasksViewList => 'Lista';
+
+  @override
+  String get tasksViewPlanner => '1-3-5';
+
+  @override
+  String todayLeft(int left, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'Faltam $left de $total',
+      one: 'Falta 1 de $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayDone => 'Dia concluído';
+
+  @override
+  String get todayEmptyTitle => 'O que importa hoje?';
+
+  @override
+  String get todayPickBig => 'Escolher grande';
+
+  @override
+  String get todayPickMedium => 'Escolher média';
+
+  @override
+  String get todayAddSmall => 'Pequena';
+
+  @override
+  String get todayMore => 'Mais para hoje';
+
+  @override
+  String todayComplete(String title) {
+    return 'Concluir $title';
+  }
+
+  @override
+  String todayReopen(String title) {
+    return 'Reabrir $title';
+  }
+
+  @override
+  String todayPaymentDue(String title) {
+    return '$title vence hoje';
+  }
+
+  @override
+  String todayPaymentLate(String title) {
+    return '$title em atraso';
+  }
+
+  @override
+  String todayPaymentsMore(int count) {
+    return 'e mais $count';
+  }
+
+  @override
   String get navTasks => 'Tarefas';
 
   @override
@@ -1607,6 +1676,75 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get clearFilter => 'Limpar';
+
+  @override
+  String get navToday => 'Hoje';
+
+  @override
+  String get navLabel => 'Navegação principal';
+
+  @override
+  String get navAddTask => 'Adicionar tarefa';
+
+  @override
+  String get tasksViewList => 'Lista';
+
+  @override
+  String get tasksViewPlanner => '1-3-5';
+
+  @override
+  String todayLeft(int left, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'Faltam $left de $total',
+      one: 'Falta 1 de $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayDone => 'Dia concluído';
+
+  @override
+  String get todayEmptyTitle => 'O que importa hoje?';
+
+  @override
+  String get todayPickBig => 'Escolher grande';
+
+  @override
+  String get todayPickMedium => 'Escolher média';
+
+  @override
+  String get todayAddSmall => 'Pequena';
+
+  @override
+  String get todayMore => 'Mais para hoje';
+
+  @override
+  String todayComplete(String title) {
+    return 'Concluir $title';
+  }
+
+  @override
+  String todayReopen(String title) {
+    return 'Reabrir $title';
+  }
+
+  @override
+  String todayPaymentDue(String title) {
+    return '$title vence hoje';
+  }
+
+  @override
+  String todayPaymentLate(String title) {
+    return '$title em atraso';
+  }
+
+  @override
+  String todayPaymentsMore(int count) {
+    return 'e mais $count';
+  }
 
   @override
   String get navTasks => 'Tarefas';

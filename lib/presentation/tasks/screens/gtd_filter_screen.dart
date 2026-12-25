@@ -18,10 +18,10 @@ import 'package:get_it/get_it.dart';
 /// as [GtdChip] widgets, and applies the selected context to [TaskListCubit]
 /// when the user taps "Aplicar" / "Apply".
 class GtdFilterScreen extends StatefulWidget {
-  const GtdFilterScreen({super.key, this.usedAsTab = false});
+  const GtdFilterScreen({super.key, this.onDone});
 
-  /// When true, the screen is embedded as a nav tab — skip Navigator.pop().
-  final bool usedAsTab;
+  /// Called once a filter was applied or cleared, to show the list.
+  final VoidCallback? onDone;
 
   @override
   State<GtdFilterScreen> createState() => _GtdFilterScreenState();
@@ -58,21 +58,12 @@ class _GtdFilterScreenState extends State<GtdFilterScreen> {
           TaskListFilter(gtdContext: _selectedContext),
         );
     if (!mounted) return;
-    if (widget.usedAsTab) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context).filterApplied),
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    } else {
-      Navigator.of(context).pop();
-    }
+    widget.onDone?.call();
   }
 
   Future<void> _clear() async {
     await context.read<TaskListCubit>().applyFilter(TaskListFilter.empty);
-    if (mounted && !widget.usedAsTab) Navigator.of(context).pop();
+    if (mounted) widget.onDone?.call();
   }
 
   @override
@@ -80,9 +71,6 @@ class _GtdFilterScreenState extends State<GtdFilterScreen> {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.gtdFilterTitle),
-      ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : Column(

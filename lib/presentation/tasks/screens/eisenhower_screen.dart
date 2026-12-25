@@ -23,9 +23,6 @@ class EisenhowerScreen extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.eisenhowerTitle),
-      ),
       body: BlocBuilder<TaskListCubit, TaskListState>(
         builder: (context, state) {
           final items = switch (state) {

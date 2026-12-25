@@ -1,6 +1,6 @@
 # presentation/finance/widgets/dashboard
 
-The **Resumo tab** and its month navigation chrome.
+The figures of the finance overview and its month navigation.
 
 ## Responsibility
 
@@ -11,7 +11,7 @@ number arrives already computed — nothing here sums a transaction list.
 
 | File | Lines | Role |
 |------|------:|------|
-| `dashboard_tab.dart` | 143 | `DashboardTab` — balance and net-worth summary, month navigation, and the spending pie + bar charts, driven by `HomeDashboardCubit`. Also holds the dev-default currency symbol (MZN, D-16) |
+| `dashboard_figures.dart` | 80 | `DashboardFigures` — balance and net-worth summary, month navigation, and the spending pie and bar charts, from a `HomeDashboardLoaded`. Also holds the dev-default currency symbol (MZN, D-16) |
 | `dashboard_month_header.dart` | 78 | `MonthNavigationHeader` (previous/next month; the forward arrow is disabled when the current calendar month is selected, D-10) and `EmptyChartMessage` (centred "no expenses this month" text) |
 
 ## Conventions in this slice

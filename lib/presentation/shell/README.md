@@ -4,24 +4,26 @@ The app's bottom-navigation frame.
 
 ## Responsibility
 
-Hold the five top-level tabs and the shared state that lets code outside the
-shell (a notification tap) change the selected tab.
+Hold the three tabs (Hoje, Tarefas, Finanças), the add button, and the
+selected tab, which code outside the shell can change.
 
 ## Files
 
 | File | Lines | Role |
 |------|------:|------|
-| `app_shell.dart` | 73 | `AppShell` — `NotificationTapListener` around a `Scaffold` whose `IndexedStack` of the five tabs and `NavigationBar` are driven by `appTabIndex` (extracted from `app.dart`) |
-| `shell_navigation.dart` | 13 | `appTabIndex` (selected tab, 0 Tasks .. 4 Finance) and `financeSubTabRequest` (one-shot Finance sub-tab request, reset by its consumer) |
+| `app_shell.dart` | 73 | `AppShell` — `NotificationTapListener` around the `IndexedStack` of tabs; opens the right form for the add button; back returns to Hoje |
+| `shell_nav_bar.dart` | 72 | `ShellNavBar` — the `NavigationBar` with the add button beside it |
+| `shell_navigation.dart` | 10 | `AppTab` and the `appTab` notifier |
 
 ## Conventions in this slice
 
 - **Selection lives in a notifier, not in widget state**, so notification
-  routing can switch tabs.
-- A sub-tab request is consumed once and reset to null.
+  routing and Hoje can switch tabs.
+- **The add button follows the tab**: a transaction on Finanças, a task
+  elsewhere, due today when added from Hoje.
 
 ## Upstream dependencies
 
-`presentation/tasks/screens/` · `presentation/finance/screens/` ·
-`presentation/notifications/routing/` · `generated/l10n/` ·
-`flutter/foundation.dart`.
+`presentation/today/screens/` · `presentation/tasks/` ·
+`presentation/finance/screens/` · `presentation/notifications/routing/` ·
+`generated/l10n/`.

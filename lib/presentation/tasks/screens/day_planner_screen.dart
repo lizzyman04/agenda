@@ -42,9 +42,6 @@ class DayPlannerScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.dayPlannerTitle),
-      ),
       body: BlocBuilder<DayPlannerCubit, DayPlannerState>(
         builder: (context, plannerState) {
           // Available tasks come from TaskListCubit (if provided in tree)

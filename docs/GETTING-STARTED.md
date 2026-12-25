@@ -24,7 +24,7 @@ Generated code is committed, so no extra step is needed. After changing an
 annotated class or a translation, see [Development](DEVELOPMENT.md).
 
 On first launch the app shows a short privacy statement and then opens on
-Tarefas. The database starts with 13 transaction categories. The interface is
+Hoje. The database starts with 13 transaction categories. The interface is
 in Portuguese; change it to English in Settings.
 
 ## Check your setup

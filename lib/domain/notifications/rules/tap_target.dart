@@ -18,22 +18,22 @@ final class OpenBriefing extends TapTarget {
   const OpenBriefing();
 }
 
-/// Finance tab, Budgets sub-tab.
+/// Finance tab, Budgets section.
 final class OpenBudgets extends TapTarget {
   const OpenBudgets();
 }
 
-/// Finance tab, Debts sub-tab.
+/// Finance tab, Debts section.
 final class OpenDebts extends TapTarget {
   const OpenDebts();
 }
 
-/// Finance tab, Recurring payments sub-tab.
+/// Finance tab, Recurring payments section.
 final class OpenPayments extends TapTarget {
   const OpenPayments();
 }
 
-/// Finance tab, Goals sub-tab, then the detail of goal [goalId].
+/// Finance tab, Goals section, then the detail of goal [goalId].
 final class OpenGoal extends TapTarget {
   const OpenGoal(this.goalId);
 
