@@ -2187,6 +2187,30 @@ abstract class AppLocalizations {
   /// **'Proteja o app com um PIN opcional em Configurações > Segurança.'**
   String get privacyBulletPin;
 
+  /// Nome da opção de aparência e título do diálogo
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Aparência'**
+  String get appearanceLabel;
+
+  /// Aparência que segue o aparelho
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Igual ao aparelho'**
+  String get appearanceSystem;
+
+  /// Aparência clara
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Claro'**
+  String get appearanceLight;
+
+  /// Aparência escura
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Escuro'**
+  String get appearanceDark;
+
   /// Cabeçalho da seção Geral nas configurações
   ///
   /// In pt_BR, this message translates to:

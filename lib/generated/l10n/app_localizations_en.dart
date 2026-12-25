@@ -1177,6 +1177,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Protect the app with an optional PIN in Settings > Security.';
 
   @override
+  String get appearanceLabel => 'Appearance';
+
+  @override
+  String get appearanceSystem => 'Same as the device';
+
+  @override
+  String get appearanceLight => 'Light';
+
+  @override
+  String get appearanceDark => 'Dark';
+
+  @override
   String get settingsSectionGeneral => 'General';
 
   @override

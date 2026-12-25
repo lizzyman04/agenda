@@ -1,10 +1,12 @@
 import 'package:agenda/application/lock/app_lock_cubit.dart';
 import 'package:agenda/application/settings/security_settings_cubit.dart';
+import 'package:agenda/application/shared/appearance/appearance_cubit.dart';
 import 'package:agenda/application/shared/locale/locale_cubit.dart';
 import 'package:agenda/application/shared/locale/locale_state.dart';
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
 import 'package:agenda/application/tasks/task_list/task_list_state.dart';
 import 'package:agenda/config/di/injection.dart';
+import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:agenda/core/config/app_config.dart';
 import 'package:agenda/domain/lock/device_auth_gateway.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
@@ -38,19 +40,27 @@ class _RecordingObserver extends NavigatorObserver {
   }
 }
 
-/// The cubit sits above MaterialApp, so a locale change rebuilds the app.
+late AppearanceCubit appearanceCubit;
+
+/// The cubits sit above MaterialApp, so a change rebuilds the app.
 Widget _app(
   LocaleCubit localeCubit,
   Widget home, {
   List<NavigatorObserver> observers = const [],
   double textScale = 1,
 }) {
-  return BlocProvider<LocaleCubit>.value(
-    value: localeCubit,
+  return MultiBlocProvider(
+    providers: [
+      BlocProvider<LocaleCubit>.value(value: localeCubit),
+      BlocProvider<AppearanceCubit>.value(value: appearanceCubit),
+    ],
     child: BlocBuilder<LocaleCubit, LocaleState>(
       builder:
           (context, state) => MaterialApp(
             locale: state.locale,
+            theme: AgendaTheme.light,
+            darkTheme: AgendaTheme.dark,
+            themeMode: context.watch<AppearanceCubit>().state,
             navigatorObservers: observers,
             localizationsDelegates: const [
               AppLocalizations.delegate,
@@ -81,6 +91,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     localeCubit = LocaleCubit(prefs);
+    appearanceCubit = AppearanceCubit(prefs);
     appLock = AppLockCubit(prefs, ExcursionGuardImpl());
     gateway = MockDeviceAuthGateway();
     when(
@@ -93,6 +104,7 @@ void main() {
 
   tearDown(() async {
     await localeCubit.close();
+    await appearanceCubit.close();
     await appLock.close();
     await getIt.reset();
   });
@@ -124,6 +136,41 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(SettingsScreen), findsOneWidget);
+    });
+  });
+
+  group('Appearance (UX-07)', () {
+    testWidgets('choosing Escuro applies at once and is stored', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_app(localeCubit, const SettingsScreen()));
+      expect(find.text('Igual ao aparelho'), findsOneWidget);
+
+      await tester.tap(find.text('Aparência'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Escuro'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.text('Escuro'), findsOneWidget);
+      final context = tester.element(find.byType(SettingsScreen));
+      expect(Theme.of(context).brightness, Brightness.dark);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('appearance'), 'dark');
+    });
+
+    testWidgets('the dialog fits 320 px at 200% text', (tester) async {
+      tester.view
+        ..physicalSize = const Size(320, 568)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _app(localeCubit, const SettingsScreen(), textScale: 2),
+      );
+      await tester.tap(find.text('Aparência'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   });
 

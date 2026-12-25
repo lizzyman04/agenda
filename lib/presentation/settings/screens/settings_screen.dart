@@ -8,6 +8,7 @@ import 'package:agenda/presentation/backup/screens/backup_screen.dart';
 import 'package:agenda/presentation/notifications/screens/notification_settings_screen.dart';
 import 'package:agenda/presentation/onboarding/screens/privacy_statement_screen.dart';
 import 'package:agenda/presentation/settings/security/security_section.dart';
+import 'package:agenda/presentation/settings/widgets/appearance_dialog.dart';
 import 'package:agenda/presentation/settings/widgets/language_dialog.dart';
 import 'package:agenda/presentation/settings/widgets/settings_section_header.dart';
 import 'package:flutter/material.dart';
@@ -61,6 +62,7 @@ class _SettingsScreenState extends State<SettingsScreen>
         children: [
           SettingsSectionHeader(l10n.settingsSectionGeneral),
           const LanguageTile(),
+          const AppearanceTile(),
           BlocProvider<SecuritySettingsCubit>.value(
             value: _security,
             child: const SecuritySection(),

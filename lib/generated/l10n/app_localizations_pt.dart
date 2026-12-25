@@ -1184,6 +1184,18 @@ class AppLocalizationsPt extends AppLocalizations {
       'Proteja o app com um PIN opcional em Configurações > Segurança.';
 
   @override
+  String get appearanceLabel => 'Aparência';
+
+  @override
+  String get appearanceSystem => 'Igual ao aparelho';
+
+  @override
+  String get appearanceLight => 'Claro';
+
+  @override
+  String get appearanceDark => 'Escuro';
+
+  @override
   String get settingsSectionGeneral => 'Geral';
 
   @override
@@ -2561,6 +2573,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get privacyBulletPin =>
       'Proteja o app com um PIN opcional em Configurações > Segurança.';
+
+  @override
+  String get appearanceLabel => 'Aparência';
+
+  @override
+  String get appearanceSystem => 'Igual ao aparelho';
+
+  @override
+  String get appearanceLight => 'Claro';
+
+  @override
+  String get appearanceDark => 'Escuro';
 
   @override
   String get settingsSectionGeneral => 'Geral';

@@ -12,10 +12,11 @@ side depend on. A cubit only belongs here if moving it under `tasks/` or
 
 ```
 shared/
-└── locale/   the active Locale and its SharedPreferences persistence
+├── appearance/   light, dark or system, and its persistence
+└── locale/       the active Locale and its SharedPreferences persistence
 ```
 
-`locale/` has its own README with the file/role table.
+Each has its own README with the file/role table.
 
 ## Upstream dependencies
 

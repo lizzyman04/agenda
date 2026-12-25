@@ -5,7 +5,7 @@ The Settings entry point and the list's building blocks.
 ## Responsibility
 
 Open Settings from the Tasks AppBar, title each section, and let the user
-switch the app language.
+switch the app language and appearance.
 
 ## Files
 
@@ -14,6 +14,7 @@ switch the app language.
 | `settings_gear_button.dart` | 26 | `SettingsGearButton` — `IconButton(Icons.settings_outlined)` with tooltip `settingsTitle` that pushes `SettingsScreen` (D-09). Lives in `TaskListScreen`'s AppBar actions only |
 | `settings_section_header.dart` | 18 | `SettingsSectionHeader` — `Padding(fromLTRB(16, 16, 16, 4))` around a `titleMedium` title, default `onSurface`, no divider |
 | `language_dialog.dart` | 75 | `LanguageTile` (`Icons.language`, `languageLabel`, current endonym watched from `LocaleCubit`, chevron) and `showLanguageDialog` — an `AlertDialog` whose two `RadioListTile<Locale>` sit under one `RadioGroup<Locale>` (no deprecated per-tile `groupValue`/`onChanged`). Selecting calls `LocaleCubit.setLocale` and pops at once; the only action is Cancel |
+| `appearance_dialog.dart` | 76 | `AppearanceTile` (`appearanceLabel`, current choice watched from `AppearanceCubit`, chevron) and `showAppearanceDialog` — system, light or dark, applied at once like the language |
 
 ## Conventions in this slice
 
@@ -24,5 +25,5 @@ switch the app language.
 
 ## Upstream dependencies
 
-`application/shared/locale/` (`LocaleCubit`) · `../screens/` ·
+`application/shared/` (`LocaleCubit`, `AppearanceCubit`) · `../screens/` ·
 `generated/l10n/`.

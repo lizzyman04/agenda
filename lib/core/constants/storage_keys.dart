@@ -9,6 +9,9 @@ abstract final class StorageKeys {
   /// Written by LocaleCubit; read on cold start before runApp.
   static const String locale = 'locale';
 
+  /// Chosen appearance, a ThemeMode name (UX-07). Absent means system.
+  static const String appearance = 'appearance';
+
   /// Whether the first-launch privacy statement has been shown (UX-03).
   static const String privacyStatementShown = 'privacy_statement_shown';
 
