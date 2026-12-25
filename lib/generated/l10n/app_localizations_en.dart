@@ -1001,6 +1001,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifSettingsQuoteWeekly => 'Weekly (Mondays)';
 
   @override
+  String get notifSettingsQuoteRandom => 'Random';
+
+  @override
+  String get notifSettingsQuoteRandomHint =>
+      'On varying days and hours, every few days.';
+
+  @override
   String get notifSettingsQuoteTime => 'Quote time';
 
   @override
@@ -1073,14 +1080,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupExportJsonDesc =>
-      'One file with every task, transaction, budget, goal, debt and recurring payment.';
+      'Everything in one file, ready to restore.';
 
   @override
   String get backupExportCsv => 'Export spreadsheets (CSV)';
 
   @override
-  String get backupExportCsvDesc =>
-      'One CSV file per type of data, readable in any spreadsheet app.';
+  String get backupExportCsvDesc => 'To open in a spreadsheet.';
 
   @override
   String get backupExportSaveTitle => 'Save backup';
@@ -1109,23 +1115,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupImportAction => 'Import a backup file';
 
   @override
-  String get backupImportDesc =>
-      'Choose a JSON backup, or one or more CSV files. A safety backup of your current data is created first.';
+  String get backupImportDesc => 'From a JSON backup or CSV files.';
 
   @override
   String get backupPrivacyNote =>
-      'Backups are not encrypted. Keep them somewhere safe. AGENDA never uploads your data.';
-
-  @override
-  String get backupReinstallNote =>
-      'Cloud backup is turned off for AGENDA: Android Auto Backup and iCloud backup on iOS. After reinstalling, restore from an exported JSON file.';
+      'Backups are not encrypted. Keep them somewhere safe.';
 
   @override
   String get backupSafetyHeader => 'Safety backups';
 
   @override
   String get backupSafetyDesc =>
-      'Before each import AGENDA keeps a private copy of your current data (the newest 3). Save a copy to a place you choose, or delete them.';
+      'Copies made before each import. The newest 3 are kept.';
 
   @override
   String backupSafetyCount(int count) {
@@ -1342,7 +1343,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguageDialogTitle => 'Choose language';
 
   @override
-  String get languageNamePtBr => 'Português (Brasil)';
+  String get languageNamePtBr => 'Português';
 
   @override
   String get languageNameEn => 'English';

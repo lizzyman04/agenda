@@ -105,7 +105,7 @@ void main() {
       await tester.pumpWidget(_buildTestWidget(cubit));
       await tester.pump();
 
-      expect(find.byIcon(Icons.check_box_outline_blank), findsOneWidget);
+      expect(find.byIcon(Icons.task_alt), findsOneWidget);
       expect(find.text('Add your first task or project.'), findsOneWidget);
       expect(find.widgetWithText(FilledButton, 'Add task'), findsOneWidget);
     });

@@ -17,7 +17,7 @@ Every reminder and alert, planned on the device and safe across reboots, plus ex
 - **D-06:** Goal off-track = saved amount is more than **10% below linear expected progress** between goal creation and deadline. Evaluated on app open and by a **weekly scheduled check (Mon 09:00)**; max one alert per goal per week. Goals without a deadline are never flagged.
 
 ### Quotes and quiet hours
-- **D-07:** Motivational quotes come from a **bundled static list, ~50 per language** (PT-BR + EN, following app locale). Default **OFF**. User picks **daily or weekly** plus a time. Pre-schedule the next ~7 in random non-repeating order.
+- **D-07:** Motivational quotes are **bundled, in PT and EN**, following the app locale. Each joins an opening for the hour, weekday, part of the month or season with a piece of advice that suits the moment, which gives **over 10,000 per language**. The season follows the hemisphere of the device's time zone. Default **OFF**. User picks **daily or weekly** plus a time, or **random** (varying days and hours, about every 3 days). Pre-schedule the next 7.
 - **D-08:** Quiet hours default **22:00-07:00**, configurable. A notification landing inside the window is **deferred to the window end** (not dropped), for all types including the morning briefing if its time falls inside.
 - **D-09:** Notification preferences live on their own page and cubit, opened from Settings. Stored in SharedPreferences.
 

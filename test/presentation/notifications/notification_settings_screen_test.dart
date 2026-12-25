@@ -94,7 +94,7 @@ void main() {
       verify(() => cubit.start()).called(1);
     });
 
-    testWidgets('renders eight switches with the PT-BR channel names', (
+    testWidgets('renders eight switches with the PT channel names', (
       tester,
     ) async {
       await pumpScreen(tester, loadedState());
@@ -229,7 +229,7 @@ void main() {
       testWidgets('off shows only the hint', (tester) async {
         await pumpScreen(tester, loadedState());
 
-        expect(find.byType(SegmentedButton<QuoteFrequency>), findsNothing);
+        expect(find.byType(ChoiceChip), findsNothing);
         expect(find.text('Horário da frase'), findsNothing);
         expect(
           find.text(
@@ -244,7 +244,7 @@ void main() {
       testWidgets('on shows frequency and time controls', (tester) async {
         await pumpScreen(tester, loadedState(prefs: quotesOn));
 
-        expect(find.byType(SegmentedButton<QuoteFrequency>), findsOneWidget);
+        expect(find.byType(ChoiceChip), findsNWidgets(3));
         expect(find.text('Horário da frase'), findsOneWidget);
       });
 
@@ -255,6 +255,20 @@ void main() {
 
         await tester.tap(find.text('Semanal (segundas-feiras)'));
         verify(() => cubit.setQuoteFrequency(QuoteFrequency.weekly)).called(1);
+      });
+
+      testWidgets('random explains itself and has no time control', (
+        tester,
+      ) async {
+        await pumpScreen(
+          tester,
+          loadedState(
+            prefs: quotesOn.copyWith(quoteFrequency: QuoteFrequency.random),
+          ),
+        );
+
+        expect(find.textContaining('horários variados'), findsOneWidget);
+        expect(find.text('Horário da frase'), findsNothing);
       });
     });
 

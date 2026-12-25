@@ -1020,6 +1020,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get notifSettingsQuoteWeekly => 'Semanal (segundas-feiras)';
 
   @override
+  String get notifSettingsQuoteRandom => 'Aleatória';
+
+  @override
+  String get notifSettingsQuoteRandomHint =>
+      'Em dias e horários variados, a cada poucos dias.';
+
+  @override
   String get notifSettingsQuoteTime => 'Horário da frase';
 
   @override
@@ -1092,14 +1099,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get backupExportJsonDesc =>
-      'Um arquivo com todas as tarefas, transações, orçamentos, metas, dívidas e pagamentos recorrentes.';
+      'Tudo em um arquivo, pronto para restaurar.';
 
   @override
   String get backupExportCsv => 'Exportar planilhas (CSV)';
 
   @override
-  String get backupExportCsvDesc =>
-      'Um arquivo CSV por tipo de dado, legível em qualquer aplicativo de planilhas.';
+  String get backupExportCsvDesc => 'Para abrir em uma planilha.';
 
   @override
   String get backupExportSaveTitle => 'Salvar backup';
@@ -1128,23 +1134,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get backupImportAction => 'Importar arquivo de backup';
 
   @override
-  String get backupImportDesc =>
-      'Escolha um backup JSON ou um ou mais arquivos CSV. Um backup de segurança dos seus dados atuais é criado antes.';
+  String get backupImportDesc => 'De um backup JSON ou de arquivos CSV.';
 
   @override
   String get backupPrivacyNote =>
-      'Os backups não são criptografados. Guarde-os em um local seguro. O AGENDA nunca envia seus dados.';
-
-  @override
-  String get backupReinstallNote =>
-      'O backup em nuvem está desativado para o AGENDA: Backup Automático do Android e backup do iCloud no iOS. Depois de reinstalar, restaure a partir de um arquivo JSON exportado.';
+      'Os backups não são criptografados. Guarde-os em um local seguro.';
 
   @override
   String get backupSafetyHeader => 'Backups de segurança';
 
   @override
   String get backupSafetyDesc =>
-      'Antes de cada importação, o AGENDA guarda uma cópia privada dos seus dados atuais (as 3 mais recentes). Salve uma cópia em um local à sua escolha ou apague-as.';
+      'Cópias feitas antes de cada importação. Ficam as 3 mais recentes.';
 
   @override
   String backupSafetyCount(int count) {
@@ -1361,7 +1362,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsLanguageDialogTitle => 'Escolher idioma';
 
   @override
-  String get languageNamePtBr => 'Português (Brasil)';
+  String get languageNamePtBr => 'Português';
 
   @override
   String get languageNameEn => 'English';
@@ -2558,6 +2559,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get notifSettingsQuoteWeekly => 'Semanal (segundas-feiras)';
 
   @override
+  String get notifSettingsQuoteRandom => 'Aleatória';
+
+  @override
+  String get notifSettingsQuoteRandomHint =>
+      'Em dias e horários variados, a cada poucos dias.';
+
+  @override
   String get notifSettingsQuoteTime => 'Horário da frase';
 
   @override
@@ -2630,14 +2638,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get backupExportJsonDesc =>
-      'Um arquivo com todas as tarefas, transações, orçamentos, metas, dívidas e pagamentos recorrentes.';
+      'Tudo em um arquivo, pronto para restaurar.';
 
   @override
   String get backupExportCsv => 'Exportar planilhas (CSV)';
 
   @override
-  String get backupExportCsvDesc =>
-      'Um arquivo CSV por tipo de dado, legível em qualquer aplicativo de planilhas.';
+  String get backupExportCsvDesc => 'Para abrir em uma planilha.';
 
   @override
   String get backupExportSaveTitle => 'Salvar backup';
@@ -2666,23 +2673,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get backupImportAction => 'Importar arquivo de backup';
 
   @override
-  String get backupImportDesc =>
-      'Escolha um backup JSON ou um ou mais arquivos CSV. Um backup de segurança dos seus dados atuais é criado antes.';
+  String get backupImportDesc => 'De um backup JSON ou de arquivos CSV.';
 
   @override
   String get backupPrivacyNote =>
-      'Os backups não são criptografados. Guarde-os em um local seguro. O AGENDA nunca envia seus dados.';
-
-  @override
-  String get backupReinstallNote =>
-      'O backup em nuvem está desativado para o AGENDA: Backup Automático do Android e backup do iCloud no iOS. Depois de reinstalar, restaure a partir de um arquivo JSON exportado.';
+      'Os backups não são criptografados. Guarde-os em um local seguro.';
 
   @override
   String get backupSafetyHeader => 'Backups de segurança';
 
   @override
   String get backupSafetyDesc =>
-      'Antes de cada importação, o AGENDA guarda uma cópia privada dos seus dados atuais (as 3 mais recentes). Salve uma cópia em um local à sua escolha ou apague-as.';
+      'Cópias feitas antes de cada importação. Ficam as 3 mais recentes.';
 
   @override
   String backupSafetyCount(int count) {
@@ -2899,7 +2901,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get settingsLanguageDialogTitle => 'Escolher idioma';
 
   @override
-  String get languageNamePtBr => 'Português (Brasil)';
+  String get languageNamePtBr => 'Português';
 
   @override
   String get languageNameEn => 'English';

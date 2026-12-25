@@ -43,6 +43,12 @@ abstract final class AppConstants {
   /// How many days of quotes are pre-scheduled ahead of today (D-07).
   static const int quoteSlotsAhead = 7;
 
+  /// Random quotes: one in every this many days, between these minutes of
+  /// day (08:00 to 21:00).
+  static const int randomQuoteDays = 3;
+  static const int randomQuoteFromMinutes = 480;
+  static const int randomQuoteToMinutes = 1260;
+
   /// Goal off-track tolerance: ten percentage points of the target
   /// (D-06, D-15).
   static const double goalOffTrackTolerance = 0.10;

@@ -57,7 +57,8 @@ class NotificationContentBuilder {
       ),
       NotificationKind.motivationalQuote => (
         title: l10n.notifQuoteTitle,
-        body: subject,
+        // Bundled text, never clipped.
+        body: p.subject,
       ),
     };
   }

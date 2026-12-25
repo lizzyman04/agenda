@@ -120,8 +120,6 @@ class _BackupView extends StatelessWidget {
               ],
               const SizedBox(height: 16),
               Text(l10n.backupPrivacyNote, style: textTheme.bodySmall),
-              const SizedBox(height: 8),
-              Text(l10n.backupReinstallNote, style: textTheme.bodySmall),
             ],
           );
         },

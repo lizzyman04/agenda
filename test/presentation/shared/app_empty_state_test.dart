@@ -17,15 +17,23 @@ void main() {
     );
   }
 
-  testWidgets('renders the icon at size 72 in onSurfaceVariant',
+  testWidgets('renders the icon on a tinted circle',
       (tester) async {
     await tester.pumpWidget(buildSubject());
 
     final icon = tester.widget<Icon>(find.byIcon(Icons.inbox_outlined));
     final cs = Theme.of(tester.element(find.byType(AppEmptyState)))
         .colorScheme;
-    expect(icon.size, 72);
-    expect(icon.color, cs.onSurfaceVariant);
+    expect(icon.color, cs.onPrimaryContainer);
+    final circle = tester.widget<Container>(
+      find.ancestor(
+        of: find.byIcon(Icons.inbox_outlined),
+        matching: find.byType(Container),
+      ),
+    );
+    final decoration = circle.decoration! as BoxDecoration;
+    expect(decoration.color, cs.primaryContainer);
+    expect(decoration.shape, BoxShape.circle);
   });
 
   testWidgets('renders heading and body text', (tester) async {

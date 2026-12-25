@@ -184,10 +184,6 @@ void main() {
         );
       });
 
-      test('reinstall note names iCloud', () {
-        expect(l.backupReinstallNote, contains('iCloud'));
-      });
-
       test('open-settings button differs from the allow button', () {
         expect(
           l.notifSettingsOpenSettingsButton,

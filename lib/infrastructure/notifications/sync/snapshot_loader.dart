@@ -13,6 +13,7 @@ import 'package:agenda/domain/notifications/notification_prefs_repository.dart';
 import 'package:agenda/domain/notifications/quotes/quotes_catalog.dart';
 import 'package:agenda/domain/notifications/rules/day_math.dart';
 import 'package:agenda/domain/tasks/item_repository.dart';
+import 'package:agenda/infrastructure/notifications/sync/device_hemisphere.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -92,7 +93,8 @@ class SnapshotLoader {
         quotes:
             prefs.isEnabled(NotificationKind.motivationalQuote)
                 ? quotesFor(localeCode)
-                : const [],
+                : null,
+        hemisphere: deviceHemisphere(localeCode),
         firedAlertKeys: await _alerts.keys(),
         slotBudget: slotBudget,
       ),

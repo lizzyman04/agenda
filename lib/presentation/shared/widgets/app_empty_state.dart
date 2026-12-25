@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 /// Shared empty-state layout for every list screen (UX-04).
 ///
-/// Reproduces the approved Phase 3 finance empty-state layout: a 72px
-/// icon, a `titleMedium` heading, a `bodyMedium` body and, only when both
-/// [ctaLabel] and [onCta] are given, a CTA [FilledButton].
+/// An icon on a tinted circle, a `titleMedium` heading, a `bodyMedium` body
+/// and, only when both [ctaLabel] and [onCta] are given, a CTA
+/// [FilledButton].
 ///
 /// Pure presentation widget — no BLoC imports.
 class AppEmptyState extends StatelessWidget {
@@ -46,7 +46,15 @@ class AppEmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 72, color: cs.onSurfaceVariant),
+            Container(
+              width: 112,
+              height: 112,
+              decoration: BoxDecoration(
+                color: cs.primaryContainer,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 52, color: cs.onPrimaryContainer),
+            ),
             const SizedBox(height: 16),
             Text(
               heading,

@@ -11,7 +11,7 @@ repository, no slice imports.
 
 | File | Lines | Role |
 |------|------:|------|
-| `app_empty_state.dart` | 76 | `AppEmptyState` — the UX-04 empty-state layout (72px icon, `titleMedium` heading, `bodyMedium` body, gaps 16/8/24, horizontal padding 32) with an optional CTA `FilledButton` that renders only when both `ctaLabel` and `onCta` are given. Used by the task list, the GTD filter and, through `FinanceEmptyState`, every finance list |
+| `app_empty_state.dart` | 83 | `AppEmptyState` — the UX-04 empty-state layout (icon on a tinted circle, `titleMedium` heading, `bodyMedium` body, gaps 16/8/24, horizontal padding 32) with an optional CTA `FilledButton` that renders only when both `ctaLabel` and `onCta` are given. Used by the task list, the GTD filter and, through `FinanceEmptyState`, every finance list |
 | `amount_visibility.dart` | 58 | `AmountVisibility` (installed by `AgendaApp`), `shownAmount`, the only way to print an amount on screen, and the eye button |
 | `view_switcher.dart` | 92 | `ViewSwitcher` — a row of views with the chosen one raised; two per row with large text |
 

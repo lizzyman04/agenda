@@ -6,7 +6,8 @@ import 'package:flutter/material.dart';
 /// Frequency and time controls for motivational quotes (D-07).
 ///
 /// While quotes are off only a hint is shown, so the controls can never be
-/// edited for a kind that will not fire.
+/// edited for a kind that will not fire. Random quotes pick their own hour, so
+/// they have no time control.
 class QuotesSection extends StatelessWidget {
   const QuotesSection({
     required this.enabled,
@@ -22,6 +23,13 @@ class QuotesSection extends StatelessWidget {
   final int minutes;
   final ValueChanged<QuoteFrequency> onFrequency;
   final ValueChanged<int> onMinutes;
+
+  static String _label(AppLocalizations l10n, QuoteFrequency option) =>
+      switch (option) {
+        QuoteFrequency.daily => l10n.notifSettingsQuoteDaily,
+        QuoteFrequency.weekly => l10n.notifSettingsQuoteWeekly,
+        QuoteFrequency.random => l10n.notifSettingsQuoteRandom,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -50,29 +58,30 @@ class QuotesSection extends StatelessWidget {
               children: [
                 Text(l10n.notifSettingsQuoteFrequency),
                 const SizedBox(height: 8),
-                SegmentedButton<QuoteFrequency>(
-                  showSelectedIcon: false,
-                  segments: [
-                    ButtonSegment(
-                      value: QuoteFrequency.daily,
-                      label: Text(l10n.notifSettingsQuoteDaily),
-                    ),
-                    ButtonSegment(
-                      value: QuoteFrequency.weekly,
-                      label: Text(l10n.notifSettingsQuoteWeekly),
-                    ),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final option in QuoteFrequency.values)
+                      ChoiceChip(
+                        label: Text(_label(l10n, option)),
+                        selected: option == frequency,
+                        onSelected: (_) => onFrequency(option),
+                      ),
                   ],
-                  selected: {frequency},
-                  onSelectionChanged: (s) => onFrequency(s.first),
                 ),
+                if (frequency == QuoteFrequency.random) ...[
+                  const SizedBox(height: 8),
+                  Text(l10n.notifSettingsQuoteRandomHint),
+                ],
               ],
             ),
           ),
-          TimeSettingTile(
-            label: l10n.notifSettingsQuoteTime,
-            minutes: minutes,
-            onPicked: onMinutes,
-          ),
+          if (frequency != QuoteFrequency.random)
+            TimeSettingTile(
+              label: l10n.notifSettingsQuoteTime,
+              minutes: minutes,
+              onPicked: onMinutes,
+            ),
         ],
       ],
     );

@@ -14,6 +14,7 @@ import 'package:agenda/domain/finance/transaction/transaction_type.dart';
 import 'package:agenda/domain/notifications/model/notification_kind.dart';
 import 'package:agenda/domain/notifications/model/planner_input.dart';
 import 'package:agenda/domain/notifications/quotes/quotes_catalog.dart';
+import 'package:agenda/domain/notifications/rules/hemisphere.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_repository.dart';
 import 'package:agenda/infrastructure/notifications/prefs/alert_state_store_impl.dart';
@@ -158,12 +159,12 @@ void main() {
     expect(input.slotBudget, 60);
   });
 
-  test('quotes are empty while the quote kind is disabled', () async {
+  test('there are no quotes while the quote kind is disabled', () async {
     final loader = await build();
 
     final result = await loader.load(now: _now, slotBudget: 200);
 
-    expect((result as Success<PlannerInput>).value.quotes, isEmpty);
+    expect((result as Success<PlannerInput>).value.quotes, isNull);
   });
 
   test('quotes of the stored locale load when the kind is enabled', () async {
@@ -180,7 +181,9 @@ void main() {
             .value;
 
     expect(input.localeCode, 'en');
-    expect(input.quotes, quotesFor('en'));
+    expect(input.quotes, same(quotesFor('en')));
+    // No time zone was set, so the language decides.
+    expect(input.hemisphere, Hemisphere.north);
   });
 
   test('any locale other than en is treated as pt', () async {

@@ -1959,6 +1959,18 @@ abstract class AppLocalizations {
   /// **'Semanal (segundas-feiras)'**
   String get notifSettingsQuoteWeekly;
 
+  /// Opção de frequência das frases: dias e horários variados
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Aleatória'**
+  String get notifSettingsQuoteRandom;
+
+  /// Explica a frequência aleatória das frases
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Em dias e horários variados, a cada poucos dias.'**
+  String get notifSettingsQuoteRandomHint;
+
   /// Rótulo do seletor de horário da frase
   ///
   /// In pt_BR, this message translates to:
@@ -2076,7 +2088,7 @@ abstract class AppLocalizations {
   /// Descreve a exportação em JSON
   ///
   /// In pt_BR, this message translates to:
-  /// **'Um arquivo com todas as tarefas, transações, orçamentos, metas, dívidas e pagamentos recorrentes.'**
+  /// **'Tudo em um arquivo, pronto para restaurar.'**
   String get backupExportJsonDesc;
 
   /// Ação: exportar arquivos CSV
@@ -2088,7 +2100,7 @@ abstract class AppLocalizations {
   /// Descreve a exportação em CSV
   ///
   /// In pt_BR, this message translates to:
-  /// **'Um arquivo CSV por tipo de dado, legível em qualquer aplicativo de planilhas.'**
+  /// **'Para abrir em uma planilha.'**
   String get backupExportCsvDesc;
 
   /// Título do diálogo de salvar arquivo
@@ -2130,20 +2142,14 @@ abstract class AppLocalizations {
   /// Descreve o fluxo de importação
   ///
   /// In pt_BR, this message translates to:
-  /// **'Escolha um backup JSON ou um ou mais arquivos CSV. Um backup de segurança dos seus dados atuais é criado antes.'**
+  /// **'De um backup JSON ou de arquivos CSV.'**
   String get backupImportDesc;
 
   /// Nota de privacidade: backups são arquivos simples
   ///
   /// In pt_BR, this message translates to:
-  /// **'Os backups não são criptografados. Guarde-os em um local seguro. O AGENDA nunca envia seus dados.'**
+  /// **'Os backups não são criptografados. Guarde-os em um local seguro.'**
   String get backupPrivacyNote;
-
-  /// Nota sobre o backup em nuvem desativado no Android e no iOS
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'O backup em nuvem está desativado para o AGENDA: Backup Automático do Android e backup do iCloud no iOS. Depois de reinstalar, restaure a partir de um arquivo JSON exportado.'**
-  String get backupReinstallNote;
 
   /// Cabeçalho da seção de backups de segurança
   ///
@@ -2154,7 +2160,7 @@ abstract class AppLocalizations {
   /// Descreve os backups de segurança automáticos
   ///
   /// In pt_BR, this message translates to:
-  /// **'Antes de cada importação, o AGENDA guarda uma cópia privada dos seus dados atuais (as 3 mais recentes). Salve uma cópia em um local à sua escolha ou apague-as.'**
+  /// **'Cópias feitas antes de cada importação. Ficam as 3 mais recentes.'**
   String get backupSafetyDesc;
 
   /// Quantidade de backups de segurança guardados
@@ -2475,10 +2481,10 @@ abstract class AppLocalizations {
   /// **'Escolher idioma'**
   String get settingsLanguageDialogTitle;
 
-  /// Nome do idioma português do Brasil (endônimo, nunca traduzido)
+  /// Nome do idioma português (endônimo, nunca traduzido)
   ///
   /// In pt_BR, this message translates to:
-  /// **'Português (Brasil)'**
+  /// **'Português'**
   String get languageNamePtBr;
 
   /// Nome do idioma inglês (endônimo, nunca traduzido)

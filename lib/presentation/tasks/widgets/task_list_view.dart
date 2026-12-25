@@ -33,7 +33,7 @@ class TaskListEmptyState extends StatelessWidget {
       );
     }
     return AppEmptyState(
-      icon: Icons.check_box_outline_blank,
+      icon: Icons.task_alt,
       heading: l10n.noTasks,
       body: l10n.tasksEmptyBody,
       ctaLabel: l10n.tasksEmptyCta,

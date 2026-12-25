@@ -41,7 +41,7 @@ void main() {
     }
   });
 
-  test('English and PT-BR channel names differ', () {
+  test('English and PT channel names differ', () {
     final en = androidChannels(notificationL10n('en')).first.name;
     final pt = androidChannels(notificationL10n('pt')).first.name;
 

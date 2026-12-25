@@ -150,13 +150,13 @@ void main() {
     });
 
     test('language endonyms are identical in both locales (D-11)', () {
-      expect(pt.languageNamePtBr, 'Português (Brasil)');
+      expect(pt.languageNamePtBr, 'Português');
       expect(en.languageNamePtBr, pt.languageNamePtBr);
       expect(pt.languageNameEn, 'English');
       expect(en.languageNameEn, pt.languageNameEn);
     });
 
-    test('PT-BR says "aparelho", never "dispositivo"', () {
+    test('PT says "aparelho", never "dispositivo"', () {
       for (final v in _allStrings(pt)) {
         expect(v.toLowerCase(), isNot(contains('dispositivo')), reason: v);
       }

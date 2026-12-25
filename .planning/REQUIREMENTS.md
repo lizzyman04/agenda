@@ -41,7 +41,7 @@
 - [x] **NOTF-05**: App sends overdue debt reminders when a debt is approaching its due date
 - [x] **NOTF-06**: App sends goal progress alerts when a savings goal is off track
 - [x] **NOTF-07**: App sends recurring payment reminders before a bill is due
-- [x] **NOTF-08**: App sends motivational quote notifications (default OFF; user-configurable frequency and time)
+- [x] **NOTF-08**: App sends motivational quote notifications (default OFF; user-configurable frequency and time, or random; each quote suits the hour, weekday, part of the month and season)
 - [x] **NOTF-09**: User can toggle each notification type independently in Settings
 - [x] **NOTF-10**: Notifications respect quiet hours (default 10pm–7am; user-configurable)
 - [x] **NOTF-11**: All scheduled notifications are rescheduled automatically after device reboot

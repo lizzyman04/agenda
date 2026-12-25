@@ -96,7 +96,7 @@ void main() {
   tearDown(() async => getIt.reset());
 
   group('BackupScreen', () {
-    testWidgets('renders the three cards, the privacy and reinstall notes', (
+    testWidgets('renders the three cards and the privacy note', (
       tester,
     ) async {
       await pumpScreen(tester, const BackupIdle());
@@ -108,7 +108,6 @@ void main() {
       );
       expect(find.text(l10n.backupExportCsv), findsOneWidget);
       expect(find.text(l10n.backupPrivacyNote), findsOneWidget);
-      expect(find.text(l10n.backupReinstallNote), findsOneWidget);
       expect(find.text(l10n.backupSafetyHeader), findsOneWidget);
       expect(find.text(l10n.backupSafetyCount(2)), findsOneWidget);
       expect(find.byType(LinearProgressIndicator), findsNothing);

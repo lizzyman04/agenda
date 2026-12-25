@@ -1,2 +1,4 @@
 /// How often a motivational quote notification fires (D-07).
-enum QuoteFrequency { daily, weekly }
+///
+/// Random means a varying day and hour, every few days.
+enum QuoteFrequency { daily, weekly, random }

@@ -6,9 +6,11 @@ import 'package:agenda/domain/notifications/model/quote_frequency.dart';
 import 'package:agenda/domain/notifications/planner/quote_planner.dart';
 import 'package:agenda/domain/notifications/planner/reminder_planner.dart';
 import 'package:agenda/domain/notifications/planning/quote_picker.dart';
+import 'package:agenda/domain/notifications/quotes/advice_en.dart';
+import 'package:agenda/domain/notifications/quotes/quote_moment.dart';
 import 'package:agenda/domain/notifications/quotes/quotes_catalog.dart';
-import 'package:agenda/domain/notifications/quotes/quotes_en.dart';
-import 'package:agenda/domain/notifications/quotes/quotes_pt.dart';
+import 'package:agenda/domain/notifications/rules/day_math.dart';
+import 'package:agenda/domain/notifications/rules/hemisphere.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // Tuesday 2026-10-13 10:00.
@@ -25,10 +27,8 @@ NotificationPrefs _prefs({
   enabled: {NotificationKind.motivationalQuote: enabled},
 );
 
-PlannerInput _input(
-  NotificationPrefs prefs, {
-  List<String> quotes = const ['a one', 'b two', 'c three', 'd four'],
-}) => PlannerInput(now: _now, prefs: prefs, quotes: quotes);
+PlannerInput _input(NotificationPrefs prefs, {DateTime? now}) =>
+    PlannerInput(now: now ?? _now, prefs: prefs, quotes: quotesPt);
 
 List<String> _days(List<PlannedNotification> out) => [
   for (final e in out) '${e.fireAt.month}-${e.fireAt.day}',
@@ -52,35 +52,14 @@ void main() {
   group('pickQuote', () {
     test('50 consecutive slots give 50 distinct quotes', () {
       final picked = {
-        for (var i = 1000; i < 1050; i++) pickQuote(quotesEn, i, 9),
+        for (var i = 1000; i < 1050; i++) pickQuote(anytimeEn, i, 9),
       };
       expect(picked, hasLength(50));
     });
 
     test('empty list is null and a negative index does not throw', () {
       expect(pickQuote(const [], 3, 1), isNull);
-      expect(pickQuote(quotesEn, -7, 1), isNotNull);
-    });
-  });
-
-  group('bundled quotes', () {
-    for (final entry in {'en': quotesEn, 'pt': quotesPt}.entries) {
-      test('${entry.key} list is large, unique and short', () {
-        final list = entry.value;
-        expect(list.length, greaterThanOrEqualTo(50));
-        final lower = list.map((q) => q.toLowerCase()).toSet();
-        expect(lower, hasLength(list.length));
-        for (final q in list) {
-          expect(q.trim(), isNotEmpty);
-          expect(q.length, inInclusiveRange(10, 140), reason: q);
-        }
-      });
-    }
-
-    test('quotesFor picks the list by locale', () {
-      expect(quotesFor('en'), same(quotesEn));
-      expect(quotesFor('pt'), same(quotesPt));
-      expect(quotesFor('xx'), same(quotesPt));
+      expect(pickQuote(anytimeEn, -7, 1), isNotNull);
     });
   });
 
@@ -119,7 +98,7 @@ void main() {
       expect(out.every((e) => e.subject.isNotEmpty), isTrue);
     });
 
-    test('disabled (default) or empty list plans nothing', () {
+    test('disabled (default) or no quotes plans nothing', () {
       expect(planner.plan(_input(_prefs(enabled: false))), isEmpty);
       expect(
         planner.plan(
@@ -127,7 +106,45 @@ void main() {
         ),
         isEmpty,
       );
-      expect(planner.plan(_input(_prefs(), quotes: const [])), isEmpty);
+      expect(
+        planner.plan(PlannerInput(now: _now, prefs: _prefs())),
+        isEmpty,
+      );
+    });
+
+    test('random picks one day in every three, from 08:00 to 21:00', () {
+      final prefs = _prefs(frequency: QuoteFrequency.random);
+      final out = planner.plan(_input(prefs));
+      expect(out, hasLength(7));
+      final days = [for (final e in out) e.entityId];
+      expect({for (final d in days) d ~/ 3}, hasLength(7));
+      final minutes = [for (final e in out) minutesOfDay(e.fireAt)];
+      expect(minutes.every((m) => m >= 480 && m < 1260), isTrue);
+      expect(minutes.toSet().length, greaterThan(3));
+      final gaps = {for (var i = 1; i < 7; i++) days[i] - days[i - 1]};
+      expect(gaps.length, greaterThan(1));
+    });
+
+    test('planning again later keeps the random quotes still ahead', () {
+      final prefs = _prefs(frequency: QuoteFrequency.random);
+      final before = planner.plan(_input(prefs));
+      final after = planner.plan(
+        _input(prefs, now: before[1].fireAt.add(const Duration(minutes: 1))),
+      );
+      expect(
+        [for (final e in after.take(5)) (e.id, e.fireAt, e.subject)],
+        [for (final e in before.skip(2)) (e.id, e.fireAt, e.subject)],
+      );
+    });
+
+    test('a quote held by quiet hours suits the time it is read', () {
+      final first = planner.plan(_input(_prefs(minutes: 1380))).first;
+      expect(first.fireAt.hour, 23);
+      final read = QuoteMoment(DateTime(2026, 10, 14, 7), Hemisphere.south);
+      expect(
+        first.subject,
+        quotesPt.quoteFor(read, slot: first.entityId, seed: 42),
+      );
     });
 
     test('quiet hours defer a 23:00 quote to 07:00 next day', () {

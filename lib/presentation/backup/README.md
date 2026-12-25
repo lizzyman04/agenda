@@ -6,7 +6,7 @@ anything (DATA-02, DATA-03, DATA-04).
 
 ## Responsibility
 
-Show the export and import actions, the unencrypted-file and reinstall notes,
+Show the export and import actions, the unencrypted-file note,
 the review screen for a prepared import, and the outcome of each run. File content, file picking and repository calls never
 live here: the cubit in `application/backup/` drives them.
 

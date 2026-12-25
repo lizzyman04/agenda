@@ -23,7 +23,7 @@ set up a release key in `android/app/build.gradle.kts` before publishing.
 
 ## Translations
 
-`l10n.yaml` points to the ARB files in `lib/config/l10n/`. Portuguese (Brazil)
+`l10n.yaml` points to the ARB files in `lib/config/l10n/`. Portuguese
 is the template and the default; English is the second language. The output in
 `lib/generated/l10n/` is committed.
 
@@ -53,7 +53,7 @@ The PIN hash and the failed attempts are in secure storage, under the names in
 | Quiet hours | 22:00 to 07:00 |
 | Task reminder | 30 minutes before |
 | Daily briefing | 08:00 |
-| Quote | 09:00 |
+| Quote | 09:00; random quotes pick a time from 08:00 to 21:00, once every 3 days |
 
 ## CI
 

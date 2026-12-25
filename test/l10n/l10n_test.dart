@@ -39,9 +39,9 @@ void main() {
       expect(
         enKeys,
         equals(ptKeys),
-        reason: 'EN and PT-BR ARB files must have identical translation keys. '
+        reason: 'EN and PT ARB files must have identical translation keys. '
             'Missing from EN: ${ptKeys.difference(enKeys)}. '
-            'Missing from PT-BR: ${enKeys.difference(ptKeys)}.',
+            'Missing from PT: ${enKeys.difference(ptKeys)}.',
       );
     });
   });
@@ -53,7 +53,7 @@ void main() {
       mockPrefs = MockSharedPreferences();
     });
 
-    test('initial state is PT-BR when no locale stored in prefs', () {
+    test('initial state is PT when no locale stored in prefs', () {
       when(() => mockPrefs.getString('locale')).thenReturn(null);
 
       final cubit = LocaleCubit(mockPrefs);

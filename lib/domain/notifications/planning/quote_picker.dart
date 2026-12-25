@@ -28,6 +28,15 @@ List<int> seededPermutation(int length, int seed) {
   return result;
 }
 
+/// A number in `0..bound-1` for the [index]-th draw under [seed].
+int seededDraw(int seed, int index, int bound) {
+  var state = (seed + index * 7919) & _lcgMask;
+  for (var i = 0; i < 3; i++) {
+    state = (_lcgMultiplier * state + _lcgIncrement) & _lcgMask;
+  }
+  return (state >> 8) % bound;
+}
+
 /// The quote for [slotIndex] under [seed], or null when [quotes] is empty.
 ///
 /// Any `quotes.length` consecutive slot indexes return distinct quotes, so

@@ -117,6 +117,13 @@ void main() {
         );
         expect(quote.title, l10n.notifQuoteTitle);
         expect(quote.body, 'Keep going');
+
+        final long = 'a' * 140;
+        final whole = _builder.build(
+          _p(NotificationKind.motivationalQuote, subject: long),
+          l10n,
+        );
+        expect(whole.body, long);
       });
     });
   }

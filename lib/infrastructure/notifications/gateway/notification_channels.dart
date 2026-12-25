@@ -23,7 +23,7 @@ String channelIdFor(NotificationKind kind) => 'agenda_${_channelName(kind)}_v1';
 
 /// The localizations used for text the OS shows outside the widget tree.
 ///
-/// Same rule as `LocaleCubit`: `'en'` is English, anything else is PT-BR.
+/// Same rule as `LocaleCubit`: `'en'` is English, anything else is PT.
 AppLocalizations notificationL10n(String? localeCode) => lookupAppLocalizations(
   localeCode == 'en' ? const Locale('en') : const Locale('pt', 'BR'),
 );
