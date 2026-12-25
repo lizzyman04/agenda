@@ -1,3 +1,4 @@
+import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Entry-point card that opens the GTD clarification guide.
@@ -53,7 +54,7 @@ class GtdGuideCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '8 questions to clarify & prioritize',
+                      AppLocalizations.of(context).gtdGuideDesc,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colorScheme.onPrimaryContainer.withValues(
                           alpha: 0.75,

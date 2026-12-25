@@ -87,7 +87,7 @@ class SlotSection extends StatelessWidget {
             trailing: IconButton(
               icon: const Icon(Icons.remove_circle_outline, size: 20),
               onPressed: () => onRemove(item.id),
-              tooltip: 'Remove',
+              tooltip: AppLocalizations.of(context).removeButton,
             ),
           ),
         ),

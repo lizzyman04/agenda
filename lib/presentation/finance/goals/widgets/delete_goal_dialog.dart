@@ -22,10 +22,8 @@ class _DeleteGoalDialog extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
 
     return AlertDialog(
-      title: const Text('Excluir objetivo?'),
-      content: const Text(
-        'O progresso e contribuições serão perdidos. Deseja continuar?',
-      ),
+      title: Text(l10n.deleteGoalTitle),
+      content: Text(l10n.deleteGoalBody),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),

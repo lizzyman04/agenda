@@ -17,9 +17,9 @@ a controller or calls a cubit — `TaskFormScreen` owns both.
 | `task_form_fields.dart` | 141 | Assembles the field groups below into the scrollable body: title/type, GTD entry, advanced options, finance-link summary |
 | `title_type_card.dart` | 81 | Title field plus the task/project type toggle at the top of the form |
 | `advanced_options_card.dart` | 76 | Collapsible card holding the advanced fields; the caller owns `expanded` |
-| `schedule_fields.dart` | 150 | Priority, due date/time, and recurrence fields inside the advanced card |
+| `schedule_fields.dart` | 141 | Priority, due date/time, and recurrence fields inside the advanced card |
 | `flags_size_notes_fields.dart` | 115 | Urgent/important switches, size selector, description, and waiting-for notes |
-| `gtd_guide_card.dart` | 74 | Entry-point card that opens the GTD clarification guide |
+| `gtd_guide_card.dart` | 75 | Entry-point card that opens the GTD clarification guide |
 | `finance_link_card.dart` | 59 | Summary row for the linked goal or debt; opens the finance-link sheet on tap |
 | `finance_link_sheet.dart` | 126 | `FinanceLinkSheet` + `FinanceLinkSelection` — pop-returning goal/debt picker with a "no link" option |
 

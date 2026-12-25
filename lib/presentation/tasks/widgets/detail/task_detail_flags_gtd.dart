@@ -28,7 +28,7 @@ class TaskDetailFlagsCard extends StatelessWidget {
       padding: const EdgeInsets.only(top: 12),
       child: SectionCard(
         icon: Icons.label_outline,
-        title: 'Flags',
+        title: l10n.detailFlags,
         cs: cs,
         theme: theme,
         children: [

@@ -681,6 +681,186 @@ abstract class AppLocalizations {
   /// **'Dia concluído'**
   String get todayDone;
 
+  /// Etiqueta: Sem vínculo
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Sem vínculo'**
+  String get noLink;
+
+  /// Etiqueta: Excluir objetivo?
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Excluir objetivo?'**
+  String get deleteGoalTitle;
+
+  /// Etiqueta: O progresso e as contribuições serão perdidos. Deseja continuar?
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'O progresso e as contribuições serão perdidos. Deseja continuar?'**
+  String get deleteGoalBody;
+
+  /// Etiqueta: Histórico de contribuições
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Histórico de contribuições'**
+  String get contributionHistory;
+
+  /// Etiqueta: Prazo: {date}
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Prazo: {date}'**
+  String goalDeadline(String date);
+
+  /// Etiqueta: Pago
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pago'**
+  String get debtPaid;
+
+  /// Etiqueta: Pendente
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pendente'**
+  String get debtPending;
+
+  /// Etiqueta: Com quem
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Com quem'**
+  String get fieldCounterparty;
+
+  /// Etiqueta: Informe com quem é a dívida.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Informe com quem é a dívida.'**
+  String get errorCounterpartyRequired;
+
+  /// Etiqueta: Ciclo
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Ciclo'**
+  String get cycleLabel;
+
+  /// Etiqueta: Diário
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Diário'**
+  String get cycleDaily;
+
+  /// Etiqueta: Semanal
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Semanal'**
+  String get cycleWeekly;
+
+  /// Etiqueta: Quinzenal
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Quinzenal'**
+  String get cycleBiweekly;
+
+  /// Etiqueta: Mensal
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Mensal'**
+  String get cycleMonthly;
+
+  /// Etiqueta: Trimestral
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Trimestral'**
+  String get cycleQuarterly;
+
+  /// Etiqueta: Anual
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Anual'**
+  String get cycleYearly;
+
+  /// Etiqueta: Próximo vencimento
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Próximo vencimento'**
+  String get nextDue;
+
+  /// Etiqueta: {cycle} · Próximo: {date}
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{cycle} · Próximo: {date}'**
+  String nextDueOn(String cycle, String date);
+
+  /// Etiqueta: Pagamento excluído
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pagamento excluído'**
+  String get recurringDeleted;
+
+  /// Etiqueta: ex.: Enviar a proposta para o cliente
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'ex.: Enviar a proposta para o cliente'**
+  String get gtdTitleHint;
+
+  /// Etiqueta: Considere se isso trará valor real para você.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Considere se isso trará valor real para você.'**
+  String get gtdQ2Hint;
+
+  /// Etiqueta: A regra dos 10 minutos: se sim, faça agora.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'A regra dos 10 minutos: se sim, faça agora.'**
+  String get gtdQ4Hint;
+
+  /// Etiqueta: alguém
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'alguém'**
+  String get gtdSomeone;
+
+  /// Etiqueta: Próximo
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Próximo'**
+  String get gtdNext;
+
+  /// Etiqueta: Pergunta {step} de {total}
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pergunta {step} de {total}'**
+  String gtdStep(int step, int total);
+
+  /// Etiqueta: Contexto
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Contexto'**
+  String get gtdContextLabel;
+
+  /// Etiqueta: 8 perguntas para esclarecer e priorizar
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'8 perguntas para esclarecer e priorizar'**
+  String get gtdGuideDesc;
+
+  /// Etiqueta: Datas
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Datas'**
+  String get detailDates;
+
+  /// Etiqueta: Marcadores
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Marcadores'**
+  String get detailFlags;
+
+  /// Etiqueta: Remover
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Remover'**
+  String get removeButton;
+
   /// Configuração da moeda do app
   ///
   /// In pt_BR, this message translates to:

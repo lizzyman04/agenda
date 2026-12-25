@@ -17,7 +17,7 @@ GtdNodeSpec? clarifySpec(GtdNode node, GtdTreeContext ctx) {
         question: l.gtdQ1,
         icon: Icons.edit_note,
         controller: ctx.titleCtrl,
-        hint: 'ex: Enviar proposta para o cliente',
+        hint: l.gtdTitleHint,
         maxLength: 100,
         onNext: () {
           final text = ctx.titleCtrl.text.trim();
@@ -29,7 +29,7 @@ GtdNodeSpec? clarifySpec(GtdNode node, GtdTreeContext ctx) {
     GtdNode.q2Actionable => GtdOptionSpec(
         question: l.gtdQ2,
         icon: Icons.help_outline,
-        subtitle: 'Considere se isso trará valor real para você.',
+        subtitle: l.gtdQ2Hint,
         options: [
           (
             Icons.check_circle_outline,
@@ -101,7 +101,7 @@ GtdNodeSpec? clarifySpec(GtdNode node, GtdTreeContext ctx) {
     GtdNode.q4Quick => GtdOptionSpec(
         question: l.gtdQ4,
         icon: Icons.timer,
-        subtitle: 'A regra dos 10 minutos: se sim, você deveria fazer agora.',
+        subtitle: l.gtdQ4Hint,
         options: [
           (Icons.east, l.gtdAnswerNo, () => ctx.push(GtdNode.q5Important)),
           (Icons.bolt, l.gtdAnswerYes, () => ctx.push(GtdNode.q4bWhyNotNow)),

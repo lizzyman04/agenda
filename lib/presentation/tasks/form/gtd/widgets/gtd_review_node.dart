@@ -1,6 +1,7 @@
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/form/gtd/gtd_answers.dart';
 import 'package:agenda/presentation/tasks/form/gtd/widgets/gtd_atoms.dart';
+import 'package:agenda/presentation/tasks/widgets/priority_name.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -67,7 +68,7 @@ class GtdReviewNode extends StatelessWidget {
               children: [
                 GtdReviewRow(
                   icon: Icons.title,
-                  label: 'Título',
+                  label: l10n.fieldTitle,
                   value: title,
                 ),
                 const GtdRowDivider(),
@@ -82,7 +83,7 @@ class GtdReviewNode extends StatelessWidget {
                 GtdReviewRow(
                   icon: Icons.priority_high,
                   label: l10n.gtdReviewPriorityLabel,
-                  value: answers.priorityLabel,
+                  value: priorityName(l10n, answers.priority),
                 ),
                 const GtdRowDivider(),
                 GtdReviewRow(
@@ -111,7 +112,7 @@ class GtdReviewNode extends StatelessWidget {
                   const GtdRowDivider(),
                   GtdReviewRow(
                     icon: Icons.tag,
-                    label: 'Contexto',
+                    label: l10n.gtdContextLabel,
                     value: gtdContext,
                   ),
                 ],

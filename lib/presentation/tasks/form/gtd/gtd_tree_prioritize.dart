@@ -82,7 +82,7 @@ GtdNodeSpec? prioritizeSpec(GtdNode node, GtdTreeContext ctx) {
             ctx.push(GtdNode.review);
           }),
           (Icons.people_outline, l.gtdQ7bSomeoneExpects, () {
-            a.waitingFor ??= 'alguém';
+            a.waitingFor ??= l.gtdSomeone;
             ctx.push(GtdNode.review);
           }),
           (Icons.cancel, l.gtdQ7bCancelTask, ctx.abandon),

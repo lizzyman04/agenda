@@ -53,6 +53,7 @@ class _HostState extends State<_Host> {
             locale: _pt,
           ),
           const BudgetProgressBar(
+            noLimitLabel: '',
             categoryName: 'Comida',
             spentCents: 123400,
             limitCents: 567800,

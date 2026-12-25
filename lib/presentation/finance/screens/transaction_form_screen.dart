@@ -132,7 +132,8 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
         ),
         loadingCategories: _model.loadingCategories,
         selectedDate: _model.date,
-        goalDisplay: resolveGoalDisplay(_model.goalId, _model.activeGoals),
+        goalDisplay:
+            resolveGoalDisplay(_model.goalId, _model.activeGoals, l10n.noLink),
         showGoalLink: _model.showGoalLink,
         onTypeChanged:
             (type) => setState(() {

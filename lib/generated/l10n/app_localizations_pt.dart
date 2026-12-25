@@ -325,6 +325,103 @@ class AppLocalizationsPt extends AppLocalizations {
   String get todayDone => 'Dia concluído';
 
   @override
+  String get noLink => 'Sem vínculo';
+
+  @override
+  String get deleteGoalTitle => 'Excluir objetivo?';
+
+  @override
+  String get deleteGoalBody =>
+      'O progresso e as contribuições serão perdidos. Deseja continuar?';
+
+  @override
+  String get contributionHistory => 'Histórico de contribuições';
+
+  @override
+  String goalDeadline(String date) {
+    return 'Prazo: $date';
+  }
+
+  @override
+  String get debtPaid => 'Pago';
+
+  @override
+  String get debtPending => 'Pendente';
+
+  @override
+  String get fieldCounterparty => 'Com quem';
+
+  @override
+  String get errorCounterpartyRequired => 'Informe com quem é a dívida.';
+
+  @override
+  String get cycleLabel => 'Ciclo';
+
+  @override
+  String get cycleDaily => 'Diário';
+
+  @override
+  String get cycleWeekly => 'Semanal';
+
+  @override
+  String get cycleBiweekly => 'Quinzenal';
+
+  @override
+  String get cycleMonthly => 'Mensal';
+
+  @override
+  String get cycleQuarterly => 'Trimestral';
+
+  @override
+  String get cycleYearly => 'Anual';
+
+  @override
+  String get nextDue => 'Próximo vencimento';
+
+  @override
+  String nextDueOn(String cycle, String date) {
+    return '$cycle · Próximo: $date';
+  }
+
+  @override
+  String get recurringDeleted => 'Pagamento excluído';
+
+  @override
+  String get gtdTitleHint => 'ex.: Enviar a proposta para o cliente';
+
+  @override
+  String get gtdQ2Hint => 'Considere se isso trará valor real para você.';
+
+  @override
+  String get gtdQ4Hint => 'A regra dos 10 minutos: se sim, faça agora.';
+
+  @override
+  String get gtdSomeone => 'alguém';
+
+  @override
+  String get gtdNext => 'Próximo';
+
+  @override
+  String gtdStep(int step, int total) {
+    return 'Pergunta $step de $total';
+  }
+
+  @override
+  String get gtdContextLabel => 'Contexto';
+
+  @override
+  String get gtdGuideDesc => '8 perguntas para esclarecer e priorizar';
+
+  @override
+  String get detailDates => 'Datas';
+
+  @override
+  String get detailFlags => 'Marcadores';
+
+  @override
+  String get removeButton => 'Remover';
+
+  @override
   String get currencyLabel => 'Moeda';
 
   @override
@@ -1880,6 +1977,103 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get todayDone => 'Dia concluído';
+
+  @override
+  String get noLink => 'Sem vínculo';
+
+  @override
+  String get deleteGoalTitle => 'Excluir objetivo?';
+
+  @override
+  String get deleteGoalBody =>
+      'O progresso e as contribuições serão perdidos. Deseja continuar?';
+
+  @override
+  String get contributionHistory => 'Histórico de contribuições';
+
+  @override
+  String goalDeadline(String date) {
+    return 'Prazo: $date';
+  }
+
+  @override
+  String get debtPaid => 'Pago';
+
+  @override
+  String get debtPending => 'Pendente';
+
+  @override
+  String get fieldCounterparty => 'Com quem';
+
+  @override
+  String get errorCounterpartyRequired => 'Informe com quem é a dívida.';
+
+  @override
+  String get cycleLabel => 'Ciclo';
+
+  @override
+  String get cycleDaily => 'Diário';
+
+  @override
+  String get cycleWeekly => 'Semanal';
+
+  @override
+  String get cycleBiweekly => 'Quinzenal';
+
+  @override
+  String get cycleMonthly => 'Mensal';
+
+  @override
+  String get cycleQuarterly => 'Trimestral';
+
+  @override
+  String get cycleYearly => 'Anual';
+
+  @override
+  String get nextDue => 'Próximo vencimento';
+
+  @override
+  String nextDueOn(String cycle, String date) {
+    return '$cycle · Próximo: $date';
+  }
+
+  @override
+  String get recurringDeleted => 'Pagamento excluído';
+
+  @override
+  String get gtdTitleHint => 'ex.: Enviar a proposta para o cliente';
+
+  @override
+  String get gtdQ2Hint => 'Considere se isso trará valor real para você.';
+
+  @override
+  String get gtdQ4Hint => 'A regra dos 10 minutos: se sim, faça agora.';
+
+  @override
+  String get gtdSomeone => 'alguém';
+
+  @override
+  String get gtdNext => 'Próximo';
+
+  @override
+  String gtdStep(int step, int total) {
+    return 'Pergunta $step de $total';
+  }
+
+  @override
+  String get gtdContextLabel => 'Contexto';
+
+  @override
+  String get gtdGuideDesc => '8 perguntas para esclarecer e priorizar';
+
+  @override
+  String get detailDates => 'Datas';
+
+  @override
+  String get detailFlags => 'Marcadores';
+
+  @override
+  String get removeButton => 'Remover';
 
   @override
   String get currencyLabel => 'Moeda';

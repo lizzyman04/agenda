@@ -116,9 +116,9 @@ String resolveCategoryDisplay(
 /// expression previously in `build()`).
 String resolveGoalDisplay(
   int? linkedGoalId,
-  List<SavingsGoal> activeGoals, {
-  String fallback = 'Sem vínculo',
-}) {
+  List<SavingsGoal> activeGoals,
+  String fallback,
+) {
   if (linkedGoalId == null) return fallback;
   return activeGoals
           .where((g) => g.id == linkedGoalId)

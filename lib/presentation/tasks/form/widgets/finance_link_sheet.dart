@@ -63,7 +63,7 @@ class FinanceLinkSheet extends StatelessWidget {
               children: [
                 ListTile(
                   leading: const Icon(Icons.link_off),
-                  title: const Text('Sem vínculo'),
+                  title: Text(l10n.noLink),
                   onTap: () =>
                       Navigator.of(ctx).pop(FinanceLinkSelection.cleared),
                 ),

@@ -1,4 +1,5 @@
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
+import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Bottom-sheet content for linking (or clearing the link to) a
@@ -47,7 +48,7 @@ class GoalLinkPickerSheet extends StatelessWidget {
           // None option to clear link
           ListTile(
             leading: const Icon(Icons.link_off),
-            title: const Text('Sem vínculo'),
+            title: Text(AppLocalizations.of(context).noLink),
             trailing: selectedGoalId == null
                 ? Icon(Icons.check,
                     color: Theme.of(context).colorScheme.primary)

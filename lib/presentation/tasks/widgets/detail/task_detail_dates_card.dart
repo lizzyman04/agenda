@@ -20,14 +20,14 @@ class TaskDetailDatesCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final dateFormat = DateFormat.yMMMd();
-    final timeFormat = DateFormat.jm();
+    final dateFormat = DateFormat.yMMMd(l10n.localeName);
+    final timeFormat = DateFormat.jm(l10n.localeName);
 
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: SectionCard(
         icon: Icons.calendar_today_outlined,
-        title: 'Dates',
+        title: l10n.detailDates,
         cs: cs,
         theme: theme,
         children: [

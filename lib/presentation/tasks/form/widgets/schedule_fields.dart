@@ -1,6 +1,7 @@
 import 'package:agenda/domain/tasks/priority.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
+import 'package:agenda/presentation/tasks/widgets/priority_name.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -55,7 +56,7 @@ class ScheduleFields extends StatelessWidget {
             ),
             items: Priority.values
                 .map((p) => DropdownMenuItem(
-                    value: p, child: Text(_priorityLabel(l10n, p))))
+                    value: p, child: Text(priorityName(l10n, p))))
                 .toList(),
             onChanged: (val) => val != null ? onPriorityChanged(val) : null,
           ),
@@ -128,16 +129,6 @@ class ScheduleFields extends StatelessWidget {
       ],
     );
   }
-}
-
-String _priorityLabel(AppLocalizations l10n, Priority priority) {
-  return switch (priority) {
-    Priority.low => l10n.priorityLow,
-    Priority.medium => l10n.priorityMedium,
-    Priority.high => l10n.priorityHigh,
-    Priority.critical => l10n.priorityCritical,
-    Priority.urgent => l10n.priorityUrgent,
-  };
 }
 
 String _recurrenceLabel(AppLocalizations l10n, String? rule) {

@@ -4,6 +4,7 @@ import 'package:agenda/domain/tasks/priority.dart';
 import 'package:agenda/domain/tasks/size_category.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/widgets/detail/task_detail_chips.dart';
+import 'package:agenda/presentation/tasks/widgets/priority_name.dart';
 import 'package:flutter/material.dart';
 
 /// Status/priority/size chip row + title + optional description at the top
@@ -40,7 +41,7 @@ class TaskDetailHeroCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 PriorityChip(
-                  label: _priorityLabel(item.priority, l10n),
+                  label: priorityName(l10n, item.priority),
                   color: _priorityColor(
                     item.priority,
                     cs,
@@ -73,14 +74,6 @@ class TaskDetailHeroCard extends StatelessWidget {
     );
   }
 }
-
-String _priorityLabel(Priority p, AppLocalizations l10n) => switch (p) {
-      Priority.low => l10n.priorityLow,
-      Priority.medium => l10n.priorityMedium,
-      Priority.high => l10n.priorityHigh,
-      Priority.critical => l10n.priorityCritical,
-      Priority.urgent => l10n.priorityUrgent,
-    };
 
 String _sizeLabel(SizeCategory s, AppLocalizations l10n) => switch (s) {
       SizeCategory.big => l10n.sizeBig,

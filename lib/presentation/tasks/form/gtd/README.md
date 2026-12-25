@@ -24,7 +24,7 @@ gtd/
 | File | Lines | Role |
 |------|------:|------|
 | `gtd_models.dart` | 120 | `GtdNode` enum, `GtdResult`, the `GtdNodeSpec` union (`GtdOptionSpec`/`GtdTextSpec`/`GtdReviewSpec`), the `GtdOpt` record, and the main-path list that drives the progress bar |
-| `gtd_answers.dart` | 69 | `GtdAnswers` — deliberately mutable; the tree writes to it as the user answers |
+| `gtd_answers.dart` | 60 | `GtdAnswers` — deliberately mutable; the tree writes to it as the user answers |
 | `gtd_tree_actions.dart` | 41 | `GtdTreeContext` — the callbacks the tree may invoke (`push`, `endWithSnackbar`, `abandon`), with no knowledge of widgets or navigation |
 | `gtd_tree_clarify.dart` | 142 | The *clarify* half, q1–q4b: is it actionable, is it delegable, is it a two-minute job |
 | `gtd_tree_prioritize.dart` | 98 | The *prioritise* half, q5 through review: importance and impact |

@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_state.dart';
+import 'package:agenda/core/constants/app_constants.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/screens/recurring_payment_form_screen.dart';
@@ -11,7 +14,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// Displays the list of recurring payments, paused ones included.
 ///
 /// Each payment shows title, amount, cycle, next due date, and an isActive
-/// SwitchListTile. FAB navigates to [RecurringPaymentFormScreen].
+/// SwitchListTile. A swipe deletes, with undo. The FAB opens
+/// [RecurringPaymentFormScreen].
 ///
 /// Paused payments are listed here rather than hidden because this screen
 /// renders the only control that can resume one.
@@ -38,6 +42,28 @@ class _RecurringPaymentScreenState
         builder: (_) => RecurringPaymentFormScreen(payment: payment),
       ),
     );
+  }
+
+  void _delete(BuildContext context, RecurringPayment payment) {
+    // Read before the row goes away: the undo outlives its context.
+    final cubit = context.read<RecurringPaymentCubit>();
+    final l10n = AppLocalizations.of(context);
+    unawaited(cubit.softDelete(payment.id));
+    // Hide first, or a second delete would wait behind the undo of the first.
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.recurringDeleted),
+          duration: AppConstants.undoSnackbarDuration,
+          persist: false,
+          behavior: SnackBarBehavior.floating,
+          action: SnackBarAction(
+            label: l10n.undo,
+            onPressed: () => cubit.restorePayment(payment.id),
+          ),
+        ),
+      );
   }
 
   @override
@@ -75,6 +101,7 @@ class _RecurringPaymentScreenState
                           .read<RecurringPaymentCubit>()
                           .updatePayment(
                               payment.copyWith(isActive: !payment.isActive)),
+                      onDelete: () => _delete(ctx, payment),
                     );
                   },
                 ),

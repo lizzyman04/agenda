@@ -1,5 +1,8 @@
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/priority.dart';
+import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/tasks/widgets/matrix/quadrant_look.dart';
+import 'package:agenda/presentation/tasks/widgets/priority_name.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -38,6 +41,7 @@ class TaskCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final dueDateText =
         item.dueDate != null
             ? DateFormat(_dateFormat).format(item.dueDate!)
@@ -73,7 +77,7 @@ class TaskCard extends StatelessWidget {
                       children: [
                         Chip(
                           label: Text(
-                            item.priority.name,
+                            priorityName(l10n, item.priority),
                             style: const TextStyle(fontSize: 11),
                           ),
                           backgroundColor: _priorityColor(
@@ -96,7 +100,7 @@ class TaskCard extends StatelessWidget {
                           ),
                         Chip(
                           label: Text(
-                            item.eisenhowerQuadrant.name,
+                            item.eisenhowerQuadrant.title(l10n),
                             style: const TextStyle(fontSize: 11),
                           ),
                           padding: EdgeInsets.zero,
@@ -111,7 +115,7 @@ class TaskCard extends StatelessWidget {
               IconButton(
                 icon: const Icon(Icons.delete_outline),
                 onPressed: onDelete,
-                tooltip: 'Delete',
+                tooltip: l10n.deleteButton,
               ),
             ],
           ),

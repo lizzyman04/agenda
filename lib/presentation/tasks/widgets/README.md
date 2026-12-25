@@ -22,9 +22,10 @@ widgets/
 
 | File | Lines | Role |
 |------|------:|------|
-| `task_card.dart` | 122 | Reusable card for one `Item`: title, priority chip, due date, quadrant label, completion checkbox, delete button |
+| `task_card.dart` | 126 | Reusable card for one `Item`: title, priority chip, due date, quadrant label, completion checkbox, delete button |
 | `task_list_view.dart` | 101 | `TaskListEmptyState` (UX-04, rendered through the shared `AppEmptyState`: no tasks shows the `tasksEmptyBody` body and an "Adicionar tarefa" CTA calling `onCreate`; a non-empty `searchQuery` with no match shows `search_off` and the query, no CTA), `TaskSearchBar` (an `AppBar`-sized search field), and `TaskListView` — the list of `TaskCard`s wired to `TaskListCubit` |
 | `task_check.dart` | 73 | The round check of a task, and `shapeDuration` (zero with reduced motion) |
+| `priority_name.dart` | 12 | `priorityName` — the name of a priority in the app language |
 | `slot_section.dart` | 109 | One 1-3-5 slot: header with current-vs-max count, optional over-capacity banner, assigned items with remove buttons |
 | `task_picker_sheet.dart` | 89 | `SlotSize` enum, `WarningBanner`, and `TaskPickerSheet` — picks a task to assign to a planner slot |
 | `add_subtask_sheet.dart` | 90 | Bottom sheet for adding a subtask to a project; owns and disposes its own `TextEditingController` |

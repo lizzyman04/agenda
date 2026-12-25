@@ -161,8 +161,6 @@ Plans:
 
 Known points to settle before the first release, in no fixed phase:
 
-- Some labels are Portuguese only: paid and pending debts, payment cycles, the goal delete dialog, "Sem vínculo" and the GTD guide button
-- A recurring payment can be paused but not deleted
 - CSV import trusts `category_id` over `category_name`, and `amount_cents` over an edited `amount`
 - Two quick taps on the PIN switch can open two setup screens
 - `go_router` is declared and unused; the task DAO has no test against a real database

@@ -18,8 +18,8 @@ class BudgetProgressBar extends StatelessWidget {
     required this.spentCents,
     required this.limitCents,
     required this.locale,
+    required this.noLimitLabel,
     super.key,
-    this.noLimitLabel = 'Sem limite definido',
   });
 
   final String categoryName;
@@ -27,7 +27,7 @@ class BudgetProgressBar extends StatelessWidget {
   final int limitCents;
   final Locale locale;
 
-  /// Label shown when [limitCents] == 0. Defaults to PT string.
+  /// Label shown when [limitCents] == 0.
   final String noLimitLabel;
 
   Color _progressColor(BuildContext context, double ratio) {

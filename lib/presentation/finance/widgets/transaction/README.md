@@ -20,7 +20,7 @@ Render and assist the transaction form. Pure construction logic lives in
 | `transaction_category_date_note_fields.dart` | 137 | Category, date, note, and the conditional goal-link field; every value arrives pre-resolved and every interaction routes through an `onPick*` callback |
 | `transaction_form_pickers.dart` | 85 | `BuildContext`-driven category/date/goal picker helpers, extracted from the screen's `_showSheet`/`_pickCategory`/`_pickDate`/`_pickGoal`. Mirrors `../recurring/recurring_payment_form_pickers.dart` |
 | `transaction_form_submit.dart` | 60 | Validates, builds the `Transaction`, and persists it through the cubit passed in |
-| `goal_link_picker_sheet.dart` | 80 | Bottom sheet for linking (or clearing the link to) a `SavingsGoal` on an expense; resolves via `Navigator.pop(int?)` where `null` means "no link" |
+| `goal_link_picker_sheet.dart` | 81 | Bottom sheet for linking (or clearing the link to) a `SavingsGoal` on an expense; resolves via `Navigator.pop(int?)` where `null` means "no link" |
 
 ## Conventions in this slice
 

@@ -13,9 +13,9 @@ tree's job in `../` — and nothing here navigates.
 | File | Lines | Role |
 |------|------:|------|
 | `gtd_option_node.dart` | 80 | Renders a `GtdOptionSpec`: question heading plus a card of tappable options |
-| `gtd_text_node.dart` | 62 | Renders a `GtdTextSpec`: question heading, text field, Next button |
-| `gtd_review_node.dart` | 143 | Terminal step: a summary of everything the tree decided, with go-back-and-edit or save |
-| `gtd_sheet_header.dart` | 83 | Drag handle, back/close control, and the progress bar over the tree's main path |
+| `gtd_text_node.dart` | 63 | Renders a `GtdTextSpec`: question heading, text field, Next button |
+| `gtd_review_node.dart` | 144 | Terminal step: a summary of everything the tree decided, with go-back-and-edit or save |
+| `gtd_sheet_header.dart` | 86 | Drag handle, back/close control, and the progress bar over the tree's main path |
 | `gtd_sheet_scaffold.dart` | 61 | Sheet sizing, the scroll view, and the slide/fade transition between nodes |
 | `gtd_atoms.dart` | 88 | `GtdIconBox`, `GtdReviewRow`, `GtdRowDivider` — the smallest shared chrome, grouped because none is meaningful alone |
 | `gtd_cancel_dialog.dart` | 30 | Discard-confirmation dialog; returns `true` when the user chooses to discard, and the caller owns the actual abandon |

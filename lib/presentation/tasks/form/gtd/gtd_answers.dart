@@ -57,13 +57,4 @@ class GtdAnswers {
     if (t.contains('@compras') || t.contains('comprar')) return '@compras';
     return null;
   }
-
-  /// PT display label for the chosen priority.
-  String get priorityLabel => switch (priority) {
-        Priority.urgent => 'Urgente',
-        Priority.critical => 'Crítica',
-        Priority.high => 'Alta',
-        Priority.medium => 'Média',
-        Priority.low => 'Baixa',
-      };
 }

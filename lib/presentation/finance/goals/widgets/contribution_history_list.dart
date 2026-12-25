@@ -1,4 +1,5 @@
 import 'package:agenda/domain/finance/goal/savings_goal_contribution.dart';
+import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -29,7 +30,7 @@ class ContributionHistoryList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Histórico de contribuições',
+          AppLocalizations.of(context).contributionHistory,
           style: theme.textTheme.titleSmall?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),

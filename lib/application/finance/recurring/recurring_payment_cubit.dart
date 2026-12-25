@@ -57,6 +57,21 @@ class RecurringPaymentCubit extends Cubit<RecurringPaymentState> {
     await _reload();
   }
 
+  /// Brings back a payment deleted a moment ago.
+  Future<void> restorePayment(int id) async {
+    final found = await _repository.getPayment(id);
+    if (found is! Success<RecurringPayment>) return;
+    final result = await _repository.updatePayment(
+      found.value.copyWith(deletedAt: null),
+    );
+    if (isClosed) return;
+    if (result is Err<RecurringPayment>) {
+      emit(RecurringPaymentError(result.failure));
+      return;
+    }
+    await _reload();
+  }
+
   // --- Private ---
 
   Future<void> _reload() async {

@@ -1,3 +1,4 @@
+import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Top chrome of the GTD guide sheet: drag handle, back/close control, and a
@@ -52,7 +53,9 @@ class GtdSheetHeader extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      'Pergunta ${step + 1} de $totalSteps',
+                      AppLocalizations.of(
+                        context,
+                      ).gtdStep(step + 1, totalSteps),
                       style: theme.textTheme.labelSmall
                           ?.copyWith(color: cs.onSurfaceVariant),
                     ),

@@ -100,7 +100,7 @@ class DebtCard extends StatelessWidget {
               SwitchListTile(
                 dense: true,
                 title: Text(
-                  debt.isPaid ? 'Pago' : 'Pendente',
+                  debt.isPaid ? l10n.debtPaid : l10n.debtPending,
                   style: theme.textTheme.bodySmall,
                 ),
                 value: debt.isPaid,

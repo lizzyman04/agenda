@@ -313,6 +313,103 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayDone => 'Day complete';
 
   @override
+  String get noLink => 'No link';
+
+  @override
+  String get deleteGoalTitle => 'Delete goal?';
+
+  @override
+  String get deleteGoalBody =>
+      'Its progress and contributions will be lost. Continue?';
+
+  @override
+  String get contributionHistory => 'Contribution history';
+
+  @override
+  String goalDeadline(String date) {
+    return 'Deadline: $date';
+  }
+
+  @override
+  String get debtPaid => 'Paid';
+
+  @override
+  String get debtPending => 'Pending';
+
+  @override
+  String get fieldCounterparty => 'Who with';
+
+  @override
+  String get errorCounterpartyRequired => 'Enter who the debt is with.';
+
+  @override
+  String get cycleLabel => 'Repeats';
+
+  @override
+  String get cycleDaily => 'Daily';
+
+  @override
+  String get cycleWeekly => 'Weekly';
+
+  @override
+  String get cycleBiweekly => 'Every two weeks';
+
+  @override
+  String get cycleMonthly => 'Monthly';
+
+  @override
+  String get cycleQuarterly => 'Every three months';
+
+  @override
+  String get cycleYearly => 'Yearly';
+
+  @override
+  String get nextDue => 'Next due date';
+
+  @override
+  String nextDueOn(String cycle, String date) {
+    return '$cycle · Next: $date';
+  }
+
+  @override
+  String get recurringDeleted => 'Payment deleted';
+
+  @override
+  String get gtdTitleHint => 'e.g. Send the proposal to the client';
+
+  @override
+  String get gtdQ2Hint => 'Think about whether it brings you real value.';
+
+  @override
+  String get gtdQ4Hint => 'The 10-minute rule: if yes, do it now.';
+
+  @override
+  String get gtdSomeone => 'someone';
+
+  @override
+  String get gtdNext => 'Next';
+
+  @override
+  String gtdStep(int step, int total) {
+    return 'Question $step of $total';
+  }
+
+  @override
+  String get gtdContextLabel => 'Context';
+
+  @override
+  String get gtdGuideDesc => '8 questions to clarify and prioritize';
+
+  @override
+  String get detailDates => 'Dates';
+
+  @override
+  String get detailFlags => 'Flags';
+
+  @override
+  String get removeButton => 'Remove';
+
+  @override
   String get currencyLabel => 'Currency';
 
   @override

@@ -1,4 +1,5 @@
 import 'package:agenda/domain/finance/recurring/recurring_cycle.dart';
+import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/widgets/finance_form_primitives.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -24,6 +25,7 @@ class RecurringPaymentScheduleFields extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     return Column(
@@ -32,8 +34,8 @@ class RecurringPaymentScheduleFields extends StatelessWidget {
           icon: Icons.repeat_outlined,
           child: DropdownButtonFormField<RecurringCycle>(
             initialValue: cycle,
-            decoration: const InputDecoration(
-              labelText: 'Ciclo',
+            decoration: InputDecoration(
+              labelText: l10n.cycleLabel,
               border: InputBorder.none,
               isDense: true,
             ),
@@ -42,7 +44,7 @@ class RecurringPaymentScheduleFields extends StatelessWidget {
                     .map(
                       (c) => DropdownMenuItem(
                         value: c,
-                        child: Text(cycleLabel(c)),
+                        child: Text(cycleName(l10n, c)),
                       ),
                     )
                     .toList(),
@@ -58,7 +60,7 @@ class RecurringPaymentScheduleFields extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             dense: true,
             title: Text(
-              'Próximo vencimento',
+              l10n.nextDue,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: cs.onSurfaceVariant,
               ),
@@ -76,12 +78,15 @@ class RecurringPaymentScheduleFields extends StatelessWidget {
   }
 }
 
-/// PT label for a [RecurringCycle], shared by the form and the list card.
-String cycleLabel(RecurringCycle cycle) => switch (cycle) {
-  RecurringCycle.daily => 'Diário',
-  RecurringCycle.weekly => 'Semanal',
-  RecurringCycle.biweekly => 'Quinzenal',
-  RecurringCycle.monthly => 'Mensal',
-  RecurringCycle.quarterly => 'Trimestral',
-  RecurringCycle.yearly => 'Anual',
+/// The name of [cycle], shared by the form and the list card.
+String cycleName(
+  AppLocalizations l10n,
+  RecurringCycle cycle,
+) => switch (cycle) {
+  RecurringCycle.daily => l10n.cycleDaily,
+  RecurringCycle.weekly => l10n.cycleWeekly,
+  RecurringCycle.biweekly => l10n.cycleBiweekly,
+  RecurringCycle.monthly => l10n.cycleMonthly,
+  RecurringCycle.quarterly => l10n.cycleQuarterly,
+  RecurringCycle.yearly => l10n.cycleYearly,
 };

@@ -84,15 +84,15 @@ class DebtFormFields extends StatelessWidget {
             icon: Icons.person_outline,
             child: TextFormField(
               controller: counterpartyController,
-              decoration: const InputDecoration(
-                labelText: 'Contraparte',
+              decoration: InputDecoration(
+                labelText: l10n.fieldCounterparty,
                 border: InputBorder.none,
                 isDense: true,
               ),
               textCapitalization: TextCapitalization.words,
               validator: (val) {
                 if (val == null || val.trim().isEmpty) {
-                  return 'Informe a contraparte.';
+                  return l10n.errorCounterpartyRequired;
                 }
                 return null;
               },

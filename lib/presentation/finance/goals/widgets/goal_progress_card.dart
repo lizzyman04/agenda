@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
+import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -104,7 +105,9 @@ class GoalProgressCard extends StatelessWidget {
               if (goal.deadline != null) ...[
                 const SizedBox(height: 4),
                 Text(
-                  'Prazo: ${DateFormat('dd/MM/yyyy').format(goal.deadline!)}',
+                  AppLocalizations.of(context).goalDeadline(
+                    DateFormat('dd/MM/yyyy').format(goal.deadline!),
+                  ),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: cs.onSurfaceVariant,
                   ),

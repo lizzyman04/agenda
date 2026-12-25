@@ -1,3 +1,4 @@
+import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/form/gtd/gtd_models.dart';
 import 'package:agenda/presentation/tasks/form/gtd/widgets/gtd_atoms.dart';
 import 'package:flutter/material.dart';
@@ -54,7 +55,7 @@ class GtdTextNode extends StatelessWidget {
         const SizedBox(height: 16),
         FilledButton(
           onPressed: spec.onNext,
-          child: const Text('Próximo →'),
+          child: Text(AppLocalizations.of(context).gtdNext),
         ),
       ],
     );
