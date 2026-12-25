@@ -13,3 +13,15 @@ description_pt: "Experimente o novo design do AGENDA no navegador, uma tela de c
   </header>
   <iframe class="demo-frame" src="{{ '/assets/demo/index.html' | relative_url }}?lang={{ site.active_lang }}" title="{{ t["demo-title"] }}"></iframe>
 </main>
+<script>
+  (function () {
+    var page = document.querySelector('.demo-page'), frame = document.querySelector('.demo-frame');
+    addEventListener('message', function (e) {
+      var d = e.data;
+      if (e.origin !== location.origin || e.source !== frame.contentWindow || !d || d.agendaDemo !== 1) return;
+      if (/^#[0-9a-f]{6}$/.test(d.page)) page.style.setProperty('--page', d.page);
+      page.classList.toggle('dark', d.dark === true);
+      if (d.height > 0 && d.height < 6000) frame.style.height = d.height + 'px';
+    });
+  })();
+</script>

@@ -1,12 +1,16 @@
 // English layer: screens are written in Portuguese and translated as they are drawn.
 let LANG='pt';
-const EN=Object.fromEntries(`Protótipo|Prototype
-Todas as telas|All screens
-Modo|Mode
+const EN=Object.fromEntries(`Modo|Mode
 Claro|Light
 Escuro|Dark
 Dados|Data
-Com dados|Sample data
+Exemplo|Sample
+Opções|Options
+Grupos|Groups
+Matriz|Matrix
+Tela anterior|Previous screen
+Próxima tela|Next screen
+Recomeçar a demo|Restart the demo
 Vazio|Empty
 Largura|Width
 Texto|Text
@@ -352,5 +356,3 @@ function t1(s){const k=s.replace(/\u00a0/g,' ').trim();if(!k)return s;if(EN[k])r
 function tr(root){if(LANG!='en')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){if(n.parentNode.closest?.('script,style'))continue;const v=t1(n.nodeValue);if(v!=n.nodeValue)n.nodeValue=v}
 root.querySelectorAll?.('[aria-label],[placeholder]').forEach(e=>['aria-label','placeholder'].forEach(a=>{const v=e.getAttribute(a);if(v){const t=t1(v);if(t!=v)e.setAttribute(a,t)}}))}
 new MutationObserver(ms=>{if(LANG=='en')new Set(ms.map(m=>m.target)).forEach(n=>n.isConnected&&n.nodeType==1&&tr(n))}).observe(document.body,{childList:true,subtree:true});
-// Toolbar text: keep the Portuguese original so the language can be switched back.
-let bar0;function chrome(){const b=document.getElementById('bar');bar0??=[...document.createRange().createContextualFragment(b.innerHTML).querySelectorAll('button,option')].map(x=>x.textContent).concat([...b.querySelectorAll('label')].map(l=>l.firstChild.nodeValue));const els=[...b.querySelectorAll('button,option')],labs=[...b.querySelectorAll('label')];els.forEach((e,i)=>e.textContent=bar0[i]);labs.forEach((l,i)=>l.firstChild.nodeValue=bar0[els.length+i]);document.documentElement.lang=LANG=='en'?'en':'pt-BR';tr(b)}

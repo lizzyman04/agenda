@@ -175,13 +175,18 @@ body {
 .section-sub { color: var(--text-2); font-size: 1rem; margin-bottom: 2.5rem; }
 
 // ── DEMO ─────────────────────────────────────────────────────────────────────
-.demo-page { background: #e3ecfb; }
-.demo-head {
-  max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 1.75rem; text-align: center;
-  h1 { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 750; letter-spacing: -.03em; line-height: 1.05; margin-bottom: .75rem; color: #04183d; }
-  p { color: #46597d; }
+// The page takes part of its colour from the screen on show; the demo reports it (see demo/index.html).
+.demo-page {
+  --demo-ink: #04183d; --demo-mute: #46597d;
+  background: var(--page, #d3e3ff); transition: background-color .6s cubic-bezier(.2,.9,.2,1);
+  &.dark { --demo-ink: #eef4ff; --demo-mute: #a3b6d9; }
 }
-.demo-frame { display: block; width: 100%; height: 950px; border: 0; background: #e3ecfb; }
+.demo-head {
+  max-width: 720px; margin: 0 auto; padding: 3rem 1.25rem .5rem; text-align: center;
+  h1 { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 750; letter-spacing: -.035em; line-height: 1.02; margin-bottom: .75rem; color: var(--demo-ink); text-wrap: balance; transition: color .3s; }
+  p { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; color: var(--demo-mute); line-height: 1.5; transition: color .3s; }
+}
+.demo-frame { display: block; width: 100%; height: 960px; border: 0; background: transparent; }
 
 // ── FEATURES ─────────────────────────────────────────────────────────────────
 @font-face { font-family: 'Bricolage Grotesque'; font-weight: 400 800; font-display: swap; src: url('../demo/BricolageGrotesque.woff2') format('woff2'); }

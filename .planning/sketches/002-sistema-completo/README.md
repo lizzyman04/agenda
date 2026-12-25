@@ -14,7 +14,7 @@ Does the chosen direction (001, C with finance from B) hold across all of the ap
 ## How to View
 xdg-open .planning/sketches/002-sistema-completo/index.html
 
-"Protótipo" is one navigable phone; "Todos os ecrãs" shows the 25 views together. PIN in the sketch: 1234.
+One navigable phone with a screen navigator, options (mode, data, width, text) and previous/next. The page behind it takes its colour and light/dark mode from the screen on show. Add `?view=all` to see the 25 views together. PIN in the sketch: 1234.
 
 There is one design, not variants: the user delegated the choice.
 
@@ -33,7 +33,7 @@ There is one design, not variants: the user delegated the choice.
 - **English:** `en.js` translates the screens; add `?lang=en`.
 
 ## Landing Page Copy
-The site has a separate Demo page (`landing/demo/`) that frames `landing/assets/demo/`, a copy of this sketch. It shows one screen at a time with the screen switcher; "Todas as telas" is left out on purpose (user, 2026-12-25). Change this folder first, then copy `app.css`, `app.js`, `data.js`, `en.js` and `screens.js` over. `index.html` there differs: local stylesheet paths, `embed` on the body, no view toggle.
+The site has a separate Demo page (`landing/demo/`) that frames `landing/assets/demo/`, a copy of this sketch. It shows one screen at a time with the screen switcher; the all-screens view is not offered there on purpose (user, 2026-12-25). Change this folder first, then copy `app.css`, `app.js`, `data.js`, `en.js` and `screens.js` over. `index.html` there differs only in its stylesheet paths. Framed, the demo reports its page colour, mode and height to `landing/demo/index.html`, so there is no seam and no inner scroll.
 
 ## Not Drawn
 Project screen, finance link sheet, goal link picker, editing for finance records, loading and load-failure states, and backup import details.
