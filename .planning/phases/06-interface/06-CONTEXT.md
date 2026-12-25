@@ -32,8 +32,8 @@ Every screen takes the AGENDA design. The source is `.planning/sketches/001-agen
 | Plan | Delivers |
 |------|----------|
 | 06-01 | Theme, fonts, appearance setting |
-| 06-02 | Three tabs, task views, finance overview, notification routing |
-| 06-03 | Hoje, and hiding balances |
+| 06-02 | Three tabs, Hoje, task views, finance overview, notification routing |
+| 06-03 | Hiding balances |
 | 06-04 | Matriz with drag, "Mover" and undo |
 | 06-05 | Task list, 1-3-5, GTD, detail, forms, project |
 | 06-06 | Finance screens and forms |

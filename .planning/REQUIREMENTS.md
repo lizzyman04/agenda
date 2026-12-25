@@ -61,8 +61,8 @@
 - [x] **UX-02**: App is fully functional offline — no feature requires internet access
 - [x] **UX-03**: App displays a privacy statement on first launch ("Your data never leaves this device")
 - [x] **UX-04**: All screens display meaningful empty states with action prompts when no data exists
-- [ ] **UX-05**: The app opens on Hoje, which shows the day's tasks, the balance and what is due on one screen
-- [ ] **UX-06**: The app has three tabs (Hoje, Tarefas, Finanças); every other section opens from one of them
+- [x] **UX-05**: The app opens on Hoje, which shows the day's tasks, the balance and what is due on one screen
+- [x] **UX-06**: The app has three tabs (Hoje, Tarefas, Finanças); every other section opens from one of them
 - [ ] **UX-07**: User can choose light, dark or system appearance
 - [ ] **UX-08**: User can hide balances
 - [ ] **UX-09**: User can move a task between Eisenhower quadrants, with undo
@@ -147,8 +147,8 @@
 | DATA-06 | Phase 5: App Lock and Settings | In Progress |
 | UX-01 | Phase 5: App Lock and Settings | Complete |
 | UX-03 | Phase 5: App Lock and Settings | Complete |
-| UX-05 | Phase 6: Interface | Pending |
-| UX-06 | Phase 6: Interface | Pending |
+| UX-05 | Phase 6: Interface | Complete |
+| UX-06 | Phase 6: Interface | Complete |
 | UX-07 | Phase 6: Interface | Pending |
 | UX-08 | Phase 6: Interface | Pending |
 | UX-09 | Phase 6: Interface | Pending |

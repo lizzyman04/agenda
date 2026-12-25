@@ -9,7 +9,7 @@ progress:
   total_phases: 6
   completed_phases: 3
   total_plans: 16
-  completed_plans: 9
+  completed_plans: 10
 ---
 
 # Project State
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md
 ## Current Position
 
 Phase: 06 (Interface)
-Plan: 2 of 8
+Plan: 3 of 8
 Status: Executing
 
-**Next:** finish the three tabs (06-02) and Hoje (06-03)
+**Next:** 06-03, hiding balances
 
 ## Accumulated Context
 
