@@ -116,6 +116,17 @@ void main() {
       verify(() => shield.setSecure(enabled: true)).called(1);
     });
 
+    for (final value in <Object>['yes', 1]) {
+      test('an unreadable flag (${value.runtimeType}) counts as a PIN: '
+          'shield on, nothing wiped', () async {
+        await bootWithShield({StorageKeys.pinConfigured: value});
+        await startAppLock();
+        verify(() => shield.setSecure(enabled: true)).called(1);
+        expect(await secureEntries(), _stale);
+        expect(marker(), isTrue);
+      });
+    }
+
     test('no PIN configured never touches the shield', () async {
       await bootWithShield({StorageKeys.secureStorageInitialized: true});
       await startAppLock();
