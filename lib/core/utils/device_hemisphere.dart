@@ -1,4 +1,4 @@
-import 'package:agenda/domain/notifications/rules/hemisphere.dart';
+import 'package:agenda/core/utils/hemisphere.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 /// The hemisphere of the device's time zone.

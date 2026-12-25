@@ -1,3 +1,4 @@
+import 'package:agenda/core/utils/hemisphere.dart';
 import 'package:agenda/domain/notifications/model/notification_kind.dart';
 import 'package:agenda/domain/notifications/model/notification_prefs.dart';
 import 'package:agenda/domain/notifications/model/planned_notification.dart';
@@ -10,7 +11,6 @@ import 'package:agenda/domain/notifications/quotes/advice_en.dart';
 import 'package:agenda/domain/notifications/quotes/quote_moment.dart';
 import 'package:agenda/domain/notifications/quotes/quotes_catalog.dart';
 import 'package:agenda/domain/notifications/rules/day_math.dart';
-import 'package:agenda/domain/notifications/rules/hemisphere.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // Tuesday 2026-10-13 10:00.

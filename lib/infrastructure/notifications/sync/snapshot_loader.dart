@@ -1,6 +1,7 @@
 import 'package:agenda/core/constants/app_constants.dart';
 import 'package:agenda/core/constants/storage_keys.dart';
 import 'package:agenda/core/failures/result.dart';
+import 'package:agenda/core/utils/device_hemisphere.dart';
 import 'package:agenda/domain/finance/debt/debt_repository.dart';
 import 'package:agenda/domain/finance/goal/goal_repository.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment_repository.dart';
@@ -13,7 +14,6 @@ import 'package:agenda/domain/notifications/notification_prefs_repository.dart';
 import 'package:agenda/domain/notifications/quotes/quotes_catalog.dart';
 import 'package:agenda/domain/notifications/rules/day_math.dart';
 import 'package:agenda/domain/tasks/item_repository.dart';
-import 'package:agenda/infrastructure/notifications/sync/device_hemisphere.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

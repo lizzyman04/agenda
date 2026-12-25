@@ -14,6 +14,7 @@ import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/screens/finance_section_screen.dart';
 import 'package:agenda/presentation/shell/shell_navigation.dart';
 import 'package:agenda/presentation/tasks/task_routes.dart';
+import 'package:agenda/presentation/today/widgets/moment_quote.dart';
 import 'package:agenda/presentation/today/widgets/money_strip.dart';
 import 'package:agenda/presentation/today/widgets/today_board.dart';
 import 'package:agenda/presentation/today/widgets/today_header.dart';
@@ -39,7 +40,11 @@ class _TodayScreenState extends State<TodayScreen> {
     unawaited(context.read<RecurringPaymentCubit>().start());
     // The app may come back on another day.
     _lifecycle = AppLifecycleListener(
-      onResume: () => unawaited(context.read<TodayCubit>().reload()),
+      onResume: () {
+        unawaited(context.read<TodayCubit>().reload());
+        // The quote follows the hour.
+        setState(() {});
+      },
     );
   }
 
@@ -81,6 +86,7 @@ class _TodayScreenState extends State<TodayScreen> {
                 day: day,
                 plan: state is TodayLoaded ? state.plan : null,
               ),
+              MomentQuote(now: DateTime.now()),
               const SizedBox(height: 12),
               MoneyStrip(
                 balanceCents:

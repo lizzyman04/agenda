@@ -1,7 +1,7 @@
+import 'package:agenda/core/utils/hemisphere.dart';
 import 'package:agenda/domain/notifications/quotes/quote_book.dart';
 import 'package:agenda/domain/notifications/quotes/quote_moment.dart';
 import 'package:agenda/domain/notifications/quotes/quotes_catalog.dart';
-import 'package:agenda/domain/notifications/rules/hemisphere.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 QuoteMoment _at(DateTime at, [Hemisphere half = Hemisphere.south]) =>

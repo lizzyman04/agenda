@@ -9,6 +9,7 @@ The pieces of Hoje. Plain data and callbacks in, widgets out; no cubits.
 | File | Lines | Role |
 |------|------:|------|
 | `today_header.dart` | 56 | Date, how much of the day is left, and the Settings gear |
+| `moment_quote.dart` | 38 | One quote for the morning, afternoon or evening |
 | `money_strip.dart` | 147 | Balance and the oldest payment due; `MoneyStrip.dueBy` picks the payments |
 | `today_board.dart` | 136 | The 1-3-5 layout, with free slots and "Mais para hoje" |
 | `task_block.dart` | 124 | A big or medium task as a block of colour |

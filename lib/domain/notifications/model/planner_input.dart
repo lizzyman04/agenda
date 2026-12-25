@@ -1,10 +1,10 @@
 import 'package:agenda/core/constants/app_constants.dart';
+import 'package:agenda/core/utils/hemisphere.dart';
 import 'package:agenda/domain/finance/debt/debt.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
 import 'package:agenda/domain/notifications/model/notification_prefs.dart';
 import 'package:agenda/domain/notifications/quotes/quote_book.dart';
-import 'package:agenda/domain/notifications/rules/hemisphere.dart';
 import 'package:agenda/domain/tasks/item.dart';
 
 /// A savings goal with the cents saved so far (contributions + tagged).

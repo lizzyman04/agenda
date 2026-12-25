@@ -1,4 +1,4 @@
-import 'package:agenda/domain/notifications/rules/hemisphere.dart';
+import 'package:agenda/core/utils/hemisphere.dart';
 
 /// Morning from 05:00, afternoon from 12:00, evening from 18:00.
 enum DayPeriod { morning, afternoon, evening }
