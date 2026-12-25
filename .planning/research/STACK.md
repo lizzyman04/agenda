@@ -18,7 +18,6 @@ Versions are pinned in `pubspec.yaml`.
 | `shared_preferences` | 2.5.5 | Non-sensitive preferences |
 | `path_provider` | 2.1.5 | App folders |
 | `intl`, `flutter_localizations` | 0.20.2, SDK | PT and EN |
-| `go_router` | 17.2.0 | Declared, not used yet; navigation is `Navigator` plus a tab shell |
 | `bloc_test`, `mocktail` | 10.0.0, 1.0.5 | Tests |
 
 ### What NOT to Use

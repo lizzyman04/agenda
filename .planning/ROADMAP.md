@@ -161,9 +161,7 @@ Plans:
 
 Known points to settle before the first release, in no fixed phase:
 
-- CSV import trusts `category_id` over `category_name`, and `amount_cents` over an edited `amount`
-- Two quick taps on the PIN switch can open two setup screens
-- `go_router` is declared and unused; the task DAO has no test against a real database
+- The task DAO has no test against a real database
 - The upload key does not exist yet, so release builds use the debug key (`docs/DEVELOPMENT.md`)
 
 ## Progress
