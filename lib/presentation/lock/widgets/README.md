@@ -13,17 +13,20 @@ overlay above everything while the app is not in the foreground.
 
 | File | Lines | Role |
 |------|------:|------|
-| `lock_gate.dart` | 149 | `LockGate` (stateful) — owns an `AppLifecycleListener` forwarding `onInactive` / `onHide` / `onResume` to `AppLockCubit`; `BlocBuilder<AppLockCubit>` → `Stack(fit: expand)` of, bottom to top, `Offstage(TickerMode(child))`, the lock layer and `PrivacyOverlay` (while `obscured`). The lock layer is its own `Navigator` (in `HeroControllerScope.none`) whose only route is `LockScreen`; it appears instantly on lock (and unfocuses the primary focus, closing a soft keyboard opened behind it) and fades out over 150 ms on unlock (`lockFadeKey`), instantly when `MediaQuery.disableAnimationsOf` is true. While fading it ignores pointers and is excluded from semantics |
+| `lock_gate.dart` | 63 | `LockGate` (stateful) — owns an `AppLifecycleListener` forwarding `onInactive` / `onHide` / `onResume` to `AppLockCubit`; `BlocBuilder<AppLockCubit>` → `Stack(fit: expand)` of, bottom to top, `Offstage(TickerMode(child))`, `LockLayer` and `PrivacyOverlay` (while `obscured`) |
+| `lock_layer.dart` | 97 | `LockLayer(locked, epoch)` — its own `Navigator` (in `HeroControllerScope.none`) keyed by `epoch`, starting at `LockScreen`; it appears instantly on lock (and unfocuses the primary focus, closing a soft keyboard opened behind it) and fades out over 150 ms on unlock (`lockFadeKey`), instantly when `MediaQuery.disableAnimationsOf` is true. While fading it ignores pointers and is excluded from semantics |
 | `privacy_overlay.dart` | 38 | `PrivacyOverlay` — full-bleed `ColoredBox(cs.surface)` with `Icons.lock_outline` (64, `onSurfaceVariant`), gap 16 and `l10n.appName` in `titleMedium`; no motion (D-04) |
 
 ## Conventions in this slice
 
+- **One lock layer per lock episode.** A new `epoch` disposes every route on
+  the layer (the reset screen included) and builds a new `LockScreen`.
 - **Same-frame reveal.** The app is onstage in the frame the cubit emits
   unlocked; only the lock layer animates.
 - **Overlay on `inactive`.** Frames stop at `hidden`, so the overlay must
-  be painted on `inactive` (RESEARCH Pattern 3). On resume the overlay is
+  be painted on `inactive`. On resume the overlay is
   replaced by the lock screen in one state change: no content frame.
-- **Back is not intercepted** (RESEARCH Pitfall 12): the lock layer is not a
+- **Back is not intercepted**: the lock layer is not a
   route, so the app Navigator's pop never removes it.
 
 ## Upstream dependencies

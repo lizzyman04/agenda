@@ -16,6 +16,9 @@ const _open = AppLockState(pinEnabled: true, locked: false);
 const _covered = AppLockState(pinEnabled: true, locked: false, obscured: true);
 const _locked = AppLockState(pinEnabled: true, locked: true);
 
+/// Locked by a return past the timeout: the first new episode.
+const _relocked = AppLockState(pinEnabled: true, locked: true, epoch: 1);
+
 void main() {
   late FakeClock clock;
   late SharedPreferences prefs;
@@ -79,7 +82,7 @@ void main() {
       build: build,
       seed: () => _open,
       act: (cubit) => trip(cubit, const Duration(seconds: 60)),
-      expect: () => [_covered, _locked],
+      expect: () => [_covered, _relocked],
     );
 
     blocTest<AppLockCubit, AppLockState>(
@@ -91,7 +94,7 @@ void main() {
         trip(cubit, const Duration(seconds: 59));
         trip(cubit, const Duration(seconds: 60));
       },
-      expect: () => [_covered, _open, _covered, _locked],
+      expect: () => [_covered, _open, _covered, _relocked],
     );
 
     blocTest<AppLockCubit, AppLockState>(
@@ -104,7 +107,7 @@ void main() {
         trip(cubit, const Duration(seconds: 50));
         trip(cubit, const Duration(seconds: 60));
       },
-      expect: () => [_covered, _open, _covered, _locked],
+      expect: () => [_covered, _open, _covered, _relocked],
     );
 
     blocTest<AppLockCubit, AppLockState>(
@@ -118,7 +121,7 @@ void main() {
         trip(cubit, const Duration(seconds: 59));
         trip(cubit, const Duration(seconds: 60));
       },
-      expect: () => [_covered, _open, _covered, _locked],
+      expect: () => [_covered, _open, _covered, _relocked],
     );
 
     blocTest<AppLockCubit, AppLockState>(
@@ -129,7 +132,7 @@ void main() {
       build: build,
       seed: () => _open,
       act: (cubit) => trip(cubit, const Duration(minutes: -5)),
-      expect: () => [_covered, _locked],
+      expect: () => [_covered, _relocked],
     );
 
     blocTest<AppLockCubit, AppLockState>(
@@ -149,7 +152,7 @@ void main() {
           ..onInactive()
           ..onResumed();
       },
-      expect: () => [_covered, _locked],
+      expect: () => [_covered, _relocked],
     );
 
     blocTest<AppLockCubit, AppLockState>(
@@ -164,7 +167,7 @@ void main() {
         await prefs.setInt('lock_timeout_seconds', 30);
         trip(cubit, const Duration(seconds: 31));
       },
-      expect: () => [_covered, _open, _covered, _locked],
+      expect: () => [_covered, _open, _covered, _relocked],
     );
 
     blocTest<AppLockCubit, AppLockState>(
@@ -176,6 +179,43 @@ void main() {
           () => [
             _locked.copyWith(obscured: true),
             _locked,
+          ],
+    );
+
+    blocTest<AppLockCubit, AppLockState>(
+      'already locked, hidden 60 s with timeout 60 -> a new episode in ONE '
+      'emission',
+      setUp:
+          () => prefsWith({'pin_configured': true, 'lock_timeout_seconds': 60}),
+      build: build,
+      act: (cubit) => trip(cubit, const Duration(seconds: 60)),
+      expect: () => [_locked.copyWith(obscured: true), _relocked],
+    );
+
+    blocTest<AppLockCubit, AppLockState>(
+      'already locked, hidden 59 s with timeout 60 -> the same episode',
+      setUp:
+          () => prefsWith({'pin_configured': true, 'lock_timeout_seconds': 60}),
+      build: build,
+      act: (cubit) => trip(cubit, const Duration(seconds: 59)),
+      expect: () => [_locked.copyWith(obscured: true), _locked],
+    );
+
+    blocTest<AppLockCubit, AppLockState>(
+      'two returns past the timeout -> episodes 1 then 2',
+      setUp:
+          () => prefsWith({'pin_configured': true, 'lock_timeout_seconds': 60}),
+      build: build,
+      act: (cubit) {
+        trip(cubit, const Duration(minutes: 2));
+        trip(cubit, const Duration(minutes: 2));
+      },
+      expect:
+          () => [
+            _locked.copyWith(obscured: true),
+            _relocked,
+            _relocked.copyWith(obscured: true),
+            _relocked.copyWith(epoch: 2),
           ],
     );
   });
@@ -206,6 +246,17 @@ void main() {
     );
 
     blocTest<AppLockCubit, AppLockState>(
+      'already locked, back from a 4 min excursion -> the same episode',
+      setUp: () async {
+        await prefsWith({'pin_configured': true, 'lock_timeout_seconds': 0});
+        excursion(active: true);
+      },
+      build: build,
+      act: (cubit) => trip(cubit, const Duration(minutes: 4)),
+      expect: () => [_locked.copyWith(obscured: true), _locked],
+    );
+
+    blocTest<AppLockCubit, AppLockState>(
       'hidden during an excursion, back after 5 min -> locked (cap)',
       setUp: () async {
         await prefsWith({'pin_configured': true, 'lock_timeout_seconds': 0});
@@ -214,7 +265,7 @@ void main() {
       build: build,
       seed: () => _open,
       act: (cubit) => trip(cubit, const Duration(minutes: 5)),
-      expect: () => [_covered, _locked],
+      expect: () => [_covered, _relocked],
     );
 
     blocTest<AppLockCubit, AppLockState>(
@@ -226,7 +277,7 @@ void main() {
       build: build,
       seed: () => _open,
       act: (cubit) => trip(cubit, const Duration(seconds: 1)),
-      expect: () => [_covered, _locked],
+      expect: () => [_covered, _relocked],
     );
 
     blocTest<AppLockCubit, AppLockState>(
@@ -242,7 +293,7 @@ void main() {
         excursion(active: false);
         trip(cubit, const Duration(seconds: 1));
       },
-      expect: () => [_covered, _open, _covered, _locked],
+      expect: () => [_covered, _open, _covered, _relocked],
     );
 
     blocTest<AppLockCubit, AppLockState>(

@@ -92,5 +92,26 @@ void main() {
       act: (cubit) => cubit.pinEnabledChanged(enabled: false),
       expect: () => [const AppLockState(pinEnabled: false, locked: false)],
     );
+
+    blocTest<AppLockCubit, AppLockState>(
+      'unlock and pinEnabledChanged keep the episode counter',
+      build: () => AppLockCubit(locked, ExcursionGuardImpl()),
+      seed: () => const AppLockState(pinEnabled: true, locked: true, epoch: 3),
+      act:
+          (cubit) =>
+              cubit
+                ..unlock()
+                ..pinEnabledChanged(enabled: false),
+      expect:
+          () => const [
+            AppLockState(pinEnabled: true, locked: false, epoch: 3),
+            AppLockState(pinEnabled: false, locked: false, epoch: 3),
+          ],
+    );
+
+    test('states that differ only in epoch are not equal', () {
+      const first = AppLockState(pinEnabled: true, locked: true);
+      expect(first, isNot(first.copyWith(epoch: 1)));
+    });
   });
 }

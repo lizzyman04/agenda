@@ -38,8 +38,8 @@ Later layers (the privacy overlay, plan 05-08) go above the lock.
   start with a PIN never paints app content before the lock screen.
 - **Locking is instant, unlocking fades** (150 ms, zero under
   `MediaQuery.disableAnimations`). The app is onstage in the unlock frame.
-- **System back while locked** goes to the app Navigator (RESEARCH
-  Pitfall 12, accepted): it may pop a hidden route, but the lock stays.
+- **System back while locked** goes to the app Navigator:
+  it may pop a hidden route, but the lock stays.
 - **Digits never leave the cubit.** Widgets receive only the digit count.
 - Each subdirectory carries its own README (architecture guard).
 

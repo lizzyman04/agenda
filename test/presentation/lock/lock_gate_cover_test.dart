@@ -11,7 +11,7 @@ import 'package:agenda/core/failures/result.dart';
 import 'package:agenda/domain/lock/lock_attempts.dart';
 import 'package:agenda/infrastructure/lock/excursion_guard_impl.dart';
 import 'package:agenda/presentation/lock/screens/lock_screen.dart';
-import 'package:agenda/presentation/lock/widgets/lock_gate.dart';
+import 'package:agenda/presentation/lock/widgets/lock_layer.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

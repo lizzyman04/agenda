@@ -1,4 +1,5 @@
 import 'package:agenda/application/lock/app_lock_state.dart';
+import 'package:agenda/application/lock/pin_configured_flag.dart';
 import 'package:agenda/core/constants/storage_keys.dart';
 import 'package:agenda/domain/lock/excursion_guard.dart';
 import 'package:agenda/domain/lock/lock_policy.dart';
@@ -11,14 +12,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// The initial state is computed synchronously in the constructor from the
 /// pre-resolved [SharedPreferences], so the very first frame after a cold
 /// start already knows whether to show the lock screen.
-/// A stored value that cannot be read as a bool locks the app: the lock
-/// fails closed.
+/// An unreadable stored value locks the app ([readPinConfigured]).
 ///
-/// Lifecycle: `inactive` paints the privacy overlay
-/// while frames still run, `hidden` records when the app left, and
-/// `resumed` decides the lock with the wall clock. Only a trip through
-/// `hidden` can lock; a trip that began during an app-initiated excursion
-/// ([ExcursionGuard]) locks only past the excursion cap (D-03).
+/// Lifecycle: `inactive` paints the privacy overlay while frames still run,
+/// `hidden` records when the app left, and `resumed` decides the lock with
+/// the wall clock. A resume past the timeout always starts a new episode
+/// ([AppLockState.epoch]), also when the app was already locked. Only a trip
+/// through `hidden` can lock; a trip that began during an app-initiated
+/// excursion ([ExcursionGuard]) locks only past the excursion cap (D-03).
 ///
 /// One instance app-wide: the lifecycle policy and the settings screen reach
 /// the same cubit that `app.dart` provides.
@@ -42,14 +43,7 @@ class AppLockCubit extends Cubit<AppLockState> {
   bool _hiddenDuringExcursion = false;
 
   static AppLockState _initialState(SharedPreferences prefs) {
-    bool? configured;
-    try {
-      configured = prefs.getBool(StorageKeys.pinConfigured);
-    } on Object {
-      // A non-bool value under the key: fail closed.
-      return const AppLockState(pinEnabled: true, locked: true);
-    }
-    final enabled = configured ?? false;
+    final enabled = readPinConfigured(prefs);
     return AppLockState(pinEnabled: enabled, locked: enabled);
   }
 
@@ -63,7 +57,9 @@ class AppLockCubit extends Cubit<AppLockState> {
   /// Records that the PIN was switched on or off in Settings. Never locks:
   /// the person changing the setting has just proven they know the PIN.
   void pinEnabledChanged({required bool enabled}) {
-    emit(AppLockState(pinEnabled: enabled, locked: false));
+    emit(
+      state.copyWith(pinEnabled: enabled, locked: false, obscured: false),
+    );
   }
 
   /// `AppLifecycleState.inactive`: covers the app with the privacy overlay
@@ -97,7 +93,11 @@ class AppLockCubit extends Cubit<AppLockState> {
         );
     _hiddenAt = null;
     _hiddenDuringExcursion = false;
-    final next = state.copyWith(obscured: false, locked: state.locked || lock);
+    final next = state.copyWith(
+      obscured: false,
+      locked: state.locked || lock,
+      epoch: lock ? state.epoch + 1 : null,
+    );
     if (next != state) emit(next);
   }
 
