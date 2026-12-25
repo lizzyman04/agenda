@@ -37,8 +37,10 @@ permalink: /dev/
           <tr><td><code>flutter_bloc</code></td><td>9.1.1</td><td>State management (BLoC/Cubit)</td></tr>
           <tr><td><code>isar_community</code></td><td>3.3.2</td><td>Local database — community fork, actively maintained</td></tr>
           <tr><td><code>get_it</code> + <code>injectable</code></td><td>9.2.1 / 2.7.1</td><td>Dependency injection</td></tr>
-          <tr><td><code>go_router</code></td><td>17.2.0</td><td>Declared in pubspec, not wired yet (navigation is Navigator plus a tab shell)</td></tr>
           <tr><td><code>fl_chart</code></td><td>1.2.0</td><td>Finance charts (pie and bar)</td></tr>
+          <tr><td><code>flutter_local_notifications</code></td><td>21.0.0</td><td>Reminders and alerts, scheduled on the device</td></tr>
+          <tr><td><code>local_auth</code> + <code>flutter_secure_storage</code></td><td>3.0.1 / 10.0.0</td><td>Biometric unlock and secure storage for the PIN hash</td></tr>
+          <tr><td><code>file_picker</code> + <code>csv</code></td><td>11.0.2 / 8.0.0</td><td>Backup export and import</td></tr>
           <tr><td><code>intl</code></td><td>0.20.2</td><td>Internationalization (PT-BR + EN)</td></tr>
           <tr><td><code>shared_preferences</code></td><td>2.5.5</td><td>Non-sensitive settings persistence</td></tr>
           <tr><td><code>equatable</code></td><td>2.0.8</td><td>Value equality for BLoC states and events</td></tr>
@@ -57,21 +59,13 @@ permalink: /dev/
     <h2 class="section-title">{{ t["struct-title"] }}</h2>
     <p class="section-sub">{{ t["struct-sub"] }}</p>
     <div class="tree"><span class="t-dir">lib/</span>
-├── <span class="t-dir">core/</span>            <span class="t-comment"># Shared utilities, constants, base classes</span>
-├── <span class="t-dir">domain/</span>          <span class="t-comment"># Entities, repo interfaces, failures</span>
-│   ├── <span class="t-dir">tasks/</span>
-│   └── <span class="t-dir">finance/</span>
-├── <span class="t-dir">data/</span>            <span class="t-comment"># Isar models, mappers, repo implementations</span>
-│   ├── <span class="t-dir">tasks/</span>
-│   └── <span class="t-dir">finance/</span>
-├── <span class="t-dir">infrastructure/</span>  <span class="t-comment"># Repository implementations (platform services arrive in Phases 4-5)</span>
-├── <span class="t-dir">application/</span>     <span class="t-comment"># BLoC/Cubit state management</span>
-│   ├── <span class="t-dir">tasks/</span>
-│   └── <span class="t-dir">finance/</span>
-├── <span class="t-dir">presentation/</span>    <span class="t-comment"># Screens, widgets, themes</span>
-│   ├── <span class="t-dir">tasks/</span>
-│   └── <span class="t-dir">finance/</span>
-└── <span class="t-dir">config/</span>          <span class="t-comment"># DI wiring, routing, app entry point</span></div>
+├── <span class="t-dir">presentation/</span>    <span class="t-comment"># Screens and widgets, by feature</span>
+├── <span class="t-dir">application/</span>     <span class="t-comment"># Cubits and their states</span>
+├── <span class="t-dir">infrastructure/</span>  <span class="t-comment"># Repositories and platform services</span>
+├── <span class="t-dir">data/</span>            <span class="t-comment"># Isar models, DAOs, mappers, backup files</span>
+├── <span class="t-dir">domain/</span>          <span class="t-comment"># Entities, rules and interfaces, pure Dart</span>
+├── <span class="t-dir">core/</span>            <span class="t-comment"># Result type, constants, formatters</span>
+└── <span class="t-dir">config/</span>          <span class="t-comment"># Dependency injection, startup, translations</span></div>
   </div>
 </section>
 
@@ -100,7 +94,8 @@ Android Studio {% if site.active_lang == 'pt' %}ou{% else %}or{% endif %} Xcode<
     <div class="code-block"><span class="c-cmd">flutter test</span></div>
 
     <h3 style="margin-top:2rem">{{ t["start-lint"] }}</h3>
-    <div class="code-block"><span class="c-cmd">flutter analyze</span></div>
+    <div class="code-block"><span class="c-cmd">flutter analyze</span>
+<span class="c-cmd">dart run tool/check_architecture.dart</span></div>
   </div>
 </section>
 
@@ -135,21 +130,21 @@ Android Studio {% if site.active_lang == 'pt' %}ou{% else %}or{% endif %} Xcode<
       <div class="rm-item">
         <div class="rm-num">4</div>
         <div class="rm-content">
-          <h4>{{ t["roadmap-p4-title"] }} <span class="badge badge-planned">{{ t["badge-planned"] }}</span></h4>
+          <h4>{{ t["roadmap-p4-title"] }} <span class="badge badge-in-progress">{{ t["badge-in-progress"] }}</span></h4>
           <p>{{ t["roadmap-p4-desc"] }}</p>
         </div>
       </div>
       <div class="rm-item">
         <div class="rm-num">5</div>
         <div class="rm-content">
-          <h4>{{ t["roadmap-p5-title"] }} <span class="badge badge-planned">{{ t["badge-planned"] }}</span></h4>
+          <h4>{{ t["roadmap-p5-title"] }} <span class="badge badge-in-progress">{{ t["badge-in-progress"] }}</span></h4>
           <p>{{ t["roadmap-p5-desc"] }}</p>
         </div>
       </div>
       <div class="rm-item">
         <div class="rm-num">6</div>
         <div class="rm-content">
-          <h4>{{ t["roadmap-p6-title"] }} <span class="badge badge-done">{{ t["badge-active"] }}</span></h4>
+          <h4>{{ t["roadmap-p6-title"] }} <span class="badge badge-planned">{{ t["badge-planned"] }}</span></h4>
           <p>{{ t["roadmap-p6-desc"] }}</p>
         </div>
       </div>

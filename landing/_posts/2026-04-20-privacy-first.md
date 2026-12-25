@@ -58,9 +58,9 @@ O código está em [github.com/lizzyman04/agenda](https://github.com/lizzyman04/
 
 Privacidade local tem um custo real: **sem backup automático na nuvem**.
 
-Se você perder o dispositivo, seus dados se perdem, porque não existe cópia em nenhum outro lugar. Nós também não temos uma.
+Se você perder o dispositivo sem uma cópia, seus dados se perdem. Nós também não temos uma.
 
-A exportação/importação JSON e CSV está planejada (Fase 4) e ainda não está no app. Um backup automático pode vir um dia, mas nunca de um jeito que quebre a promessa de privacidade.
+Por isso o AGENDA exporta tudo para um arquivo JSON ou CSV. Você escolhe onde guardar e pode importar de volta quando quiser.
 
 Isso não é descuido — é uma consequência direta do modelo.
 
@@ -76,4 +76,4 @@ Acreditamos que sim.
 
 ---
 
-*O AGENDA está em desenvolvimento ativo. Acompanhe o progresso no [GitHub](https://github.com/lizzyman04/agenda).*
+*Acompanhe o AGENDA no [GitHub](https://github.com/lizzyman04/agenda).*
