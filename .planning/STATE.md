@@ -8,7 +8,7 @@ stopped_at: Completed 05-14-PLAN.md
 last_updated: "2026-12-25T12:20:24.473Z"
 state_head: 00c5de02514749862322273b8304d1896079ebf6
 progress:
-  total_phases: 6
+  total_phases: 7
   completed_phases: 3
   total_plans: 80
   completed_plans: 77
@@ -317,6 +317,10 @@ Recent decisions affecting current work:
 - [Phase 05]: 05-14: Device UAT item 7 run stricter (timeout Imediatamente) to prove file-picker and permission excursions are exempt from the lock
 - [Phase 05]: 05-14: Back on the forced PIN-reset screen backgrounds the app; accepted as fail-safe (reopen returns to the reset screen), recorded as a note
 - [Phase 05]: 05-14: iOS checks (Runner compile, Face ID prompt, App Switcher cover) recorded as human_needed - no Mac available
+
+### Roadmap Evolution
+
+- Phase 7 added: Visual Redesign (2026-12-25, user approved the prototype in `.planning/sketches/002-sistema-completo/`)
 
 ### Pending Todos
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-AGENDA is built in six dependency-ordered phases. Phase 1 lays the architectural foundation — database, DI, l10n — that every other phase builds on. Phase 2 completes the task domain, establishing the patterns (entity shapes, Cubit conventions, Isar query style) that finance inherits. Phase 3 delivers the finance domain on those proven patterns. Phase 4 wires all notifications and backup together with the now-stable domain, because budget alerts and debt reminders are finance's primary value-add. Phase 5 adds app lock, settings, and the final polish that makes the app release-ready. Phase 6 is the architecture-compliance rework.
+AGENDA is built in seven dependency-ordered phases. Phase 1 lays the architectural foundation — database, DI, l10n — that every other phase builds on. Phase 2 completes the task domain, establishing the patterns (entity shapes, Cubit conventions, Isar query style) that finance inherits. Phase 3 delivers the finance domain on those proven patterns. Phase 4 wires all notifications and backup together with the now-stable domain, because budget alerts and debt reminders are finance's primary value-add. Phase 5 adds app lock, settings, and the final polish that makes the app release-ready. Phase 6 is the architecture-compliance rework. Phase 7 rebuilds the interface on a new design system.
 
 ## Phases
 
@@ -16,6 +16,7 @@ but it is numbered as a normal phase rather than a decimal insertion.
 - [ ] **Phase 4: Notifications + Backup** - All notification types with boot-safe rescheduling; JSON + CSV export/import
 - [ ] **Phase 5: App Lock + Settings + Polish** - PIN + biometric lock, settings screen, onboarding, empty states
 - [x] **Phase 6: Architecture Compliance** - 150-line file limit, nested feature modules, per-nest README docs
+- [ ] **Phase 7: Visual Redesign** - New design system in light and dark, three-tab navigation with a Hoje screen, every screen rebuilt from the approved prototype
 
 ## Phase Details
 
@@ -227,6 +228,36 @@ Plans:
 
 **Planner deviation from the 4-plan sketch**: 14 plans. Research made two draft tasks obsolete ("FlutterFragmentActivity migration" is done; there is no GoRouter, so the lock is a MaterialApp.builder layer, not a route guard), and the UI-SPEC replaced flutter_screen_lock with a custom keypad. The remaining work spans ~40 source files under a 150-line / 10-file cap. Wave order is driven by `lib/config/di/injection.config.dart`: the seven plans that add injectables (03, 06, 08, 10, 11, 12, 13) never share a wave, and `lib/app.dart` is touched only by 04 then 06. All dependency, manifest, Info.plist and ARB edits are front-loaded into 05-01.
 
+### Phase 7: Visual Redesign
+
+**Goal**: Every screen of AGENDA uses the approved new design, in light and dark, with three tabs, and opening the app shows the day's tasks and the balance together on one screen
+**Depends on**: Phase 5 (both change the lock screen, settings and onboarding; run it after the 05-15..05-17 gap closure)
+**Requirements**: TBD (no requirement covers the new behaviour yet: appearance setting, hidden balances, Hoje screen, moving tasks between quadrants. Add UX IDs to REQUIREMENTS.md before planning)
+**UI hint**: yes
+**Canonical refs**:
+
+- `.planning/sketches/002-sistema-completo/` — approved prototype (user, 2026-12-25) and its README with the decisions
+- `.planning/sketches/themes/agenda.css` — design tokens, source for the Flutter theme
+- `.planning/sketches/MANIFEST.md`
+
+**Success Criteria** (what must be TRUE):
+
+  1. Hoje shows the balance, what is due today and the day's 1-3-5 tasks without scrolling on a 375 x 780 screen at default text size
+  2. The app has three tabs (Hoje, Tarefas, Finanças); Matriz, 1-3-5 and GTD are views inside Tarefas, the finance sections open from one overview, and every notification tap still lands on the right screen
+  3. The matrix shows both axes and a count per quadrant, opens one quadrant at full width, and moves a task by hold-and-drag or by a "Mover" button, with undo
+  4. The user can choose light, dark or system appearance and can hide balances; both choices survive a restart
+  5. Colours, type, radii and motion come from one theme with fonts bundled in the app; no screen keeps hardcoded colours and nothing is fetched at runtime
+  6. All screens work in PT-BR and EN, at 320 px width and at 200% text, with 44 px touch targets and reduced motion respected
+  7. No existing behaviour is lost: the full test suite passes and the lock guarantees of Phase 5 still hold
+
+**Not drawn yet** (sketch or specify before planning): project screen, finance link sheet, goal link picker, editing finance records, loading and error states, import details
+
+**Plans**: 0 plans
+
+Plans:
+
+- [ ] TBD (run /gsd-discuss-phase 7, then /gsd-plan-phase 7)
+
 ---
 
 ### Phase 6: Architecture Compliance ✅ Complete
@@ -283,7 +314,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 3.1 → 4 → 5
+Phases execute in this order: 1 → 2 → 3 → 6 → 4 → 5 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -293,3 +324,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 3.1 → 4 → 5
 | 4. Notifications + Backup | 17/17 | In Progress|  |
 | 5. App Lock + Settings + Polish | 14/17 | In Progress | - |
 | 6. Architecture Compliance | 18/18 | ✅ Complete | 2026-08-12 |
+| 7. Visual Redesign | 0/0 | Not started | - |

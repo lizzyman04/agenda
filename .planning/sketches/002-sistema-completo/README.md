@@ -2,7 +2,7 @@
 sketch: 002
 name: sistema-completo
 question: "Does the chosen direction hold across every screen of the app?"
-winner: "single design"
+winner: "single design (approved by the user 2026-12-25)"
 tags: [system, forms, finance, settings, lock, onboarding, dark-mode, text-scaling]
 ---
 
@@ -27,9 +27,15 @@ There is one design, not variants: the user delegated the choice.
 - **Transaction form:** own keypad, always on screen; categories in one scrolling row.
 - **Forms:** GTD guide first, less-used fields behind "Mais opções".
 - **Large text:** grids collapse to one column and segmented controls wrap.
-- **New features to scope:** appearance setting (light/dark), hide balances, Hoje screen.
+- **Hoje (revised after approval):** balance and what is due today sit in one strip under the headline; the big task shows its time and subtask count; small tasks form an even two-column grid, done ones last. The whole day fits one 375 x 780 screen.
+- **Matriz (revised after approval):** both axes are labelled, each quadrant has its own colour and a count, finished tasks collapse to a number. Tapping a quadrant opens it at full width with the other three as tiles. Tasks move by hold-and-drag or by the "Mover" button, with undo.
+- **New features to scope:** appearance setting (light/dark), hide balances, Hoje screen, moving tasks between quadrants.
+- **English:** `en.js` translates the screens; add `?lang=en`.
+
+## Landing Page Copy
+`landing/assets/demo/` holds a copy for the site's Demo section. Change this folder first, then copy the files over; only the stylesheet paths in `index.html` differ, and `fonts.css` there keeps just the two fonts in use.
 
 ## Not Drawn
-Project screen, finance link sheet, goal link picker, editing for finance records, loading and load-failure states, backup import details, and the English UI.
+Project screen, finance link sheet, goal link picker, editing for finance records, loading and load-failure states, and backup import details.
 
 All content is sample data.
