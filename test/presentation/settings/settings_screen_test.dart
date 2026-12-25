@@ -1,6 +1,7 @@
 import 'package:agenda/application/lock/app_lock_cubit.dart';
 import 'package:agenda/application/settings/security_settings_cubit.dart';
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart';
+import 'package:agenda/application/shared/daily_quote/daily_quote_cubit.dart';
 import 'package:agenda/application/shared/locale/locale_cubit.dart';
 import 'package:agenda/application/shared/locale/locale_state.dart';
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
@@ -41,6 +42,7 @@ class _RecordingObserver extends NavigatorObserver {
 }
 
 late AppearanceCubit appearanceCubit;
+late DailyQuoteCubit quoteCubit;
 
 /// The cubits sit above MaterialApp, so a change rebuilds the app.
 Widget _app(
@@ -53,6 +55,7 @@ Widget _app(
     providers: [
       BlocProvider<LocaleCubit>.value(value: localeCubit),
       BlocProvider<AppearanceCubit>.value(value: appearanceCubit),
+      BlocProvider<DailyQuoteCubit>.value(value: quoteCubit),
     ],
     child: BlocBuilder<LocaleCubit, LocaleState>(
       builder:
@@ -92,6 +95,7 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     localeCubit = LocaleCubit(prefs);
     appearanceCubit = AppearanceCubit(prefs);
+    quoteCubit = DailyQuoteCubit(prefs);
     appLock = AppLockCubit(prefs, ExcursionGuardImpl());
     gateway = MockDeviceAuthGateway();
     when(
@@ -159,6 +163,15 @@ void main() {
       expect(Theme.of(context).brightness, Brightness.dark);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString('appearance'), 'dark');
+    });
+
+    testWidgets('the quote of the day can be switched off', (tester) async {
+      await tester.pumpWidget(_app(localeCubit, const SettingsScreen()));
+      await tester.tap(find.text('Frase do dia'));
+      await tester.pumpAndSettle();
+      expect(quoteCubit.state, isFalse);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getBool('daily_quote_enabled'), isFalse);
     });
 
     testWidgets('the dialog fits 320 px at 200% text', (tester) async {

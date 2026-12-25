@@ -313,6 +313,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayDone => 'Day complete';
 
   @override
+  String get dailyQuoteLabel => 'Quote of the day';
+
+  @override
+  String get dailyQuoteDesc => 'When the app opens, once a day';
+
+  @override
+  String get dailyQuoteClose => 'Let\'s go';
+
+  @override
   String get todayEmptyTitle => 'What matters today?';
 
   @override

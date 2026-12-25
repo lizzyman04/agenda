@@ -15,6 +15,12 @@ abstract final class StorageKeys {
   /// Whether amounts are hidden on screen (UX-08). Absent means shown.
   static const String hideAmounts = 'hide_amounts';
 
+  /// Whether the app opens with a quote once a day (UX-10). Absent means yes.
+  static const String dailyQuoteEnabled = 'daily_quote_enabled';
+
+  /// The day the quote was last shown, `yyyy-MM-dd`.
+  static const String dailyQuoteShownOn = 'daily_quote_shown_on';
+
   /// Whether the first-launch privacy statement has been shown (UX-03).
   static const String privacyStatementShown = 'privacy_statement_shown';
 

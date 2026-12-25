@@ -30,12 +30,22 @@ final class QuoteBook {
   /// Advice that fits only some moments.
   final Map<QuoteTheme, List<String>> themed;
 
-  /// The quote for [slot] at [moment]; the same [seed] gives the same quote.
+  /// The quote for [slot] at [moment] as one text.
+  String quoteFor(QuoteMoment moment, {required int slot, required int seed}) {
+    final (:opening, :advice) = partsFor(moment, slot: slot, seed: seed);
+    return '$opening $advice';
+  }
+
+  /// The two parts of a quote; the same [seed] gives the same quote.
   ///
   /// Slots take turns opening with the hour, the weekday, the month and the
   /// season. Every third slot uses advice made for the moment; the others walk
   /// through [anytime] without repeating until it runs out.
-  String quoteFor(QuoteMoment moment, {required int slot, required int seed}) {
+  ({String opening, String advice}) partsFor(
+    QuoteMoment moment, {
+    required int slot,
+    required int seed,
+  }) {
     final openings = switch (slot % 4) {
       0 => periods[moment.period],
       1 => weekdays[moment.weekday],
@@ -49,6 +59,9 @@ final class QuoteBook {
         slot % 3 == 2
             ? pickQuote(fitting, slot ~/ 3, seed)
             : pickQuote(anytime, slot - slot ~/ 3, seed);
-    return '${pickQuote(openings ?? const [], slot ~/ 4, seed)} $advice';
+    return (
+      opening: pickQuote(openings ?? const [], slot ~/ 4, seed) ?? '',
+      advice: advice ?? '',
+    );
   }
 }

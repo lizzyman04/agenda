@@ -9,6 +9,7 @@ import 'package:agenda/presentation/shell/shell_navigation.dart';
 import 'package:agenda/presentation/tasks/screens/tasks_screen.dart';
 import 'package:agenda/presentation/tasks/task_routes.dart';
 import 'package:agenda/presentation/today/screens/today_screen.dart';
+import 'package:agenda/presentation/today/widgets/daily_quote_gate.dart';
 import 'package:flutter/material.dart';
 
 /// Bottom-navigation shell holding the three tabs: Hoje, Tarefas, Finanças.
@@ -46,27 +47,29 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NotificationTapListener(
-      child: ValueListenableBuilder<AppTab>(
-        valueListenable: appTab,
-        builder:
-            (context, tab, _) => PopScope(
-              canPop: tab == AppTab.today,
-              onPopInvokedWithResult: (didPop, _) {
-                if (!didPop) appTab.value = AppTab.today;
-              },
-              child: Scaffold(
-                body: IndexedStack(index: tab.index, children: _screens),
-                bottomNavigationBar: Semantics(
-                  container: true,
-                  label: AppLocalizations.of(context).navLabel,
-                  child: ShellNavBar(
-                    selected: tab,
-                    onSelected: (next) => appTab.value = next,
-                    onAdd: () => _add(context, tab),
+      child: DailyQuoteGate(
+        child: ValueListenableBuilder<AppTab>(
+          valueListenable: appTab,
+          builder:
+              (context, tab, _) => PopScope(
+                canPop: tab == AppTab.today,
+                onPopInvokedWithResult: (didPop, _) {
+                  if (!didPop) appTab.value = AppTab.today;
+                },
+                child: Scaffold(
+                  body: IndexedStack(index: tab.index, children: _screens),
+                  bottomNavigationBar: Semantics(
+                    container: true,
+                    label: AppLocalizations.of(context).navLabel,
+                    child: ShellNavBar(
+                      selected: tab,
+                      onSelected: (next) => appTab.value = next,
+                      onAdd: () => _add(context, tab),
+                    ),
                   ),
                 ),
               ),
-            ),
+        ),
       ),
     );
   }

@@ -519,8 +519,10 @@ void main() {
       ]);
 
       // PIN off: Security holds the switch and nothing else.
-      expect(find.byType(SwitchListTile), findsOneWidget);
-      expect(find.text(l10n.lockPinToggle), findsOneWidget);
+      expect(
+        find.widgetWithText(SwitchListTile, l10n.lockPinToggle),
+        findsOneWidget,
+      );
       expect(find.text(l10n.lockChangePin), findsNothing);
       expect(find.text(l10n.lockTimeoutLabel), findsNothing);
       expect(tester.takeException(), isNull);

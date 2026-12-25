@@ -325,6 +325,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get todayDone => 'Dia concluído';
 
   @override
+  String get dailyQuoteLabel => 'Frase do dia';
+
+  @override
+  String get dailyQuoteDesc => 'Ao abrir o app, uma vez por dia';
+
+  @override
+  String get dailyQuoteClose => 'Vamos lá';
+
+  @override
   String get todayEmptyTitle => 'O que importa hoje?';
 
   @override
@@ -1862,6 +1871,15 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get todayDone => 'Dia concluído';
+
+  @override
+  String get dailyQuoteLabel => 'Frase do dia';
+
+  @override
+  String get dailyQuoteDesc => 'Ao abrir o app, uma vez por dia';
+
+  @override
+  String get dailyQuoteClose => 'Vamos lá';
 
   @override
   String get todayEmptyTitle => 'O que importa hoje?';

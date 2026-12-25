@@ -681,6 +681,24 @@ abstract class AppLocalizations {
   /// **'Dia concluído'**
   String get todayDone;
 
+  /// Configuração: frase ao abrir o app
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Frase do dia'**
+  String get dailyQuoteLabel;
+
+  /// Explica a frase do dia
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Ao abrir o app, uma vez por dia'**
+  String get dailyQuoteDesc;
+
+  /// Botão que fecha a frase do dia
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Vamos lá'**
+  String get dailyQuoteClose;
+
   /// Título quando o dia não tem tarefas
   ///
   /// In pt_BR, this message translates to:

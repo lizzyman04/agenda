@@ -125,7 +125,7 @@ Plans:
 
 **Goal**: Every screen uses the AGENDA design, in light and dark, with the day and the money together on the first screen
 **Depends on**: Phase 5
-**Requirements**: UX-05, UX-06, UX-07, UX-08, UX-09
+**Requirements**: UX-05, UX-06, UX-07, UX-08, UX-09, UX-10
 **UI hint**: yes
 **Canonical refs**:
 

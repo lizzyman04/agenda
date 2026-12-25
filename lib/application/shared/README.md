@@ -13,6 +13,7 @@ side depend on. A cubit only belongs here if moving it under `tasks/` or
 ```
 shared/
 ├── appearance/   light, dark or system, and its persistence
+├── daily_quote/  the quote the app opens with, once a day
 ├── hide_amounts/ whether amounts are hidden on screen
 └── locale/       the active Locale and its SharedPreferences persistence
 ```

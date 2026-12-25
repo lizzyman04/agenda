@@ -53,7 +53,7 @@ The PIN hash and the failed attempts are in secure storage, under the names in
 | Quiet hours | 22:00 to 07:00 |
 | Task reminder | 30 minutes before |
 | Daily briefing | 08:00 |
-| Quote | 09:00; random quotes pick a time from 08:00 to 21:00, once every 3 days. Hoje shows its own, three a day |
+| Quote | 09:00; random quotes pick a time from 08:00 to 21:00, once every 3 days. The app also opens with one, once a day |
 
 ## CI
 
