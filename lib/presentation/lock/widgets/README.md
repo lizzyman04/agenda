@@ -13,8 +13,9 @@ overlay above everything while the app is not in the foreground.
 
 | File | Lines | Role |
 |------|------:|------|
-| `lock_gate.dart` | 63 | `LockGate` (stateful) — owns an `AppLifecycleListener` forwarding `onInactive` / `onHide` / `onResume` to `AppLockCubit`; `BlocBuilder<AppLockCubit>` → `Stack(fit: expand)` of, bottom to top, `Offstage(TickerMode(child))`, `LockLayer` and `PrivacyOverlay` (while `obscured`) |
-| `lock_layer.dart` | 97 | `LockLayer(locked, epoch)` — its own `Navigator` (in `HeroControllerScope.none`) keyed by `epoch`, starting at `LockScreen`; it appears instantly on lock (and unfocuses the primary focus, closing a soft keyboard opened behind it) and fades out over 150 ms on unlock (`lockFadeKey`), instantly when `MediaQuery.disableAnimationsOf` is true. While fading it ignores pointers and is excluded from semantics |
+| `app_messenger.dart` | 12 | `appMessengerOf(context)` — the app's messenger seen from the lock layer, for a confirmation that must show over the unlocked app |
+| `lock_gate.dart` | 68 | `LockGate` (stateful) — owns an `AppLifecycleListener` forwarding `onInactive` / `onHide` / `onResume` to `AppLockCubit`; `BlocConsumer<AppLockCubit>` clears the app SnackBars when a lock episode starts and builds → `Stack(fit: expand)` of, bottom to top, `Offstage(TickerMode(child))`, `LockLayer` and `PrivacyOverlay` (while `obscured`) |
+| `lock_layer.dart` | 101 | `LockLayer(locked, epoch)` — its own `ScaffoldMessenger` and `Navigator` (in `HeroControllerScope.none`) keyed by `epoch`, starting at `LockScreen`; it appears instantly on lock (and unfocuses the primary focus, closing a soft keyboard opened behind it) and fades out over 150 ms on unlock (`lockFadeKey`), instantly when `MediaQuery.disableAnimationsOf` is true. While fading it ignores pointers and is excluded from semantics |
 | `privacy_overlay.dart` | 38 | `PrivacyOverlay` — full-bleed `ColoredBox(cs.surface)` with `Icons.lock_outline` (64, `onSurfaceVariant`), gap 16 and `l10n.appName` in `titleMedium`; no motion (D-04) |
 
 ## Conventions in this slice

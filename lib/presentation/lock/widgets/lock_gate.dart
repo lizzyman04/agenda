@@ -12,8 +12,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// order: app, lock layer (own Navigator), overlay. Forwards `inactive`,
 /// `hidden` and `resumed` to [AppLockCubit]. While locked the app is
 /// [Offstage] with tickers off and keeps its navigation state. Locking is
-/// instant; unlock fades the [LockLayer]. System back while
-/// locked goes to the app Navigator.
+/// instant and clears the app's SnackBars; unlock fades the [LockLayer].
+/// System back while locked goes to the app Navigator.
 class LockGate extends StatefulWidget {
   const LockGate({required this.child, super.key});
 
@@ -45,7 +45,12 @@ class _LockGateState extends State<LockGate> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AppLockCubit, AppLockState>(
+    return BlocConsumer<AppLockCubit, AppLockState>(
+      listenWhen: (a, b) => b.locked && (!a.locked || a.epoch != b.epoch),
+      // An Undo from before the lock must not wait behind it. Cleared here,
+      // not during a build: with a screen reader on it rebuilds at once.
+      listener:
+          (context, _) => ScaffoldMessenger.maybeOf(context)?.clearSnackBars(),
       builder:
           (context, state) => Stack(
             fit: StackFit.expand,

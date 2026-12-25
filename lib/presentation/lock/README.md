@@ -28,9 +28,10 @@ lock/
    while locked: not painted, not hit-testable, absent from semantics, and
    its navigation state is kept.
 2. **Lock** — its own `Navigator` (inside `HeroControllerScope.none`) so
-   tooltips and dialogs have an Overlay and draw above app content.
-
-Later layers (the privacy overlay, plan 05-08) go above the lock.
+   tooltips and dialogs have an Overlay and draw above app content, and its
+   own `ScaffoldMessenger` so the app's SnackBars and their Undo never show
+   on the lock screen. They are also cleared when a lock episode starts.
+3. **Privacy overlay** — above both while the app is not in the foreground.
 
 ## Conventions in this slice
 

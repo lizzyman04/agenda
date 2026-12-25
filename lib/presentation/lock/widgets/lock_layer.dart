@@ -85,12 +85,16 @@ class _LockNavigator extends StatelessWidget {
   Widget build(BuildContext context) {
     // MaterialApp's HeroController belongs to the app Navigator; sharing it
     // with a second Navigator asserts, so the lock layer opts out.
-    return HeroControllerScope.none(
-      child: Navigator(
-        onGenerateRoute:
-            (_) => PageRouteBuilder<void>(
-              pageBuilder: (_, _, _) => const LockScreen(),
-            ),
+    // Its own messenger keeps the app's SnackBars, which MaterialApp would
+    // show on every Scaffold, and their actions off the lock screen.
+    return ScaffoldMessenger(
+      child: HeroControllerScope.none(
+        child: Navigator(
+          onGenerateRoute:
+              (_) => PageRouteBuilder<void>(
+                pageBuilder: (_, _, _) => const LockScreen(),
+              ),
+        ),
       ),
     );
   }
