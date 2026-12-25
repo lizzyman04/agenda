@@ -1,21 +1,17 @@
 # Sketch Manifest
 
 ## Design Direction
-Full redesign of AGENDA: a new visual system for every screen, in light and dark. The user asked for something very modern, elegant and refined, and picked four moods to compare: calm editorial, premium dark, vivid expressive, and glass. Decided on 2026-12-25: the brand blue (#0366ff) replaces the app's purple, and navigation may change.
 
-Navigation (chosen with sketch 001): five tabs become three (Hoje, Tarefas, Finanças). Hoje joins the day's tasks with the balance and what is due. Eisenhower, 1-3-5 and GTD become views inside Tarefas.
+Vivid and expressive for the day, calm and precise for the money. Size carries meaning: the big task is the big block. The brand blue is #0366ff. Three tabs: Hoje, Tarefas, Finanças.
 
 ## Constraints
-- Flutter, offline: fonts must be bundled as assets, never fetched at runtime
-- Light and dark; UI in PT-BR with EN; text scaling to 200%; 44 px minimum touch targets
-- Backdrop blur is costly on low-end Android
 
-## Reference Points
-Things 3, Apple Notes, Linear, Revolut, Material 3 Expressive, Nubank, recent iOS (offered as mood examples, not supplied by the user)
+- Flutter, offline: fonts are bundled as assets, never fetched
+- Light and dark; PT-BR and EN; text up to 200%; touch targets of 44 px or more
+- No backdrop blur: it is slow on low-end Android
 
 ## Sketches
 
 | # | Name | Design Question | Winner | Tags |
 |---|------|----------------|--------|------|
-| 001 | direcao-visual | Which visual direction should the whole app follow? | **C**, with finance from B (delegated to Claude) | direction, navigation, today, tasks, finance |
-| 002 | sistema-completo | Does the direction hold across every screen? | single design (delegated to Claude) | system, forms, finance, settings, lock, onboarding |
+| 001 | agenda | How does AGENDA look and work on every screen? | single design | system, today, tasks, finance, settings, lock |
