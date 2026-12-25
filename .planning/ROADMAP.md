@@ -104,7 +104,7 @@ Plans:
   4. The privacy statement shows once, on first launch
   5. While the app is locked, nothing behind the lock screen can be seen or used, and a forgotten PIN always needs a fresh device check
 
-**Plans**: 1/4 plans executed; phone checks are in `05-UAT.md`
+**Plans**: 4/4 plans executed; phone checks are in `05-UAT.md`
 
 Plans:
 
@@ -114,12 +114,12 @@ Plans:
 
 **Wave 2**
 
-- [ ] 05-02-PLAN.md — Every lock starts fresh: a new lock screen after each timeout, and a corrupted flag locks the app
-- [ ] 05-03-PLAN.md — Forgot PIN with biometric unlock off asks for the device PIN, pattern or password only
+- [x] 05-02-PLAN.md — Every lock starts fresh: a new lock screen after each timeout, and a corrupted flag locks the app
+- [x] 05-03-PLAN.md — Forgot PIN with biometric unlock off asks for the device PIN, pattern or password only
 
 **Wave 3**
 
-- [ ] 05-04-PLAN.md — Nothing from the app reaches the lock screen, and cancelling PIN setup changes nothing
+- [x] 05-04-PLAN.md — Nothing from the app reaches the lock screen, and cancelling PIN setup changes nothing
 
 ### Phase 6: Interface
 
@@ -171,5 +171,5 @@ Known points to settle before the first release, in no fixed phase:
 | 2. Tasks | 1/1 | Complete |
 | 3. Finances | 1/1 | Complete |
 | 4. Notifications and Backup | 1/1 | Phone checks pending |
-| 5. App Lock and Settings | 1/4 | In Progress |
+| 5. App Lock and Settings | 4/4 | Phone checks pending |
 | 6. Interface | 0/0 | Not started |

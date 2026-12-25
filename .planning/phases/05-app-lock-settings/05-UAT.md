@@ -1,7 +1,7 @@
 ---
 status: testing
 phase: 05-app-lock-settings
-source: [05-01-SUMMARY.md]
+source: [05-01-SUMMARY.md, 05-02-SUMMARY.md, 05-03-SUMMARY.md, 05-04-SUMMARY.md]
 ---
 
 ## Current Test
@@ -25,7 +25,7 @@ result: [pending]
 expected: The app card shows the privacy cover, never content
 result: [pending]
 
-### 4. Android and iOS: forgot PIN, after plans 05-02 and 05-03
+### 4. Android and iOS: forgot PIN
 expected: Coming back after the timeout asks for the device check again; with biometric unlock off, only the device PIN, pattern or password is accepted
 result: [pending]
 
@@ -33,16 +33,20 @@ result: [pending]
 expected: With a fingerprint enrolled, a dialog explains why the reset is refused; without one, the system asks for the device credential
 result: [pending]
 
-### 6. Android: lock right after deleting a task, after plan 05-04
+### 6. Android: lock right after deleting a task
 expected: No Undo bar shows on the lock screen, with TalkBack off and on
+result: [pending]
+
+### 7. iOS: forgot PIN with biometric unlock off
+expected: The passcode sheet opens at once and never scans a face or finger; cancel returns to the keypad
 result: [pending]
 
 ## Summary
 
-total: 6
+total: 7
 passed: 0
 issues: 0
-pending: 6
+pending: 7
 skipped: 0
 blocked: 0
 

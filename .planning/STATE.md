@@ -2,14 +2,14 @@
 gsd_state_version: "1.0"
 milestone: v1.0
 milestone_name: First release
-current_phase: 05
-current_phase_name: App Lock and Settings
+current_phase: 06
+current_phase_name: Interface
 status: executing
 progress:
   total_phases: 6
   completed_phases: 3
   total_plans: 8
-  completed_plans: 5
+  completed_plans: 8
 ---
 
 # Project State
@@ -19,15 +19,15 @@ progress:
 See: .planning/PROJECT.md
 
 **Core value:** Open AGENDA at any moment and see what needs doing and where the money stands, without an internet connection.
-**Current focus:** Phase 5, App Lock and Settings
+**Current focus:** Phase 6, Interface
 
 ## Current Position
 
-Phase: 05 (App Lock and Settings)
-Plan: 2 of 4
-Status: Ready to execute
+Phase: 06 (Interface)
+Plan: not planned yet
+Status: Gathering context
 
-**Next:** `/gsd-execute-phase 5`, then `/gsd-discuss-phase 6`
+**Next:** plan and build Phase 6
 
 ## Accumulated Context
 
