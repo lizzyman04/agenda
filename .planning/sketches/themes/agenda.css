@@ -1,0 +1,9 @@
+/* AGENDA chosen system: C (Vivo e expressivo) + B's treatment of money. Source of truth for the Flutter theme.
+   --pri is a fill and stays #0366ff in both modes; --acc is the accent for text and icons on a surface. */
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s12:48px;
+--r-hero:38px;--r-block:28px;--r-card:22px;--r-field:18px;--r-pill:99px;
+--font:'Bricolage Grotesque',system-ui,sans-serif;--num:'Geist Mono',ui-monospace,monospace;
+--spring:cubic-bezier(.2,1.4,.4,1);--ease:cubic-bezier(.2,.9,.2,1)}
+.t{--pri:#0366ff;--onpri:#fff;--sun:#ffd04a;--mint:#a5ecce;--coral:#ffab93;--onblock:#04183d;
+--bg:#e9f1ff;--surface:#fff;--surface2:#d5e4ff;--line:#c3d7fa;--ink:#04183d;--mute:#46597d;--acc:#0357db;--ok:#0b7a53;--warn:#8f5a00;--bad:#bf2f2f}
+.t.dark{--bg:#071229;--surface:#10203f;--surface2:#1c3260;--line:#27406f;--ink:#eef4ff;--mute:#a3b6d9;--acc:#86b4ff;--ok:#6fdcb0;--warn:#ffc65c;--bad:#ff9a92}

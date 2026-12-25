@@ -18,3 +18,4 @@ Things 3, Apple Notes, Linear, Revolut, Material 3 Expressive, Nubank, recent iO
 | # | Name | Design Question | Winner | Tags |
 |---|------|----------------|--------|------|
 | 001 | direcao-visual | Which visual direction should the whole app follow? | **C**, with finance from B (delegated to Claude) | direction, navigation, today, tasks, finance |
+| 002 | sistema-completo | Does the direction hold across every screen? | single design (delegated to Claude) | system, forms, finance, settings, lock, onboarding |
