@@ -26,7 +26,7 @@ widgets/
 | `quadrant_card.dart` | 80 | One Eisenhower quadrant: coloured header plus a scrollable list of title chips, with an empty label when the quadrant has none |
 | `slot_section.dart` | 108 | One 1-3-5 slot: header with current-vs-max count, optional over-capacity banner, assigned items with remove buttons |
 | `task_picker_sheet.dart` | 88 | `SlotSize` enum, `WarningBanner`, and `TaskPickerSheet` — picks a task to assign to a planner slot |
-| `add_subtask_sheet.dart` | 90 | Bottom sheet for adding a subtask to a project; owns and disposes its own `TextEditingController` (WR-03) |
+| `add_subtask_sheet.dart` | 90 | Bottom sheet for adding a subtask to a project; owns and disposes its own `TextEditingController` |
 | `gtd_chip.dart` | 27 | A single GTD context tag as a selectable `FilterChip` (TASK-09) |
 
 ## Conventions in this slice

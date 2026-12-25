@@ -47,8 +47,7 @@ in `application/lock/`.
   `StatefulWidget` that creates its `TextEditingController`s in the State
   and disposes them in `State.dispose()`. Creating one in the caller's
   method scope and disposing it after `await showModalBottomSheet` disposes
-  it mid-dismiss-animation and crashes — this shipped twice (see
-  `finance/goals/README.md` for the full post-mortem).
+  it mid-dismiss-animation and crashes (see `finance/goals/README.md`).
 - **Sheets pop a value, they do not mutate.** The caller awaits the popped
   result and then calls the cubit, never the other way round.
 - **Form logic is extracted to plain function files.** Load and save logic

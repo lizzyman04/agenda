@@ -17,8 +17,8 @@ here.
 
 ## Conventions in this slice
 
-- **The page is self-contained.** It needs no provider above it, so the
-  Phase 5 Settings screen can push or embed it unchanged.
+- **The page is self-contained.** It needs no provider above it, so
+  Settings pushes it as it is.
 - **Resume refreshes permissions.** The OS state is re-read every time the app
   returns to the foreground; a granted state is never trusted across a resume
   (T-04-15-03).

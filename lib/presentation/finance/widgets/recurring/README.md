@@ -28,10 +28,10 @@ Render the recurring payment list row and form. Load/save logic lives in
   the caller owns the card, which is what lets both halves stay under the
   line-count cap without a visual seam.
 - **Only expense categories.** The form loads expense categories only, and
-  an empty list on failure, matching the pre-refactor behaviour verbatim.
+  an empty list on failure, so the form still opens.
 - **A paused row dims, but its toggle does not.** The card wraps only the
   `ListTile` in `Opacity`, leaving the `SwitchListTile` at full strength.
-  That switch is the sole control that can resume a paused payment (CR-02),
+  That switch is the sole control that can resume a paused payment,
   so dimming it along with the row would make the recovery path look
   disabled. The paused/active label goes through `AppLocalizations`.
 

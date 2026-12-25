@@ -28,10 +28,8 @@ and the next-due-date maths are domain concepts
 - **Paused payments stay in the list.** `isActive` is a pause flag, not a
   delete flag, and the list screen owns the only control that can un-pause
   a payment. So `getPayments()` returns paused rows too — filtering them
-  out here is what made pausing an irreversible hide (CR-02). The
-  repository method was named `getActivePayments` until that fix; anything
-  that genuinely needs unpaused rows only must filter at its own call site
-  and say so.
+  out here would make pausing impossible to undo. Anything that needs
+  only unpaused rows filters at its own call site and says so.
 
 ## Upstream dependencies
 

@@ -24,8 +24,7 @@ dashboard.
   transition is still animating, producing "TextEditingController used
   after being disposed" and cascading into the
   `InheritedElement._dependents.isEmpty` assertion — a full red-screen
-  crash. It shipped here first (fixed in `ae397ae`) and again in the goal
-  contribution sheet. Regression test:
+  crash. Regression test:
   `test/presentation/finance/budget_limit_sheet_test.dart`.
 - **The sheet pops a value; the caller persists it.** `BudgetCubit.setLimit`
   is called by the screen after the sheet closes, never from inside it.

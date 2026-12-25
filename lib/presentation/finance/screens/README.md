@@ -39,8 +39,7 @@ files in `../`.
   queues behind the first, and the SnackBar the user sees carries the
   earlier delete's action closure — undo restores the wrong record. The
   visible undo must always belong to the most recent action.
-- **Form screens sit close to the 150-line cap by design.** Four of the
-  eight are at 126–150 lines after Phase 3.1's extractions; adding a field
+- **Form screens sit close to the 150-line cap by design.** Adding a field
   means adding it to the corresponding `*_form_fields.dart`, not here.
 
 ## Upstream dependencies

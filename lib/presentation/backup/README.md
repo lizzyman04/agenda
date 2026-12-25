@@ -23,7 +23,7 @@ backup/
 ## Conventions in this slice
 
 - **The screen is a self-contained route.** It provides its own `BackupCubit`
-  from `getIt`, so Phase 5 can mount it in Settings unchanged.
+  from `getIt`, so Settings pushes it as it is.
 - **Outcomes are snackbars from a `BlocListener`**, hide-current-then-show,
   followed by `acknowledge()`.
 - **Failures show a localized message chosen by import error code**

@@ -30,8 +30,8 @@ balance, net worth and per-category spend from that one set of reads
 - **Aggregate from the uncapped read, always.** The cubit calls
   `TransactionRepository.getAllTransactionsForAggregates()`, never the
   capped `getTransactions()`. A capped read makes a total silently wrong
-  past 500 transactions instead of visibly incomplete — that was CR-04,
-  and it is the reason the two reads are separate methods.
+  past 500 transactions instead of visibly incomplete,
+  which is why the two reads are separate methods.
 
 ## Upstream dependencies
 

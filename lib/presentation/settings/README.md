@@ -24,8 +24,8 @@ settings/
 ## Conventions in this slice
 
 - **Settings mounts feature pages unchanged.** The Notifications and Data rows
-  push `NotificationSettingsScreen` and `BackupScreen` exactly as Phase 4
-  built them; each owns its own cubit. About pushes
+  push `NotificationSettingsScreen` and `BackupScreen` as they
+  are; each owns its own cubit. About pushes
   `PrivacyStatementScreen(readOnly: true)` (D-14).
 - **Settings owns no feature state**, except the Security section's
   `SecuritySettingsCubit`. The language row reads and writes the app-wide

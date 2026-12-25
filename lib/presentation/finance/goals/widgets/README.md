@@ -23,11 +23,8 @@ Render goals. Nothing here owns a cubit; progress arithmetic lives in
 ## Conventions in this slice
 
 - **Sheets and dialogs own their controllers**, and pop a value rather
-  than calling a cubit. `add_contribution_sheet.dart` is the file where
-  getting this wrong crashed the app during Phase 03 UAT — see
-  `../README.md` for the post-mortem and
-  `test/presentation/finance/goal_contribution_sheet_test.dart` for the
-  regression test.
+  than calling a cubit. The reason is in `../README.md`; the regression
+  test is `test/presentation/finance/goal_contribution_sheet_test.dart`.
 - **Widgets take domain objects and callbacks**, so each renders in
   isolation and in a widget test.
 - **Percentages are read, not recomputed.** The progress card renders what

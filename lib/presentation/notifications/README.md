@@ -6,8 +6,7 @@ user taps one, and the screens and widgets that configure them.
 ## Responsibility
 
 Turn notification events into navigation and host the notification settings
-UI (a standalone page, reachable from the task list until Phase 5 mounts it in
-Settings). Scheduling, planning and permission logic never live here: they
+UI (a standalone page, opened from Settings). Scheduling, planning and permission logic never live here: they
 sit in `domain/notifications/` and `infrastructure/notifications/`.
 
 ## Layout

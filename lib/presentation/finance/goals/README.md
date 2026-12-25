@@ -55,8 +55,7 @@ forms' logic files.
   the dismiss transition is still animating, producing "TextEditingController
   used after being disposed" and cascading into the
   `InheritedElement._dependents.isEmpty` assertion — a full red-screen crash.
-  It shipped twice: once in the budget limit sheet (fixed in `ae397ae`) and
-  again in the contribution sheet (Phase 03 UAT test 5). Regression tests:
+  Regression tests:
   `test/presentation/finance/budget_limit_sheet_test.dart` and
   `goal_contribution_sheet_test.dart`.
 
