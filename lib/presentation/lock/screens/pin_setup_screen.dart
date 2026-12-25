@@ -8,6 +8,8 @@ import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/lock/keypad/lock_status_line.dart';
 import 'package:agenda/presentation/lock/keypad/pin_dots.dart';
 import 'package:agenda/presentation/lock/keypad/pin_keypad.dart';
+import 'package:agenda/presentation/lock/screens/pin_setup_app_bar.dart';
+import 'package:agenda/presentation/lock/widgets/app_messenger.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,8 +17,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 ///
 /// The lock-screen column without the lock icon, the biometric key or the
 /// forgot-PIN button. Pops `true` once the flow succeeds and `false` when
-/// closed or backed out of before the save, which changes nothing. Reset
-/// mode (forgot PIN) has no AppBar and cannot be left.
+/// closed or backed out of, which changes nothing. Leaving is possible until
+/// the final check or save starts, and again if it fails. Reset mode (forgot
+/// PIN) has no AppBar and cannot be left.
 class PinSetupScreen extends StatefulWidget {
   const PinSetupScreen({required this.mode, super.key});
 
@@ -50,7 +53,7 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
       Navigator.of(context).pop(true);
       return;
     }
-    final messenger = ScaffoldMessenger.of(context);
+    final messenger = appMessengerOf(context);
     final text = AppLocalizations.of(context).pinChangedSnack;
     context.read<AppLockCubit>().unlock();
     messenger.showSnackBar(
@@ -58,12 +61,12 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
     );
   }
 
-  String? _appBarTitle(AppLocalizations l10n) => switch (widget.mode) {
-    PinSetupMode.create => l10n.pinSetupTitle,
-    PinSetupMode.change => l10n.lockChangePin,
-    PinSetupMode.verify => l10n.lockPinToggle,
-    PinSetupMode.reset => null,
-  };
+  /// Close and system back: pops false, unless the mode cannot be left or a
+  /// check or save is running.
+  void _cancel() {
+    if (_reset || !_cubit.state.canCancel) return;
+    Navigator.of(context).pop(false);
+  }
 
   static String _prompt(AppLocalizations l10n, PinSetupStep step) =>
       switch (step) {
@@ -76,25 +79,20 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final title = _appBarTitle(l10n);
-    // Back counts as cancel (false); in reset mode there is no way back.
     return PopScope<bool>(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && !_reset) Navigator.of(context).pop(false);
+        if (!didPop) _cancel();
       },
       child: Scaffold(
         backgroundColor: theme.colorScheme.surface,
         appBar:
-            title == null
+            _reset
                 ? null
-                : AppBar(
-                  title: Text(title),
-                  leading: IconButton(
-                    icon: const Icon(Icons.close),
-                    tooltip: l10n.cancelButton,
-                    onPressed: () => Navigator.of(context).pop(false),
-                  ),
+                : PinSetupAppBar(
+                  mode: widget.mode,
+                  cubit: _cubit,
+                  onCancel: _cancel,
                 ),
         body: SafeArea(
           child: Center(

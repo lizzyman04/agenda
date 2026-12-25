@@ -74,6 +74,12 @@ final class PinSetupState extends Equatable {
   /// Increments on every rejected entry; the PIN dots shake when it changes.
   final int errorTick;
 
+  /// Whether setup may be left now. From [PinSetupPhase.verifying] on, the
+  /// change may already be committing, so leaving could not be reported
+  /// truthfully as "nothing changed".
+  bool get canCancel =>
+      phase == PinSetupPhase.entering || phase == PinSetupPhase.coolingDown;
+
   /// A copy; [clearMessage] drops [message] (a null [message] keeps it).
   PinSetupState copyWith({
     PinSetupStep? step,

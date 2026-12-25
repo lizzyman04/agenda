@@ -220,4 +220,21 @@ void main() {
     }
     verifyNoSave();
   });
+
+  test('canCancel: only while nothing is in flight', () {
+    const expected = {
+      PinSetupPhase.entering: true,
+      PinSetupPhase.verifying: false,
+      PinSetupPhase.coolingDown: true,
+      PinSetupPhase.saving: false,
+      PinSetupPhase.done: false,
+    };
+    expect(expected.keys.toSet(), PinSetupPhase.values.toSet());
+    for (final MapEntry(key: phase, value: allowed) in expected.entries) {
+      final state = PinSetupState.initial(
+        PinSetupMode.create,
+      ).copyWith(phase: phase);
+      expect(state.canCancel, allowed, reason: phase.name);
+    }
+  });
 }

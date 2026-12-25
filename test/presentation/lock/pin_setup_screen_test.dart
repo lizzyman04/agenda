@@ -1,6 +1,8 @@
 // PinSetupScreen (UI-SPEC "PIN setup screen"): create flow through the
 // keypad with the real lifecycle, cancel, and the next cold start locked.
 
+import 'dart:async';
+
 import 'package:agenda/application/lock/app_lock_cubit.dart';
 import 'package:agenda/application/lock/pin_verifier.dart';
 import 'package:agenda/application/lock/setup/pin_lifecycle.dart';
@@ -8,10 +10,12 @@ import 'package:agenda/application/lock/setup/pin_setup_cubit.dart';
 import 'package:agenda/application/lock/setup/pin_setup_state.dart';
 import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/core/constants/secure_storage_keys.dart';
+import 'package:agenda/domain/lock/lock_attempts.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/infrastructure/lock/excursion_guard_impl.dart';
 import 'package:agenda/infrastructure/lock/pbkdf2_pin_hasher.dart';
 import 'package:agenda/infrastructure/lock/secure_pin_store.dart';
+import 'package:agenda/presentation/lock/keypad/pin_dots.dart';
 import 'package:agenda/presentation/lock/screens/pin_setup_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,6 +25,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../support/fake_clock.dart';
 import '../../support/lock_fakes.dart';
 
 void main() {
@@ -173,6 +178,115 @@ void main() {
 
     expect(find.text(l10n.lockChangePin), findsOneWidget);
     expect(find.text(l10n.pinCurrentPrompt), findsOneWidget);
+  });
+
+  group('leaving while work is in flight', () {
+    late MockPinVerifier verifier;
+    late MockPinLifecycle lifecycle;
+    late Completer<PinVerifyOutcome> check;
+    late Completer<bool> write;
+
+    setUpAll(registerLockFallbacks);
+
+    /// Opens [mode] on mocks whose answers wait for [check] and [write].
+    Future<List<bool?>> openHeld(WidgetTester tester, PinSetupMode mode) async {
+      final clock = FakeClock();
+      verifier = MockPinVerifier();
+      lifecycle = MockPinLifecycle();
+      check = Completer<PinVerifyOutcome>();
+      write = Completer<bool>();
+      when(
+        () => verifier.verify(any(), any()),
+      ).thenAnswer((_) => check.future);
+      when(() => lifecycle.enable(any())).thenAnswer((_) => write.future);
+      when(lifecycle.disable).thenAnswer((_) => write.future);
+      await getIt.unregister<PinSetupCubit>();
+      getIt.registerFactory<PinSetupCubit>(
+        () => PinSetupCubit(lifecycle, verifier, clock: clock.call),
+      );
+      return open(tester, mode);
+    }
+
+    IconButton close(WidgetTester tester) => tester.widget<IconButton>(
+      find.ancestor(
+        of: find.byIcon(Icons.close),
+        matching: find.byType(IconButton),
+      ),
+    );
+
+    /// Tries both exits; the screen must stay, dots filled, no spinner.
+    Future<void> cannotLeave(WidgetTester tester, List<bool?> results) async {
+      await tester.tap(find.byIcon(Icons.close), warnIfMissed: false);
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.binding.handlePopRoute();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(results, isEmpty);
+      expect(find.byType(PinSetupScreen), findsOneWidget);
+      expect(close(tester).onPressed, isNull);
+      expect(tester.widget<PinDots>(find.byType(PinDots)).count, 4);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    }
+
+    testWidgets('verify: not during the check, not during the switch-off', (
+      tester,
+    ) async {
+      final results = await openHeld(tester, PinSetupMode.verify);
+      await tapPin(tester, '1357');
+      await cannotLeave(tester, results);
+
+      check.complete(const PinVerified());
+      await tester.pump();
+      await cannotLeave(tester, results);
+
+      write.complete(true);
+      await tester.pumpAndSettle();
+      expect(results, [true]);
+    });
+
+    testWidgets('create: not during the save', (tester) async {
+      final results = await openHeld(tester, PinSetupMode.create);
+      await tapPin(tester, '1357');
+      await tapPin(tester, '1357');
+      await cannotLeave(tester, results);
+
+      write.complete(true);
+      await tester.pumpAndSettle();
+      expect(results, [true]);
+    });
+
+    testWidgets('create: a failed save asks again and can be closed', (
+      tester,
+    ) async {
+      final results = await openHeld(tester, PinSetupMode.create);
+      await tapPin(tester, '1357');
+      await tapPin(tester, '1357');
+      write.complete(false);
+      await tester.pumpAndSettle();
+
+      expect(find.text(l10n.lockErrorGeneric), findsOneWidget);
+      await tester.tap(find.byTooltip(l10n.cancelButton));
+      await tester.pumpAndSettle();
+      expect(results, [false]);
+    });
+
+    testWidgets('verify: a cooldown can be closed', (tester) async {
+      final results = await openHeld(tester, PinSetupMode.verify);
+      await tapPin(tester, '1357');
+      check.complete(
+        PinCoolingDown(
+          LockAttempts(
+            lockouts: 1,
+            cooldownUntil: FakeClock().call().add(const Duration(seconds: 30)),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+
+      await tester.tap(find.byTooltip(l10n.cancelButton));
+      await tester.pumpAndSettle();
+      expect(results, [false]);
+    });
   });
 
   group('reset mode', () {

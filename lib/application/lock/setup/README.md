@@ -16,7 +16,7 @@ persisted attempt counter. Nothing here renders UI; the screen lives in
 | File | Lines | Role |
 |------|------:|------|
 | `pin_lifecycle.dart` | 91 | `PinLifecycle(PinStore, PinHasher, prefs, SecureWindowGateway, AppLockCubit)` (`@lazySingleton`) — `enable(pin)`: new record + `LockAttempts.none`, `setSecure(true)`, then `pin_configured = true` LAST; a failed flag write clears the store and calls `setSecure(false)`; success calls `AppLockCubit.pinEnabledChanged(enabled: true)`. `change(pin)` / `reset(pin)`: record + `LockAttempts.none` (reset does not unlock). `disable()`: `pin_configured = false` FIRST (a failure changes nothing), `setSecure(false)`, `store.clear()` (an `Err` is tolerated), removes `biometric_unlock_enabled`, `pinEnabledChanged(enabled: false)`. Never throws |
-| `pin_setup_state.dart` | 128 | `PinSetupMode` (`create`, `change`, `verify`, `reset`), `PinSetupStep` (`current`, `create`, `confirm`), `PinSetupPhase` (`entering`, `verifying`, `coolingDown`, `saving`, `done`); `PinSetupState(mode, step, phase, digitCount, message, errorTick)` with `PinSetupState.initial(mode)` (current step for change and verify), `copyWith`, `ask(step, message:, bump:)`, `cooling(left, tick)` and `busy(phase)` — the digit COUNT only |
+| `pin_setup_state.dart` | 134 | `PinSetupMode` (`create`, `change`, `verify`, `reset`), `PinSetupStep` (`current`, `create`, `confirm`), `PinSetupPhase` (`entering`, `verifying`, `coolingDown`, `saving`, `done`); `PinSetupState(mode, step, phase, digitCount, message, errorTick)` with `PinSetupState.initial(mode)` (current step for change and verify), `copyWith`, `ask(step, message:, bump:)`, `cooling(left, tick)` and `busy(phase)`; `canCancel` is true only while `entering` or `coolingDown` — the digit COUNT only |
 | `pin_setup_cubit.dart` | 148 | `PinSetupCubit(PinLifecycle, PinVerifier, {clock})` (`@injectable`, one per setup screen) — `start(mode)`; `addDigit` / `removeDigit` / `clearDigits` act only while `entering`. Create step: the 4th digit keeps the entry privately and asks for `confirm`. Confirm: a match saves through `enable` / `change` / `reset` by mode (`done` on true, `CheckFailedMessage` and back to create on false); a mismatch shows `MismatchMessage`, bumps `errorTick` and returns to create. Current step (change, verify): `PinVerifier.verify(pin, clock())`, the SAME persisted counter as the lock screen (D-07) — `PinVerified` → create step (change) or `disable()` then `done` (verify); `PinRejected` → `WrongPinMessage`; `PinCheckFailed` or a throw → `CheckFailedMessage`; `PinCoolingDown` → `coolingDown` driven by a `CooldownTicker`, input ignored until it ends. `close()` cancels the ticker |
 
 ## Conventions in this slice
@@ -25,8 +25,9 @@ persisted attempt counter. Nothing here renders UI; the screen lives in
   secure record first and the `pin_configured` flag last, rolling back when
   the flag write fails; disabling writes the flag first. A crash between
   steps leaves either "off" or a fully working lock.
-- **Nothing changes before the final step.** Closing the setup screen at any
-  step before the save writes nothing.
+- **Nothing changes before the final step.** Closing the setup screen
+  before the final check or save writes nothing; once that starts, `canCancel`
+  is false until it ends, so a "cancelled" result is always true.
 - **A new PIN never inherits a cooldown.** Every new record is written with
   `LockAttempts.none`.
 - **Never log PIN material**, and never put digits in state.
