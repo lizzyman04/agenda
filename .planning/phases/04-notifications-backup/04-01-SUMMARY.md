@@ -1,24 +1,18 @@
 ---
 phase: 04-notifications-backup
 plan: 01
-subsystem: supply-chain
-tags: [csv, pub.dev, package-legitimacy]
-requirements-completed: [DATA-03, DATA-04]
-key-decisions:
-  - "csv 8.0.0 approved by human at blocking checkpoint"
-duration: 1min
-completed: 2026-10-16
+status: complete
+requirements: [NOTF-01, NOTF-02, NOTF-03, NOTF-04, NOTF-05, NOTF-06, NOTF-07, NOTF-08, NOTF-09, NOTF-10, NOTF-11, DATA-02, DATA-03, DATA-04]
 ---
 
-# Phase 4 Plan 01: Package-legitimacy gate Summary
+# 4. Notifications and Backup: Summary
 
-Human reviewed csv 8.0.0 (github.com/close2/csv, pure Dart, unverified publisher expected) plus flutter_local_notifications 21.0.0, timezone 0.11.0, flutter_timezone 5.0.2, file_picker 11.0.2 against pub.dev.
+| Part | Where |
+|------|-------|
+| Rules | `lib/domain/notifications/`, `lib/domain/backup/` |
+| Delivery | `lib/infrastructure/notifications/`, `lib/config/startup/` |
+| Backup files | `lib/data/backup/`, `lib/infrastructure/backup/` |
+| State | `lib/application/notifications/`, `lib/application/backup/` |
+| Screens | `lib/presentation/notifications/`, `lib/presentation/backup/` |
 
-## Checkpoint result
-
-- Reply recorded: **"Approved"** (human answer, not auto-approved).
-- No discrepancies reported. Plan 04-05 is unblocked.
-
-## Deviations from Plan
-
-None. No files modified by this plan.
+**Tests:** `test/domain/notifications`, `test/infrastructure/notifications`, `test/application/notifications`, `test/data/backup`, `test/application/backup`, `test/presentation/backup`. Checks that need a phone are in `04-UAT.md`.
