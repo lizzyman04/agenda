@@ -81,9 +81,12 @@ class SecuritySection extends StatelessWidget {
   /// the backup warning comes first; Cancel leaves the switch OFF.
   Future<void> _turnOn(BuildContext context) async {
     final cubit = context.read<SecuritySettingsCubit>();
-    if (!await cubit.hasDeviceCredential()) {
-      if (!context.mounted || !await showNoDeviceLockDialog(context)) return;
+    final hasLock = await cubit.hasDeviceCredential();
+    // A second quick tap waited here too, and the first opened a screen.
+    if (!context.mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) {
+      return;
     }
+    if (!hasLock && !await showNoDeviceLockDialog(context)) return;
     if (!context.mounted) return;
     await _runSetup(
       context,

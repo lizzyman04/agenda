@@ -145,6 +145,16 @@ void main() {
       expect(find.byType(SnackBar), findsNothing);
     });
 
+    testWidgets('two quick taps open one setup screen', (tester) async {
+      await setUpWith({});
+      await pump(tester);
+      final pinSwitch = find.widgetWithText(SwitchListTile, pt.lockPinToggle);
+      await tester.tap(pinSwitch);
+      await tester.tap(pinSwitch);
+      await tester.pumpAndSettle();
+      expect(find.byType(PinSetupScreen, skipOffstage: false), findsOneWidget);
+    });
+
     testWidgets('a completed setup shows ON and pinEnabledSnack', (
       tester,
     ) async {
