@@ -19,7 +19,7 @@ en:
   screenshots-label: "Preview"
   screenshots-title: "Screenshots"
   screenshots-sub: "Today, the Matrix and Finance, with sample data."
-  shot-today: "Today screen: a quote, the balance and the day's tasks as 1-3-5"
+  shot-today: "Today screen: the balance and the day's tasks as 1-3-5"
   shot-matrix: "Tasks screen: the Eisenhower matrix with four coloured quadrants"
   shot-finance: "Finance screen: the balance and a chart of spending by category"
 
@@ -155,7 +155,7 @@ pt:
   screenshots-label: "Visualização"
   screenshots-title: "Screenshots"
   screenshots-sub: "Hoje, a Matriz e as Finanças, com dados de exemplo."
-  shot-today: "Tela Hoje: uma frase, o saldo e as tarefas do dia em 1-3-5"
+  shot-today: "Tela Hoje: o saldo e as tarefas do dia em 1-3-5"
   shot-matrix: "Tela Tarefas: a Matriz de Eisenhower com quatro quadrantes coloridos"
   shot-finance: "Tela Finanças: o saldo e o gráfico de gastos por categoria"
 
