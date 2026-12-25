@@ -1,4 +1,4 @@
-// Tracer coverage for the JSON export engine (plan 04-04): the items
+// Tracer coverage for the JSON export engine: the items
 // collection travels DAO -> codec -> envelope -> repository -> bytes against
 // a REAL Isar instance, 600 rows, 100 of them soft-deleted. Only IsarService
 // (a thin wrapper whose `db` getter the DAO calls) is mocked.

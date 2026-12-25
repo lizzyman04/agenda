@@ -7,7 +7,7 @@ import 'package:isar_community/isar.dart';
 const int _maxAssignedId = 1 << 62;
 
 /// Gives every row whose id is blank ([Isar.autoIncrement]) a concrete id,
-/// before the snapshot is written (WR-01).
+/// before the snapshot is written.
 ///
 /// Isar assigns auto ids at put time, so a blank row can take a value that a
 /// LATER explicit row owns, and that later put then overwrites it without any

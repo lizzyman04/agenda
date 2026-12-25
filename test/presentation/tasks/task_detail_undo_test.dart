@@ -12,7 +12,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-/// Regression suite for CR-03 — the task-detail undo closure read a cubit
+/// Regression suite: the task-detail undo closure read a cubit
 /// off a popped route's context.
 ///
 /// `_confirmDelete` pops the detail route and THEN shows a SnackBar whose
@@ -121,7 +121,7 @@ void main() {
       await _deleteAndConfirm(tester, l10n);
 
       // The route is genuinely gone; TaskDetailScreen's own element is
-      // defunct here, which is exactly the condition CR-03 needed.
+      // defunct here, which is exactly the condition under test.
       expect(find.byType(TaskDetailScreen), findsNothing);
       expect(find.text(l10n.taskDeleted), findsOneWidget);
 

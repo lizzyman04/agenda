@@ -1,4 +1,4 @@
-// Source-text and API contract for the Phase 5 platform setup (plan 05-01).
+// Source-text and API contract for the app lock platform setup.
 //
 // The biometric prompt theme, the USE_BIOMETRIC permission and the Face ID
 // usage string can only be exercised on a device, so this pins the text that
@@ -121,7 +121,7 @@ void main() {
     });
   });
 
-  group('app_privacy channel, Android (plan 05-10)', () {
+  group('app_privacy channel, Android', () {
     late String kt;
 
     setUpAll(() {
@@ -158,7 +158,7 @@ void main() {
     });
   });
 
-  group('app_privacy channel, iOS (plan 05-10)', () {
+  group('app_privacy channel, iOS', () {
     late String scene;
     late String app;
 

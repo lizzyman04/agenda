@@ -21,7 +21,7 @@ abstract class InfrastructureModule {
   /// The secure storage holding the PIN record and attempt state (D-05).
   ///
   /// iOS uses `first_unlock_this_device`, which keeps the record out of
-  /// device-to-device migration and backups (RESEARCH A4). Android keeps the
+  /// device-to-device migration and backups. Android keeps the
   /// default `AndroidOptions` (passing them is flagged as redundant), whose
   /// `resetOnError` is true: a Keystore fault wipes every entry, which
   /// `PinVerifier` treats as a missing record and fails closed.

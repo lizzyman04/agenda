@@ -1,5 +1,5 @@
 // Real-Isar coverage for the `watchLazy` streams behind the budget and
-// recurring-payment repositories' `watchChanges()` (plan 04-09).
+// recurring-payment repositories' `watchChanges()`.
 //
 // The notification coordinator and the budget alert evaluator re-run when
 // these collections change, so a stream that silently never fires would leave

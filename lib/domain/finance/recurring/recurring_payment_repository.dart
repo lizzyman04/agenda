@@ -18,8 +18,8 @@ abstract class RecurringPaymentRepository {
 
   /// Returns all non-deleted recurring payments, paused ones included.
   ///
-  /// Renamed from `getActivePayments` when CR-02 was closed: the query
-  /// behind it stopped filtering isActive, and a name promising "active"
+  /// Not named `getActivePayments` on purpose: the query
+  /// behind it does not filter isActive, and a name promising "active"
   /// while returning paused rows is how a total silently starts counting
   /// the wrong thing. Anything that must see only unpaused payments has to
   /// say so at its own call site.

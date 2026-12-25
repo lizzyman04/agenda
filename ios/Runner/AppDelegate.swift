@@ -16,7 +16,7 @@ import UserNotifications
   }
 
   // Keeps the Isar database and the plaintext safety backups out of iCloud and
-  // iTunes backup (CR-01, D-13). Excluding a directory excludes everything
+  // iTunes backup (D-13). Excluding a directory excludes everything
   // beneath it. Failures are ignored so launch is never blocked.
   private func excludeUserDataFromBackup() {
     guard var documents = FileManager.default.urls(

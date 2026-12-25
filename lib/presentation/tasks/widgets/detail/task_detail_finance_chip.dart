@@ -78,8 +78,7 @@ class _TaskDetailFinanceChipState extends State<TaskDetailFinanceChip> {
             label: Text('${l10n.linkedTo} $label'),
             backgroundColor: cs.secondaryContainer,
             onPressed: () {
-              // Navigation to finance detail is deferred to plan 03-05 when
-              // deep-link routing is set up.
+              // Navigation to finance detail is not wired yet.
             },
           ),
         ],

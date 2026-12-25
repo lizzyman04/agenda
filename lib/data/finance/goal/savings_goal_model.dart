@@ -46,7 +46,7 @@ class SavingsGoalModel {
   /// fixed-length list returned by `readObjectList`, so a model loaded via
   /// `findById` has a NON-growable list. Never call `.add()` on it — build a
   /// new list instead (`model.contributions = [...model.contributions, x]`).
-  /// Getting this wrong is what broke goal contributions in Phase 03 UAT.
+  /// A fixed-length list would reject the next contribution.
   List<GoalContribution> contributions = List.empty(growable: true);
 
   bool isCompleted = false;

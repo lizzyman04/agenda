@@ -14,7 +14,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// SwitchListTile. FAB navigates to [RecurringPaymentFormScreen].
 ///
 /// Paused payments are listed here rather than hidden because this screen
-/// renders the only control that can resume one (CR-02).
+/// renders the only control that can resume one.
 class RecurringPaymentScreen extends StatefulWidget {
   const RecurringPaymentScreen({super.key});
 

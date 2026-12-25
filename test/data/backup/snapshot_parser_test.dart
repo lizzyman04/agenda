@@ -1,5 +1,5 @@
-// parseBackupFiles (plan 04-11): inputs are produced by the real exporters
-// from plans 04-04 and 04-08 so the parser meets genuinely exported bytes.
+// parseBackupFiles: inputs are produced by the real exporters
+// so the parser meets genuinely exported bytes.
 
 import 'dart:convert';
 import 'dart:typed_data';

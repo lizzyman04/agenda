@@ -1,4 +1,4 @@
-// PinLifecycle write order (RESEARCH Pattern 10, T-05-38, T-05-39): real
+// PinLifecycle write order (T-05-38, T-05-39): real
 // secure store and PBKDF2 hasher, mocked preferences and window channel, a
 // real AppLockCubit.
 

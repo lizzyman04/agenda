@@ -1,4 +1,4 @@
-// Regression coverage for CR-04 (03-REVIEW.md, Critical).
+// Regression coverage: the display cap must keep the newest rows.
 //
 // The defect: `TransactionDao.findAll()` was
 // `.filter().deletedAtIsNull().limit(500).findAll()` with NO sort. Isar
@@ -109,7 +109,7 @@ void main() {
     (i) => DateTime(2026).add(Duration(days: i)),
   );
 
-  group('CR-04 · repository read routing', () {
+  group('repository read routing', () {
     late _MockTransactionDao dao;
     late TransactionRepositoryImpl repository;
 
@@ -149,7 +149,7 @@ void main() {
     });
   });
 
-  group('CR-04 · dashboard balance past the 500-row cap', () {
+  group('dashboard balance past the 500-row cap', () {
     test('balance includes the 501st transaction', () async {
       final txRepo = _MockTransactionRepository();
       final goalRepo = _MockGoalRepository();
@@ -186,13 +186,13 @@ void main() {
       expect(
         (state as HomeDashboardLoaded).balanceCents,
         // 500 * 100 + 999_999. Reading the capped query instead yields
-        // 50_000 — the silently wrong balance CR-04 recorded.
+        // 50_000 — a silently wrong balance.
         equals(500 * 100 + 999999),
       );
     });
   });
 
-  group('CR-04 · DAO query shape', () {
+  group('DAO query shape', () {
     late String source;
 
     setUpAll(() {
@@ -212,14 +212,14 @@ void main() {
         sortAt,
         greaterThanOrEqualTo(0),
         reason: 'findAll() has no descending date sort — an unsorted '
-            '.limit(500) keeps the OLDEST 500 rows (CR-04).',
+            '.limit(500) keeps the OLDEST 500 rows.',
       );
       expect(limitAt, greaterThanOrEqualTo(0));
       expect(
         sortAt,
         lessThan(limitAt),
         reason: 'the sort must be applied before the cap, otherwise the cap '
-            'still selects rows in id order (CR-04).',
+            'still selects rows in id order.',
       );
     });
 
@@ -234,7 +234,7 @@ void main() {
         body.contains('.limit('),
         isFalse,
         reason: 'aggregates must see every row — a capped total is silently '
-            'wrong rather than obviously incomplete (CR-04).',
+            'wrong rather than obviously incomplete.',
       );
     });
   });

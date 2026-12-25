@@ -10,11 +10,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///
 /// The initial state is computed synchronously in the constructor from the
 /// pre-resolved [SharedPreferences], so the very first frame after a cold
-/// start already knows whether to show the lock screen (RESEARCH Pattern 2).
+/// start already knows whether to show the lock screen.
 /// A stored value that cannot be read as a bool locks the app: the lock
 /// fails closed.
 ///
-/// Lifecycle (RESEARCH Pattern 3): `inactive` paints the privacy overlay
+/// Lifecycle: `inactive` paints the privacy overlay
 /// while frames still run, `hidden` records when the app left, and
 /// `resumed` decides the lock with the wall clock. Only a trip through
 /// `hidden` can lock; a trip that began during an app-initiated excursion

@@ -25,7 +25,7 @@ class SavingsGoalDao {
   /// `HomeDashboardCubit._reload`'s `computeGoalsSavedTotal`, an
   /// order-independent sum that folds into `computeNetWorth`. A capped read
   /// here produces a silently WRONG net-worth total rather than an
-  /// obviously missing one (BL-01, the same failure class as CR-04). Never
+  /// obviously missing one. Never
   /// add .limit() back to this query.
   Future<List<SavingsGoalModel>> findAll() async =>
       _collection.filter().deletedAtIsNull().findAll();

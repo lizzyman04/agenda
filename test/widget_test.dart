@@ -388,7 +388,7 @@ void main() {
     });
   });
 
-  // Phase 5 end-to-end smoke (05-14): the real AgendaApp tree, no stand-ins
+  // End-to-end smoke: the real AgendaApp tree, no stand-ins
   // for the gate, the lock or Settings.
   group('Phase 5 full-app smoke', () {
     final l10n = lookupAppLocalizations(const Locale('pt', 'BR'));

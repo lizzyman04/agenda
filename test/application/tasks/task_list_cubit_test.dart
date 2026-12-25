@@ -225,7 +225,7 @@ void main() {
       expect: () => [isA<TaskListError>()],
     );
 
-    // WR-01 regression: create/update must report their own outcome via the
+    // Regression: create/update must report their own outcome via the
     // returned bool, not via post-await state. Success emits nothing here (the
     // watchChanges() stream drives the reload), so callers cannot infer success
     // from state — a stale TaskListError would otherwise read as a failure.

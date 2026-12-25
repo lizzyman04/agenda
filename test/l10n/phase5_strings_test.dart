@@ -13,7 +13,7 @@ final _headline = <Locale, String>{
   _en: 'Your data never leaves this device',
 };
 
-/// Every new Phase 5 string that takes no argument (plan 05-01, Task 2).
+/// Every new Phase 5 string that takes no argument.
 List<String> _plainStrings(AppLocalizations l) => <String>[
   l.privacyGetStarted,
   l.pinSetupTitle,

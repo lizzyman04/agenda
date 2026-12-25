@@ -9,7 +9,7 @@ import 'package:injectable/injectable.dart';
 /// Concrete implementation of [RecurringPaymentRepository].
 ///
 /// Stores recurring payments only — nothing here advances nextDueDate. The
-/// Phase 4 reminder planner (plan 04-07) computes the effective due date in
+/// reminder planner computes the effective due date in
 /// memory, so the stored value is deliberately never written by notification
 /// code (D-15).
 ///

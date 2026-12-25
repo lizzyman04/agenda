@@ -35,8 +35,7 @@ class BackupRows {
 /// contain every row, including soft-deleted ones, so foreign keys such as
 /// `parentId`, `linkedGoalId` and `categoryId` stay valid after a restore.
 /// Adding `.limit(...)` or a `deletedAt` filter would silently truncate a
-/// user's backup. That is the CR-04 / BL-01 defect class this project has
-/// already been burned by twice. Never add either.
+/// user's backup. Never add either.
 class BackupDao {
   const BackupDao(this.isarService);
 

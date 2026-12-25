@@ -15,7 +15,7 @@ abstract class TransactionRepository {
   /// Returns the newest 500 active (non-deleted) transactions.
   ///
   /// For display lists only. Never aggregate from this — the cap makes
-  /// totals silently wrong past 500 rows (CR-04).
+  /// totals silently wrong past 500 rows.
   AsyncResult<List<Transaction>> getTransactions();
 
   /// Returns every active (non-deleted) transaction, uncapped.

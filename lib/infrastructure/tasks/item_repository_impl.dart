@@ -24,8 +24,7 @@ part 'item_repository_impl_queries.dart';
 /// mixin is the mechanism that lets the part file contribute real instance
 /// methods satisfying [ItemRepository] while sharing this class's private
 /// `_dao`/`_mapper` fields via same-library (`part of`) scope. This remains
-/// a single class with a single DI registration — see Pattern 4 in
-/// 06-RESEARCH.md.
+/// a single class with a single DI registration.
 @LazySingleton(as: ItemRepository)
 class ItemRepositoryImpl extends Object
     with _ItemRepositoryImplQueries

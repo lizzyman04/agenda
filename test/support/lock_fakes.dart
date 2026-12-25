@@ -56,7 +56,7 @@ const DeviceAuthPrompt fakeAuthPrompt = DeviceAuthPrompt(
 );
 
 /// A [MockLockDeviceAuth] that never offers biometrics: the PIN-only lock
-/// screen of the tests written before 05-11.
+/// screen.
 MockLockDeviceAuth pinOnlyDeviceAuth() {
   final auth = MockLockDeviceAuth();
   when(auth.biometricOffered).thenAnswer((_) async => false);

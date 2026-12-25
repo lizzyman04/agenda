@@ -1,4 +1,4 @@
-// ExcursionGuardImpl (D-03, RESEARCH Pattern 4): active while an
+// ExcursionGuardImpl (D-03): active while an
 // app-initiated excursion runs and for a 2 s grace after it ends.
 
 import 'dart:async';

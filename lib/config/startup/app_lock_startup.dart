@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// before `runApp` (DATA-05, D-04).
 ///
 /// On iOS the Keychain survives an uninstall while SharedPreferences does
-/// not (RESEARCH Pitfall 4), so a reinstall could inherit an old PIN record
+/// not, so a reinstall could inherit an old PIN record
 /// or a running cooldown. The first launch of a fresh install, recognised by
 /// the absence of both [StorageKeys.secureStorageInitialized] and
 /// [StorageKeys.pinConfigured], therefore deletes every secure entry before

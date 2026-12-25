@@ -45,7 +45,7 @@ bool constantTimeEquals(List<int> a, List<int> b) {
 /// 16-byte salt from [Random.secure], [iterations] rounds, 32-byte hash.
 /// Every derivation runs in [Isolate.run] so the UI isolate never stalls.
 /// The iteration count travels in each [PinRecord], so changing it later
-/// needs no migration (RESEARCH A2).
+/// needs no migration.
 @LazySingleton(as: PinHasher)
 class Pbkdf2PinHasher implements PinHasher {
   /// Rounds used for new records.

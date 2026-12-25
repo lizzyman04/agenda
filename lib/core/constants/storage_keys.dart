@@ -19,7 +19,7 @@ abstract final class StorageKeys {
   static const String pinConfigured = 'pin_configured';
 
   /// Whether biometric unlock is switched on (D-08). Absent means the D-08
-  /// default, which the settings reader resolves (plan 05-11).
+  /// default, which the settings reader resolves.
   static const String biometricUnlockEnabled = 'biometric_unlock_enabled';
 
   /// First-run marker: true once stale secure-storage entries from a

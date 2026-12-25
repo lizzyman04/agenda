@@ -30,7 +30,7 @@ List<int> disabledAlertIds(
 ///
 /// A failing call is counted and never stops the others. Every goal
 /// off-track one-shot that reaches the OS records its week marker, so the
-/// on-open evaluator (04-14) cannot raise a duplicate in the same week.
+/// on-open evaluator cannot raise a duplicate in the same week.
 Future<ReconcileReport> applyDiff(
   LocalNotificationGateway gateway,
   AlertStateStore alerts,

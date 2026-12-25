@@ -1,4 +1,4 @@
-// assignMissingIds (plan 04-19, WR-01): pure, no Isar. Blank ids become
+// assignMissingIds: pure, no Isar. Blank ids become
 // max-explicit + 1, +2 ... in file order, per collection.
 
 import 'package:agenda/data/backup/import/backup_snapshot.dart';

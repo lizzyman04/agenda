@@ -20,7 +20,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// Lives in the lock layer's own Navigator inside `LockGate`, above every
 /// app route. Owns its [LockScreenCubit], one per lock episode. When
 /// biometrics are offered it opens the OS prompt once, after the first frame
-/// and only while the app is resumed (D-08, RESEARCH Pitfall 10).
+/// and only while the app is resumed (D-08).
 class LockScreen extends StatefulWidget {
   const LockScreen({super.key});
 
@@ -48,7 +48,7 @@ class _LockScreenState extends State<LockScreen> {
   }
 
   /// Prompts now if the app is resumed, else on the next `resumed`; a
-  /// prompt before the app is active fails on iOS (RESEARCH Pitfall 10).
+  /// prompt before the app is active fails on iOS.
   void _autoPrompt() {
     if (!mounted) return;
     final state = WidgetsBinding.instance.lifecycleState;

@@ -1,4 +1,4 @@
-// validateSnapshot and buildImportPreview (plan 04-11).
+// validateSnapshot and buildImportPreview.
 
 import 'package:agenda/core/failures/failure.dart';
 import 'package:agenda/data/backup/import/backup_snapshot.dart';

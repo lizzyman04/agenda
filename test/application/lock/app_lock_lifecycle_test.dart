@@ -1,4 +1,4 @@
-// Resume-lock policy of AppLockCubit (D-01, D-02, D-04, RESEARCH Pattern 3):
+// Resume-lock policy of AppLockCubit (D-01, D-02, D-04):
 // only a trip through `hidden` can lock, the timeout is read at each resume,
 // and resume emits exactly one state.
 

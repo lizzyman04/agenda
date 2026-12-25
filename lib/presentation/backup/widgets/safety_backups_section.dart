@@ -10,7 +10,7 @@ import 'package:agenda/presentation/backup/widgets/delete_safety_backups_dialog.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Safety backups on the Backup screen (WR-04): how many exist, save the
+/// Safety backups on the Backup screen: how many exist, save the
 /// newest to a place the user chooses, delete them all.
 ///
 /// Owns its [SafetyBackupsCubit] and reads the surrounding [BackupCubit] only

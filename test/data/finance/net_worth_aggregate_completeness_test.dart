@@ -1,5 +1,4 @@
-// Behavioral regression coverage for the last two live instances of the
-// BL-01 defect class (03-REVIEW.md, deferred-items.md logged during 03-14).
+// Regression coverage: net worth must read every goal and every debt.
 //
 // The defect: `SavingsGoalDao.findAll` and `DebtDao.findAll` both carry
 // `.limit(500)` with NO `sortBy`. Isar returns unsorted rows in id
@@ -12,10 +11,10 @@
 // (`lib/application/finance/dashboard/dashboard_aggregator.dart`).
 //
 // This file is modelled directly on
-// `test/data/finance/transaction_dao_aggregate_completeness_test.dart`
-// (written by 03-14): only `IsarService` (a thin wrapper whose `db` getter
+// `test/data/finance/transaction_dao_aggregate_completeness_test.dart`:
+// only `IsarService` (a thin wrapper whose `db` getter
 // the DAO calls) is mocked; the Isar collection itself, and every
-// filter/limit applied to it, is real, via `IsarTestHarness` (03-13).
+// filter/limit applied to it, is real, via `IsarTestHarness`.
 
 import 'package:agenda/data/database/isar_service.dart';
 import 'package:agenda/data/finance/debt/debt_dao.dart';
@@ -66,7 +65,7 @@ DebtModel _debtModel(int id, {DateTime? deletedAt}) {
 }
 
 void main() {
-  group('BL-01 · SavingsGoalDao.findAll returns every row past the '
+  group('SavingsGoalDao.findAll returns every row past the '
       '500-row cap', () {
     late IsarTestHarness harness;
     late Isar isar;
@@ -110,8 +109,7 @@ void main() {
           600,
           reason: 'SavingsGoalDao.findAll must return every matching row, '
               'not just the first 500 — an unsorted .limit(500) silently '
-              'keeps the OLDEST 500 and drops the rest (BL-01 defect '
-              'class).',
+              'keeps the OLDEST 500 and drops the rest.',
         );
         expect(
           result.every((m) => m.deletedAt == null),
@@ -124,7 +122,7 @@ void main() {
   });
 
   group(
-    'BL-01 · DebtDao.findAll returns every row past the 500-row cap',
+    'DebtDao.findAll returns every row past the 500-row cap',
     () {
       late IsarTestHarness harness;
       late Isar isar;
@@ -171,8 +169,7 @@ void main() {
             600,
             reason: 'DebtDao.findAll must return every matching row, not '
                 'just the first 500 — an unsorted .limit(500) silently '
-                'keeps the OLDEST 500 and drops the rest (BL-01 defect '
-                'class).',
+                'keeps the OLDEST 500 and drops the rest.',
           );
           expect(
             result.every((m) => m.deletedAt == null),

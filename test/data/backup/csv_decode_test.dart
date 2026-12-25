@@ -1,5 +1,5 @@
 // Pure tests for the strict CSV decoding primitives and the transaction, task
-// and budget mappers (plan 04-08, Task 2).
+// and budget mappers.
 
 import 'package:agenda/data/backup/csv/csv_amount.dart';
 import 'package:agenda/data/backup/csv/csv_format.dart';

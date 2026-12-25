@@ -23,7 +23,7 @@ class DebtDao {
   /// `HomeDashboardCubit._reload`'s `computeDebtTotal`, an
   /// order-independent sum that folds into `computeNetWorth`. A capped read
   /// here produces a silently WRONG net-worth total rather than an
-  /// obviously missing one (BL-01, the same failure class as CR-04). Never
+  /// obviously missing one. Never
   /// add .limit() back to this query.
   Future<List<DebtModel>> findAll() async =>
       _collection.filter().deletedAtIsNull().findAll();

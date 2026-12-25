@@ -79,8 +79,7 @@ void main() {
     expect(fieldFocused(tester), isTrue);
   }
 
-  /// Background trip of [away], then back to `resumed` (RESEARCH "Lifecycle
-  /// test sequence").
+  /// Background trip of [away], then back to `resumed`.
   Future<void> trip(WidgetTester tester, Duration away) async {
     final b =
         tester.binding

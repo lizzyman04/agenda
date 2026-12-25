@@ -59,15 +59,14 @@ void main() {
       // close() is documented idempotent and safe to call without a prior
       // open(), so this explicit mid-test close() plus the addTearDown
       // above (which runs even if the assertion below fails) are both
-      // safe — see IN-02 in 03-REVIEW.md.
+      // safe.
       await harness.close();
 
       expect(dir.existsSync(), isFalse);
     });
 
     test(
-      'tempDir survives a failed open() and close() still removes it '
-      '(WR-01)',
+      'tempDir survives a failed open() and close() still removes it',
       () async {
         final harness = IsarTestHarness();
         addTearDown(harness.close);
@@ -98,7 +97,7 @@ void main() {
       },
     );
 
-    test('open() throws StateError when called a second time (WR-02)',
+    test('open() throws StateError when called a second time',
         () async {
       final harness = IsarTestHarness();
       addTearDown(harness.close);

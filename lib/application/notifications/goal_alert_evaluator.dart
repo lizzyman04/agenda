@@ -22,7 +22,7 @@ import 'package:injectable/injectable.dart';
 /// gets two alerts for one goal in one week. The marker is written before
 /// dispatching (crash safety) and none is written while the kind is off
 /// (T-04-14-03). The marker is rolled back when the alert was not raised, so
-/// a refused or not-yet-asked permission never consumes the week (WR-06).
+/// a refused or not-yet-asked permission never consumes the week.
 /// The on-open evaluation never raises the permission prompt (D-06). The
 /// text is the goal title only (T-04-14-01).
 @lazySingleton

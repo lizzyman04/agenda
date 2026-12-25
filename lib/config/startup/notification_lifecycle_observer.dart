@@ -8,7 +8,7 @@ import 'package:flutter/widgets.dart';
 /// The user can change time zone or clock while the app is in the
 /// background, so on resume the timezone is refreshed first and then every
 /// registered hook runs. Hooks are plain callbacks: the reconcile request
-/// is the first one, and the on-open evaluators of plan 04-14 append more.
+/// is the first one, and the on-open evaluators append more.
 final class NotificationLifecycleObserver with WidgetsBindingObserver {
   NotificationLifecycleObserver(this._resumeHooks);
 

@@ -6,12 +6,12 @@ import 'package:isar_community/isar.dart';
 ///
 /// Every query applies .deletedAtIsNull(). [findAll] is the only capped list
 /// query — it is sorted newest-first (.sortByDateDesc()) BEFORE the 500-row
-/// cap is applied, so the cap discards the oldest rows, not the newest
-/// (CR-04). [findAllForAggregates], [findByMonth], and [findByLinkedGoal]
+/// cap is applied, so the cap discards the oldest rows, not the newest.
+/// [findAllForAggregates], [findByMonth], and [findByLinkedGoal]
 /// are all deliberately UNCAPPED: they feed money totals (dashboard
 /// balance, budget spend, goal progress), not display lists, and a capped
-/// total is silently WRONG rather than obviously incomplete (CR-04, BL-01 —
-/// see each method's own doc comment).
+/// total is silently WRONG rather than obviously incomplete (see
+/// each method's own doc comment).
 /// Never use findSync, putSync, deleteSync — async only.
 class TransactionDao {
   const TransactionDao(this._isarService);
@@ -30,8 +30,8 @@ class TransactionDao {
   /// Dashboard aggregates (balance, net worth, category spend) are
   /// order-independent sums, so no sort is applied; but they must see every
   /// row, so no limit is applied either. A capped aggregate read produces a
-  /// silently WRONG total rather than an obviously missing one — that was
-  /// CR-04. Use [findAll] for anything that merely renders a list.
+  /// silently WRONG total rather than an obviously missing one.
+  /// Use [findAll] for anything that merely renders a list.
   Future<List<TransactionModel>> findAllForAggregates() async =>
       _collection.filter().deletedAtIsNull().findAll();
 
@@ -39,7 +39,7 @@ class TransactionDao {
   ///
   /// The descending date sort is load-bearing, not cosmetic: Isar returns
   /// rows in id order, so capping without sorting first keeps the OLDEST
-  /// 500 and discards everything the user logged most recently (CR-04).
+  /// 500 and discards everything the user logged most recently.
   /// Never aggregate from this — use [findAllForAggregates].
   Future<List<TransactionModel>> findAll() async => _collection
       .filter()
@@ -55,7 +55,7 @@ class TransactionDao {
   /// warning, an order-independent sum, so no sort is applied; but it must
   /// see every row, so no limit is applied either. A capped read here
   /// produces a silently WRONG budget total rather than an obviously
-  /// missing one (BL-01, the same failure class as CR-04). Never add
+  /// missing one. Never add
   /// .limit() back to this query.
   /// Exclusive upper bound: [DateTime(year, month + 1, 1)].
   Future<List<TransactionModel>> findByMonth(int month, int year) async {
@@ -78,8 +78,8 @@ class TransactionDao {
   /// `SavingsGoal.progressPercent` — an order-independent sum, so no sort
   /// is applied; but it must see every row, so no limit is applied either.
   /// A capped read here produces a silently WRONG goal-progress figure
-  /// rather than an obviously missing one (BL-01, the same failure class
-  /// as CR-04). Never add .limit() back to this query. Used to compute
+  /// rather than an obviously missing one. Never add
+  /// .limit() back to this query. Used to compute
   /// goal progress from tagged transactions (D-11).
   Future<List<TransactionModel>> findByLinkedGoal(int goalId) async =>
       _collection

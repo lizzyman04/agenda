@@ -3,7 +3,7 @@ import 'package:agenda/data/backup/csv/csv_format.dart';
 import 'package:agenda/data/backup/csv/csv_text_guard.dart';
 import 'package:agenda/data/backup/json/json_fields.dart';
 
-/// A decoded model plus the loose references plan 04-11 resolves later.
+/// A decoded model plus the loose references the importer resolves later.
 final class ParsedCsvRow<T> {
   const ParsedCsvRow({
     required this.model,

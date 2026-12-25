@@ -1,9 +1,8 @@
-// Behavioral regression coverage for the reminder-planning item reads
-// (plan 04-09, Research Pitfall 2).
+// Behavioral regression coverage for the reminder-planning item reads.
 //
 // Every list query on `ItemDao` applies `.limit(500)` with no `sortBy`. Isar
 // returns unsorted rows in id order, so that cap keeps the OLDEST 500 rows and
-// silently drops the rest (the BL-01 / CR-04 class). A reminder read built on
+// silently drops the rest. A reminder read built on
 // it would plan notifications for the lowest ids rather than the soonest due
 // dates. These tests run against a real Isar collection (via
 // `IsarTestHarness`), with ids deliberately in the OPPOSITE order of due
@@ -166,7 +165,7 @@ void main() {
       expect(
         result.length,
         650,
-        reason: 'the window read must not be capped at 500 (BL-01 class)',
+        reason: 'the window read must not be capped at 500',
       );
       final due = result.map((m) => m.dueDate!).toList();
       expect([...due]..sort(), due, reason: 'ascending by due date');

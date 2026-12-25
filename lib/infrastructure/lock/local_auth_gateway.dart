@@ -4,7 +4,7 @@ import 'package:injectable/injectable.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:local_auth_android/local_auth_android.dart';
 
-/// [DeviceAuthGateway] over `local_auth` 3.0.1 (RESEARCH Pattern 8).
+/// [DeviceAuthGateway] over `local_auth` 3.0.1.
 ///
 /// The only class that touches `local_auth`. Every prompt runs inside the
 /// [ExcursionGuard], so returning from the OS sheet never relocks the app
@@ -49,10 +49,9 @@ class LocalAuthGateway implements DeviceAuthGateway {
   }) async {
     try {
       // sensitiveTransaction false for the biometric unlock skips Android's
-      // extra face-unlock confirm tap (RESEARCH A5, revisit in UAT).
+      // extra face-unlock confirm tap.
       // persistAcrossBackgrounding keeps its default, false: leaving the app
-      // ends the prompt instead of resuming it (RESEARCH Pattern 8). The
-      // localized Android sheet text is RESEARCH Pitfall 8.
+      // ends the prompt instead of resuming it.
       final ok = await _guard.run(
         () => _auth.authenticate(
           localizedReason: prompt.reason,

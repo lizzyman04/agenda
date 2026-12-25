@@ -1,4 +1,4 @@
-/// Marks app-initiated trips outside the app (D-03, RESEARCH Pattern 4).
+/// Marks app-initiated trips outside the app (D-03).
 ///
 /// Wrap every call that launches UI outside the app — the file picker, OS
 /// permission dialogs, system settings, `local_auth` — in [run], so the

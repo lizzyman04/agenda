@@ -1,5 +1,5 @@
-// Completeness guard for the JSON export (plan 04-04), the BL-01 / CR-04
-// class: 600 rows in every one of the seven collections, a tenth of the
+// Completeness guard for the JSON export: 600 rows in every one of the
+// seven collections, a tenth of the
 // soft-deletable ones deleted, must ALL appear in the export. Real Isar;
 // only IsarService is mocked. A second group proves the repository is
 // registered in DI and resolves without opening Isar.

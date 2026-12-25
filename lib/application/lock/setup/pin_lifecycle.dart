@@ -12,8 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Creates, changes, disables and resets the app-lock PIN (DATA-05, D-06).
 ///
-/// The write order makes a half-enabled lock impossible (RESEARCH
-/// Pattern 10): [enable] writes `pin_configured = true` LAST and rolls back
+/// The write order makes a half-enabled lock impossible:
+/// [enable] writes `pin_configured = true` LAST and rolls back
 /// when that write fails; [disable] writes `pin_configured = false` FIRST.
 /// Every new record starts with [LockAttempts.none], so a new PIN never
 /// inherits a cooldown (T-05-39). No method throws; false means nothing

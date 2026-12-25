@@ -101,7 +101,7 @@ void main() {
       const LockScreenState(phase: LockEntryPhase.ready, errorTick: 1),
     );
 
-    // The next wrong PIN escalates to the 1 min step (05-02 ladder).
+    // The next wrong PIN escalates to the 1 min step.
     await wrongPin(
       tester,
       cubit,

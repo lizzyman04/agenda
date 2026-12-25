@@ -1,4 +1,4 @@
-// Safety backup management on the repository (plan 04-20, WR-04): count,
+// Safety backup management on the repository: count,
 // newest copy and delete-all over generated-name files only. Real files in a
 // temp directory; the IsarService is never touched.
 

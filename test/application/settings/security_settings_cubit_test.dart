@@ -1,4 +1,4 @@
-// SecuritySettingsCubit (05-13): seeding from prefs and AppLockCubit,
+// SecuritySettingsCubit: seeding from prefs and AppLockCubit,
 // mirroring pinEnabled, persist-then-emit, and the prefs-failure backstop.
 
 import 'package:agenda/application/lock/app_lock_cubit.dart';

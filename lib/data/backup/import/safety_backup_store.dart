@@ -8,7 +8,7 @@ import 'package:path_provider/path_provider.dart';
 ///
 /// Files live in `<app documents>/backups`. The app documents directory is
 /// excluded from Android Auto Backup (D-13) and from iOS iCloud and iTunes
-/// backup by the launch code in AppDelegate.swift (plan 04-18). Names are
+/// backup by the launch code in AppDelegate.swift. Names are
 /// generated from the clock and never from anything the user picked (CWE-22,
 /// T-04-11-05).
 class SafetyBackupStore {
@@ -61,7 +61,7 @@ class SafetyBackupStore {
       await _rotate(dir, file);
     } on FileSystemException {
       // Housekeeping only: the next successful write tidies the surplus, and
-      // the backup just written must not be lost over cleanup (WR-05).
+      // the backup just written must not be lost over cleanup.
     }
     return file.absolute.path;
   }

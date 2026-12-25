@@ -1,4 +1,4 @@
-// Pure round-trip tests (plan 04-08, Task 3): every mapper decodes what it
+// Pure round-trip tests: every mapper decodes what it
 // encodes, in both dialects, through the real table codec.
 
 import 'package:agenda/data/backup/csv/csv_format.dart';

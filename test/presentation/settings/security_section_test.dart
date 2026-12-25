@@ -1,4 +1,4 @@
-// SecuritySection (05-13, SC-3): the PIN switch turns the lock on through
+// SecuritySection: the PIN switch turns the lock on through
 // PIN setup (create) and off through the confirm dialog + verify, and only
 // ever shows what AppLockCubit says.
 

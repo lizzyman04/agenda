@@ -101,7 +101,7 @@ HomeDashboardCubit _buildCubit({
   List<Debt>? debts,
   List<TransactionCategory>? categories,
 }) {
-  // The dashboard must aggregate from the UNCAPPED read (CR-04), so the
+  // The dashboard must aggregate from the UNCAPPED read, so the
   // transactions under test are served only by that method.
   when(() => txRepo.getAllTransactionsForAggregates()).thenAnswer(
     (_) async => Success(transactions ?? []),

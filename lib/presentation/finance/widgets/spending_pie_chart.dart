@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 ///
 /// When [categorySpend] is empty, no [PieChart] is built — instead a centered
 /// [emptyChartMessage] is shown. This guards against fl_chart's empty-sections
-/// edge case (RESEARCH Pitfall A2 / threat T-03-05-04).
+/// edge case (threat T-03-05-04).
 ///
 /// Pure presentation widget — amount cents are divided by 100.0 for the chart
 /// value only and never fed back into business logic (threat T-03-05-01).

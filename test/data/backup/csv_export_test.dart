@@ -1,5 +1,5 @@
-// Completeness guard for the CSV export (plan 04-08): 600 active rows per
-// entity must ALL appear (the 500-row cap defect class, BL-01 / CR-04), the
+// Completeness guard for the CSV export: 600 active rows per
+// entity must ALL appear, the
 // 40 soft-deleted rows per soft-deletable entity must NOT. Real Isar; only
 // IsarService is mocked.
 

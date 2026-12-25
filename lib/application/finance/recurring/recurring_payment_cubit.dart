@@ -9,7 +9,7 @@ import 'package:injectable/injectable.dart';
 ///
 /// A paused payment stays in this list on purpose — the list screen holds
 /// the only control that can un-pause it, so filtering paused rows out here
-/// would make pausing irreversible (CR-02).
+/// would make pausing irreversible.
 ///
 /// Recurring payments are not reactive — no watchChanges stream on
 /// RecurringPaymentRepository. Loaded on demand via [start].

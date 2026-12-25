@@ -4,12 +4,12 @@ import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 // ---------------------------------------------------------------------------
-// Add-subtask sheet — StatefulWidget owning/disposing its controller (WR-03)
+// Add-subtask sheet — StatefulWidget owning/disposing its controller
 // ---------------------------------------------------------------------------
 
 /// Bottom sheet for adding a subtask to a project.
 ///
-/// Owns and disposes its own [TextEditingController] — see WR-03: this is
+/// Owns and disposes its own [TextEditingController] — this is
 /// the correct controller-lifecycle pattern the rest of the codebase is
 /// being retrofitted to match. Do not alter where the controller is
 /// created or disposed.

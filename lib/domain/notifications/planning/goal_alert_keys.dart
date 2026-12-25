@@ -6,8 +6,8 @@
 /// - scheduled (`gs:<goalId>:<weekKey>`): the weekly one-shot for that week
 ///   was scheduled.
 ///
-/// The planner reads only the fired family. The on-open evaluator (plan
-/// 04-14) reads both, which is what prevents a duplicate alert within one
+/// The planner reads only the fired family. The on-open evaluator
+/// reads both, which is what prevents a duplicate alert within one
 /// week.
 library;
 

@@ -1,4 +1,4 @@
-// Regression coverage for CR-02 (03-REVIEW.md, Critical).
+// Regression coverage: a paused payment stays visible.
 //
 // The defect: the only query behind the recurring payments screen was
 // `RecurringPaymentDao.findAll()`, filtered
@@ -9,7 +9,7 @@
 // The payment vanished with no screen anywhere able to show it again,
 // which made "pause" an undocumented, unrecoverable delete.
 //
-// Route taken, following the precedent set by CR-04's regression suite:
+// Route taken, following the precedent set by the transaction ordering suite:
 // this project has no infrastructure for opening a real Isar instance in a
 // test (`initializeIsarCore` appears nowhere, `item_dao_test.dart` is an
 // empty stub), so the fix is pinned at two levels instead:
@@ -95,7 +95,7 @@ void main() {
     registerFallbackValue(_payment(0, isActive: true));
   });
 
-  group('CR-02 · DAO query shape', () {
+  group('DAO query shape', () {
     late String source;
 
     setUpAll(() {
@@ -112,7 +112,7 @@ void main() {
         body.contains('isActiveEqualTo'),
         isFalse,
         reason: 'the list query must return paused payments — filtering '
-            'them out is what made pausing an irreversible hide (CR-02).',
+            'them out is what made pausing an irreversible hide.',
       );
     });
 
@@ -145,7 +145,7 @@ void main() {
         sortAt,
         lessThan(limitAt),
         reason: 'an unsorted cap selects rows in id order and can evict an '
-            'active payment in favour of a paused one (the CR-04 lesson).',
+            'active payment in favour of a paused one.',
       );
     });
   });
@@ -188,7 +188,7 @@ void main() {
         find.text('Netflix'),
         findsOneWidget,
         reason: 'a paused payment must still be listed — the screen holds '
-            'the only control that can resume it (CR-02).',
+            'the only control that can resume it.',
       );
       expect(find.text(l10n.recurringPaused), findsOneWidget);
       expect(find.text(l10n.recurringActive), findsNothing);
@@ -239,7 +239,7 @@ void main() {
         updated.isActive,
         isTrue,
         reason: 'the same control that pauses a payment must resume it — '
-            'that reversibility is the actual CR-02 fix.',
+            'that reversibility is the point.',
       );
     });
   });

@@ -10,7 +10,7 @@ import 'package:intl/intl.dart';
 ///
 /// A paused payment (isActive == false) renders dimmed behind a localized
 /// "paused" label, but its toggle stays at full opacity on purpose: that
-/// switch is the only control anywhere that can resume the payment (CR-02),
+/// switch is the only control anywhere that can resume the payment,
 /// so it must never read as disabled along with the rest of the row.
 class RecurringPaymentCard extends StatelessWidget {
   const RecurringPaymentCard({

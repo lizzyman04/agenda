@@ -4,7 +4,7 @@ import 'package:agenda/presentation/finance/widgets/transaction_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Regression suite for UAT test 2 — the duplicated-note half of the defect.
+/// Regression suite: the card shows the note once.
 ///
 /// Before the fix, `TransactionCard` put `transaction.note ?? categoryName`
 /// in the `ListTile` title AND repeated the same note in a `Chip` below the

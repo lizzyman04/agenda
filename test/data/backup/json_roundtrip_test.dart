@@ -194,7 +194,7 @@ void main() {
         expect(_same(b.contributions[i].date, a.contributions[i].date), isTrue);
         expect(b.contributions[i].note, a.contributions[i].note);
       }
-      // A fixed-length list would throw here (Phase 03 UAT bug).
+      // A fixed-length list would throw here.
       expect(
         () => b.contributions.add(GoalContribution()..date = _t0),
         returnsNormally,

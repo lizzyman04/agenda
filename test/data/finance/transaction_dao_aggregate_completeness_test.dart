@@ -1,5 +1,4 @@
-// Behavioral regression coverage for BL-01 (03-REVIEW.md,
-// 03-VERIFICATION.md's gaps).
+// Regression coverage: money totals must read every row.
 //
 // The defect: `TransactionDao.findByMonth` and `TransactionDao
 // .findByLinkedGoal` both carry `.limit(500)` with NO `sortBy`. Isar returns
@@ -8,18 +7,17 @@
 // TOTALS, not display lists: `findByMonth` folds into
 // `BudgetCubit._reload`'s per-category spend and over-limit warning;
 // `findByLinkedGoal` folds into `GoalCubit._refreshGoal`'s `taggedCents`,
-// half of `SavingsGoal.progressPercent`. Plan 03-09 fixed this exact class
-// of bug (CR-04) for `findAll`/`findAllForAggregates` but left these two
-// methods capped.
+// half of `SavingsGoal.progressPercent`. Both must stay
+// uncapped, like `findAllForAggregates`.
 //
 // `test/data/finance/transaction_dao_ordering_test.dart` cannot catch this:
 // its "DAO query shape" group reads DAO *source text*, never references
 // `findByMonth` or `findByLinkedGoal`, and would pass unchanged whether the
-// cap is present or not. Per WR-D6 in `03-REVIEW.md`, a source-text
+// cap is present or not. A source-text
 // assertion for these two methods would prove nothing — this file
 // supersedes that approach for `findByMonth`/`findByLinkedGoal` specifically
 // by testing real query behavior against a genuine Isar collection, via the
-// `IsarTestHarness` built in plan 03-13. Only `IsarService` (a thin wrapper
+// `IsarTestHarness`. Only `IsarService` (a thin wrapper
 // whose `db` getter the DAO calls) is mocked; the Isar collection itself,
 // and every filter/limit applied to it, is real.
 
@@ -96,7 +94,7 @@ void main() {
     await harness.close();
   });
 
-  group('BL-01 · findByMonth returns every row past the 500-row cap', () {
+  group('findByMonth returns every row past the 500-row cap', () {
     test(
       'returns all 600 in-month expense rows, not merely the first 500',
       () async {
@@ -144,7 +142,7 @@ void main() {
           result.length,
           600,
           reason: 'findByMonth must return every matching row, not just the '
-              'first 500 (BL-01) — an unsorted .limit(500) silently keeps '
+              'first 500 — an unsorted .limit(500) silently keeps '
               'the OLDEST 500 and drops the rest.',
         );
         expect(
@@ -174,7 +172,7 @@ void main() {
   });
 
   group(
-    'BL-01 · findByLinkedGoal returns every row past the 500-row cap',
+    'findByLinkedGoal returns every row past the 500-row cap',
     () {
       test(
         'returns all 600 tagged rows, not merely the first 500',
@@ -210,7 +208,7 @@ void main() {
             result.length,
             600,
             reason: 'findByLinkedGoal must return every matching row, not '
-                'just the first 500 (BL-01) — an unsorted .limit(500) '
+                'just the first 500 — an unsorted .limit(500) '
                 'silently keeps the OLDEST 500 and drops the rest.',
           );
           expect(

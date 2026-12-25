@@ -93,7 +93,7 @@ class BackupImporter {
   }
 
   // Writes [rows] into the (already cleared) [collection] and checks that all
-  // of them are stored. A shortfall means rows overwrote each other (WR-01);
+  // of them are stored. A shortfall means rows overwrote each other;
   // throwing here makes Isar abort the transaction and restore the clears.
   Future<void> _put<T>(
     IsarCollection<T> collection,

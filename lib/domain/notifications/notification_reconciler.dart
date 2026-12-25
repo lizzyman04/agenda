@@ -10,7 +10,7 @@ enum ReconcileReason {
 
 /// Keeps the OS notification schedule equal to what the planners want.
 ///
-/// Implemented by the notification coordinator in plan 04-12. The settings
+/// Implemented by the notification coordinator. The settings
 /// cubit and the backup cubit consume it: the first asks for a rebuild
 /// after a preference change, the second after an import.
 abstract interface class NotificationReconciler {

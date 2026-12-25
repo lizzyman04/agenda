@@ -9,8 +9,6 @@ import 'package:flutter/material.dart';
 /// - [incomeGreen]: income transaction amount text, income icon, income dot
 /// - [expenseRed]: expense transaction amount text, expense row dot
 /// - [warningAmber]: budget progress bar when spend reaches 80–99% of limit
-///
-/// Per the Phase 3 UI Design Contract (03-UI-SPEC.md).
 abstract final class FinanceColors {
   /// Income indicator — green (#2E7D32).
   /// Used on income transaction amounts, income category icon, income row dot.

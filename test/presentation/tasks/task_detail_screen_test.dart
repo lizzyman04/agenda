@@ -209,10 +209,10 @@ void main() {
       verify(() => cubit.softDelete(3)).called(1);
     });
 
-    // Guards UAT test 9: the finance chip rendered "Ligado a Dívidas #1" —
+    // The finance chip once rendered "Ligado a Dívidas #1" —
     // the entity kind plus a raw Isar id — instead of naming the linked debt.
-    // The fixture title stays PT-BR because that is the string the UAT
-    // reported; the harness runs the `en` locale, so the prefix is "Linked to".
+    // The fixture title stays PT-BR because that is the default
+    // language; the harness runs the `en` locale, so the prefix is "Linked to".
     testWidgets('finance chip names the linked debt instead of its raw id',
         (tester) async {
       final item = Item(
@@ -248,7 +248,7 @@ void main() {
       expect(find.textContaining('#1'), findsNothing);
     });
 
-    // Also UAT test 9: the degraded path must stay renderable rather than
+    // The degraded path must stay renderable rather than
     // crash or vanish when the linked debt has since been deleted.
     testWidgets(
         'finance chip falls back to the kind label and id when the entity '

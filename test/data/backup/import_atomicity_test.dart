@@ -1,4 +1,4 @@
-// Tracer for the import engine (plan 04-11): a snapshot replaces the database
+// Tracer for the import engine: a snapshot replaces the database
 // in one transaction, a failure rolls everything back, and Isar's
 // auto-increment survives explicit ids (assumption A4). Real Isar; only
 // IsarService is mocked.
@@ -201,7 +201,7 @@ void main() {
       return m;
     }
 
-    test('blank and explicit ids together lose no row (WR-01)', () async {
+    test('blank and explicit ids together lose no row', () async {
       final snapshot = BackupSnapshot(
         source: ImportSource.csv,
         items: [item('a'), item('b'), item('explicit2', id: 2)],

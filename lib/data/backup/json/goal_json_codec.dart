@@ -24,7 +24,7 @@ Map<String, Object?> goalToJson(SavingsGoalModel m) => {
 /// Strictly decodes a [SavingsGoalModel], keeping the explicit `id`.
 SavingsGoalModel goalFromJson(JsonObjectReader r) {
   // Explicitly growable: a fixed-length or const list throws "Cannot add to
-  // a fixed-length list" at the next contribution write (Phase 03 UAT bug).
+  // a fixed-length list" at the next contribution write.
   final contributions = List<GoalContribution>.empty(growable: true);
   for (final c in r.requireList('contributions')) {
     contributions.add(

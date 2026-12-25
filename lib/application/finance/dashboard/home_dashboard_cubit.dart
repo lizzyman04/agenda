@@ -60,7 +60,7 @@ class HomeDashboardCubit extends Cubit<HomeDashboardState> {
   Future<void> _reload() async {
     if (isClosed) return;
 
-    // Uncapped on purpose (CR-04). Everything this cubit produces is a
+    // Uncapped on purpose. Everything this cubit produces is a
     // TOTAL, never a display list, so it must see every non-deleted row.
     // The capped read (getTransactions) keeps only the newest 500 — summing
     // that yields a silently WRONG balance rather than an obviously missing
@@ -119,8 +119,7 @@ class HomeDashboardCubit extends Cubit<HomeDashboardState> {
   /// Unwraps a list [result], emitting [HomeDashboardError] and returning
   /// null when it failed — callers `return` on null.
   ///
-  /// Identical error path to the four inline switches it replaces; factored
-  /// out only so `_reload` and its CR-04 rationale fit the 150-line cap.
+  /// The shared error path of the reads in `_reload`.
   List<T>? _unwrap<T>(Result<List<T>> result) {
     switch (result) {
       case Err<List<T>>(:final failure):

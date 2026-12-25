@@ -1,4 +1,4 @@
-// Source-text contract for the iOS backup exclusion (plan 04-18, CR-01).
+// Source-text contract for the iOS backup exclusion.
 //
 // On iOS the Documents directory is included in iCloud and iTunes backups by
 // default. The Isar database and the plaintext safety backups live there, so
@@ -22,7 +22,7 @@ void main() {
   const safetyStorePath = 'lib/data/backup/import/safety_backup_store.dart';
   const isarServicePath = 'lib/data/database/isar_service.dart';
 
-  group('iOS backup exclusion (CR-01)', () {
+  group('iOS backup exclusion', () {
     late String swift;
     setUpAll(() => swift = _read(swiftPath));
 

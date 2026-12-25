@@ -1,4 +1,4 @@
-/// What biometric unlock the device can offer (DATA-06, RESEARCH Pattern 8).
+/// What biometric unlock the device can offer (DATA-06).
 enum BiometricAvailability {
   /// No biometric hardware, or the check failed.
   noHardware,

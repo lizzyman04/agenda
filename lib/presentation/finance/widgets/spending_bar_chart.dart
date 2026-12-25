@@ -12,8 +12,7 @@ import 'package:flutter/material.dart';
 /// [SpendingPieChart] so slices and bars stay visually consistent.
 ///
 /// When [categorySpend] is empty, no [BarChart] is built — a centered
-/// [emptyChartMessage] is shown instead (RESEARCH Pitfall A2 /
-/// threat T-03-05-04).
+/// [emptyChartMessage] is shown instead (threat T-03-05-04).
 class SpendingBarChart extends StatelessWidget {
   const SpendingBarChart({
     required this.categorySpend,

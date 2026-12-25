@@ -1,4 +1,4 @@
-// The repository import pipeline (plan 04-11): prepare writes nothing,
+// The repository import pipeline: prepare writes nothing,
 // commit writes a safety backup first and then replaces atomically. Real
 // Isar; only IsarService is mocked. Safety files go to a temp directory.
 
@@ -217,7 +217,7 @@ void main() {
       }
     });
 
-    test('blank and explicit task ids all survive (WR-01)', () async {
+    test('blank and explicit task ids all survive', () async {
       const csv =
           'id,type,title\r\n'
           ',task,first\r\n'
@@ -255,7 +255,7 @@ void main() {
   });
 
   test(
-    'a failed import never reports an earlier safety backup (WR-03)',
+    'a failed import never reports an earlier safety backup',
     () async {
       await seedDatabase(isar, seedSnapshot(idBase: 0, tag: 'A'));
       final file = jsonFileOf(seedSnapshot());

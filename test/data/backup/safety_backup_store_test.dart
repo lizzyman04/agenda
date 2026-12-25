@@ -1,4 +1,4 @@
-// SafetyBackupStore (plan 04-11): generated names, rotation, containment.
+// SafetyBackupStore: generated names, rotation, containment.
 
 import 'dart:io';
 import 'dart:typed_data';
@@ -93,7 +93,7 @@ void main() {
   });
 
   test(
-    'a rotation deletion error never blocks the new backup (WR-05)',
+    'a rotation deletion error never blocks the new backup',
     () async {
       var minute = 0;
       final store = SafetyBackupStore(
@@ -111,7 +111,7 @@ void main() {
     },
   );
 
-  group('list, newest and deleteAll (plan 04-20)', () {
+  group('list, newest and deleteAll', () {
     SafetyBackupStore storeAt(int Function() minute) => SafetyBackupStore(
       baseDirectory: base,
       clock: () => DateTime(2026, 10, 16, 9, minute()),

@@ -69,7 +69,7 @@ final class GoalCsvMapper {
   }
 
   // Strictly decodes the JSON cell into an explicitly GROWABLE list: a
-  // fixed-length list throws at the next contribution write (Phase 03 UAT).
+  // fixed-length list throws at the next contribution write.
   // The jsonDecode message is never forwarded: it can quote the cell content.
   List<GoalContribution> _contributions(CsvRowReader r) {
     const column = 'contributions_json';

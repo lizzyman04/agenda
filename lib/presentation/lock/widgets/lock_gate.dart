@@ -11,15 +11,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 const Key lockFadeKey = ValueKey('lock-fade');
 
 /// Covers the whole app with the lock screen while [AppLockState.locked]
-/// and with [PrivacyOverlay] while [AppLockState.obscured] (DATA-05,
-/// RESEARCH Patterns 1 and 3).
+/// and with [PrivacyOverlay] while [AppLockState.obscured] (DATA-05).
 ///
 /// Mounted from `MaterialApp.builder`, above the app Navigator. Layer
 /// order: app, lock layer (own Navigator), overlay. Forwards `inactive`,
 /// `hidden` and `resumed` to [AppLockCubit]. While locked the app is
 /// [Offstage] with tickers off and keeps its navigation state. Locking is
 /// instant; unlock fades the lock layer over 150 ms. System back while
-/// locked goes to the app Navigator (RESEARCH Pitfall 12, accepted).
+/// locked goes to the app Navigator.
 class LockGate extends StatefulWidget {
   const LockGate({required this.child, super.key});
 

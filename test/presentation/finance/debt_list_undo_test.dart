@@ -13,7 +13,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-/// Regression suite for code-review finding CR-01 — a swipe-deleted debt
+/// Regression suite: a swipe-deleted debt
 /// was unrecoverable.
 ///
 /// Before the fix, `debt_list_screen.dart` wired the `Dismissible`'s

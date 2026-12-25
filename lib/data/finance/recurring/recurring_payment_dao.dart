@@ -26,12 +26,12 @@ class RecurringPaymentDao {
   ///
   /// Deliberately does NOT filter isActive. The list screen renders the only
   /// control that can un-pause a payment, so an active-only query made
-  /// pausing an irreversible hide (CR-02). Soft-deleted rows are still
+  /// pausing an irreversible hide. Soft-deleted rows are still
   /// excluded; deletedAt is the delete flag, isActive is not.
   ///
   /// The sort is load-bearing, not cosmetic: Isar returns rows in id order,
-  /// so capping without sorting first drops an arbitrary 500 (the CR-04
-  /// lesson). Active rows sort first, then soonest-due — which both puts the
+  /// so capping without sorting first drops an arbitrary 500 of
+  /// them. Active rows sort first, then soonest-due — which both puts the
   /// paused rows below the live ones and keeps the cap from evicting an
   /// active payment in favour of a paused one.
   ///

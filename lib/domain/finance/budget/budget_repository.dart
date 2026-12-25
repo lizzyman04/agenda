@@ -36,7 +36,7 @@ abstract class BudgetRepository {
   /// Stream that fires whenever the BudgetModel collection changes (any
   /// limit created, updated or deleted).
   ///
-  /// Used by the budget alert evaluator (plan 04-14) to re-evaluate when a
+  /// Used by the budget alert evaluator to re-evaluate when a
   /// budget limit changes. The event carries no payload: re-read what you
   /// need.
   Stream<void> watchChanges();

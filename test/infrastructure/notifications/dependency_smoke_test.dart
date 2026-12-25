@@ -1,8 +1,8 @@
-// Wave 0 compile spike for the Phase 4 packages (plan 04-05).
+// Compile check for the notification and backup packages.
 //
 // Compiling this file against flutter_local_notifications 21.0.0,
 // file_picker 11.0.2, flutter_timezone 5.0.2 and csv 8.0.0 proves the API
-// names later plans (04-08, 04-10, 04-11, 04-16) code against. No platform
+// names the app codes against. No platform
 // channel is called; the only runtime assertions are the csv round trip and
 // the in-package timezone database.
 

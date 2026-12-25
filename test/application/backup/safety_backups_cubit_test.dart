@@ -1,4 +1,4 @@
-// SafetyBackupsCubit (plan 04-20, WR-04): count, save the latest copy through
+// SafetyBackupsCubit: count, save the latest copy through
 // the system save dialog, delete all.
 
 import 'dart:typed_data';

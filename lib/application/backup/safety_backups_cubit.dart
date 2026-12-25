@@ -6,7 +6,7 @@ import 'package:agenda/domain/backup/backup_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
-/// Drives the safety-backups section of the Backup screen (WR-04).
+/// Drives the safety-backups section of the Backup screen.
 ///
 /// The safety backups are plaintext copies written before every import (D-12).
 /// This cubit lets the user count them, save the newest to a place they

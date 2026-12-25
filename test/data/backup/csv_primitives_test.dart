@@ -1,4 +1,4 @@
-// Pure tests for the CSV encoding primitives (plan 04-08, Task 1): dialects,
+// Pure tests for the CSV encoding primitives: dialects,
 // the injection guard, amount formatting and the BOM/CRLF table encoder.
 
 import 'package:agenda/data/backup/csv/csv_amount.dart';

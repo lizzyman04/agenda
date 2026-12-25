@@ -12,7 +12,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-/// Regression suite for UAT test 2 — the raw-category-id half of the defect.
+/// Regression suite: the list shows category names, never raw ids.
 ///
 /// Before the fix, `transaction_list_screen.dart`'s `_categoryName` stub
 /// always returned `'#${tx.categoryId}'`, so every card in the Transações
@@ -105,7 +105,7 @@ void main() {
         find.textContaining('#10'),
         findsNothing,
         reason: 'the raw categoryId must never reach the card when the '
-            'category exists — that was the UAT test 2 defect',
+            'category exists',
       );
     });
 

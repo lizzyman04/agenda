@@ -1,4 +1,4 @@
-// Source-text contract for the Phase 4 platform configuration (plan 04-05).
+// Source-text contract for the notification platform configuration.
 //
 // Gradle merge, desugaring and the manifest can only be exercised on a
 // device, so this pins the text that makes them work. Same read-the-real-file

@@ -13,8 +13,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-/// Regression suite for UAT test 3 — the undo SnackBar that belonged to an
-/// earlier delete.
+/// Regression suite: the visible undo belongs to the latest delete.
 ///
 /// `ScaffoldMessenger` queues SnackBars FIFO. Before the fix,
 /// `_handleDelete` called `showSnackBar` with no `hideCurrentSnackBar()`

@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 /// App-wide lock state (DATA-05, D-01).
 ///
 /// [locked] decides whether the lock layer covers the app; [obscured] is the
-/// privacy overlay shown while the app is in the background (plan 05-08).
+/// privacy overlay shown while the app is in the background.
 final class AppLockState extends Equatable {
   const AppLockState({
     required this.pinEnabled,

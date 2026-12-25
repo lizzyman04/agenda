@@ -5,8 +5,7 @@
 // repository/DAO layer or drives a `FakeIsar extends Fake implements Isar`
 // (see `test/data/database/migration_runner_test.dart`). That is not enough
 // to catch defects that live *inside* a DAO's query shape (for example,
-// `.limit(500)` applied without a `sortBy` — see BL-01 in
-// `.planning/phases/03-finance-core/03-REVIEW.md`), because a mocked
+// `.limit(500)` applied without a `sortBy`), because a mocked
 // repository never runs the query at all. `IsarTestHarness` opens a genuine
 // `isar_community` database against an isolated temp directory so tests can
 // exercise real query behavior, then tears it down cleanly.
@@ -112,8 +111,8 @@ import 'package:isar_community/isar.dart';
 bool _coreInitialized = false;
 
 /// Monotonic per-process counter backing each harness instance's Isar
-/// name. Used instead of a wall-clock timestamp (see IN-01 in
-/// `03-REVIEW.md`) so uniqueness never depends on clock resolution.
+/// name. Used instead of a wall-clock timestamp
+/// so uniqueness never depends on clock resolution.
 int _instanceCounter = 0;
 
 /// Opens a real `isar_community` [Isar] instance against an isolated,
