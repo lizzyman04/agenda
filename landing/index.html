@@ -19,6 +19,17 @@ dispositivo."
   <button class="cta-btn" disabled>{{ t["hero-cta"] }}</button>
 </section>
 
+<!-- DEMO -->
+<section class="section" id="demo">
+  <div class="inner">
+    <p class="section-label">{{ t["demo-label"] }}</p>
+    <h2 class="section-title">{{ t["demo-title"] }}</h2>
+    <p class="section-sub">{{ t["demo-sub"] }}</p>
+    <iframe class="demo-frame" src="{{ '/assets/demo/index.html' | relative_url }}?embed&lang={{ site.active_lang }}" title="{{ t["demo-title"] }}" loading="lazy"></iframe>
+    <p class="demo-open"><a {% static_href %}href="{{ '/assets/demo/index.html' | relative_url }}?lang={{ site.active_lang }}"{% endstatic_href %} target="_blank" rel="noopener">{{ t["demo-open"] }}</a></p>
+  </div>
+</section>
+
 <!-- FEATURES -->
 <section class="section" id="features">
   <div class="inner">

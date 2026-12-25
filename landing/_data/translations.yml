@@ -2,6 +2,7 @@ en:
   site-description: "Private mobile app for task management and personal finances. 100% offline."
 
   nav-home: "Home"
+  nav-demo: "Demo"
   nav-blog: "Blog"
   nav-terms: "Terms"
   nav-dev: "Developers"
@@ -10,6 +11,11 @@ en:
   hero-sub: "Plan your day and track your money in one app. No account, no internet, no servers."
   hero-privacy: "100% offline — Your data never leaves the device"
   hero-cta: "Coming soon on Play Store"
+
+  demo-label: "Demo"
+  demo-title: "Try AGENDA right here"
+  demo-sub: "A working prototype of the new design, coming in a future version. The data is sample data and nothing you type leaves this page. Lock screen PIN: 1234."
+  demo-open: "Open the demo in a new tab"
 
   screenshots-label: "Preview"
   screenshots-title: "Screenshots"
@@ -122,6 +128,7 @@ pt:
   site-description: "App mobile privado para gestão de tarefas e finanças pessoais. 100% offline."
 
   nav-home: "Início"
+  nav-demo: "Demo"
   nav-blog: "Blog"
   nav-terms: "Termos"
   nav-dev: "Desenvolvedores"
@@ -130,6 +137,11 @@ pt:
   hero-sub: "Planeje seu dia e acompanhe seu dinheiro em um só app. Sem conta, sem internet, sem servidores."
   hero-privacy: "100% offline — Seus dados nunca saem do dispositivo"
   hero-cta: "Em breve na Play Store"
+
+  demo-label: "Demo"
+  demo-title: "Experimente o AGENDA aqui mesmo"
+  demo-sub: "Protótipo navegável do novo design, que chega em uma próxima versão. Os dados são de exemplo e nada do que você digitar sai desta página. PIN da tela de bloqueio: 1234."
+  demo-open: "Abrir a demo em uma nova aba"
 
   screenshots-label: "Visualização"
   screenshots-title: "Screenshots"
