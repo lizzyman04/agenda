@@ -17,7 +17,7 @@ Issues, ideas and pull requests are welcome. By taking part you agree to the
 2. Every feature works offline
 3. The stack is Flutter, `isar_community`, BLoC/Cubit and GetIt
 4. Android and iOS only
-5. Code, comments and commits in English; UI text in Portuguese (Brazil) and
+5. Code, comments and commits in English; UI text in Portuguese and
    English, through the ARB files
 
 The code rules are in [Architecture](docs/ARCHITECTURE.md#house-rules).

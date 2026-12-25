@@ -20,7 +20,7 @@ abstract interface class BackupRepository {
   /// Files are named `agenda-<stem>-YYYY-MM-DD.csv` after [now] (defaults to
   /// the current time) and contain only ACTIVE rows (soft-deleted rows are
   /// excluded). [languageCode] selects the dialect: `en` writes `,` between
-  /// fields and `.` as decimal separator, any other code (PT-BR) writes `;`
+  /// fields and `.` as decimal separator, any other code (PT) writes `;`
   /// and `,`. Headers are always the canonical English column names.
   /// Failures map to `BackupFailure`.
   AsyncResult<List<BackupFile>> exportCsv({

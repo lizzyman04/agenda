@@ -32,7 +32,7 @@ settings/
   `LocaleCubit`. PIN changes always go through `PinSetupScreen`.
 - **One entry point.** Only Hoje carries the gear; Settings is
   not a shell tab (D-09).
-- **Exactly two languages** (D-11): PT-BR and English, shown as endonyms.
+- **Exactly two languages** (D-11): PT and English, shown as endonyms.
   There is no "follow system" option.
 - **Scroll, never clip.** The list is a `ListView` and no subtitle sets
   `maxLines`, so 200% text wraps and scrolls.

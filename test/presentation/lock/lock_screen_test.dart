@@ -282,7 +282,7 @@ void main() {
   });
 
   // Keep last: it loads Roboto for the rest of this file.
-  testWidgets('longest PT-BR status fits 2 lines at 264 dp', (tester) async {
+  testWidgets('longest PT status fits 2 lines at 264 dp', (tester) async {
     // Real Android metrics: the FlutterTest font is a 1 em square per glyph.
     await tester.runAsync(() async {
       final bytes =

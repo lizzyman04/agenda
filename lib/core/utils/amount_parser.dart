@@ -8,7 +8,7 @@
 /// This preserves the *exact* pre-existing parsing behavior of those 4
 /// forms, quirks included — it is not an idealized re-design. Notably:
 /// - Input is not locale-strict: both `,` and `.` are accepted as the
-///   decimal separator, matching the app's PT-BR-first, EN-toggle input.
+///   decimal separator, matching the app's PT-first, EN-toggle input.
 /// - Thousands separators are NOT supported. An input like `'1.250,50'`
 ///   converts its comma to a dot (yielding `'1.250.50'`, two dots), which
 ///   is not valid `double` syntax and parses to `null`. This mirrors what

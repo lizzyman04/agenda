@@ -175,7 +175,7 @@ void main() {
       expect(capturedModels.first.length, equals(13));
     });
 
-    test('seeded models include all 9 expense category PT-BR names', () async {
+    test('seeded models include all 9 expense category PT names', () async {
       // Arrange
       final capturedModels = <TransactionCategoryModel>[];
       when(() => mockCollection.count()).thenAnswer((_) async => 0);
@@ -213,7 +213,7 @@ void main() {
       expect(expenseCategories.length, equals(9));
     });
 
-    test('seeded models include all 4 income category PT-BR names', () async {
+    test('seeded models include all 4 income category PT names', () async {
       // Arrange
       final capturedModels = <TransactionCategoryModel>[];
       when(() => mockCollection.count()).thenAnswer((_) async => 0);

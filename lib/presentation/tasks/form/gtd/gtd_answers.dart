@@ -42,7 +42,7 @@ class GtdAnswers {
 
   /// Best-effort GTD context guessed from the task title.
   ///
-  /// Matches the PT-BR phrasings a user is likely to type; returns null when
+  /// Matches the PT phrasings a user is likely to type; returns null when
   /// nothing matches, leaving the context unset rather than guessing wrong.
   static String? inferContext(String text) {
     final t = text.toLowerCase();
@@ -58,7 +58,7 @@ class GtdAnswers {
     return null;
   }
 
-  /// PT-BR display label for the chosen priority.
+  /// PT display label for the chosen priority.
   String get priorityLabel => switch (priority) {
         Priority.urgent => 'Urgente',
         Priority.critical => 'Crítica',

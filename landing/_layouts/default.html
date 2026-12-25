@@ -39,7 +39,7 @@ polyglot does not re-prefix it with the active language.
 {% assign meta_title = page.title %}
 {% assign meta_desc = page.description | default: t["site-description"] %}
 {% endif %}
-<html lang="{% if site.active_lang == 'pt' %}pt-BR{% else %}en{% endif %}">
+<html lang="{% if site.active_lang == 'pt' %}pt{% else %}en{% endif %}">
 
 <head>
   <meta charset="UTF-8" />
@@ -57,7 +57,7 @@ polyglot does not re-prefix it with the active language.
   {% endfor %}
   {% endif %}
   <link rel="alternate" hreflang="en" href="{{ en_url }}" />
-  <link rel="alternate" hreflang="pt-BR" href="{{ pt_url }}" />
+  <link rel="alternate" hreflang="pt" href="{{ pt_url }}" />
   <link rel="alternate" hreflang="x-default" href="{{ en_url }}" />
   <title>{{ meta_title | default: site.title }}{% unless meta_title == nil or meta_title == site.title %} — {{
     site.title }}{% endunless %}</title>

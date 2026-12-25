@@ -12,12 +12,12 @@ translations themselves live in `generated/l10n/`.
 
 | File | Lines | Role |
 |------|------:|------|
-| `locale_cubit.dart` | 50 | `LocaleCubit` — reads the stored locale on construction, exposes `supportedLocales` (`pt_BR`, `en`), and `setLocale` persists then emits. Defaults to PT-BR when nothing is stored (D-21) |
+| `locale_cubit.dart` | 50 | `LocaleCubit` — reads the stored locale on construction, exposes `supportedLocales` (`pt_BR`, `en`), and `setLocale` persists then emits. Defaults to PT when nothing is stored (D-21) |
 | `locale_state.dart` | 13 | `LocaleState` — a single immutable `Locale` value |
 
 ## Conventions in this slice
 
-- **PT-BR is the default**, not the device locale — a deliberate product
+- **PT is the default**, not the device locale — a deliberate product
   decision (D-21), not an oversight.
 - **Persist before emitting.** `setLocale` awaits the `SharedPreferences`
   write first, so a state change always corresponds to a durable choice.

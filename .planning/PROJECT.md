@@ -26,7 +26,7 @@ The full list, with ids and status, is in [REQUIREMENTS.md](REQUIREMENTS.md). Th
 - **Tech stack**: Flutter, Isar Community, BLoC/Cubit and GetIt. Decided, not up for debate
 - **Platform**: Android and iOS only
 - **Connectivity**: Fully functional offline; no feature may need the internet
-- **Language**: Code in English; UI in PT-BR with an EN switch
+- **Language**: Code in English; UI in PT with an EN switch
 
 ## Key Decisions
 

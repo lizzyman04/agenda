@@ -13,7 +13,7 @@ statement's bullets and language switch.
 |------|------:|------|
 | `onboarding_gate.dart` | 62 | `OnboardingGate` — reads `privacyStatementShown` synchronously in `initState` (null or a throw means not shown); builds `child` when shown, else `PrivacyStatementScreen(onGetStarted: _accept)`. `_accept` awaits `setBool` and transitions only when it returned true and the gate is still mounted |
 | `privacy_bullet.dart` | 25 | `PrivacyBullet` — icon (24, `onSurfaceVariant`) plus `Expanded` `bodyLarge` text; no `maxLines`, no ellipsis, so long translations wrap |
-| `privacy_language_switch.dart` | 41 | `PrivacyLanguageSwitch` — `SegmentedButton<Locale>` "Português" / "English" that calls `LocaleCubit.setLocale`. The labels are literal endonym constants, not the l10n `languageNamePtBr` / `languageNameEn` keys, because `languageNamePtBr` reads "Português (Brasil)" |
+| `privacy_language_switch.dart` | 40 | `PrivacyLanguageSwitch` — `SegmentedButton<Locale>` "Português" / "English" that calls `LocaleCubit.setLocale`. The labels are literal endonym constants |
 
 ## Conventions in this slice
 

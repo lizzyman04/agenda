@@ -136,7 +136,7 @@ Configurações
 ─────────────────────────────────────────
 Geral
   [language]  Idioma                       ›
-              Português (Brasil)
+              Português
 Segurança
   [lock]      Bloqueio com PIN           [◯ ]
               Pedir um PIN de 4 dígitos…
@@ -174,7 +174,7 @@ Sobre
 When PIN is off, the three dependent rows are **removed, not disabled**, so the section reads as one switch.
 Bottom of list: `SizedBox(height: 32)`.
 
-**Language dialog:** `AlertDialog(title: Text(l10n.settingsLanguageDialogTitle))`, content is two `RadioListTile<Locale>`: "Português (Brasil)" and "English". These are endonyms, identical in both locales. Selecting a radio calls `LocaleCubit.setLocale` and closes the dialog immediately with no confirm button. The whole app re-renders in the new language. Actions: one `TextButton(cancelButton)`.
+**Language dialog:** `AlertDialog(title: Text(l10n.settingsLanguageDialogTitle))`, content is two `RadioListTile<Locale>`: "Português" and "English". These are endonyms, identical in both locales. Selecting a radio calls `LocaleCubit.setLocale` and closes the dialog immediately with no confirm button. The whole app re-renders in the new language. Actions: one `TextButton(cancelButton)`.
 
 **Timeout dialog:** `AlertDialog(title: Text(l10n.lockTimeoutDialogTitle))` with five `RadioListTile<int>` in this order: Imediatamente (0), 30 segundos (30), 1 minuto (60, default), 5 minutos (300), 15 minutos (900). Selecting one persists `StorageKeys.lockTimeoutSeconds` and closes. Actions: `TextButton(cancelButton)`.
 
@@ -304,7 +304,7 @@ Already compliant and left unchanged: the five Finance list screens (Phase 3), E
 
 Every key goes into **all three** ARB files (`app_pt_BR.arb` is the template, plus `app_pt.arb`, which mirrors pt_BR byte-for-byte today, and `app_en.arb`). Run `flutter gen-l10n`. The ARB parity test must stay green. "(exists)" marks keys already present.
 
-| Element | Key | PT-BR | EN |
+| Element | Key | PT | EN |
 |---------|-----|-------|----|
 | Primary CTA (first launch) | `privacyGetStarted` | Começar | Get started |
 | Primary CTA (lock setup) | `pinSetupTitle` | Criar PIN | Create PIN |
@@ -318,7 +318,7 @@ Every key goes into **all three** ARB files (`app_pt_BR.arb` is the template, pl
 | Section headers | `settingsSectionGeneral` / `…Security` / `…Notifications` / `…Data` / `…About` | Geral / Segurança / Notificações / Dados / Sobre | General / Security / Notifications / Data / About |
 | Language row | `languageLabel` (exists) | Idioma | Language |
 | Language dialog | `settingsLanguageDialogTitle` | Escolher idioma | Choose language |
-| Language names | `languageNamePtBr` / `languageNameEn` | Português (Brasil) / English | Português (Brasil) / English |
+| Language names | `languageNamePtBr` / `languageNameEn` | Português / English | Português / English |
 | PIN switch | `lockPinToggle` / `lockPinToggleDesc` | Bloqueio com PIN / Pedir um PIN de 4 dígitos ao abrir o AGENDA | PIN lock / Ask for a 4-digit PIN when opening AGENDA |
 | Change PIN | `lockChangePin` | Alterar PIN | Change PIN |
 | Biometrics switch | `lockBiometricToggle` / `lockBiometricToggleDesc` | Desbloquear com biometria / Usar digital ou rosto em vez do PIN | Unlock with biometrics / Use fingerprint or face instead of the PIN |
@@ -351,7 +351,7 @@ Every key goes into **all three** ARB files (`app_pt_BR.arb` is the template, pl
 
 Destructive actions in this phase: **one**, turning off PIN lock. The flow is AlertDialog (`cs.error` FilledButton) → current-PIN verification → off. There is no other destructive action; changing the PIN and resetting it through forgot-PIN keep the data.
 
-Copy rules: PT-BR uses "aparelho" (not "dispositivo") in all new strings, to match the locked headline. Language endonyms are never translated.
+Copy rules: PT uses "aparelho" (not "dispositivo") in all new strings, to match the locked headline. Language endonyms are never translated.
 
 ---
 
@@ -375,8 +375,8 @@ Probe run 2026-11-16 (ui-consideration-probe, 11 elements, 65 candidates). Resol
 | populated | Settings list | ✅ covered | With PIN on and biometrics enrolled, Security shows four rows (PIN switch, Change PIN, biometrics switch, Lock after) |
 | partial | Settings Security section | ✅ covered | With PIN off, Security shows only the PIN switch; with hardware but no enrolled biometrics, the biometrics row is disabled with `lockBiometricNotEnrolled` |
 | overflow | Lock screen / privacy screen | 🧪 backstop | At 200% system text scale on a 320×568 dp viewport, the lock screen and privacy screen scroll instead of overflowing, and the "Começar" button stays visible |
-| long-text | Settings subtitles, privacy bullets (EN and PT-BR) | ✅ covered | ListTile subtitles and privacy bullets wrap (no ellipsis); the lock status line allows max 2 lines inside its 40 dp box |
-| long-text | Lock status line in PT-BR | ✅ covered | The longest PT-BR status string ("PIN incorreto. Restam 4 tentativas.") fits in 2 lines at 264 dp width at 1.0 text scale |
+| long-text | Settings subtitles, privacy bullets (EN and PT) | ✅ covered | ListTile subtitles and privacy bullets wrap (no ellipsis); the lock status line allows max 2 lines inside its 40 dp box |
+| long-text | Lock status line in PT | ✅ covered | The longest PT status string ("PIN incorreto. Restam 4 tentativas.") fits in 2 lines at 264 dp width at 1.0 text scale |
 | zero-one-many | Wrong-attempt counter | 🧪 backstop | `lockWrongPin` uses ICU plural: "Resta 1 tentativa" at 1 and "Restam {n} tentativas" at 2–4, in both locales |
 | overflow | Settings list | ✅ covered | At 200% text scale the Settings `ListView` scrolls; no row overflows or clips |
 | partial | PIN setup flow (create / change / verify) | ✅ covered | Cancelling at any step (close button, back, dialog cancel) leaves the PIN switch and stored PIN unchanged |

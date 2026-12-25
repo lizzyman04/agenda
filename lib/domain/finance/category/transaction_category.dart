@@ -26,7 +26,7 @@ class TransactionCategory {
   /// Isar auto-increment id (0 for unsaved entities).
   final int id;
 
-  /// Primary display name in Portuguese (PT-BR).
+  /// Primary display name in Portuguese.
   final String namePtBr;
 
   /// Optional English display name for EN locale toggle.

@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Manages the active [Locale] and persists it to [SharedPreferences].
 ///
 /// On construction, reads the stored locale from [SharedPreferences].
-/// Defaults to [Locale('pt', 'BR')] (PT-BR) when no preference is stored
+/// Defaults to [Locale('pt', 'BR')] (PT) when no preference is stored
 /// (D-21).
 ///
 /// Consumed by AgendaApp to drive MaterialApp.locale.
@@ -29,13 +29,13 @@ class LocaleCubit extends Cubit<LocaleState> {
     Locale('en'),
   ];
 
-  /// Default locale is PT-BR (D-21).
+  /// Default locale is PT (D-21).
   static const Locale defaultLocale = Locale('pt', 'BR');
 
   static Locale _resolveInitialLocale(SharedPreferences prefs) {
     final stored = prefs.getString(StorageKeys.locale);
     if (stored == null) return defaultLocale;
-    // Stored as IETF tag: 'pt' for PT-BR, 'en' for English.
+    // Stored as IETF tag: 'pt' for PT, 'en' for English.
     return stored == 'en' ? const Locale('en') : const Locale('pt', 'BR');
   }
 

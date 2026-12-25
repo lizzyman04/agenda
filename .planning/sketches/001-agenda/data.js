@@ -13,7 +13,7 @@ const CATS=['Alimentação','Transporte','Moradia','Saúde','Educação','Lazer'
 const G=[{t:'Notebook novo',v:36000,o:60000,e:'30/06/2027',h:[['15 dez',6000],['14 nov',10000],['10 out',20000]]},{t:'Reserva de emergência',v:15000,o:100000,e:'Sem prazo',h:[['2 dez',5000],['1 nov',10000]]}];
 const D=[{t:'Empréstimo do carro',k:'pay',w:'Banco',a:18000,e:'10/01/2027'},{t:'Almoço da equipe',k:'pay',w:'Marta',a:850,e:'28/12/2026'},{t:'Venda da bicicleta',k:'rec',w:'Paulo',a:4500,e:'05/01/2027'}];
 const R=[{t:'Internet',c:'Tecnologia',a:2500,y:'Mensal',e:'Vence hoje',now:1,on:1},{t:'Aluguel',c:'Moradia',a:7200,y:'Mensal',e:'1 de janeiro',on:1},{t:'Seguro',c:'Transporte',a:9600,y:'Anual',e:'14 de março',on:1},{t:'Academia',c:'Saúde',a:1800,y:'Mensal',e:'Pausado',on:0}];
-const SET={pin:true,bio:false,lock:'1 minuto',lang:'Português (Brasil)',theme:'Claro',types:{'Lembretes de tarefas':1,'Resumo da manhã':1,'Alertas de orçamento':1,'Lembretes de dívidas':1,'Contas e assinaturas':1,'Alertas de metas':0,'Frases motivacionais':0},quiet:1};
+const SET={pin:true,bio:false,lock:'1 minuto',lang:'Português',theme:'Claro',types:{'Lembretes de tarefas':1,'Resumo da manhã':1,'Alertas de orçamento':1,'Lembretes de dívidas':1,'Contas e assinaturas':1,'Alertas de metas':0,'Frases motivacionais':0},quiet:1};
 const GTD=[
 {q:'O que precisa ser feito?',k:'title'},
 {q:'Esta tarefa precisa realmente ser feita?',yn:1},

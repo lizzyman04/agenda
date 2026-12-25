@@ -8,7 +8,7 @@ tags: [system, today, tasks, finance, forms, settings, lock, onboarding, dark-mo
 
 # Sketch 001: AGENDA
 
-The design of the app: 25 views in one navigable phone, in light and dark, PT-BR and EN, up to 200% text and down to 320 px.
+The design of the app: 25 views in one navigable phone, in light and dark, PT and EN, up to 200% text and down to 320 px.
 
 ## How to View
 

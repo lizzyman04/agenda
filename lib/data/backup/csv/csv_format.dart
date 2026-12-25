@@ -19,7 +19,7 @@ final class CsvDialect {
     decimalSeparator: '.',
   );
 
-  /// PT-BR flavour: `;` between fields (the spreadsheet list separator),
+  /// PT flavour: `;` between fields (the spreadsheet list separator),
   /// `,` as decimal separator.
   static const CsvDialect pt = CsvDialect(
     delimiter: ';',

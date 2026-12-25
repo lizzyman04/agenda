@@ -12,7 +12,7 @@ Saving and undo belong to `EisenhowerScreen`.
 | File | Lines | Role |
 |------|------:|------|
 | `matrix_board.dart` | 141 | The board with both axes, or one quadrant open with the others below |
-| `quadrant_tile.dart` | 106 | A quadrant on the board: name, count, first three tasks |
+| `quadrant_tile.dart` | 107 | A quadrant on the board: name, count, first three tasks |
 | `quadrant_full.dart` | 141 | A quadrant at full width, and the small tiles of the others |
 | `quadrant_drop_area.dart` | 56 | The coloured shape that takes a dragged task |
 | `matrix_task_row.dart` | 112 | A task: check, title, hold to drag, and "Mover" at full width |

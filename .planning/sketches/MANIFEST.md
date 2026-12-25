@@ -7,7 +7,7 @@ Vivid and expressive for the day, calm and precise for the money. Size carries m
 ## Constraints
 
 - Flutter, offline: fonts are bundled as assets, never fetched
-- Light and dark; PT-BR and EN; text up to 200%; touch targets of 44 px or more
+- Light and dark; PT and EN; text up to 200%; touch targets of 44 px or more
 - No backdrop blur: it is slow on low-end Android
 
 ## Sketches

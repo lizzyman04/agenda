@@ -76,7 +76,7 @@ class RecurringPaymentScheduleFields extends StatelessWidget {
   }
 }
 
-/// PT-BR label for a [RecurringCycle], shared by the form and the list card.
+/// PT label for a [RecurringCycle], shared by the form and the list card.
 String cycleLabel(RecurringCycle cycle) => switch (cycle) {
   RecurringCycle.daily => 'Diário',
   RecurringCycle.weekly => 'Semanal',

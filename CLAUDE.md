@@ -11,7 +11,7 @@
 - **Tech stack**: Flutter, Isar Community, BLoC/Cubit and GetIt. Decided, not up for debate
 - **Platform**: Android and iOS only
 - **Connectivity**: Fully functional offline; no feature may need the internet
-- **Language**: Code in English; UI in PT-BR with an EN switch
+- **Language**: Code in English; UI in PT with an EN switch
 <!-- GSD:project-end -->
 
 <!-- GSD:stack-start source:research/STACK.md -->
@@ -34,7 +34,7 @@ Versions are pinned in `pubspec.yaml`.
 | `fl_chart` | 1.2.0 | Finance charts |
 | `shared_preferences` | 2.5.5 | Non-sensitive preferences |
 | `path_provider` | 2.1.5 | App folders |
-| `intl`, `flutter_localizations` | 0.20.2, SDK | PT-BR and EN |
+| `intl`, `flutter_localizations` | 0.20.2, SDK | PT and EN |
 | `go_router` | 17.2.0 | Declared, not used yet; navigation is `Navigator` plus a tab shell |
 | `bloc_test`, `mocktail` | 10.0.0, 1.0.5 | Tests |
 

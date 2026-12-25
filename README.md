@@ -46,7 +46,7 @@ stands**, without an internet connection.
 - Reminders and alerts scheduled on the device, with quiet hours
 - Export and import in JSON or CSV
 - PIN lock with biometric unlock
-- Portuguese (Brazil) and English
+- Portuguese and English
 
 ## Screenshots
 

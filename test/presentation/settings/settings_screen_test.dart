@@ -181,7 +181,7 @@ void main() {
       await tester.pumpWidget(_app(localeCubit, const SettingsScreen()));
 
       expect(find.text('Configurações'), findsOneWidget);
-      expect(find.text('Português (Brasil)'), findsOneWidget);
+      expect(find.text('Português'), findsOneWidget);
 
       await tester.tap(find.text('Idioma'));
       await tester.pumpAndSettle();

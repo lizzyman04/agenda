@@ -211,7 +211,7 @@ void main() {
 
     // The finance chip once rendered "Ligado a Dívidas #1" —
     // the entity kind plus a raw Isar id — instead of naming the linked debt.
-    // The fixture title stays PT-BR because that is the default
+    // The fixture title stays PT because that is the default
     // language; the harness runs the `en` locale, so the prefix is "Linked to".
     testWidgets('finance chip names the linked debt instead of its raw id',
         (tester) async {

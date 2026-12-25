@@ -25,7 +25,7 @@ Six phases, executed in order. The foundation comes first, then the two halves o
   1. The app launches on Android and iOS and makes no network call
   2. The database opens with a stored schema version, and migrations run once and in order
   3. A repository implementation can be replaced by changing only its registration
-  4. PT-BR and EN have the same keys, and PT-BR is the default
+  4. PT and EN have the same keys, and PT is the default
   5. No source file exceeds 150 lines, no folder holds more than 10 source files, every feature folder has a README, and CI checks all three
 
 **Plans**: 1/1 complete
@@ -141,7 +141,7 @@ Plans:
   3. The matrix shows both axes and a count per quadrant, opens one quadrant at full width, and moves a task by hold-and-drag or by a "Mover" button, with undo
   4. User can choose light, dark or system appearance and can hide balances; both choices survive a restart
   5. Colours, type, shapes and motion come from one theme, with fonts bundled in the app
-  6. All screens work in PT-BR and EN, at 320 px width and 200% text, with 44 px touch targets and reduced motion respected
+  6. All screens work in PT and EN, at 320 px width and 200% text, with 44 px touch targets and reduced motion respected
   7. The full test suite passes and the lock guarantees of Phase 5 still hold
 
 **Plans**: 4/8 plans executed

@@ -29,7 +29,7 @@ class LanguageTile extends StatelessWidget {
   }
 }
 
-/// Shows exactly two options, PT-BR and English, with no system option
+/// Shows exactly two options, PT and English, with no system option
 /// (D-11). Selecting one applies it at once and closes the dialog; there is
 /// no confirm button.
 Future<void> showLanguageDialog(BuildContext context) {

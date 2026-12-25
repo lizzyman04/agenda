@@ -25,7 +25,7 @@
 //
 // LOCALE: the MaterialApp below pins an explicit `locale:`, and every
 // user-facing assertion goes through AppLocalizations rather than a
-// literal — the paused label was hardcoded PT-BR before this plan.
+// literal — the paused label was hardcoded PT before this plan.
 
 import 'dart:async';
 import 'dart:io';

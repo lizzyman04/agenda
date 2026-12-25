@@ -7,8 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// re-renders the statement in the chosen language instantly.
 ///
 /// The labels are endonyms and stay the same in both locales, so they are
-/// constants here rather than ARB strings: `languageNamePtBr` reads
-/// "Português (Brasil)", which the UI-SPEC segment label does not use.
+/// constants here rather than ARB strings.
 class PrivacyLanguageSwitch extends StatelessWidget {
   const PrivacyLanguageSwitch({super.key});
 

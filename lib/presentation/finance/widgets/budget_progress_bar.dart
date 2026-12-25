@@ -29,7 +29,7 @@ class BudgetProgressBar extends StatelessWidget {
   final String currencySymbol;
   final Locale locale;
 
-  /// Label shown when [limitCents] == 0. Defaults to PT-BR string.
+  /// Label shown when [limitCents] == 0. Defaults to PT string.
   final String noLimitLabel;
 
   Color _progressColor(BuildContext context, double ratio) {

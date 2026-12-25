@@ -21,7 +21,7 @@ An optional PIN with biometric unlock, one Settings screen and a one-time privac
 ### Settings screen
 - **D-09:** Entry point is a **gear icon in the AppBar**. Not a shell tab.
 - **D-10:** Single scrollable list with sections, in order: **General** (language), **Security** (PIN on/off/change, biometrics toggle, lock timeout), **Notifications** (row opening `NotificationSettingsScreen`), **Data** (row opening `BackupScreen`), **About** (privacy statement re-read, app version).
-- **D-11:** Language picker has **two options only**: Português (Brasil) / English, applied instantly via existing `LocaleCubit.setLocale`. No "follow system" option.
+- **D-11:** Language picker has **two options only**: Português / English, applied instantly via existing `LocaleCubit.setLocale`. No "follow system" option.
 
 ### First-launch privacy statement
 - **D-12:** **One screen**, shown once before main UI (gated by `StorageKeys.privacyStatementShown`): headline "Seus dados nunca saem deste aparelho" / "Your data never leaves this device", a language switch at the top, short bullets, and a "Começar"/"Get started" button that sets the flag.

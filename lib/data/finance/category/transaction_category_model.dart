@@ -14,7 +14,7 @@ part 'transaction_category_model.g.dart';
 class TransactionCategoryModel {
   Id id = Isar.autoIncrement;
 
-  /// Display name in Portuguese (PT-BR). Used for both default and custom.
+  /// Display name in Portuguese. Used for both default and custom.
   late String namePtBr;
 
   /// Optional English display name. Populated for default categories only.

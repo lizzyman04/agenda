@@ -14,10 +14,10 @@ Income, expenses, budgets, savings goals, debts and recurring payments, with one
 
 **D-03:** Seed categories are flagged `isDefault = true`. Default categories **cannot be deleted or renamed** by the user. User-added custom categories have `isDefault = false` and are fully editable/deletable.
 
-**D-04: Default expense categories (PT-BR labels; EN via l10n):**
+**D-04: Default expense categories (PT labels; EN via l10n):**
 Alimentação, Transporte, Moradia, Saúde, Educação, Lazer, Roupas, Tecnologia, Outros
 
-**D-05: Default income categories (PT-BR labels; EN via l10n):**
+**D-05: Default income categories (PT labels; EN via l10n):**
 Salário, Freelance, Investimentos, Outros
 
 **D-06:** Categories are seeded in `MigrationRunner` on schema version 3 (first-ever run). Seeding is idempotent — check if defaults already exist before inserting.
@@ -53,7 +53,7 @@ Goal progress = Σ(manual contributions) + Σ(tagged transaction amounts).
 
 **D-17:** The currency list must be **comprehensive** — full ISO 4217 coverage. Implemented as a **static Dart list** (no extra package dependency). Priority entries: MZN (MT), BRL (R$), USD ($), EUR (€), GBP (£), JPY (¥), CAD (C$), AUD (A$), CHF (CHF), CNY (¥), ZAR (R). The full list is sourced from the ISO 4217 standard and included verbatim.
 
-**D-18:** Amount display format: `{symbol} {formatted_amount}` (e.g., `MT 1.234,56` or `R$ 1.234,56`). Decimal formatting follows the app locale (PT-BR uses comma decimal; EN uses period).
+**D-18:** Amount display format: `{symbol} {formatted_amount}` (e.g., `MT 1.234,56` or `R$ 1.234,56`). Decimal formatting follows the app locale (PT uses comma decimal; EN uses period).
 
 ### Task ↔ Finance Linkage
 
