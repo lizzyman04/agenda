@@ -13,7 +13,7 @@ and lives in its own file.
 
 | File | Lines | Role |
 |------|------:|------|
-| `budget_cubit.dart` | 132 | `BudgetCubit` — loads categories, limits and transactions, delegates the merge, and exposes `setLimit`. Subscribes to `TransactionRepository.watchChanges()` so budgets recompute when a transaction changes (T-03-03-03) |
+| `budget_cubit.dart` | 134 | `BudgetCubit` — loads categories, limits and transactions, delegates the merge, and exposes `setLimit`. Subscribes to `TransactionRepository.watchChanges()` so budgets recompute when a transaction changes (T-03-03-03) |
 | `budget_aggregator.dart` | 47 | Pure merge of transactions + budgets into a per-category spend/limit map, including a backfill pass for categories with a limit but no transactions this month (`spentCents` defaults to 0) |
 | `budget_state.dart` | 51 | Sealed state family: `BudgetInitial`, `BudgetLoading`, `BudgetLoaded` (merged budgets + categories), `BudgetError` |
 

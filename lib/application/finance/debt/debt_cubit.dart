@@ -22,6 +22,8 @@ class DebtCubit extends Cubit<DebtState> {
 
   /// Subscribes to collection changes and loads the initial list.
   Future<void> start() async {
+    // The list opens as a page many times; keep one subscription.
+    await _watchSubscription?.cancel();
     _watchSubscription = _repository.watchChanges().listen((_) async {
       await _reload();
     });

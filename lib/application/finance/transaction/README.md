@@ -11,7 +11,7 @@ list live as the Isar collection changes (T-03-03-05).
 
 | File | Lines | Role |
 |------|------:|------|
-| `transaction_cubit.dart` | 128 | `TransactionCubit` — subscribes to `TransactionRepository.watchChanges()`; `createTransaction`, `updateTransaction`, `softDelete`, `restoreTransaction`; also loads the category list once in `start()` so the list screen can resolve `categoryId` to a label |
+| `transaction_cubit.dart` | 130 | `TransactionCubit` — subscribes to `TransactionRepository.watchChanges()`; `createTransaction`, `updateTransaction`, `softDelete`, `restoreTransaction`; also loads the category list once in `start()` so the list screen can resolve `categoryId` to a label |
 | `transaction_state.dart` | 52 | Sealed state family: `TransactionInitial`, `TransactionLoading`, `TransactionLoaded` (carries `transactions` + `categories`), `TransactionError` |
 
 ## Conventions in this slice

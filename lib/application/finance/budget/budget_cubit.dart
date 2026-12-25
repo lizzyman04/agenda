@@ -35,6 +35,8 @@ class BudgetCubit extends Cubit<BudgetState> {
 
   /// Subscribes to transaction changes and loads the initial budget data.
   Future<void> start() async {
+    // The list opens as a page many times; keep one subscription.
+    await _watchSubscription?.cancel();
     _watchSubscription = _transactionRepository
         .watchChanges()
         .listen((_) async => _reload());

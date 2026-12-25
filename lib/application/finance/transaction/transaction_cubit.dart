@@ -42,6 +42,8 @@ class TransactionCubit extends Cubit<TransactionState> {
     // On Err, _categories stays empty: a category-lookup failure degrades to
     // the '#<id>' fallback and must never blank the transaction list.
 
+    // The list opens as a page many times; keep one subscription.
+    await _watchSubscription?.cancel();
     _watchSubscription = _repository.watchChanges().listen((_) async {
       await _reload();
     });
