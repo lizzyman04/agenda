@@ -1,0 +1,20 @@
+---
+layout: default
+title: "Privacy Policy — AGENDA"
+title_pt: "Política de Privacidade — AGENDA"
+description: "What the AGENDA app stores, where it stays and how to delete it."
+description_pt: "O que o app AGENDA guarda, onde fica e como apagar."
+permalink: /privacy/
+---
+{% assign t = site.data.translations[site.active_lang] %}
+
+<div class="terms-hero">
+  <h1>{{ t["privacy-title"] }}</h1>
+  <p>{{ t["privacy-sub"] }}</p>
+</div>
+
+{% if site.active_lang == 'pt' %}
+  {% include privacy-pt.html %}
+{% else %}
+  {% include privacy-en.html %}
+{% endif %}

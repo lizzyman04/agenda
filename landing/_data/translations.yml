@@ -126,12 +126,16 @@ en:
   blog-empty: "No posts yet."
   blog-back: "Back to Blog"
 
-  footer-terms: "Terms & Privacy"
+  footer-terms: "Terms"
+  footer-privacy: "Privacy"
   footer-dev: "Developers"
   footer-github: "GitHub"
   footer-copy: "© 2024 lizzyman04 — AGENDA"
 
-  terms-title: "Terms of Use & Privacy Policy"
+  privacy-title: "Privacy Policy"
+  privacy-sub: "Last updated: December 25, 2026"
+
+  terms-title: "Terms of Use"
   terms-sub: "Last updated: December 2026"
 
 pt:
@@ -262,10 +266,14 @@ pt:
   blog-empty: "Nenhuma postagem ainda."
   blog-back: "Voltar ao Blog"
 
-  footer-terms: "Termos e Privacidade"
+  footer-terms: "Termos"
+  footer-privacy: "Privacidade"
   footer-dev: "Desenvolvedores"
   footer-github: "GitHub"
   footer-copy: "© 2024 lizzyman04 — AGENDA"
 
-  terms-title: "Termos de Uso e Política de Privacidade"
+  privacy-title: "Política de Privacidade"
+  privacy-sub: "Última atualização: 25 de dezembro de 2026"
+
+  terms-title: "Termos de Uso"
   terms-sub: "Última atualização: dezembro de 2026"
