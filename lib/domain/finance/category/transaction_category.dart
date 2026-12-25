@@ -40,6 +40,11 @@ class TransactionCategory {
 
   final DateTime createdAt;
 
+  /// The name to show in [languageCode]; a category without an English name
+  /// keeps the one it has.
+  String nameIn(String languageCode) =>
+      languageCode == 'en' ? nameEn ?? namePtBr : namePtBr;
+
   /// Returns a copy with the specified fields replaced.
   TransactionCategory copyWith({
     int? id,

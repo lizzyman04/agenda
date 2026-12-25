@@ -58,7 +58,7 @@ class SpendingPieChart extends StatelessWidget {
 
   String _categoryName(int categoryId) {
     for (final c in categories) {
-      if (c.id == categoryId) return c.namePtBr;
+      if (c.id == categoryId) return c.nameIn(locale.languageCode);
     }
     return '#$categoryId';
   }

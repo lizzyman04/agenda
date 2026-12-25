@@ -43,7 +43,7 @@ class SpendingBarChart extends StatelessWidget {
     var name = '#$categoryId';
     for (final c in categories) {
       if (c.id == categoryId) {
-        name = c.namePtBr;
+        name = c.nameIn(locale.languageCode);
         break;
       }
     }

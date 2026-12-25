@@ -10,6 +10,7 @@ void main() {
     TransactionCategory(
       id: 1,
       namePtBr: 'Alimentação',
+      nameEn: 'Food',
       type: TransactionType.expense,
       isDefault: true,
       createdAt: DateTime(2026, 5),
@@ -19,6 +20,7 @@ void main() {
   Widget buildSubject({
     required Map<int, int> categorySpend,
     String emptyChartMessage = 'Sem gastos',
+    Locale locale = const Locale('pt', 'BR'),
   }) {
     return MaterialApp(
       home: Scaffold(
@@ -26,7 +28,7 @@ void main() {
           categorySpend: categorySpend,
           categories: categories,
           currencySymbol: 'MT',
-          locale: const Locale('pt', 'BR'),
+          locale: locale,
           emptyChartMessage: emptyChartMessage,
         ),
       ),
@@ -59,6 +61,18 @@ void main() {
     await tester.pumpWidget(buildSubject(categorySpend: const {1: 10000}));
 
     expect(find.textContaining('Alimentação'), findsOneWidget);
+  });
+
+  testWidgets('the legend follows the language', (tester) async {
+    await tester.pumpWidget(
+      buildSubject(
+        categorySpend: const {1: 10000},
+        locale: const Locale('en'),
+      ),
+    );
+
+    expect(find.textContaining('Food'), findsOneWidget);
+    expect(find.textContaining('Alimentação'), findsNothing);
   });
 
   test('categoryColor wraps at palette length (index 0 == index 8)', () {
