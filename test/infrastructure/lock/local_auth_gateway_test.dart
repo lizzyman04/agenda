@@ -3,8 +3,10 @@
 // excursion guard (D-03, T-05-34).
 
 import 'package:agenda/domain/lock/device_auth_gateway.dart';
+import 'package:agenda/infrastructure/lock/device_credential_channel.dart';
 import 'package:agenda/infrastructure/lock/excursion_guard_impl.dart';
 import 'package:agenda/infrastructure/lock/local_auth_gateway.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:local_auth_android/local_auth_android.dart';
@@ -143,6 +145,29 @@ void main() {
         ),
       ).called(1);
     });
+  });
+
+  test('confirmCredentialOnly uses the app channel inside the excursion '
+      'guard, never local_auth', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    const channel = MethodChannel(deviceCredentialChannelName);
+    bool? activeInside;
+    messenger.setMockMethodCallHandler(channel, (_) async {
+      activeInside = guard.isActive(
+        DateTime.now().add(const Duration(days: 1)),
+      );
+      return 'success';
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    expect(
+      await gateway.confirmCredentialOnly(fakeAuthPrompt),
+      DeviceAuthResult.success,
+    );
+    expect(activeInside, isTrue);
+    verifyZeroInteractions(auth);
   });
 
   group('biometricAvailability', () {

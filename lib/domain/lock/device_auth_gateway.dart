@@ -30,6 +30,10 @@ enum DeviceAuthResult {
 
   /// The OS locked biometrics out after too many failed tries.
   lockedOut,
+
+  /// The OS cannot ask for the device credential alone here (Android 7 to
+  /// 10 with a biometric enrolled). No prompt was shown.
+  credentialOnlyUnavailable,
 }
 
 /// The localized text of an OS authentication prompt. Fixed strings only;
@@ -66,6 +70,11 @@ abstract interface class DeviceAuthGateway {
 
   /// False when the device has no screen lock (or the check fails).
   Future<bool> hasDeviceCredential();
+
+  /// Asks for the device PIN, pattern or password alone. A fingerprint or
+  /// face never counts; where the OS cannot promise that, nothing opens and
+  /// the answer is [DeviceAuthResult.credentialOnlyUnavailable].
+  Future<DeviceAuthResult> confirmCredentialOnly(DeviceAuthPrompt prompt);
 
   /// Shows the OS prompt. [biometricOnly] false also accepts the device
   /// PIN, pattern or password.

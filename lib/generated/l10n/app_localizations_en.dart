@@ -1339,6 +1339,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This device has no screen lock, so AGENDA can\'t confirm it\'s you. If you can\'t remember the PIN, reinstall AGENDA and restore a JSON backup.';
 
   @override
+  String get lockForgotCredentialOnlyBody =>
+      'On this Android version, AGENDA can\'t ask for only the device PIN, pattern or password, and biometric unlock is turned off. Remove the enrolled fingerprints and faces in the device settings, then try again.';
+
+  @override
   String get lockGotIt => 'Got it';
 
   @override

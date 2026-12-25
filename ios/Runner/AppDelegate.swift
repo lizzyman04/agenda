@@ -1,4 +1,6 @@
 import Flutter
+import LocalAuthentication
+import Security
 import UIKit
 import UserNotifications
 
@@ -32,6 +34,11 @@ import UserNotifications
 
   private var systemSettingsChannel: FlutterMethodChannel?
   private var appPrivacyChannel: FlutterMethodChannel?
+  private var deviceCredentialChannel: FlutterMethodChannel?
+
+  // The running passcode check. Kept until its reply: releasing the context
+  // would dismiss the sheet.
+  private var credentialContext: LAContext?
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
@@ -75,5 +82,65 @@ import UserNotifications
       }
     }
     appPrivacyChannel = privacy
+
+    // Passcode-only check for forgot PIN (D-06). iOS shows only the reason;
+    // the title is for Android.
+    let credential = FlutterMethodChannel(
+      name: "agenda/device_credential",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    credential.setMethodCallHandler { [weak self] call, result in
+      switch call.method {
+      case "confirm":
+        guard let arguments = call.arguments as? [String: Any],
+          let reason = arguments["reason"] as? String, !reason.isEmpty
+        else {
+          result(FlutterError(code: "bad_args", message: nil, details: nil))
+          return
+        }
+        guard let self = self else {
+          result("cancelled")
+          return
+        }
+        self.confirmPasscode(reason: reason, result: result)
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+    deviceCredentialChannel = credential
+  }
+
+  // Asks for the device passcode through an access control that allows the
+  // passcode alone. The ready-made authentication policies are not used for
+  // the prompt: each one that takes the passcode also takes Face ID or
+  // Touch ID, which the user has turned off here.
+  private func confirmPasscode(reason: String, result: @escaping FlutterResult) {
+    guard credentialContext == nil else {
+      result("cancelled")
+      return
+    }
+    let context = LAContext()
+    var error: NSError?
+    // Only asks whether a passcode exists; shows nothing.
+    guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
+      let none = error?.code == LAError.Code.passcodeNotSet.rawValue
+      result(none ? "noCredential" : "cancelled")
+      return
+    }
+    guard
+      let access = SecAccessControlCreateWithFlags(
+        nil, kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly, .devicePasscode, nil)
+    else {
+      result("cancelled")
+      return
+    }
+    credentialContext = context
+    context.evaluateAccessControl(
+      access, operation: .useItem, localizedReason: reason
+    ) { [weak self] success, _ in
+      DispatchQueue.main.async {
+        self?.credentialContext = nil
+        result(success ? "success" : "cancelled")
+      }
+    }
   }
 }

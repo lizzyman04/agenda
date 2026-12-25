@@ -20,10 +20,12 @@ DeviceAuthPrompt lockAuthPrompt(AppLocalizations l10n, String reason) =>
 /// D-06). Enabled in every phase, a cooldown included: the device
 /// credential is not guessable.
 ///
-/// [onConfirm] runs the device credential check. Success pushes
+/// [onConfirm] runs the device check. What it accepts follows the biometric
+/// unlock preference: a biometric or the device credential while it is on,
+/// only the device PIN, pattern or password while it is off. Success pushes
 /// [resetPage] (the PIN setup screen in reset mode) on the enclosing
-/// Navigator, which is the lock layer's; no screen lock shows
-/// [showForgotPinUnavailableDialog]; anything else returns to the keypad
+/// Navigator, which is the lock layer's; a device that
+/// cannot do the check shows [showForgotPinUnavailableDialog] with the reason; anything else returns to the keypad
 /// silently. Nothing here unlocks or disables the lock (user
 /// decision 1): only saving the new PIN does.
 class ForgotPinButton extends StatefulWidget {
@@ -69,7 +71,15 @@ class _ForgotPinButtonState extends State<ForgotPinButton> {
           ),
         );
       case DeviceAuthResult.noDeviceCredential:
-        await showForgotPinUnavailableDialog(context);
+        await showForgotPinUnavailableDialog(
+          context,
+          body: l10n.lockForgotUnavailableBody,
+        );
+      case DeviceAuthResult.credentialOnlyUnavailable:
+        await showForgotPinUnavailableDialog(
+          context,
+          body: l10n.lockForgotCredentialOnlyBody,
+        );
       case DeviceAuthResult.cancelled ||
           DeviceAuthResult.unavailable ||
           DeviceAuthResult.lockedOut:

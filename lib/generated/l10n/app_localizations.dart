@@ -2475,6 +2475,12 @@ abstract class AppLocalizations {
   /// **'Este aparelho não tem bloqueio de tela, então o AGENDA não consegue confirmar que é você. Se não lembrar o PIN, reinstale o AGENDA e restaure um backup JSON.'**
   String get lockForgotUnavailableBody;
 
+  /// Corpo do diálogo quando o Android não consegue pedir só o PIN, o padrão ou a senha do aparelho
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nesta versão do Android, o AGENDA não consegue pedir só o PIN, o padrão ou a senha do aparelho, e o desbloqueio com biometria está desativado. Remova as digitais e os rostos cadastrados nas configurações do aparelho e tente de novo.'**
+  String get lockForgotCredentialOnlyBody;
+
   /// Botão de confirmação de diálogos informativos do bloqueio
   ///
   /// In pt_BR, this message translates to:

@@ -206,6 +206,71 @@ void main() {
     });
   });
 
+  group('device_credential channel, Android', () {
+    const dir = 'android/app/src/main/kotlin/com/omeu/space/agenda';
+    late String kt;
+
+    setUpAll(() => kt = _read('$dir/DeviceCredentialPrompt.kt'));
+
+    test('MainActivity registers agenda/device_credential', () {
+      final main = _read('$dir/MainActivity.kt');
+      expect(main, contains('"agenda/device_credential"'));
+      expect(main, contains('DeviceCredentialPrompt(this)'));
+      expect(kt, contains('"confirm"'));
+      expect(kt, contains('result.error("bad_args", null, null)'));
+    });
+
+    test('API 30+: the device credential alone, and the type is checked '
+        '(T-05-49)', () {
+      expect(
+        kt,
+        contains(
+          'setAllowedAuthenticators('
+          'BiometricManager.Authenticators.DEVICE_CREDENTIAL)',
+        ),
+      );
+      expect(kt, contains('AUTHENTICATION_RESULT_TYPE_DEVICE_CREDENTIAL'));
+      expect(kt, isNot(contains('BIOMETRIC_WEAK')));
+      expect(kt, isNot(contains('BIOMETRIC_STRONG')));
+    });
+
+    test('below API 30: refuses while a biometric may be enrolled '
+        '(T-05-50)', () {
+      expect(kt, contains('canAuthenticate()'));
+      expect(kt, contains('hasEnrolledFingerprints()'));
+      expect(kt, contains('registerForActivityResult('));
+      final refusal = kt.indexOf('reply("unsupported")');
+      final screen = kt.indexOf('createConfirmDeviceCredentialIntent(');
+      expect(refusal, isNonNegative);
+      expect(screen, greaterThan(refusal));
+    });
+  });
+
+  group('device_credential channel, iOS', () {
+    late String app;
+
+    setUpAll(() => app = _read('ios/Runner/AppDelegate.swift'));
+
+    test('AppDelegate answers confirm on agenda/device_credential', () {
+      expect(app, contains('import LocalAuthentication'));
+      expect(app, contains('import Security'));
+      expect(app, contains('"agenda/device_credential"'));
+      expect(app, contains('case "confirm":'));
+      expect(app, contains('deviceCredentialChannel = credential'));
+      expect(app, contains('credentialContext = context'));
+    });
+
+    test('the prompt allows the passcode alone (T-05-52)', () {
+      expect(app, contains('SecAccessControlCreateWithFlags('));
+      expect(app, contains('.devicePasscode, nil)'));
+      expect(app, contains('context.evaluateAccessControl('));
+      expect(app, contains('operation: .useItem'));
+      expect(app, isNot(contains('evaluatePolicy(')));
+      expect(app, isNot(contains('userPresence')));
+      expect(app, isNot(contains('.biometry')));
+    });
+  });
+
   group('API smoke', () {
     test('local_auth 3.0.1 surface', () {
       final auth = LocalAuthentication();

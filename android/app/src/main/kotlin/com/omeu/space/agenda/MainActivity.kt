@@ -15,13 +15,15 @@ import io.flutter.plugin.common.MethodChannel
  *
  * Extends FlutterFragmentActivity (not FlutterActivity) because local_auth
  * requires a FragmentActivity context for biometric authentication (DATA-06).
- * Changing this after Phase 5 biometric code is written would require retesting
- * all fragment-dependent plugins. Do not revert to FlutterActivity.
+ * DeviceCredentialPrompt needs it too. Do not revert to FlutterActivity.
  *
  * See: pub.dev/packages/local_auth README — "Android integration"
  * See: AGENDA CONTEXT.md D-19
  */
 class MainActivity : FlutterFragmentActivity() {
+    // Built with the activity: it registers a result launcher.
+    private val deviceCredential = DeviceCredentialPrompt(this)
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "agenda/system_settings")
@@ -53,6 +55,9 @@ class MainActivity : FlutterFragmentActivity() {
                     else -> result.notImplemented()
                 }
             }
+        // Credential-only check for forgot PIN (D-06).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "agenda/device_credential")
+            .setMethodCallHandler(deviceCredential::handle)
     }
 
     // Opens this app's notification settings (Android 8+) or, failing that, its

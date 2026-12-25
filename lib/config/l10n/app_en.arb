@@ -1037,6 +1037,8 @@
   "@lockForgotUnavailableTitle": {"description": "Título do diálogo quando não é possível redefinir o PIN"},
   "lockForgotUnavailableBody": "This device has no screen lock, so AGENDA can't confirm it's you. If you can't remember the PIN, reinstall AGENDA and restore a JSON backup.",
   "@lockForgotUnavailableBody": {"description": "Corpo do diálogo quando não é possível redefinir o PIN"},
+  "lockForgotCredentialOnlyBody": "On this Android version, AGENDA can't ask for only the device PIN, pattern or password, and biometric unlock is turned off. Remove the enrolled fingerprints and faces in the device settings, then try again.",
+  "@lockForgotCredentialOnlyBody": {"description": "Corpo do diálogo quando o Android não consegue pedir só o PIN, o padrão ou a senha do aparelho"},
   "lockGotIt": "Got it",
   "@lockGotIt": {"description": "Botão de confirmação de diálogos informativos do bloqueio"},
   "pinNoDeviceLockTitle": "Keep a backup",

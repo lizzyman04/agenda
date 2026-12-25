@@ -66,6 +66,7 @@ List<String> _plainStrings(AppLocalizations l) => <String>[
   l.lockErrorGeneric,
   l.lockForgotUnavailableTitle,
   l.lockForgotUnavailableBody,
+  l.lockForgotCredentialOnlyBody,
   l.lockGotIt,
   l.pinNoDeviceLockTitle,
   l.pinNoDeviceLockBody,
@@ -101,8 +102,8 @@ void main() {
 
       test('every new getter is non-empty', () {
         final values = _allStrings(l);
-        // 61 plain getters + privacyStatement + 5 parameterised samples.
-        expect(values, hasLength(67));
+        // 62 plain getters + privacyStatement + 5 parameterised samples.
+        expect(values, hasLength(68));
         for (final v in values) {
           expect(v.trim(), isNotEmpty);
         }

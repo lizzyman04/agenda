@@ -1347,6 +1347,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Este aparelho não tem bloqueio de tela, então o AGENDA não consegue confirmar que é você. Se não lembrar o PIN, reinstale o AGENDA e restaure um backup JSON.';
 
   @override
+  String get lockForgotCredentialOnlyBody =>
+      'Nesta versão do Android, o AGENDA não consegue pedir só o PIN, o padrão ou a senha do aparelho, e o desbloqueio com biometria está desativado. Remova as digitais e os rostos cadastrados nas configurações do aparelho e tente de novo.';
+
+  @override
   String get lockGotIt => 'Entendi';
 
   @override
@@ -2720,6 +2724,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get lockForgotUnavailableBody =>
       'Este aparelho não tem bloqueio de tela, então o AGENDA não consegue confirmar que é você. Se não lembrar o PIN, reinstale o AGENDA e restaure um backup JSON.';
+
+  @override
+  String get lockForgotCredentialOnlyBody =>
+      'Nesta versão do Android, o AGENDA não consegue pedir só o PIN, o padrão ou a senha do aparelho, e o desbloqueio com biometria está desativado. Remova as digitais e os rostos cadastrados nas configurações do aparelho e tente de novo.';
 
   @override
   String get lockGotIt => 'Entendi';

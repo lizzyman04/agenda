@@ -16,17 +16,21 @@ class LockDeviceAuth {
   final DeviceAuthGateway _gateway;
   final SharedPreferences _prefs;
 
-  /// Whether the lock screen offers biometrics: the preference is on (an
-  /// absent or unreadable value means the D-08 default, on) and the device
-  /// has an enrolled biometric.
-  Future<bool> biometricOffered() async {
-    bool? stored;
+  /// The biometric unlock preference. Absent or unreadable means the D-08
+  /// default, on. The lock screen and forgot PIN both read it here, so they
+  /// can never disagree about an opt-out.
+  bool get _biometricsOn {
     try {
-      stored = _prefs.getBool(StorageKeys.biometricUnlockEnabled);
+      return _prefs.getBool(StorageKeys.biometricUnlockEnabled) ?? true;
     } on Object {
-      stored = null;
+      return true;
     }
-    if (!(stored ?? true)) return false;
+  }
+
+  /// Whether the lock screen offers biometrics: the preference is on and
+  /// the device has an enrolled biometric.
+  Future<bool> biometricOffered() async {
+    if (!_biometricsOn) return false;
     return await _gateway.biometricAvailability() ==
         BiometricAvailability.enrolled;
   }
@@ -44,7 +48,8 @@ class LockDeviceAuth {
   Future<bool> hasDeviceCredential() =>
       guarded(_gateway.hasDeviceCredential, false);
 
-  /// The OS prompt that also accepts the device PIN, pattern or password.
+  /// The OS prompt that accepts a biometric or the device PIN, pattern or
+  /// password.
   /// Never throws: an error is [DeviceAuthResult.cancelled].
   Future<DeviceAuthResult> confirmDeviceCredential(DeviceAuthPrompt prompt) =>
       guarded(
@@ -53,12 +58,18 @@ class LockDeviceAuth {
       );
 
   /// Forgot PIN (D-06): [DeviceAuthResult.noDeviceCredential] when the
-  /// device has no screen lock (no prompt is shown), otherwise the
-  /// [confirmDeviceCredential] result. Only `success` proves identity.
+  /// device has no screen lock (no prompt is shown). Otherwise, with
+  /// biometric unlock on, a biometric or the device credential passes; with
+  /// it off, only the device credential does. Only `success` proves
+  /// identity, and an error is [DeviceAuthResult.cancelled].
   Future<DeviceAuthResult> confirmForgotPin(DeviceAuthPrompt prompt) async {
     if (!await hasDeviceCredential()) {
       return DeviceAuthResult.noDeviceCredential;
     }
-    return confirmDeviceCredential(prompt);
+    if (_biometricsOn) return confirmDeviceCredential(prompt);
+    return guarded(
+      () => _gateway.confirmCredentialOnly(prompt),
+      DeviceAuthResult.cancelled,
+    );
   }
 }

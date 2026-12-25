@@ -1,10 +1,13 @@
 import 'package:agenda/domain/lock/device_auth_gateway.dart';
 import 'package:agenda/domain/lock/excursion_guard.dart';
+import 'package:agenda/infrastructure/lock/device_credential_channel.dart';
 import 'package:injectable/injectable.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:local_auth_android/local_auth_android.dart';
 
-/// [DeviceAuthGateway] over `local_auth` 3.0.1.
+/// [DeviceAuthGateway] over `local_auth` 3.0.1, plus the app's own
+/// [DeviceCredentialChannel] for the credential-only check, which
+/// `local_auth` does not offer.
 ///
 /// The only class that touches `local_auth`. Every prompt runs inside the
 /// [ExcursionGuard], so returning from the OS sheet never relocks the app
@@ -41,6 +44,11 @@ class LocalAuthGateway implements DeviceAuthGateway {
       return false;
     }
   }
+
+  @override
+  Future<DeviceAuthResult> confirmCredentialOnly(
+    DeviceAuthPrompt prompt,
+  ) => _guard.run(() => const DeviceCredentialChannel().confirm(prompt));
 
   @override
   Future<DeviceAuthResult> authenticate(
