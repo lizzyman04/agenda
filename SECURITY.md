@@ -24,7 +24,7 @@ Out of scope:
 
 ## Supported versions
 
-The project is pre-1.0. Only the latest `main` receives fixes.
+AGENDA has not been released yet. Only the latest `main` receives fixes.
 
 ## Reporting a vulnerability
 
