@@ -144,13 +144,13 @@ Plans:
   6. All screens work in PT-BR and EN, at 320 px width and 200% text, with 44 px touch targets and reduced motion respected
   7. The full test suite passes and the lock guarantees of Phase 5 still hold
 
-**Plans**: 2/8 plans executed
+**Plans**: 3/8 plans executed
 
 Plans:
 
 - [x] 06-01-PLAN.md — Theme, fonts and the appearance setting
 - [x] 06-02-PLAN.md — Three tabs, Hoje, task views, finance overview, notification routing
-- [ ] 06-03 — Hiding balances
+- [x] 06-03-PLAN.md — Hiding balances
 - [ ] 06-04 — Matriz with drag, "Mover" and undo
 - [ ] 06-05 — Task list, 1-3-5, GTD, detail, forms and project
 - [ ] 06-06 — Finance screens and forms
@@ -179,4 +179,4 @@ Known points to settle before the first release, in no fixed phase:
 | 3. Finances | 1/1 | Complete |
 | 4. Notifications and Backup | 1/1 | Phone checks pending |
 | 5. App Lock and Settings | 4/4 | Phone checks pending |
-| 6. Interface | 2/8 | In Progress |
+| 6. Interface | 3/8 | In Progress |

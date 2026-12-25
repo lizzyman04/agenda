@@ -63,8 +63,8 @@
 - [x] **UX-04**: All screens display meaningful empty states with action prompts when no data exists
 - [x] **UX-05**: The app opens on Hoje, which shows the day's tasks, the balance and what is due on one screen
 - [x] **UX-06**: The app has three tabs (Hoje, Tarefas, Finanças); every other section opens from one of them
-- [ ] **UX-07**: User can choose light, dark or system appearance
-- [ ] **UX-08**: User can hide balances
+- [x] **UX-07**: User can choose light, dark or system appearance
+- [x] **UX-08**: User can hide balances
 - [ ] **UX-09**: User can move a task between Eisenhower quadrants, with undo
 
 ## v2 Requirements
@@ -149,8 +149,8 @@
 | UX-03 | Phase 5: App Lock and Settings | Complete |
 | UX-05 | Phase 6: Interface | Complete |
 | UX-06 | Phase 6: Interface | Complete |
-| UX-07 | Phase 6: Interface | Pending |
-| UX-08 | Phase 6: Interface | Pending |
+| UX-07 | Phase 6: Interface | Complete |
+| UX-08 | Phase 6: Interface | Complete |
 | UX-09 | Phase 6: Interface | Pending |
 
 **Coverage:** 48 v1 requirements, all mapped to a phase.
