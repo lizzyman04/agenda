@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:agenda/application/backup/backup_cubit.dart' as _i768;
 import 'package:agenda/application/backup/safety_backups_cubit.dart' as _i309;
 import 'package:agenda/application/finance/budget/budget_cubit.dart' as _i759;
@@ -38,7 +39,7 @@ import 'package:agenda/application/settings/security_settings_cubit.dart'
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart'
     as _i988;
 import 'package:agenda/application/shared/hide_amounts/hide_amounts_cubit.dart'
-    as _i104;
+    as _i537;
 import 'package:agenda/application/shared/locale/locale_cubit.dart' as _i101;
 import 'package:agenda/application/tasks/day_planner/day_planner_cubit.dart'
     as _i1073;
@@ -299,8 +300,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i988.AppearanceCubit>(
       () => _i988.AppearanceCubit(gh<_i460.SharedPreferences>()),
     );
-    gh.factory<_i104.HideAmountsCubit>(
-      () => _i104.HideAmountsCubit(gh<_i460.SharedPreferences>()),
+    gh.factory<_i537.HideAmountsCubit>(
+      () => _i537.HideAmountsCubit(gh<_i460.SharedPreferences>()),
     );
     gh.factory<_i101.LocaleCubit>(
       () => _i101.LocaleCubit(gh<_i460.SharedPreferences>()),
