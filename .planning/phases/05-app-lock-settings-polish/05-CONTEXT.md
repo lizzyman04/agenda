@@ -22,6 +22,7 @@ Optional 4-digit PIN app lock with biometric unlock, a unified Settings screen (
 ### PIN and biometrics
 - **D-05:** PIN is **4 digits**. Stored only as a salted hash in `flutter_secure_storage` — never plain, never in SharedPreferences (`StorageKeys.pinConfigured` is a non-secret flag only).
 - **D-06:** "Forgot PIN" → device credential check via `local_auth` (biometric or device PIN/pattern, `biometricOnly: false`). On success user sets a new PIN; data is kept. — **Reversibility:** reversible — policy only.
+  - **Refined 2026-12-25 (user decision, WR-01):** the above applies while biometric unlock is on or was never changed. With biometric unlock turned off, forgot-PIN accepts only the device PIN, pattern or password. Implemented by plan 05-16.
 - **D-07:** Failed attempts: after **5 wrong PINs**, escalating cooldown **30 s → 1 min → 5 min → 15 min** (capped). Attempt count and cooldown end persist across app kills (secure storage), so killing the app does not reset them.
 - **D-08:** Biometric prompt **auto-opens** when the lock screen appears; cancel falls back to PIN keypad. A **biometrics toggle** in Settings, default ON when the device supports enrolled biometrics, hidden/disabled otherwise.
 

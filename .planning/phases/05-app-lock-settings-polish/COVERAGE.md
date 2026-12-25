@@ -1,7 +1,7 @@
-# API Coverage — local_auth 3.0.1 and flutter_secure_storage 10.0.0
+# API Coverage — local_auth 3.0.1, flutter_secure_storage 10.0.0 and the native device-credential prompt
 
 > Full coverage by default. Opt-outs are explicit, reasoned decisions.
-> Both are on-device platform plugins (no network). Plans 05-01 (API smoke), 05-03 (secure storage), 05-11 and 05-12 (local_auth).
+> The two plugins and the OS frameworks are on-device only (no network). Plans 05-01 (API smoke), 05-03 (secure storage), 05-11 and 05-12 (local_auth), 05-16 (native device-credential prompt, gap closure WR-01).
 
 | capability | decision | reason |
 |---|---|---|
@@ -28,3 +28,15 @@
 | flutter_secure_storage.protectedDataListeners | OPT-OUT | not needed: first_unlock_this_device keeps the record readable after the first unlock since boot |
 | flutter_secure_storage.IOSOptions.synchronizable | OPT-OUT | explicitly out of scope: privacy-first, no data may leave the device (no iCloud Keychain sync) |
 | flutter_secure_storage.desktopAndWebOptions | OPT-OUT | explicitly out of scope: mobile only (CLAUDE.md platform constraint) |
+| android.BiometricPrompt.deviceCredentialOnly | INTEGRATE | |
+| android.BiometricPrompt.authenticationType | INTEGRATE | |
+| android.BiometricManager.canAuthenticate | INTEGRATE | |
+| android.FingerprintManager.hasEnrolledFingerprints | INTEGRATE | |
+| android.KeyguardManager.isDeviceSecure | INTEGRATE | |
+| android.KeyguardManager.createConfirmDeviceCredentialIntent | INTEGRATE | |
+| android.BiometricPrompt.cryptoObject | OPT-OUT | not needed: the prompt gates a screen and unlocks no key; the PIN record is hashed, not encrypted |
+| android.BiometricPrompt.cancellationSignal | OPT-OUT | cancelling is not used; the required argument gets a fresh signal that is never cancelled: the prompt is modal and ends on its own; a second request while one is open answers cancelled |
+| ios.LAContext.evaluateAccessControl | INTEGRATE | |
+| ios.SecAccessControl.devicePasscode | INTEGRATE | |
+| ios.LAContext.canEvaluatePolicy | INTEGRATE | |
+| ios.LAContext.evaluatePolicy | OPT-OUT | not usable here: every iOS policy that accepts the passcode accepts Face ID or Touch ID too; local_auth still uses it when biometric unlock is on |
