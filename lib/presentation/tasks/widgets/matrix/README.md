@@ -15,7 +15,7 @@ Saving and undo belong to `EisenhowerScreen`.
 | `quadrant_tile.dart` | 107 | A quadrant on the board: name, count, first three tasks |
 | `quadrant_full.dart` | 141 | A quadrant at full width, and the small tiles of the others |
 | `quadrant_drop_area.dart` | 56 | The coloured shape that takes a dragged task |
-| `matrix_task_row.dart` | 112 | A task: check, title, hold to drag, and "Mover" at full width |
+| `matrix_task_row.dart` | 115 | A task: check, title, hold to drag, and "Mover" at full width |
 | `move_task_sheet.dart` | 70 | Asks for the quadrant; the way to move without dragging |
 | `quadrant_look.dart` | 51 | Words and colours of a quadrant |
 

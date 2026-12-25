@@ -58,7 +58,10 @@ class MatrixTaskRow extends StatelessWidget {
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
                 heightFactor: 1,
-                child: title,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 10),
+                  child: title,
+                ),
               ),
             ),
           ),
