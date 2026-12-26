@@ -46,7 +46,7 @@ reaches the others.
 
 | Feature | Domain | Main cubits |
 |---------|--------|-------------|
-| Tasks | `Item`, `RecurrenceEngine` | `TaskListCubit`, `ProjectCubit`, `DayPlannerCubit` |
+| Tasks | `Item`, `RecurrenceEngine` | `TaskListCubit`, `ProjectCubit`, `TodayCubit` |
 | Finances | `Transaction`, `TransactionCategory`, `Budget`, `SavingsGoal`, `Debt`, `RecurringPayment` | One cubit per entity, `HomeDashboardCubit` |
 | Notifications | Planner, quiet hours, slot budget | `NotificationSettingsCubit` |
 | Backup | Snapshot, validation, preview | `BackupCubit`, `SafetyBackupsCubit` |
