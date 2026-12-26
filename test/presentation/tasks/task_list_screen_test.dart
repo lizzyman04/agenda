@@ -212,7 +212,7 @@ void main() {
       expect(find.text('Undo'), findsOneWidget);
     });
 
-    testWidgets('tapping delete on TaskCard calls cubit.softDelete',
+    testWidgets('swiping a TaskCard away calls cubit.softDelete',
         (tester) async {
       final item = _makeItem(42, title: 'Delete me');
       when(() => cubit.state).thenReturn(
@@ -231,11 +231,8 @@ void main() {
       await tester.pumpWidget(_buildTestWidget(cubit));
       await tester.pump();
 
-      // TaskCard renders a delete icon button
-      final deleteButton = find.byIcon(Icons.delete_outline);
-      expect(deleteButton, findsOneWidget);
-      await tester.tap(deleteButton);
-      await tester.pump();
+      await tester.drag(find.text('Delete me'), const Offset(-600, 0));
+      await tester.pumpAndSettle();
 
       verify(() => cubit.softDelete(42)).called(1);
     });

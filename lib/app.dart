@@ -11,7 +11,6 @@ import 'package:agenda/application/shared/daily_quote/daily_quote_cubit.dart';
 import 'package:agenda/application/shared/hide_amounts/hide_amounts_cubit.dart';
 import 'package:agenda/application/shared/locale/locale_cubit.dart';
 import 'package:agenda/application/shared/locale/locale_state.dart';
-import 'package:agenda/application/tasks/day_planner/day_planner_cubit.dart';
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
 import 'package:agenda/application/tasks/today/today_cubit.dart';
 import 'package:agenda/config/di/injection.dart';
@@ -105,9 +104,6 @@ class AgendaApp extends StatelessWidget {
                   providers: [
                     BlocProvider<TaskListCubit>(
                       create: (_) => getIt<TaskListCubit>(),
-                    ),
-                    BlocProvider<DayPlannerCubit>(
-                      create: (_) => getIt<DayPlannerCubit>(),
                     ),
                     BlocProvider<TodayCubit>(
                       create: (_) => getIt<TodayCubit>(),

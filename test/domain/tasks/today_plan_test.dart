@@ -70,20 +70,6 @@ void main() {
     expect(plan.total, 12);
   });
 
-  test('a planned task takes its slot, ahead of others and undated', () {
-    final plan = TodayPlan.of(
-      [
-        _item(1, size: SizeCategory.big, due: today, time: 480),
-        _item(2),
-      ],
-      day: _day,
-      planned: {2: SizeCategory.big},
-    );
-
-    expect(plan.big?.id, 2);
-    expect(_ids(plan.more), [1]);
-  });
-
   test('orders by time within the day', () {
     final plan = TodayPlan.of([
       _item(1, due: today),

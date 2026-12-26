@@ -44,30 +44,6 @@
   "@quadrantEmpty": {
     "description": "Texto de estado vazio dentro de um quadrante"
   },
-  "slotLimitExceeded": "Limite excedido",
-  "@slotLimitExceeded": {
-    "description": "Texto do banner de aviso quando um slot 1-3-5 está acima da capacidade"
-  },
-  "slotLimitWarning": "Limite de slot excedido",
-  "@slotLimitWarning": {
-    "description": "Banner de aviso global na tela do planejador diário"
-  },
-  "addTask": "Adicionar",
-  "@addTask": {
-    "description": "Rótulo da ação de adicionar na seção de slot"
-  },
-  "bigTask": "1 Grande Tarefa",
-  "@bigTask": {
-    "description": "Rótulo para o slot de tarefa grande no planejador 1-3-5"
-  },
-  "mediumTasks": "3 Tarefas Médias",
-  "@mediumTasks": {
-    "description": "Rótulo para o slot de tarefas médias no planejador 1-3-5"
-  },
-  "smallTasks": "5 Tarefas Pequenas",
-  "@smallTasks": {
-    "description": "Rótulo para o slot de tarefas pequenas no planejador 1-3-5"
-  },
   "dayPlannerTitle": "Planejamento 1-3-5",
   "@dayPlannerTitle": {
     "description": "Título da AppBar para a tela do planejador diário"
@@ -242,21 +218,9 @@
   "@titleRequired": {
     "description": "Erro de validação quando o título está vazio (chave alternativa)"
   },
-  "gtdFilterTitle": "Filtro GTD",
-  "@gtdFilterTitle": {
-    "description": "Título da AppBar para a tela de filtro GTD"
-  },
   "noGtdContexts": "Nenhum contexto GTD encontrado",
   "@noGtdContexts": {
     "description": "Texto de estado vazio na tela de filtro GTD"
-  },
-  "applyFilter": "Aplicar",
-  "@applyFilter": {
-    "description": "Rótulo do botão aplicar na tela de filtro GTD"
-  },
-  "clearFilter": "Limpar",
-  "@clearFilter": {
-    "description": "Rótulo do botão limpar filtro na tela de filtro GTD"
   },
   "navToday": "Hoje",
   "@navToday": {"description": "Aba Hoje"},
@@ -410,8 +374,6 @@
   "@navTasks": {"description": "Rótulo da nav inferior para lista de tarefas"},
   "navEisenhower": "Matriz",
   "@navEisenhower": {"description": "Rótulo da nav inferior para matriz Eisenhower"},
-  "navDayPlanner": "Planner",
-  "@navDayPlanner": {"description": "Rótulo da nav inferior para planner diário"},
   "navGtd": "GTD",
   "@navGtd": {"description": "Rótulo da nav inferior para filtro GTD"},
   "advancedOptions": "Opções avançadas",
@@ -592,7 +554,6 @@
   "@statusCompleted": {"description": "Valor de status quando a tarefa está concluída"},
   "statusPending": "Pendente",
   "@statusPending": {"description": "Valor de status quando a tarefa está pendente"},
-
   "financeTabLabel": "Finanças",
   "@financeTabLabel": {"description": "Rótulo da aba de finanças na barra de navegação inferior"},
   "dashboardTabLabel": "Resumo",
@@ -1216,5 +1177,25 @@
   "lockBiometricSheetHint": "Use sua digital ou rosto",
   "@lockBiometricSheetHint": {"description": "Dica da folha de biometria do Android"},
   "lockUsePin": "Usar PIN",
-  "@lockUsePin": {"description": "Botão da folha de biometria do Android que volta ao teclado do PIN"}
+  "@lockUsePin": {"description": "Botão da folha de biometria do Android que volta ao teclado do PIN"},
+  "dueOverdue": "Atrasadas",
+  "@dueOverdue": {"description": "Grupo da lista: tarefas atrasadas"},
+  "dueToday": "Hoje",
+  "@dueToday": {"description": "Grupo da lista: tarefas de hoje"},
+  "dueUpcoming": "Próximas",
+  "@dueUpcoming": {"description": "Grupo da lista: tarefas dos próximos dias"},
+  "dueUndated": "Sem prazo",
+  "@dueUndated": {"description": "Grupo da lista: tarefas sem prazo"},
+  "taskCompleted": "Tarefa concluída",
+  "@taskCompleted": {"description": "Aviso com opção de desfazer"},
+  "pickNewTask": "Nova tarefa",
+  "@pickNewTask": {"description": "Criar uma tarefa em vez de escolher uma existente"},
+  "todayPickSmall": "Escolher pequena",
+  "@todayPickSmall": {"description": "Título ao escolher uma tarefa pequena"},
+  "slotPlaced": "{title} está em Hoje",
+  "@slotPlaced": {"description": "Aviso depois de pôr uma tarefa no dia, com opção de desfazer", "placeholders": {"title": {"type": "String"}}},
+  "waitingOn": "De {name}",
+  "@waitingOn": {"description": "De quem a tarefa está à espera", "placeholders": {"name": {"type": "String"}}},
+  "gtdAllContexts": "Todos",
+  "@gtdAllContexts": {"description": "Mostrar todos os contextos"}
 }

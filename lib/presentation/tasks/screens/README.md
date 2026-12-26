@@ -12,13 +12,13 @@ no business rules live here.
 
 | File | Lines | Role |
 |------|------:|------|
-| `tasks_screen.dart` | 111 | The Tarefas tab: title, `ViewSwitcher`, and the list, matrix, 1-3-5 and GTD views; a chip above them shows the GTD context in use and removes it |
-| `task_list_screen.dart` | 81 | The Lista view: search field, the list, and the 5-second undo `SnackBar` for `TaskListWithPendingUndo`. |
+| `tasks_screen.dart` | 93 | The Tarefas tab: title, `ViewSwitcher`, and the list, matrix, 1-3-5 and GTD views; leaving the list clears its search |
+| `task_list_screen.dart` | 84 | The Lista view: search field, the list, and the 5-second undo `SnackBar` for `TaskListWithPendingUndo`. |
 | `task_detail_screen.dart` | 107 | One task, read-only, composed from `../widgets/detail/` |
 | `project_screen.dart` | 115 | A project's subtasks with a completion progress bar and an add-subtask FAB; `projectId` comes from the route path parameter |
-| `day_planner_screen.dart` | 118 | 1-3-5 planner: three `SlotSection`s driven by `DayPlannerCubit`, plus the over-capacity warning banner |
+| `day_planner_screen.dart` | 36 | The 1-3-5 view: the same `TodayBoard` as Hoje |
 | `eisenhower_screen.dart` | 96 | The Matriz view: which quadrant is open, moving a task and undoing it |
-| `gtd_filter_screen.dart` | 132 | Lists the distinct GTD context tags from `ItemRepository` and filters the task list by one (TASK-09), then calls `onDone` to show the list. With no contexts it renders the shared `AppEmptyState` (`label_outline`, `noGtdContexts`, `gtdEmptyBody`, no CTA) |
+| `gtd_screen.dart` | 94 | The GTD view: tasks by context, then what waits on someone; chips narrow it to one context (TASK-09) |
 
 ## Conventions in this slice
 
@@ -33,7 +33,8 @@ no business rules live here.
 
 ## Upstream dependencies
 
-`application/tasks/` (all three cubits and their states) ·
+`application/tasks/` (the cubits and their states) · `presentation/today/widgets/`
+(`TodayBoard`) ·
 `domain/tasks/` (`Item`, `ItemType`, `EisenhowerQuadrant`,
 `ItemRepository`) · `../widgets/` · `../form/` (navigation target) ·
 `presentation/shared/widgets/` (`AppEmptyState`) · `generated/l10n/` ·

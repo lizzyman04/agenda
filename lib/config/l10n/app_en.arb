@@ -44,30 +44,6 @@
   "@quadrantEmpty": {
     "description": "Empty state label inside a quadrant card"
   },
-  "slotLimitExceeded": "Limit exceeded",
-  "@slotLimitExceeded": {
-    "description": "Warning banner text when a 1-3-5 slot is over capacity"
-  },
-  "slotLimitWarning": "Slot limit exceeded",
-  "@slotLimitWarning": {
-    "description": "Global warning banner on the day planner screen"
-  },
-  "addTask": "Add",
-  "@addTask": {
-    "description": "Add action label in slot section"
-  },
-  "bigTask": "1 Big Task",
-  "@bigTask": {
-    "description": "Label for the big task slot in the 1-3-5 planner"
-  },
-  "mediumTasks": "3 Medium Tasks",
-  "@mediumTasks": {
-    "description": "Label for the medium tasks slot in the 1-3-5 planner"
-  },
-  "smallTasks": "5 Small Tasks",
-  "@smallTasks": {
-    "description": "Label for the small tasks slot in the 1-3-5 planner"
-  },
   "dayPlannerTitle": "1-3-5 Day Planner",
   "@dayPlannerTitle": {
     "description": "AppBar title for the day planner screen"
@@ -242,21 +218,9 @@
   "@titleRequired": {
     "description": "Validation error when title is empty (alias key)"
   },
-  "gtdFilterTitle": "GTD Filter",
-  "@gtdFilterTitle": {
-    "description": "AppBar title for the GTD filter screen"
-  },
   "noGtdContexts": "No GTD contexts found",
   "@noGtdContexts": {
     "description": "Empty state text on the GTD filter screen"
-  },
-  "applyFilter": "Apply",
-  "@applyFilter": {
-    "description": "Apply button label on the GTD filter screen"
-  },
-  "clearFilter": "Clear",
-  "@clearFilter": {
-    "description": "Clear filter button label on the GTD filter screen"
   },
   "navToday": "Today",
   "@navToday": {"description": "Aba Hoje"},
@@ -410,8 +374,6 @@
   "@navTasks": {"description": "Bottom nav label for task list"},
   "navEisenhower": "Matrix",
   "@navEisenhower": {"description": "Bottom nav label for Eisenhower screen"},
-  "navDayPlanner": "Planner",
-  "@navDayPlanner": {"description": "Bottom nav label for day planner screen"},
   "navGtd": "GTD",
   "@navGtd": {"description": "Bottom nav label for GTD filter screen"},
   "advancedOptions": "Advanced options",
@@ -592,7 +554,6 @@
   "@statusCompleted": {"description": "Status value when task is completed"},
   "statusPending": "Pending",
   "@statusPending": {"description": "Status value when task is pending"},
-
   "financeTabLabel": "Finance",
   "@financeTabLabel": {"description": "Finance tab label in bottom navigation bar"},
   "dashboardTabLabel": "Summary",
@@ -1216,5 +1177,25 @@
   "lockBiometricSheetHint": "Use your fingerprint or face",
   "@lockBiometricSheetHint": {"description": "Dica da folha de biometria do Android"},
   "lockUsePin": "Use PIN",
-  "@lockUsePin": {"description": "Botão da folha de biometria do Android que volta ao teclado do PIN"}
+  "@lockUsePin": {"description": "Botão da folha de biometria do Android que volta ao teclado do PIN"},
+  "dueOverdue": "Overdue",
+  "@dueOverdue": {"description": "Grupo da lista: tarefas atrasadas"},
+  "dueToday": "Today",
+  "@dueToday": {"description": "Grupo da lista: tarefas de hoje"},
+  "dueUpcoming": "Upcoming",
+  "@dueUpcoming": {"description": "Grupo da lista: tarefas dos próximos dias"},
+  "dueUndated": "No due date",
+  "@dueUndated": {"description": "Grupo da lista: tarefas sem prazo"},
+  "taskCompleted": "Task completed",
+  "@taskCompleted": {"description": "Aviso com opção de desfazer"},
+  "pickNewTask": "New task",
+  "@pickNewTask": {"description": "Criar uma tarefa em vez de escolher uma existente"},
+  "todayPickSmall": "Choose a small one",
+  "@todayPickSmall": {"description": "Título ao escolher uma tarefa pequena"},
+  "slotPlaced": "{title} is in Today",
+  "@slotPlaced": {"description": "Aviso depois de pôr uma tarefa no dia, com opção de desfazer", "placeholders": {"title": {"type": "String"}}},
+  "waitingOn": "From {name}",
+  "@waitingOn": {"description": "De quem a tarefa está à espera", "placeholders": {"name": {"type": "String"}}},
+  "gtdAllContexts": "All",
+  "@gtdAllContexts": {"description": "Mostrar todos os contextos"}
 }

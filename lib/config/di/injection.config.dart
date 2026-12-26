@@ -45,8 +45,6 @@ import 'package:agenda/application/shared/daily_quote/daily_quote_cubit.dart'
 import 'package:agenda/application/shared/hide_amounts/hide_amounts_cubit.dart'
     as _i537;
 import 'package:agenda/application/shared/locale/locale_cubit.dart' as _i101;
-import 'package:agenda/application/tasks/day_planner/day_planner_cubit.dart'
-    as _i1073;
 import 'package:agenda/application/tasks/project/project_cubit.dart' as _i646;
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart'
     as _i726;
@@ -172,7 +170,6 @@ extension GetItInjectableX on _i174.GetIt {
     final notificationsModule = _$NotificationsModule();
     final tasksModule = _$TasksModule();
     final backupModule = _$BackupModule();
-    gh.factory<_i1073.DayPlannerCubit>(() => _i1073.DayPlannerCubit());
     await gh.factoryAsync<_i460.SharedPreferences>(
       () => coreModule.sharedPreferences,
       preResolve: true,

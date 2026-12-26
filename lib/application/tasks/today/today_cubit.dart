@@ -1,11 +1,10 @@
 import 'dart:async';
 
-import 'package:agenda/application/tasks/day_planner/day_planner_state.dart';
 import 'package:agenda/application/tasks/today/today_state.dart';
 import 'package:agenda/core/failures/result.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_repository.dart';
-import 'package:agenda/domain/tasks/size_category.dart';
+import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/domain/tasks/today_plan.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
@@ -26,7 +25,6 @@ class TodayCubit extends Cubit<TodayState> {
   final ItemRepository _items;
   final DateTime Function() _clock;
   StreamSubscription<void>? _changes;
-  Map<int, SizeCategory> _planned = const {};
   int _run = 0;
 
   /// Loads the day and follows changes. Safe to call again.
@@ -35,21 +33,34 @@ class TodayCubit extends Cubit<TodayState> {
     await reload();
   }
 
-  /// Takes over the slots the user chose in the 1-3-5 planner.
-  Future<void> usePlan(DayPlannerState plan) async {
-    _planned = {
-      for (final i in plan.smallTasks) i.id: SizeCategory.small,
-      for (final i in plan.mediumTasks) i.id: SizeCategory.medium,
-      if (plan.bigTask case final big?) big.id: SizeCategory.big,
+  /// Open tasks that can still take a slot of the day. Projects are left
+  /// out, and so are recurring tasks: a new date would move the whole series.
+  Future<List<Item>> candidates() async {
+    final plan = switch (state) {
+      TodayLoaded(:final plan) => plan,
+      _ => const TodayPlan(),
     };
-    await reload();
+    final placed = {
+      plan.big?.id,
+      for (final i in [...plan.medium, ...plan.small]) i.id,
+    };
+    final result = await _items.filterItems(showCompleted: false);
+    return switch (result) {
+      Success(:final value) => [
+        for (final i in value)
+          if (!placed.contains(i.id) &&
+              i.type != ItemType.project &&
+              i.recurrenceRule == null)
+            i,
+      ],
+      Err() => const [],
+    };
   }
 
   /// Reads again; also moves on to the new day after midnight.
   Future<void> reload() async {
     final run = ++_run;
     final day = _clock();
-    final planned = _planned;
     final tomorrow = DateTime(day.year, day.month, day.day + 1);
     final results = await Future.wait([
       // A closed range: an open one also returns tasks with no due date,
@@ -75,16 +86,11 @@ class TodayCubit extends Cubit<TodayState> {
           return;
       }
     }
-    // Planned tasks need no due date, so the queries can miss them.
-    for (final id in planned.keys.where((id) => !found.containsKey(id))) {
-      final result = await _items.getItem(id);
-      if (result case Success(:final value)) found[id] = value;
-    }
     if (isClosed || run != _run) return;
     emit(
       TodayLoaded(
         day: day,
-        plan: TodayPlan.of(found.values, day: day, planned: planned),
+        plan: TodayPlan.of(found.values, day: day),
       ),
     );
   }

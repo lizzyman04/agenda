@@ -1,23 +1,23 @@
+import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/domain/tasks/item.dart';
-import 'package:agenda/domain/tasks/priority.dart';
+import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
-import 'package:agenda/presentation/tasks/widgets/matrix/quadrant_look.dart';
-import 'package:agenda/presentation/tasks/widgets/priority_name.dart';
+import 'package:agenda/presentation/tasks/widgets/due_text.dart';
+import 'package:agenda/presentation/today/widgets/small_task_tile.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:flutter/semantics.dart';
 
-/// Reusable card for a single [Item].
-///
-/// Displays title, priority chip, due date, Eisenhower quadrant label,
-/// a completion checkbox, and a delete icon button.
-///
-/// Does NOT import Isar — only domain types are used.
+/// One task in a list. A swipe deletes it; screen readers get the same as an
+/// action.
 class TaskCard extends StatelessWidget {
   const TaskCard({
     required this.item,
     required this.onComplete,
     required this.onDelete,
     required this.onTap,
+    this.showDate = true,
+    this.overdue = false,
+    this.detail,
     super.key,
   });
 
@@ -26,99 +26,53 @@ class TaskCard extends StatelessWidget {
   final VoidCallback onDelete;
   final VoidCallback onTap;
 
-  static const _dateFormat = 'dd/MM/yyyy';
+  /// False in a list of one day, where only the time says something.
+  final bool showDate;
+  final bool overdue;
 
-  Color _priorityColor(BuildContext context, Priority priority) {
-    final cs = Theme.of(context).colorScheme;
-    return switch (priority) {
-      Priority.urgent => cs.error,
-      Priority.critical => cs.errorContainer,
-      Priority.high => cs.tertiaryContainer,
-      Priority.medium => cs.secondaryContainer,
-      Priority.low => cs.surfaceContainerHighest,
-    };
-  }
+  /// Text in place of the date and time.
+  final String? detail;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final dueDateText =
-        item.dueDate != null
-            ? DateFormat(_dateFormat).format(item.dueDate!)
-            : null;
-
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-          child: Row(
-            children: [
-              Checkbox(
-                value: item.isCompleted,
-                onChanged: (_) => onComplete(),
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodyLarge,
-                    ),
-                    const SizedBox(height: 4),
-                    Wrap(
-                      spacing: 4,
-                      runSpacing: 2,
-                      children: [
-                        Chip(
-                          label: Text(
-                            priorityName(l10n, item.priority),
-                            style: const TextStyle(fontSize: 11),
-                          ),
-                          backgroundColor: _priorityColor(
-                            context,
-                            item.priority,
-                          ),
-                          padding: EdgeInsets.zero,
-                          materialTapTargetSize:
-                              MaterialTapTargetSize.shrinkWrap,
-                        ),
-                        if (dueDateText != null)
-                          Chip(
-                            label: Text(
-                              dueDateText,
-                              style: const TextStyle(fontSize: 11),
-                            ),
-                            padding: EdgeInsets.zero,
-                            materialTapTargetSize:
-                                MaterialTapTargetSize.shrinkWrap,
-                          ),
-                        Chip(
-                          label: Text(
-                            item.eisenhowerQuadrant.title(l10n),
-                            style: const TextStyle(fontSize: 11),
-                          ),
-                          padding: EdgeInsets.zero,
-                          materialTapTargetSize:
-                              MaterialTapTargetSize.shrinkWrap,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              IconButton(
-                icon: const Icon(Icons.delete_outline),
-                onPressed: onDelete,
-                tooltip: l10n.deleteButton,
-              ),
-            ],
-          ),
+    final cs = Theme.of(context).colorScheme;
+    return Dismissible(
+      key: Key('task-${item.id}'),
+      direction: DismissDirection.endToStart,
+      background: Container(
+        alignment: AlignmentDirectional.centerEnd,
+        padding: const EdgeInsetsDirectional.only(end: 20),
+        decoration: BoxDecoration(
+          color: cs.error,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Icon(Icons.delete, color: cs.onError),
+      ),
+      // The list drops the row once the delete is saved; if it fails, the
+      // row is still there.
+      confirmDismiss: (_) async {
+        onDelete();
+        return false;
+      },
+      child: Semantics(
+        customSemanticsActions: {
+          CustomSemanticsAction(label: l10n.deleteButton): onDelete,
+        },
+        child: SmallTaskTile(
+          item: item,
+          detail: detail ?? dueText(context, item, showDate: showDate),
+          detailColor: overdue ? AgendaColors.of(context).bad : null,
+          trailing:
+              item.type == ItemType.project
+                  ? Icon(
+                    Icons.folder_outlined,
+                    color: cs.onSurfaceVariant,
+                    semanticLabel: l10n.projectScreenTitle,
+                  )
+                  : null,
+          onOpen: (_) => onTap(),
+          onToggle: (_) => onComplete(),
         ),
       ),
     );

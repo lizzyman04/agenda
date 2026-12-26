@@ -42,24 +42,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quadrantEmpty => 'Empty';
 
   @override
-  String get slotLimitExceeded => 'Limit exceeded';
-
-  @override
-  String get slotLimitWarning => 'Slot limit exceeded';
-
-  @override
-  String get addTask => 'Add';
-
-  @override
-  String get bigTask => '1 Big Task';
-
-  @override
-  String get mediumTasks => '3 Medium Tasks';
-
-  @override
-  String get smallTasks => '5 Small Tasks';
-
-  @override
   String get dayPlannerTitle => '1-3-5 Day Planner';
 
   @override
@@ -206,16 +188,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get titleRequired => 'Title is required';
 
   @override
-  String get gtdFilterTitle => 'GTD Filter';
-
-  @override
   String get noGtdContexts => 'No GTD contexts found';
-
-  @override
-  String get applyFilter => 'Apply';
-
-  @override
-  String get clearFilter => 'Clear';
 
   @override
   String get navToday => 'Today';
@@ -472,9 +445,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navEisenhower => 'Matrix';
-
-  @override
-  String get navDayPlanner => 'Planner';
 
   @override
   String get navGtd => 'GTD';
@@ -1636,4 +1606,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockUsePin => 'Use PIN';
+
+  @override
+  String get dueOverdue => 'Overdue';
+
+  @override
+  String get dueToday => 'Today';
+
+  @override
+  String get dueUpcoming => 'Upcoming';
+
+  @override
+  String get dueUndated => 'No due date';
+
+  @override
+  String get taskCompleted => 'Task completed';
+
+  @override
+  String get pickNewTask => 'New task';
+
+  @override
+  String get todayPickSmall => 'Choose a small one';
+
+  @override
+  String slotPlaced(String title) {
+    return '$title is in Today';
+  }
+
+  @override
+  String waitingOn(String name) {
+    return 'From $name';
+  }
+
+  @override
+  String get gtdAllContexts => 'All';
 }

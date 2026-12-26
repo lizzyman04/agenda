@@ -1,11 +1,11 @@
+import 'dart:async';
+
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
-import 'package:agenda/application/tasks/task_list/task_list_filter.dart';
-import 'package:agenda/application/tasks/task_list/task_list_state.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/shared/widgets/view_switcher.dart';
 import 'package:agenda/presentation/tasks/screens/day_planner_screen.dart';
 import 'package:agenda/presentation/tasks/screens/eisenhower_screen.dart';
-import 'package:agenda/presentation/tasks/screens/gtd_filter_screen.dart';
+import 'package:agenda/presentation/tasks/screens/gtd_screen.dart';
 import 'package:agenda/presentation/tasks/screens/task_list_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,7 +24,23 @@ class TasksScreen extends StatefulWidget {
 class _TasksScreenState extends State<TasksScreen> {
   TasksView _view = TasksView.list;
 
-  void _show(TasksView view) => setState(() => _view = view);
+  final TextEditingController _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  /// Every view reads the same list, so a search must not follow into one
+  /// that does not show it.
+  void _show(TasksView view) {
+    if (view != TasksView.list && _search.text.isNotEmpty) {
+      _search.clear();
+      unawaited(context.read<TaskListCubit>().search(''));
+    }
+    setState(() => _view = view);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,52 +74,18 @@ class _TasksScreenState extends State<TasksScreen> {
                 onSelected: _show,
               ),
             ),
-            const _GtdFilterChip(),
             Expanded(
               child: IndexedStack(
                 index: _view.index,
                 children: [
-                  const TaskListScreen(),
+                  TaskListScreen(search: _search),
                   const EisenhowerScreen(),
                   const DayPlannerScreen(),
-                  // Built on each visit, so its contexts are up to date.
-                  if (_view == TasksView.gtd)
-                    GtdFilterScreen(onDone: () => _show(TasksView.list))
-                  else
-                    const SizedBox.shrink(),
+                  const GtdScreen(),
                 ],
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// The GTD context that narrows every view, and the way to remove it. Above
-/// the views, so it stays in reach when nothing matches.
-class _GtdFilterChip extends StatelessWidget {
-  const _GtdFilterChip();
-
-  @override
-  Widget build(BuildContext context) {
-    final cubit = context.watch<TaskListCubit>();
-    final filter = switch (cubit.state) {
-      TaskListLoaded(:final filter) => filter,
-      TaskListWithPendingUndo(:final filter) => filter,
-      _ => TaskListFilter.empty,
-    };
-    final gtd = filter.gtdContext;
-    if (gtd == null) return const SizedBox.shrink();
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-        child: InputChip(
-          label: Text(gtd),
-          deleteButtonTooltipMessage: AppLocalizations.of(context).clearFilter,
-          onDeleted: () => cubit.applyFilter(TaskListFilter.empty),
         ),
       ),
     );

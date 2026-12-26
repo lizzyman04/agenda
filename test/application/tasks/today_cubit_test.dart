@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:agenda/application/tasks/day_planner/day_planner_state.dart';
 import 'package:agenda/application/tasks/today/today_cubit.dart';
 import 'package:agenda/application/tasks/today/today_state.dart';
 import 'package:agenda/core/failures/failure.dart';
@@ -84,22 +83,24 @@ void main() {
     ).called(2);
   });
 
-  test('a planned task with no due date is fetched and shown', () async {
-    when(() => items.getItem(9)).thenAnswer((_) async => Success(_item(9)));
+  test('candidates are open, unplaced, single tasks', () async {
+    final project = _item(2).copyWith(type: ItemType.project);
+    final daily = _item(3).copyWith(recurrenceRule: 'FREQ=DAILY');
+    final later = _item(4, due: DateTime(2026, 4));
     await cubit.start();
-    await cubit.usePlan(DayPlannerState(bigTask: _item(9)));
+    answer(
+      () async => Success([
+        _item(1, due: DateTime(2026, 3, 10)),
+        project,
+        daily,
+        later,
+        _item(5),
+      ]),
+    );
 
-    expect(loaded().plan.big?.id, 9);
-  });
+    final found = await cubit.candidates();
 
-  test('a planned task that no longer exists is left out', () async {
-    when(
-      () => items.getItem(9),
-    ).thenAnswer((_) async => const Err(DatabaseFailure('missing')));
-    await cubit.usePlan(DayPlannerState(bigTask: _item(9)));
-
-    expect(loaded().plan.big, isNull);
-    expect(loaded().plan.total, 1);
+    expect(found.map((i) => i.id), [4, 5]);
   });
 
   test('moves on to the new day', () async {

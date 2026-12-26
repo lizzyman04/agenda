@@ -1,18 +1,18 @@
 # application/tasks/today
 
-Owns the **tasks of the current day** shown on Hoje.
+Owns the **tasks of the current day** shown on Hoje and in the 1-3-5 view.
 
 ## Responsibility
 
-Read the day, combine it with what the user placed in the 1-3-5 planner, and
-follow changes. Which task goes in which slot is a domain rule
+Read the day and follow changes. A slot is the size saved on the task, so it
+survives a restart. Which task goes in which slot is a domain rule
 (`domain/tasks/today_plan.dart`).
 
 ## Files
 
 | File | Lines | Role |
 |------|------:|------|
-| `today_cubit.dart` | 97 | `TodayCubit` — `start`, `usePlan` (planner slots), `reload` (also moves to a new day) |
+| `today_cubit.dart` | 103 | `TodayCubit` — `start`, `candidates` (open tasks for a free slot), `reload` (also moves to a new day) |
 | `today_state.dart` | 27 | Sealed state family: `TodayLoading`, `TodayLoaded` (day and `TodayPlan`), `TodayError` |
 
 ## Conventions in this slice
@@ -26,4 +26,4 @@ follow changes. Which task goes in which slot is a domain rule
 ## Upstream dependencies
 
 `domain/tasks/` (`Item`, `ItemRepository`, `SizeCategory`, `TodayPlan`) ·
-`application/tasks/day_planner/` (its state) · `core/failures/`.
+`core/failures/`.

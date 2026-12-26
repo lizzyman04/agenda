@@ -6,7 +6,7 @@ import 'package:agenda/domain/tasks/size_category.dart';
 /// The tasks of one day in 1-3-5 slots.
 ///
 /// A task belongs to the day when it is open and due by then, when it was
-/// due by then and completed on that day, or when the user planned it.
+/// due by then and completed on that day.
 /// Nothing is dropped: what does not fit a slot is in [more].
 final class TodayPlan {
   const TodayPlan({
@@ -16,26 +16,21 @@ final class TodayPlan {
     this.more = const [],
   });
 
-  /// Sorts [items] into the slots of [day]. A task in [planned] takes the
-  /// slot chosen there; the others go by their own size, and a task with no
+  /// Sorts [items] into the slots of [day] by their size; a task with no
   /// size counts as small.
-  factory TodayPlan.of(
-    Iterable<Item> items, {
-    required DateTime day,
-    Map<int, SizeCategory> planned = const {},
-  }) {
+  factory TodayPlan.of(Iterable<Item> items, {required DateTime day}) {
     final tasks =
         items
-            .where((i) => planned.containsKey(i.id) || _belongsTo(i, day))
+            .where((i) => _belongsTo(i, day))
             .where((i) => i.type != ItemType.project && i.deletedAt == null)
             .toList()
-          ..sort((a, b) => _compare(a, b, planned));
+          ..sort(_compare);
     final big = <Item>[];
     final medium = <Item>[];
     final small = <Item>[];
     final more = <Item>[];
     for (final item in tasks) {
-      final (slot, max) = switch (planned[item.id] ?? item.sizeCategory) {
+      final (slot, max) = switch (item.sizeCategory) {
         SizeCategory.big => (big, AppConstants.rule135BigTasks),
         SizeCategory.medium => (medium, AppConstants.rule135MediumTasks),
         _ => (small, AppConstants.rule135SmallTasks),
@@ -74,8 +69,8 @@ final class TodayPlan {
         done.day == day.day;
   }
 
-  /// Open first, then planned, then by due day, time and age.
-  static int _compare(Item a, Item b, Map<int, SizeCategory> planned) {
+  /// Open first, then by due day, time and age.
+  static int _compare(Item a, Item b) {
     int rank({required bool first}) => first ? 0 : 1;
     final far = DateTime(9999);
     DateTime dueDay(Item i) {
@@ -85,9 +80,6 @@ final class TodayPlan {
 
     final keys = [
       rank(first: !a.isCompleted).compareTo(rank(first: !b.isCompleted)),
-      rank(first: planned.containsKey(a.id)).compareTo(
-        rank(first: planned.containsKey(b.id)),
-      ),
       dueDay(a).compareTo(dueDay(b)),
       (a.dueTimeMinutes ?? 1440).compareTo(b.dueTimeMinutes ?? 1440),
       a.id.compareTo(b.id),

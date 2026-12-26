@@ -2,8 +2,6 @@ import 'package:agenda/application/finance/dashboard/home_dashboard_cubit.dart';
 import 'package:agenda/application/finance/dashboard/home_dashboard_state.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_state.dart';
-import 'package:agenda/application/tasks/day_planner/day_planner_cubit.dart';
-import 'package:agenda/application/tasks/day_planner/day_planner_state.dart';
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
 import 'package:agenda/application/tasks/task_list/task_list_state.dart';
 import 'package:agenda/application/tasks/today/today_cubit.dart';
@@ -39,8 +37,6 @@ class _Money extends MockCubit<HomeDashboardState>
 
 class _Payments extends MockCubit<RecurringPaymentState>
     implements RecurringPaymentCubit {}
-
-class _Planner extends MockCubit<DayPlannerState> implements DayPlannerCubit {}
 
 final _day = DateTime(2026, 3, 10, 9);
 
@@ -100,7 +96,6 @@ void main() {
   late _Tasks tasks;
   late _Money money;
   late _Payments payments;
-  late _Planner planner;
 
   setUp(() {
     appTab.value = AppTab.today;
@@ -108,15 +103,14 @@ void main() {
     tasks = _Tasks();
     money = _Money();
     payments = _Payments();
-    planner = _Planner();
     when(() => today.start()).thenAnswer((_) async {});
     when(() => today.reload()).thenAnswer((_) async {});
+    when(() => today.candidates()).thenAnswer((_) async => const []);
     when(() => money.start()).thenAnswer((_) async {});
     when(() => payments.start()).thenAnswer((_) async {});
     when(() => tasks.completeItem(any())).thenAnswer((_) async {});
     when(() => tasks.updateItem(any())).thenAnswer((_) async => true);
     when(() => tasks.state).thenReturn(const TaskListLoaded(items: []));
-    when(() => planner.state).thenReturn(const DayPlannerState());
     when(() => money.state).thenReturn(
       HomeDashboardLoaded(
         balanceCents: 4825050,
@@ -155,7 +149,6 @@ void main() {
           BlocProvider<TaskListCubit>.value(value: tasks),
           BlocProvider<HomeDashboardCubit>.value(value: money),
           BlocProvider<RecurringPaymentCubit>.value(value: payments),
-          BlocProvider<DayPlannerCubit>.value(value: planner),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,

@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
+import 'package:agenda/domain/tasks/due_groups.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/shared/widgets/app_empty_state.dart';
+import 'package:agenda/presentation/tasks/task_actions.dart';
 import 'package:agenda/presentation/tasks/widgets/task_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -47,20 +51,23 @@ class TaskSearchBar extends StatelessWidget implements PreferredSizeWidget {
   const TaskSearchBar({
     required this.hintText,
     required this.onChanged,
+    this.controller,
     super.key,
   });
 
   final String hintText;
   final ValueChanged<String> onChanged;
+  final TextEditingController? controller;
 
   @override
-  Size get preferredSize => const Size.fromHeight(56);
+  Size get preferredSize => const Size.fromHeight(64);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(14, 4, 14, 8),
       child: SearchBar(
+        controller: controller,
         hintText: hintText,
         elevation: const WidgetStatePropertyAll(0),
         leading: const Icon(Icons.search),
@@ -70,32 +77,64 @@ class TaskSearchBar extends StatelessWidget implements PreferredSizeWidget {
   }
 }
 
-/// Renders the list of [Item]s as [TaskCard]s, wired to [TaskListCubit].
+/// The tasks by when they are due, wired to [TaskListCubit].
 class TaskListView extends StatelessWidget {
-  const TaskListView({
-    required this.items,
-    required this.onEdit,
-    super.key,
-  });
+  const TaskListView({required this.items, required this.onOpen, super.key});
 
   final List<Item> items;
-  final void Function(Item item) onEdit;
+  final void Function(Item item) onOpen;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final rows = <(DueGroup, Item?)>[
+      for (final MapEntry(key: group, value: tasks)
+          in groupByDue(items, day: DateTime.now()).entries) ...[
+        (group, null),
+        for (final task in tasks) (group, task),
+      ],
+    ];
     return ListView.builder(
-      itemCount: items.length,
+      padding: const EdgeInsets.fromLTRB(14, 0, 14, 20),
+      itemCount: rows.length,
       itemBuilder: (context, index) {
-        final item = items[index];
-        return TaskCard(
-          item: item,
-          onComplete: () =>
-              context.read<TaskListCubit>().completeItem(item),
-          onDelete: () =>
-              context.read<TaskListCubit>().softDelete(item.id),
-          onTap: () => onEdit(item),
+        final (group, item) = rows[index];
+        if (item == null) {
+          return TaskGroupTitle(switch (group) {
+            DueGroup.overdue => l10n.dueOverdue,
+            DueGroup.today => l10n.dueToday,
+            DueGroup.upcoming => l10n.dueUpcoming,
+            DueGroup.undated => l10n.dueUndated,
+          });
+        }
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: TaskCard(
+            item: item,
+            showDate: group != DueGroup.today,
+            overdue: group == DueGroup.overdue,
+            onComplete: () => unawaited(completeWithUndo(context, item)),
+            onDelete: () => context.read<TaskListCubit>().softDelete(item.id),
+            onTap: () => onOpen(item),
+          ),
         );
       },
     );
   }
+}
+
+/// The title above a group of tasks.
+class TaskGroupTitle extends StatelessWidget {
+  const TaskGroupTitle(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(8, 14, 8, 10),
+    child: Semantics(
+      header: true,
+      child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+    ),
+  );
 }

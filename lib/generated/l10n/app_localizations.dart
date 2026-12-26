@@ -165,42 +165,6 @@ abstract class AppLocalizations {
   /// **'Vazia'**
   String get quadrantEmpty;
 
-  /// Texto do banner de aviso quando um slot 1-3-5 está acima da capacidade
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Limite excedido'**
-  String get slotLimitExceeded;
-
-  /// Banner de aviso global na tela do planejador diário
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Limite de slot excedido'**
-  String get slotLimitWarning;
-
-  /// Rótulo da ação de adicionar na seção de slot
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Adicionar'**
-  String get addTask;
-
-  /// Rótulo para o slot de tarefa grande no planejador 1-3-5
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'1 Grande Tarefa'**
-  String get bigTask;
-
-  /// Rótulo para o slot de tarefas médias no planejador 1-3-5
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'3 Tarefas Médias'**
-  String get mediumTasks;
-
-  /// Rótulo para o slot de tarefas pequenas no planejador 1-3-5
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'5 Tarefas Pequenas'**
-  String get smallTasks;
-
   /// Título da AppBar para a tela do planejador diário
   ///
   /// In pt_BR, this message translates to:
@@ -489,29 +453,11 @@ abstract class AppLocalizations {
   /// **'Título é obrigatório'**
   String get titleRequired;
 
-  /// Título da AppBar para a tela de filtro GTD
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Filtro GTD'**
-  String get gtdFilterTitle;
-
   /// Texto de estado vazio na tela de filtro GTD
   ///
   /// In pt_BR, this message translates to:
   /// **'Nenhum contexto GTD encontrado'**
   String get noGtdContexts;
-
-  /// Rótulo do botão aplicar na tela de filtro GTD
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Aplicar'**
-  String get applyFilter;
-
-  /// Rótulo do botão limpar filtro na tela de filtro GTD
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Limpar'**
-  String get clearFilter;
 
   /// Aba Hoje
   ///
@@ -968,12 +914,6 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Matriz'**
   String get navEisenhower;
-
-  /// Rótulo da nav inferior para planner diário
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Planner'**
-  String get navDayPlanner;
 
   /// Rótulo da nav inferior para filtro GTD
   ///
@@ -3014,6 +2954,66 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Usar PIN'**
   String get lockUsePin;
+
+  /// Grupo da lista: tarefas atrasadas
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Atrasadas'**
+  String get dueOverdue;
+
+  /// Grupo da lista: tarefas de hoje
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Hoje'**
+  String get dueToday;
+
+  /// Grupo da lista: tarefas dos próximos dias
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Próximas'**
+  String get dueUpcoming;
+
+  /// Grupo da lista: tarefas sem prazo
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Sem prazo'**
+  String get dueUndated;
+
+  /// Aviso com opção de desfazer
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Tarefa concluída'**
+  String get taskCompleted;
+
+  /// Criar uma tarefa em vez de escolher uma existente
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nova tarefa'**
+  String get pickNewTask;
+
+  /// Título ao escolher uma tarefa pequena
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Escolher pequena'**
+  String get todayPickSmall;
+
+  /// Aviso depois de pôr uma tarefa no dia, com opção de desfazer
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{title} está em Hoje'**
+  String slotPlaced(String title);
+
+  /// De quem a tarefa está à espera
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'De {name}'**
+  String waitingOn(String name);
+
+  /// Mostrar todos os contextos
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Todos'**
+  String get gtdAllContexts;
 }
 
 class _AppLocalizationsDelegate

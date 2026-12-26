@@ -42,24 +42,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quadrantEmpty => 'Vazia';
 
   @override
-  String get slotLimitExceeded => 'Limite excedido';
-
-  @override
-  String get slotLimitWarning => 'Limite de slot excedido';
-
-  @override
-  String get addTask => 'Adicionar';
-
-  @override
-  String get bigTask => '1 Grande Tarefa';
-
-  @override
-  String get mediumTasks => '3 Tarefas Médias';
-
-  @override
-  String get smallTasks => '5 Tarefas Pequenas';
-
-  @override
   String get dayPlannerTitle => 'Planejamento 1-3-5';
 
   @override
@@ -206,16 +188,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get titleRequired => 'Título é obrigatório';
 
   @override
-  String get gtdFilterTitle => 'Filtro GTD';
-
-  @override
   String get noGtdContexts => 'Nenhum contexto GTD encontrado';
-
-  @override
-  String get applyFilter => 'Aplicar';
-
-  @override
-  String get clearFilter => 'Limpar';
 
   @override
   String get navToday => 'Hoje';
@@ -484,9 +457,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get navEisenhower => 'Matriz';
-
-  @override
-  String get navDayPlanner => 'Planner';
 
   @override
   String get navGtd => 'GTD';
@@ -1656,6 +1626,40 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get lockUsePin => 'Usar PIN';
+
+  @override
+  String get dueOverdue => 'Atrasadas';
+
+  @override
+  String get dueToday => 'Hoje';
+
+  @override
+  String get dueUpcoming => 'Próximas';
+
+  @override
+  String get dueUndated => 'Sem prazo';
+
+  @override
+  String get taskCompleted => 'Tarefa concluída';
+
+  @override
+  String get pickNewTask => 'Nova tarefa';
+
+  @override
+  String get todayPickSmall => 'Escolher pequena';
+
+  @override
+  String slotPlaced(String title) {
+    return '$title está em Hoje';
+  }
+
+  @override
+  String waitingOn(String name) {
+    return 'De $name';
+  }
+
+  @override
+  String get gtdAllContexts => 'Todos';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1696,24 +1700,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get quadrantEmpty => 'Vazia';
 
   @override
-  String get slotLimitExceeded => 'Limite excedido';
-
-  @override
-  String get slotLimitWarning => 'Limite de slot excedido';
-
-  @override
-  String get addTask => 'Adicionar';
-
-  @override
-  String get bigTask => '1 Grande Tarefa';
-
-  @override
-  String get mediumTasks => '3 Tarefas Médias';
-
-  @override
-  String get smallTasks => '5 Tarefas Pequenas';
-
-  @override
   String get dayPlannerTitle => 'Planejamento 1-3-5';
 
   @override
@@ -1860,16 +1846,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get titleRequired => 'Título é obrigatório';
 
   @override
-  String get gtdFilterTitle => 'Filtro GTD';
-
-  @override
   String get noGtdContexts => 'Nenhum contexto GTD encontrado';
-
-  @override
-  String get applyFilter => 'Aplicar';
-
-  @override
-  String get clearFilter => 'Limpar';
 
   @override
   String get navToday => 'Hoje';
@@ -2138,9 +2115,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get navEisenhower => 'Matriz';
-
-  @override
-  String get navDayPlanner => 'Planner';
 
   @override
   String get navGtd => 'GTD';
@@ -3310,4 +3284,38 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get lockUsePin => 'Usar PIN';
+
+  @override
+  String get dueOverdue => 'Atrasadas';
+
+  @override
+  String get dueToday => 'Hoje';
+
+  @override
+  String get dueUpcoming => 'Próximas';
+
+  @override
+  String get dueUndated => 'Sem prazo';
+
+  @override
+  String get taskCompleted => 'Tarefa concluída';
+
+  @override
+  String get pickNewTask => 'Nova tarefa';
+
+  @override
+  String get todayPickSmall => 'Escolher pequena';
+
+  @override
+  String slotPlaced(String title) {
+    return '$title está em Hoje';
+  }
+
+  @override
+  String waitingOn(String name) {
+    return 'De $name';
+  }
+
+  @override
+  String get gtdAllContexts => 'Todos';
 }

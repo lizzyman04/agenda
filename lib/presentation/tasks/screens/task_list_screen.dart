@@ -12,7 +12,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// Uses [BlocConsumer] to both rebuild the list and respond to
 /// [TaskListWithPendingUndo] state by showing a 5-second undo [SnackBar].
 class TaskListScreen extends StatefulWidget {
-  const TaskListScreen({super.key});
+  const TaskListScreen({this.search, super.key});
+
+  /// The text of the search field, when the parent needs to clear it.
+  final TextEditingController? search;
 
   @override
   State<TaskListScreen> createState() => _TaskListScreenState();
@@ -31,6 +34,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
 
     return Scaffold(
       appBar: TaskSearchBar(
+        controller: widget.search,
         hintText: l10n.searchTasks,
         onChanged: (query) => context.read<TaskListCubit>().search(query),
       ),
@@ -59,8 +63,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
           return switch (state) {
             TaskListInitial() || TaskListLoading() =>
               const Center(child: CircularProgressIndicator()),
-            TaskListError(:final failure) =>
-              Center(child: Text(failure.message)),
+            TaskListError() => Center(child: Text(l10n.errorLoadFailed)),
             TaskListLoaded(:final items, :final searchQuery)
                 when items.isEmpty =>
               TaskListEmptyState(
@@ -71,7 +74,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
             TaskListLoaded(:final items) ||
             TaskListWithPendingUndo(:final items) => TaskListView(
               items: items,
-              onEdit: (item) => openItem(context, item),
+              onOpen: (item) => openItem(context, item),
             ),
           };
         },

@@ -22,23 +22,21 @@ widgets/
 
 | File | Lines | Role |
 |------|------:|------|
-| `task_card.dart` | 126 | Reusable card for one `Item`: title, priority chip, due date, quadrant label, completion checkbox, delete button |
-| `task_list_view.dart` | 101 | `TaskListEmptyState` (UX-04, rendered through the shared `AppEmptyState`: no tasks shows the `tasksEmptyBody` body and an "Adicionar tarefa" CTA calling `onCreate`; a non-empty `searchQuery` with no match shows `search_off` and the query, no CTA), `TaskSearchBar` (an `AppBar`-sized search field), and `TaskListView` — the list of `TaskCard`s wired to `TaskListCubit` |
+| `task_card.dart` | 80 | One task in a list: check, title, date and time; a swipe (or a screen reader action) deletes it |
+| `due_text.dart` | 18 | `dueText` — the due date and time in the app language |
+| `task_list_view.dart` | 140 | `TaskListEmptyState` (UX-04), `TaskSearchBar`, `TaskListView` (tasks grouped by when they are due) and `TaskGroupTitle` |
 | `task_check.dart` | 73 | The round check of a task, and `shapeDuration` (zero with reduced motion) |
 | `priority_name.dart` | 12 | `priorityName` — the name of a priority in the app language |
-| `slot_section.dart` | 109 | One 1-3-5 slot: header with current-vs-max count, optional over-capacity banner, assigned items with remove buttons |
-| `task_picker_sheet.dart` | 89 | `SlotSize` enum, `WarningBanner`, and `TaskPickerSheet` — picks a task to assign to a planner slot |
+| `pick_task_sheet.dart` | 88 | `showPickTaskSheet` — an open task or a new one for a free 1-3-5 slot |
 | `add_subtask_sheet.dart` | 90 | Bottom sheet for adding a subtask to a project; owns and disposes its own `TextEditingController` |
-| `gtd_chip.dart` | 27 | A single GTD context tag as a selectable `FilterChip` (TASK-09) |
 
 ## Conventions in this slice
 
 - **Sheets own their controllers.** `AddSubtaskSheet` is the reference
   implementation of the correct controller lifecycle: created in the
   `State`, disposed by the framework after the field unmounts.
-- **Small related widgets share a file.** `task_list_view.dart` and
-  `task_picker_sheet.dart` each hold two or three types that are never
-  useful apart — grouping keeps the directory under the ten-file cap
+- **Small related widgets share a file.** `task_list_view.dart`
+  holds types that are never useful apart — grouping keeps the directory under the ten-file cap
   without inventing single-widget files.
 - **Colour and label decisions read from the domain**, not from local
   conditionals — quadrant labels come from `EisenhowerQuadrant`.
