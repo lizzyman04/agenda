@@ -10,6 +10,7 @@ import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/backup/screens/backup_screen.dart';
 import 'package:agenda/presentation/backup/screens/import_confirm_screen.dart';
 import 'package:agenda/presentation/backup/widgets/backup_action_card.dart';
+import 'package:agenda/presentation/backup/widgets/full_backup_block.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -96,12 +97,12 @@ void main() {
   tearDown(() async => getIt.reset());
 
   group('BackupScreen', () {
-    testWidgets('renders the three cards and the privacy note', (
+    testWidgets('renders the three actions and the privacy note', (
       tester,
     ) async {
       await pumpScreen(tester, const BackupIdle());
 
-      expect(find.byType(BackupActionCard), findsNWidgets(3));
+      expect(find.byType(BackupActionCard), findsNWidgets(2));
       expect(find.text('Exportar backup completo (JSON)'), findsOneWidget);
       final l10n = AppLocalizations.of(
         tester.element(find.byType(BackupScreen)),
@@ -177,6 +178,8 @@ void main() {
         find.byType(BackupActionCard),
       );
       expect(cards.every((c) => c.onPressed == null), isTrue);
+      final full = tester.widget<FullBackupBlock>(find.byType(FullBackupBlock));
+      expect(full.onExport, isNull);
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
       expect(find.text(l10n.backupWorking), findsOneWidget);
 
@@ -227,7 +230,6 @@ void main() {
         tester.element(find.byType(BackupScreen)),
       );
 
-      expect(find.text(l10n.backupImportHeader), findsOneWidget);
       await tester.tap(find.text(l10n.backupImportDesc));
       await tester.pump();
 

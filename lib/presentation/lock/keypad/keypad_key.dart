@@ -1,13 +1,17 @@
 import 'dart:async';
 
+import 'package:agenda/config/theme/agenda_type.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Diameter of every keypad target (UI-SPEC: 72 dp, above the 48 dp
-/// minimum).
-const double keypadKeySize = 72;
+/// Height of every key. The width is a third of the keypad.
+const double keypadKeyHeight = 66;
 
-/// A round 0-9 key: `cs.surfaceContainerHighest` fill, `headlineMedium`
+const _shape = RoundedRectangleBorder(
+  borderRadius: BorderRadius.all(Radius.circular(26)),
+);
+
+/// A 0-9 key: `cs.surfaceContainerHighest` fill, large
 /// digit, selection haptic. Disabled (cooldown) keys use the M3 disabled
 /// colors: label at 38% and fill at 12% of `cs.onSurface`.
 class DigitKey extends StatelessWidget {
@@ -36,21 +40,20 @@ class DigitKey extends StatelessWidget {
       enabled: enabled,
       label: '$digit',
       child: SizedBox(
-        width: keypadKeySize,
-        height: keypadKeySize,
+        height: keypadKeyHeight,
         child: Material(
-          shape: const CircleBorder(),
+          shape: _shape,
           color: fill,
           child: InkWell(
-            customBorder: const CircleBorder(),
+            customBorder: _shape,
             onTap: enabled ? _tap : null,
             child: Center(
               child: ExcludeSemantics(
                 child: Text(
                   '$digit',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.headlineMedium?.copyWith(color: label),
+                  style: agendaNumbers(
+                    TextStyle(fontSize: 26, color: label),
+                  ).copyWith(fontWeight: FontWeight.w600),
                 ),
               ),
             ),
@@ -66,7 +69,7 @@ class DigitKey extends StatelessWidget {
   }
 }
 
-/// A transparent round icon key with a tooltip (backspace, biometrics).
+/// A transparent icon key with a tooltip (backspace, biometrics).
 /// Null [onTap] disables it.
 class KeypadIconKey extends StatelessWidget {
   const KeypadIconKey({
@@ -85,7 +88,7 @@ class KeypadIconKey extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
 
-  /// Icon size; the target is always [keypadKeySize].
+  /// Icon size; the target is the whole key.
   final double size;
 
   @override
@@ -100,10 +103,10 @@ class KeypadIconKey extends StatelessWidget {
       child: Tooltip(
         message: tooltip,
         child: SizedBox(
-          width: keypadKeySize,
-          height: keypadKeySize,
+          width: double.infinity,
+          height: keypadKeyHeight,
           child: InkWell(
-            customBorder: const CircleBorder(),
+            customBorder: _shape,
             onTap: onTap,
             onLongPress: onLongPress,
             child: Icon(

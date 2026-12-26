@@ -12,6 +12,8 @@ import 'package:agenda/presentation/lock/keypad/pin_dots.dart';
 import 'package:agenda/presentation/lock/keypad/pin_keypad.dart';
 import 'package:agenda/presentation/lock/screens/forgot_pin_button.dart';
 import 'package:agenda/presentation/lock/screens/pin_setup_screen.dart';
+import 'package:agenda/presentation/lock/widgets/lock_page_layout.dart';
+import 'package:agenda/presentation/lock/widgets/lock_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -80,68 +82,52 @@ class _LockScreenState extends State<LockScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
     return PopScope(
       canPop: false,
-      child: Scaffold(
-        backgroundColor: cs.surface,
-        body: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              child: BlocBuilder<LockScreenCubit, LockScreenState>(
-                bloc: _cubit,
-                builder:
-                    (context, state) => Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const SizedBox(height: 48),
-                        Icon(
-                          Icons.lock_outline,
-                          size: 48,
-                          color: cs.onSurfaceVariant,
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          l10n.lockEnterPinTitle,
-                          style: theme.textTheme.headlineSmall,
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 8),
-                        LockStatusLine(message: state.message),
-                        const SizedBox(height: 24),
-                        PinDots(
-                          count: state.digitCount,
-                          errorTick: state.errorTick,
-                        ),
-                        const SizedBox(height: 48),
-                        PinKeypad(
-                          digitCount: state.digitCount,
-                          // Disabled while loading, verifying and during a
-                          // D-07 cooldown (the countdown is in the status).
-                          enabled: state.phase == LockEntryPhase.ready,
-                          onDigit: _cubit.addDigit,
-                          onBackspace: _cubit.removeDigit,
-                          onClear: _cubit.clearDigits,
-                          // Null keeps the empty 72 dp slot, so 0 stays
-                          // centred. A cancelled prompt shows no message.
-                          leading:
-                              state.biometricOffered
-                                  ? BiometricKey(onPressed: _requestBiometric)
-                                  : null,
-                        ),
-                        const SizedBox(height: 24),
-                        ForgotPinButton(
-                          onConfirm: _cubit.confirmForgotPin,
-                          resetPage: const PinSetupScreen(
-                            mode: PinSetupMode.reset,
-                          ),
-                        ),
-                        const SizedBox(height: 32),
-                      ],
+      child: Theme(
+        data: lockTheme(Theme.of(context)),
+        child: Scaffold(
+          body: BlocBuilder<LockScreenCubit, LockScreenState>(
+            bloc: _cubit,
+            builder:
+                (context, state) => LockPageLayout(
+                  top: [
+                    Text(l10n.appName),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.lockEnterPinTitle,
+                      style: Theme.of(context).textTheme.headlineLarge,
                     ),
-              ),
-            ),
+                    const SizedBox(height: 26),
+                    PinDots(
+                      count: state.digitCount,
+                      errorTick: state.errorTick,
+                    ),
+                    const SizedBox(height: 12),
+                    LockStatusLine(message: state.message),
+                    const SizedBox(height: 8),
+                  ],
+                  bottom: [
+                    PinKeypad(
+                      digitCount: state.digitCount,
+                      // Disabled while loading, checking and waiting after
+                      // wrong entries.
+                      enabled: state.phase == LockEntryPhase.ready,
+                      onDigit: _cubit.addDigit,
+                      onBackspace: _cubit.removeDigit,
+                      onClear: _cubit.clearDigits,
+                      leading:
+                          state.biometricOffered
+                              ? BiometricKey(onPressed: _requestBiometric)
+                              : null,
+                    ),
+                    const SizedBox(height: 10),
+                    ForgotPinButton(
+                      onConfirm: _cubit.confirmForgotPin,
+                      resetPage: const PinSetupScreen(mode: PinSetupMode.reset),
+                    ),
+                  ],
+                ),
           ),
         ),
       ),

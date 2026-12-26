@@ -9,12 +9,14 @@ import 'package:agenda/application/lock/setup/pin_lifecycle.dart';
 import 'package:agenda/application/lock/setup/pin_setup_cubit.dart';
 import 'package:agenda/application/lock/setup/pin_setup_state.dart';
 import 'package:agenda/config/di/injection.dart';
+import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:agenda/core/constants/secure_storage_keys.dart';
 import 'package:agenda/domain/lock/lock_attempts.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/infrastructure/lock/excursion_guard_impl.dart';
 import 'package:agenda/infrastructure/lock/pbkdf2_pin_hasher.dart';
 import 'package:agenda/infrastructure/lock/secure_pin_store.dart';
+import 'package:agenda/presentation/lock/keypad/keypad_key.dart';
 import 'package:agenda/presentation/lock/keypad/pin_dots.dart';
 import 'package:agenda/presentation/lock/screens/pin_setup_screen.dart';
 import 'package:flutter/material.dart';
@@ -26,6 +28,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/fake_clock.dart';
+import '../../support/app_fonts.dart';
 import '../../support/lock_fakes.dart';
 
 void main() {
@@ -59,11 +62,16 @@ void main() {
 
   /// Opens the screen in [mode] from a launcher; [results] collects what
   /// it pops.
-  Future<List<bool?>> open(WidgetTester tester, PinSetupMode mode) async {
+  Future<List<bool?>> open(
+    WidgetTester tester,
+    PinSetupMode mode, {
+    ThemeData? theme,
+  }) async {
     final results = <bool?>[];
     await tester.pumpWidget(
       lockTestApp(
         appLock: appLock,
+        theme: theme,
         home: Builder(
           builder:
               (context) => Scaffold(
@@ -95,6 +103,20 @@ void main() {
     }
     await tester.pump(const Duration(milliseconds: 200));
   }
+
+  testWidgets('every key fits on a 320x568 screen', (tester) async {
+    tester.view
+      ..physicalSize = const Size(320, 568)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await loadAppFonts();
+    await open(tester, PinSetupMode.create, theme: AgendaTheme.light);
+    final zero = find.ancestor(
+      of: find.text('0'),
+      matching: find.byType(DigitKey),
+    );
+    expect(tester.getBottomLeft(zero).dy, lessThanOrEqualTo(568));
+  });
 
   testWidgets('create: PIN + confirmation pops true; next cold start locks', (
     tester,

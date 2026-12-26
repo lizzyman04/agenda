@@ -24,9 +24,9 @@ DeviceAuthPrompt lockAuthPrompt(AppLocalizations l10n, String reason) =>
 /// unlock preference: a biometric or the device credential while it is on,
 /// only the device PIN, pattern or password while it is off. Success pushes
 /// [resetPage] (the PIN setup screen in reset mode) on the enclosing
-/// Navigator, which is the lock layer's; a device that
-/// cannot do the check shows [showForgotPinUnavailableDialog] with the reason; anything else returns to the keypad
-/// silently. Nothing here unlocks or disables the lock (user
+/// Navigator, which is the lock layer's; a device that cannot do the check
+/// shows [showForgotPinUnavailableDialog] with the reason; anything else
+/// returns to the keypad silently. Nothing here unlocks or disables the lock (user
 /// decision 1): only saving the new PIN does.
 class ForgotPinButton extends StatefulWidget {
   const ForgotPinButton({
@@ -72,12 +72,14 @@ class _ForgotPinButtonState extends State<ForgotPinButton> {
         );
       case DeviceAuthResult.noDeviceCredential:
         await showForgotPinUnavailableDialog(
-          context,
+          // Above the lock theme, so the dialog has the colours of the app.
+          Navigator.of(context).context,
           body: l10n.lockForgotUnavailableBody,
         );
       case DeviceAuthResult.credentialOnlyUnavailable:
         await showForgotPinUnavailableDialog(
-          context,
+          // Above the lock theme, so the dialog has the colours of the app.
+          Navigator.of(context).context,
           body: l10n.lockForgotCredentialOnlyBody,
         );
       case DeviceAuthResult.cancelled ||

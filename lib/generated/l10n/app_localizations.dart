@@ -2193,12 +2193,6 @@ abstract class AppLocalizations {
   /// **'Backup e restauração'**
   String get backupScreenTitle;
 
-  /// Cabeçalho da seção de exportação
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Exportar'**
-  String get backupExportHeader;
-
   /// Ação: exportar backup completo em JSON
   ///
   /// In pt_BR, this message translates to:
@@ -2246,12 +2240,6 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Exportação cancelada.'**
   String get backupExportCancelled;
-
-  /// Cabeçalho da seção de importação
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Importar'**
-  String get backupImportHeader;
 
   /// Ação: escolher um arquivo para importar
   ///
@@ -2532,7 +2520,7 @@ abstract class AppLocalizations {
   /// Item da declaração de privacidade: sem backup na nuvem, exportar JSON (D-13)
   ///
   /// In pt_BR, this message translates to:
-  /// **'Não há backup na nuvem. Exporte um backup JSON em Configurações > Dados para manter seus dados seguros.'**
+  /// **'Sem backup na nuvem. Exporte um em Configurações.'**
   String get privacyBulletBackup;
 
   /// Item da declaração de privacidade: PIN opcional (D-13)

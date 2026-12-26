@@ -7,7 +7,9 @@ import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/backup/screens/import_confirm_screen.dart';
 import 'package:agenda/presentation/backup/widgets/backup_action_card.dart';
 import 'package:agenda/presentation/backup/widgets/backup_outcome_message.dart';
+import 'package:agenda/presentation/backup/widgets/full_backup_block.dart';
 import 'package:agenda/presentation/backup/widgets/safety_backups_section.dart';
+import 'package:agenda/presentation/shared/widgets/card_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -69,47 +71,44 @@ class _BackupView extends StatelessWidget {
           final cubit = context.read<BackupCubit>();
           final busy = state is BackupWorking;
           return ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(14, 8, 14, 24),
             children: [
-              Text(l10n.backupExportHeader, style: textTheme.titleMedium),
-              const SizedBox(height: 8),
-              BackupActionCard(
-                icon: Icons.data_object,
-                title: l10n.backupExportJson,
-                description: l10n.backupExportJsonDesc,
-                onPressed:
+              FullBackupBlock(
+                onExport:
                     busy
                         ? null
                         : () => cubit.exportJson(
                           dialogTitle: l10n.backupExportSaveTitle,
                         ),
               ),
-              BackupActionCard(
-                icon: Icons.table_chart_outlined,
-                title: l10n.backupExportCsv,
-                description: l10n.backupExportCsvDesc,
-                onPressed:
-                    busy
-                        ? null
-                        : () => cubit.exportCsv(
-                          languageCode:
-                              Localizations.localeOf(context).languageCode,
-                          dialogTitle: l10n.backupExportSaveTitle,
-                        ),
-              ),
-              const SizedBox(height: 16),
-              Text(l10n.backupImportHeader, style: textTheme.titleMedium),
               const SizedBox(height: 8),
-              BackupActionCard(
-                icon: Icons.upload_file_outlined,
-                title: l10n.backupImportAction,
-                description: l10n.backupImportDesc,
-                onPressed:
-                    busy
-                        ? null
-                        : () => cubit.pickAndPrepareImport(
-                          dialogTitle: l10n.backupImportAction,
-                        ),
+              CardSection(
+                children: [
+                  BackupActionCard(
+                    icon: Icons.table_chart_outlined,
+                    title: l10n.backupExportCsv,
+                    description: l10n.backupExportCsvDesc,
+                    onPressed:
+                        busy
+                            ? null
+                            : () => cubit.exportCsv(
+                              languageCode:
+                                  Localizations.localeOf(context).languageCode,
+                              dialogTitle: l10n.backupExportSaveTitle,
+                            ),
+                  ),
+                  BackupActionCard(
+                    icon: Icons.upload_file_outlined,
+                    title: l10n.backupImportAction,
+                    description: l10n.backupImportDesc,
+                    onPressed:
+                        busy
+                            ? null
+                            : () => cubit.pickAndPrepareImport(
+                              dialogTitle: l10n.backupImportAction,
+                            ),
+                  ),
+                ],
               ),
               const SafetyBackupsSection(),
               if (busy) ...[
@@ -119,7 +118,10 @@ class _BackupView extends StatelessWidget {
                 Text(l10n.backupWorking, style: textTheme.bodySmall),
               ],
               const SizedBox(height: 16),
-              Text(l10n.backupPrivacyNote, style: textTheme.bodySmall),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Text(l10n.backupPrivacyNote, style: textTheme.bodySmall),
+              ),
             ],
           );
         },

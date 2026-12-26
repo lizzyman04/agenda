@@ -90,12 +90,16 @@ class ChoicePills<T> extends StatelessWidget {
     required this.options,
     required this.selected,
     required this.onSelected,
+    this.onCard = false,
     super.key,
   });
 
   final List<(T, String)> options;
   final T selected;
   final ValueChanged<T> onSelected;
+
+  /// Pills on a card are darker than it, not the same.
+  final bool onCard;
 
   @override
   Widget build(BuildContext context) {
@@ -112,7 +116,8 @@ class ChoicePills<T> extends StatelessWidget {
             showCheckmark: false,
             side: BorderSide.none,
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            backgroundColor: cs.surfaceContainerLow,
+            backgroundColor:
+                onCard ? cs.surfaceContainerHighest : cs.surfaceContainerLow,
             selectedColor: colors.fill,
             labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
               color: value == selected ? colors.onFill : cs.onSurface,

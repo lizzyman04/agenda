@@ -22,7 +22,7 @@ class BiometricKey extends StatelessWidget {
           theme.platform == TargetPlatform.iOS ? Icons.face : Icons.fingerprint,
       size: 32,
       tooltip: AppLocalizations.of(context).lockBiometricToggle,
-      color: theme.colorScheme.primary,
+      color: theme.colorScheme.onSurface,
       onTap: onPressed,
     );
   }

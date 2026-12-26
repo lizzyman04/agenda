@@ -1,6 +1,8 @@
 import 'package:agenda/domain/notifications/model/quote_frequency.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/notifications/widgets/time_setting_tile.dart';
+import 'package:agenda/presentation/shared/widgets/card_section.dart';
+import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
 import 'package:flutter/material.dart';
 
 /// Frequency and time controls for motivational quotes (D-07).
@@ -34,55 +36,39 @@ class QuotesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return CardSection(
+      title: l10n.notifSettingsQuotesHeader,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-          child: Text(
-            l10n.notifSettingsQuotesHeader,
-            style: theme.textTheme.titleMedium,
-          ),
-        ),
-        if (!enabled)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text(l10n.notifSettingsQuotesOffHint),
-          )
-        else ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l10n.notifSettingsQuoteFrequency),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final option in QuoteFrequency.values)
-                      ChoiceChip(
-                        label: Text(_label(l10n, option)),
-                        selected: option == frequency,
-                        onSelected: (_) => onFrequency(option),
+          padding: const EdgeInsets.all(14),
+          child:
+              enabled
+                  ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 8,
+                    children: [
+                      Text(l10n.notifSettingsQuoteFrequency),
+                      ChoicePills<QuoteFrequency>(
+                        options: [
+                          for (final option in QuoteFrequency.values)
+                            (option, _label(l10n, option)),
+                        ],
+                        selected: frequency,
+                        onSelected: onFrequency,
+                        onCard: true,
                       ),
-                  ],
-                ),
-                if (frequency == QuoteFrequency.random) ...[
-                  const SizedBox(height: 8),
-                  Text(l10n.notifSettingsQuoteRandomHint),
-                ],
-              ],
-            ),
+                      if (frequency == QuoteFrequency.random)
+                        Text(l10n.notifSettingsQuoteRandomHint),
+                    ],
+                  )
+                  : Text(l10n.notifSettingsQuotesOffHint),
+        ),
+        if (enabled && frequency != QuoteFrequency.random)
+          TimeSettingTile(
+            label: l10n.notifSettingsQuoteTime,
+            minutes: minutes,
+            onPicked: onMinutes,
           ),
-          if (frequency != QuoteFrequency.random)
-            TimeSettingTile(
-              label: l10n.notifSettingsQuoteTime,
-              minutes: minutes,
-              onPicked: onMinutes,
-            ),
-        ],
       ],
     );
   }

@@ -1,4 +1,5 @@
 import 'package:agenda/application/shared/locale/locale_cubit.dart';
+import 'package:agenda/presentation/shared/widgets/view_switcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -18,22 +19,14 @@ class PrivacyLanguageSwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     final locale = context.watch<LocaleCubit>().state.locale;
     return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Align(
-        alignment: Alignment.centerRight,
-        child: SegmentedButton<Locale>(
-          showSelectedIcon: false,
-          segments: const [
-            ButtonSegment(
-              value: Locale('pt', 'BR'),
-              label: Text(_portugueseLabel),
-            ),
-            ButtonSegment(value: Locale('en'), label: Text(_englishLabel)),
-          ],
-          selected: {locale},
-          onSelectionChanged: (selection) =>
-              context.read<LocaleCubit>().setLocale(selection.first),
-        ),
+      padding: const EdgeInsets.only(top: 12),
+      child: ViewSwitcher<Locale>(
+        options: {
+          const Locale('pt', 'BR'): _portugueseLabel,
+          const Locale('en'): _englishLabel,
+        },
+        selected: locale,
+        onSelected: context.read<LocaleCubit>().setLocale,
       ),
     );
   }

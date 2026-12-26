@@ -18,7 +18,7 @@ import 'package:agenda/presentation/notifications/screens/notification_settings_
 import 'package:agenda/presentation/onboarding/screens/privacy_statement_screen.dart';
 import 'package:agenda/presentation/settings/screens/currency_screen.dart';
 import 'package:agenda/presentation/settings/screens/settings_screen.dart';
-import 'package:agenda/presentation/settings/widgets/settings_section_header.dart';
+import 'package:agenda/presentation/tasks/widgets/task_list_view.dart';
 import 'package:agenda/presentation/today/widgets/today_header.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
@@ -216,6 +216,8 @@ void main() {
       await tester.pumpWidget(
         _app(localeCubit, const SettingsScreen(), textScale: 2),
       );
+      await tester.scrollUntilVisible(find.text('Aparência'), 100);
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Aparência'));
       await tester.pumpAndSettle();
       expect(find.byType(AlertDialog), findsOneWidget);
@@ -272,7 +274,7 @@ void main() {
 
       double top(String title) =>
           tester
-              .getTopLeft(find.widgetWithText(SettingsSectionHeader, title))
+              .getTopLeft(find.widgetWithText(TaskGroupTitle, title))
               .dy;
 
       expect(top('Geral'), lessThan(top('Segurança')));

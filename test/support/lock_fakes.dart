@@ -87,10 +87,12 @@ Widget lockTestApp({
   Widget? home,
   Locale locale = const Locale('pt', 'BR'),
   bool disableAnimations = false,
+  ThemeData? theme,
 }) {
   return BlocProvider<AppLockCubit>.value(
     value: appLock,
     child: MaterialApp(
+      theme: theme,
       locale: locale,
       supportedLocales: const [Locale('pt', 'BR'), Locale('en')],
       localizationsDelegates: const [

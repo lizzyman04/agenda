@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/shared/widgets/card_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -22,7 +23,7 @@ class AppearanceTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final mode = context.watch<AppearanceCubit>().state;
     return ListTile(
-      leading: const Icon(Icons.dark_mode_outlined),
+      leading: const RowIcon(Icons.dark_mode_outlined),
       title: Text(l10n.appearanceLabel),
       subtitle: Text(_modeName(l10n, mode)),
       trailing: const Icon(Icons.chevron_right),

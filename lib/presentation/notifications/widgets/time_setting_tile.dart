@@ -1,3 +1,4 @@
+import 'package:agenda/config/theme/agenda_type.dart';
 import 'package:flutter/material.dart';
 
 /// A labelled `HH:mm` row that opens a time picker when tapped.
@@ -43,7 +44,7 @@ class TimeSettingTile extends StatelessWidget {
       title: Text(label),
       trailing: Text(
         format(minutes),
-        style: Theme.of(context).textTheme.titleMedium,
+        style: agendaNumbers(Theme.of(context).textTheme.titleMedium!),
       ),
       onTap: enabled ? () => _pick(context) : null,
     );

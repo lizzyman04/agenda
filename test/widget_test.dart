@@ -26,7 +26,7 @@ import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/screens/finance_section_screen.dart';
 import 'package:agenda/presentation/finance/screens/transaction_form_screen.dart';
 import 'package:agenda/presentation/lock/screens/lock_screen.dart';
-import 'package:agenda/presentation/settings/widgets/settings_section_header.dart';
+import 'package:agenda/presentation/tasks/widgets/task_list_view.dart';
 import 'package:agenda/presentation/shared/widgets/view_switcher.dart';
 import 'package:agenda/presentation/shell/shell_navigation.dart';
 import 'package:agenda/presentation/tasks/form/screens/task_form_screen.dart';
@@ -516,10 +516,10 @@ void main() {
       );
       final headers =
           tester
-              .widgetList<SettingsSectionHeader>(
-                find.byType(SettingsSectionHeader, skipOffstage: false),
+              .widgetList<TaskGroupTitle>(
+                find.byType(TaskGroupTitle, skipOffstage: false),
               )
-              .map((h) => h.title)
+              .map((h) => h.text)
               .toList();
       expect(headers, [
         l10n.settingsSectionGeneral,

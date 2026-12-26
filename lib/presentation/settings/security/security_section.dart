@@ -8,7 +8,7 @@ import 'package:agenda/presentation/settings/security/biometric_tile.dart';
 import 'package:agenda/presentation/settings/security/no_device_lock_dialog.dart';
 import 'package:agenda/presentation/settings/security/pin_disable_dialog.dart';
 import 'package:agenda/presentation/settings/security/timeout_dialog.dart';
-import 'package:agenda/presentation/settings/widgets/settings_section_header.dart';
+import 'package:agenda/presentation/shared/widgets/card_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -30,12 +30,11 @@ class SecuritySection extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final cubit = context.watch<SecuritySettingsCubit>();
     final state = cubit.state;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return CardSection(
+      title: l10n.settingsSectionSecurity,
       children: [
-        SettingsSectionHeader(l10n.settingsSectionSecurity),
         SwitchListTile(
-          secondary: const Icon(Icons.lock_outline),
+          secondary: const RowIcon(Icons.lock_outline),
           title: Text(l10n.lockPinToggle),
           subtitle: Text(l10n.lockPinToggleDesc),
           value: state.pinEnabled,
@@ -45,7 +44,7 @@ class SecuritySection extends StatelessWidget {
         // Removed, not disabled, while the PIN is off.
         if (state.pinEnabled) ...[
           ListTile(
-            leading: const Icon(Icons.password),
+            leading: const RowIcon(Icons.password),
             title: Text(l10n.lockChangePin),
             trailing: const Icon(Icons.chevron_right),
             onTap:
@@ -59,7 +58,7 @@ class SecuritySection extends StatelessWidget {
           ),
           const BiometricTile(),
           ListTile(
-            leading: const Icon(Icons.timer_outlined),
+            leading: const RowIcon(Icons.timer_outlined),
             title: Text(l10n.lockTimeoutLabel),
             subtitle: Text(lockTimeoutLabel(l10n, state.timeoutSeconds)),
             trailing: const Icon(Icons.chevron_right),

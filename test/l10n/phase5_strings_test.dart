@@ -168,14 +168,14 @@ void main() {
       expect(pt.privacyBulletNoTracking, contains('análises'));
       expect(pt.privacyBulletNoTracking, contains('relatórios de erro'));
       expect(pt.privacyBulletBackup, contains('nuvem'));
-      expect(pt.privacyBulletBackup, contains('backup JSON'));
+      expect(pt.privacyBulletBackup, contains('Exporte'));
       expect(pt.privacyBulletPin, contains('PIN opcional'));
       expect(en.privacyBulletOffline, contains('offline'));
       expect(en.privacyBulletOffline, contains('account'));
       expect(en.privacyBulletNoTracking, contains('analytics'));
       expect(en.privacyBulletNoTracking, contains('crash reports'));
       expect(en.privacyBulletBackup, contains('no cloud backup'));
-      expect(en.privacyBulletBackup, contains('JSON backup'));
+      expect(en.privacyBulletBackup, contains('Export'));
       expect(en.privacyBulletPin, contains('optional PIN'));
     });
   });

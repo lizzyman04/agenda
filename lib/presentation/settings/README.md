@@ -5,7 +5,7 @@ scrollable list reached from the gear on Hoje.
 
 ## Responsibility
 
-Group every user-facing preference in one place, in the D-10 order: General
+Rows sit on cards (`CardSection`), one per section. Group every user-facing preference in one place, in the D-10 order: General
 (language), Security (PIN lock, Change PIN, biometrics, lock timeout),
 Notifications, Data and About. Feature pages are mounted here, not rebuilt.
 
@@ -17,8 +17,7 @@ settings/
 │              owns SecuritySettingsCubit and refreshes it on resume)
 ├── security/  SecuritySection, BiometricTile and the PIN-disable, timeout
 │              and no-device-lock dialogs
-└── widgets/   SettingsGearButton (AppBar entry point), SettingsSectionHeader,
-               LanguageTile + showLanguageDialog
+└── widgets/   SettingsGearButton (AppBar entry point), LanguageTile + showLanguageDialog
 ```
 
 ## Conventions in this slice

@@ -1,3 +1,5 @@
+import 'package:agenda/config/theme/agenda_colors.dart';
+import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:flutter/material.dart';
 
 /// A non-blocking card that explains a missing permission and offers one
@@ -18,36 +20,44 @@ class PermissionBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  Icons.notifications_off_outlined,
-                  color: theme.colorScheme.error,
+    final text = Theme.of(context).textTheme;
+    final colors = AgendaColors.of(context);
+    final ink = colors.onBlock;
+    return Container(
+      margin: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: colors.sun,
+        borderRadius: BorderRadius.circular(AgendaRadii.block),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            spacing: 12,
+            children: [
+              Icon(Icons.notifications_off_outlined, color: ink),
+              Expanded(
+                child: Text(
+                  title,
+                  style: text.titleMedium?.copyWith(color: ink),
                 ),
-                const SizedBox(width: 12),
-                Expanded(child: Text(title, style: theme.textTheme.titleSmall)),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(body, style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 12),
-            Align(
-              alignment: Alignment.centerRight,
-              child: FilledButton.tonal(
-                onPressed: onAction,
-                child: Text(actionLabel),
               ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(body, style: text.bodyMedium?.copyWith(color: ink)),
+          const SizedBox(height: 14),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: ink,
+              foregroundColor: Colors.white,
+              minimumSize: const Size(64, 48),
             ),
-          ],
-        ),
+            onPressed: onAction,
+            child: Text(actionLabel, textAlign: TextAlign.center),
+          ),
+        ],
       ),
     );
   }

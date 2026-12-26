@@ -1,5 +1,6 @@
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/notifications/widgets/time_setting_tile.dart';
+import 'package:agenda/presentation/shared/widgets/card_section.dart';
 import 'package:flutter/material.dart';
 
 /// Quiet hours: an enable switch and the start and end times (NOTF-10).
@@ -24,16 +25,9 @@ class QuietHoursSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return CardSection(
+      title: l10n.notifSettingsQuietHeader,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-          child: Text(
-            l10n.notifSettingsQuietHeader,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-        ),
         SwitchListTile(
           title: Text(l10n.notifSettingsQuietEnabled),
           subtitle: Text(l10n.notifSettingsQuietDesc),

@@ -1,6 +1,8 @@
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/onboarding/widgets/method_shape.dart';
 import 'package:agenda/presentation/onboarding/widgets/privacy_bullet.dart';
 import 'package:agenda/presentation/onboarding/widgets/privacy_language_switch.dart';
+import 'package:agenda/presentation/tasks/widgets/detail/detail_row.dart';
 import 'package:flutter/material.dart';
 
 /// The one-screen privacy statement (UX-03, D-12, D-13).
@@ -32,7 +34,7 @@ class PrivacyStatementScreen extends StatelessWidget {
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -44,7 +46,7 @@ class PrivacyStatementScreen extends StatelessWidget {
             ),
             if (!readOnly)
               Padding(
-                padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+                padding: const EdgeInsets.fromLTRB(14, 8, 14, 14),
                 child: _GetStartedButton(
                   label: l10n.privacyGetStarted,
                   onPressed: onGetStarted,
@@ -75,22 +77,31 @@ class _StatementContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 48),
-        Icon(Icons.shield_outlined, size: 64, color: cs.primary),
+        const SizedBox(height: 16),
+        const MethodShape(),
         const SizedBox(height: 24),
-        Text(l10n.privacyStatement, style: theme.textTheme.headlineSmall),
-        const SizedBox(height: 8),
-        Text(
-          l10n.privacyIntro,
-          style: theme.textTheme.bodyLarge?.copyWith(
-            color: cs.onSurfaceVariant,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Text(
+            l10n.privacyStatement,
+            style: theme.textTheme.headlineLarge,
           ),
         ),
-        const SizedBox(height: 32),
-        for (var i = 0; i < bullets.length; i++) ...[
-          if (i > 0) const SizedBox(height: 16),
-          PrivacyBullet(icon: bullets[i].$1, text: bullets[i].$2),
-        ],
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 12, 8, 20),
+          child: Text(
+            l10n.privacyIntro,
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: cs.onSurfaceVariant,
+            ),
+          ),
+        ),
+        DetailCard(
+          children: [
+            for (final (icon, text) in bullets)
+              PrivacyBullet(icon: icon, text: text),
+          ],
+        ),
         const SizedBox(height: 24),
       ],
     );
@@ -124,7 +135,7 @@ class _GetStartedButtonState extends State<_GetStartedButton> {
   @override
   Widget build(BuildContext context) {
     return FilledButton(
-      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
       onPressed: _busy || widget.onPressed == null ? null : _press,
       child: Text(widget.label),
     );

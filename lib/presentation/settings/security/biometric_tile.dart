@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:agenda/application/settings/security_settings_cubit.dart';
 import 'package:agenda/domain/lock/device_auth_gateway.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/shared/widgets/card_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -24,7 +25,7 @@ class BiometricTile extends StatelessWidget {
     return switch (state.availability) {
       null || BiometricAvailability.noHardware => const SizedBox.shrink(),
       _ => SwitchListTile(
-        secondary: const Icon(Icons.fingerprint),
+        secondary: const RowIcon(Icons.fingerprint),
         title: Text(l10n.lockBiometricToggle),
         subtitle: Text(
           enrolled

@@ -7,6 +7,7 @@ import 'package:agenda/application/backup/safety_backups_state.dart';
 import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/backup/widgets/delete_safety_backups_dialog.dart';
+import 'package:agenda/presentation/shared/widgets/card_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -68,7 +69,6 @@ class _SafetyBackupsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
     final error = Theme.of(context).colorScheme.error;
     return MultiBlocListener(
       listeners: [
@@ -89,38 +89,34 @@ class _SafetyBackupsView extends StatelessWidget {
         builder: (context, state) {
           final cubit = context.read<SafetyBackupsCubit>();
           final idle = !state.busy && state.count > 0;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          return CardSection(
+            title: l10n.backupSafetyHeader,
             children: [
-              const SizedBox(height: 16),
-              Text(l10n.backupSafetyHeader, style: textTheme.titleMedium),
-              const SizedBox(height: 4),
-              Text(l10n.backupSafetyDesc, style: textTheme.bodySmall),
-              const SizedBox(height: 8),
-              Text(l10n.backupSafetyCount(state.count)),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                children: [
-                  OutlinedButton.icon(
-                    key: const Key('safetySave'),
-                    onPressed:
-                        idle
-                            ? () => cubit.saveLatestCopy(
-                              dialogTitle: l10n.backupExportSaveTitle,
-                            )
-                            : null,
-                    icon: const Icon(Icons.save_alt),
-                    label: Text(l10n.backupSafetySaveButton),
-                  ),
-                  TextButton.icon(
-                    key: const Key('safetyDelete'),
-                    onPressed: idle ? () => _delete(context) : null,
-                    style: TextButton.styleFrom(foregroundColor: error),
-                    icon: const Icon(Icons.delete_outline),
-                    label: Text(l10n.backupSafetyDeleteButton),
-                  ),
-                ],
+              ListTile(
+                title: Text(l10n.backupSafetyCount(state.count)),
+                subtitle: Text(l10n.backupSafetyDesc),
+              ),
+              ListTile(
+                key: const Key('safetySave'),
+                enabled: idle,
+                leading: const RowIcon(Icons.save_alt),
+                title: Text(l10n.backupSafetySaveButton),
+                onTap:
+                    () => cubit.saveLatestCopy(
+                      dialogTitle: l10n.backupExportSaveTitle,
+                    ),
+              ),
+              ListTile(
+                key: const Key('safetyDelete'),
+                enabled: idle,
+                textColor: error,
+                iconColor: error,
+                leading: const SizedBox(
+                  width: 40,
+                  child: Icon(Icons.delete_outline),
+                ),
+                title: Text(l10n.backupSafetyDeleteButton),
+                onTap: () => _delete(context),
               ),
             ],
           );

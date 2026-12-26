@@ -1,8 +1,9 @@
+import 'package:agenda/presentation/shared/widgets/card_section.dart';
 import 'package:flutter/material.dart';
 
-/// A tappable card for one backup action: icon, title, description, chevron.
+/// A row for one backup action: icon, title, description, chevron.
 ///
-/// A null [onPressed] disables the card (used while an export is running).
+/// A null [onPressed] disables the row (used while an export is running).
 class BackupActionCard extends StatelessWidget {
   const BackupActionCard({
     required this.icon,
@@ -19,15 +20,13 @@ class BackupActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: ListTile(
-        leading: Icon(icon),
-        title: Text(title),
-        subtitle: Text(description),
-        trailing: const Icon(Icons.chevron_right),
-        enabled: onPressed != null,
-        onTap: onPressed,
-      ),
+    return ListTile(
+      leading: RowIcon(icon),
+      title: Text(title),
+      subtitle: Text(description),
+      trailing: const Icon(Icons.chevron_right),
+      enabled: onPressed != null,
+      onTap: onPressed,
     );
   }
 }

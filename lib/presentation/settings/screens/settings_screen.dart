@@ -12,7 +12,8 @@ import 'package:agenda/presentation/settings/widgets/appearance_dialog.dart';
 import 'package:agenda/presentation/settings/widgets/currency_tile.dart';
 import 'package:agenda/presentation/settings/widgets/daily_quote_tile.dart';
 import 'package:agenda/presentation/settings/widgets/language_dialog.dart';
-import 'package:agenda/presentation/settings/widgets/settings_section_header.dart';
+import 'package:agenda/presentation/settings/widgets/settings_link_tile.dart';
+import 'package:agenda/presentation/shared/widgets/card_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -60,33 +61,44 @@ class _SettingsScreenState extends State<SettingsScreen>
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
       body: ListView(
+        padding: const EdgeInsets.fromLTRB(14, 0, 14, 32),
         children: [
-          SettingsSectionHeader(l10n.settingsSectionGeneral),
-          const LanguageTile(),
-          const CurrencyTile(),
-          const AppearanceTile(),
-          const DailyQuoteTile(),
+          CardSection(
+            title: l10n.settingsSectionGeneral,
+            children: const [
+              LanguageTile(),
+              CurrencyTile(),
+              AppearanceTile(),
+              DailyQuoteTile(),
+            ],
+          ),
           BlocProvider<SecuritySettingsCubit>.value(
             value: _security,
             child: const SecuritySection(),
           ),
-          SettingsSectionHeader(l10n.settingsSectionNotifications),
-          _LinkTile(
-            icon: Icons.notifications_outlined,
-            title: l10n.notifSettingsTitle,
-            subtitle: l10n.settingsNotificationsDesc,
-            builder: (_) => const NotificationSettingsScreen(),
+          CardSection(
+            title: l10n.settingsSectionNotifications,
+            children: [
+              SettingsLinkTile(
+                icon: Icons.notifications_outlined,
+                title: l10n.notifSettingsTitle,
+                subtitle: l10n.settingsNotificationsDesc,
+                builder: (_) => const NotificationSettingsScreen(),
+              ),
+            ],
           ),
-          SettingsSectionHeader(l10n.settingsSectionData),
-          _LinkTile(
-            icon: Icons.backup_outlined,
-            title: l10n.backupMenuLabel,
-            subtitle: l10n.settingsDataDesc,
-            builder: (_) => const BackupScreen(),
+          CardSection(
+            title: l10n.settingsSectionData,
+            children: [
+              SettingsLinkTile(
+                icon: Icons.backup_outlined,
+                title: l10n.backupMenuLabel,
+                subtitle: l10n.settingsDataDesc,
+                builder: (_) => const BackupScreen(),
+              ),
+            ],
           ),
-          SettingsSectionHeader(l10n.settingsSectionAbout),
-          const _AboutRows(),
-          const SizedBox(height: 32),
+          const _About(),
         ],
       ),
     );
@@ -94,57 +106,27 @@ class _SettingsScreenState extends State<SettingsScreen>
 }
 
 /// About: the read-only privacy statement (D-14) and the app version.
-class _AboutRows extends StatelessWidget {
-  const _AboutRows();
+class _About extends StatelessWidget {
+  const _About();
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Column(
+    return CardSection(
+      title: l10n.settingsSectionAbout,
       children: [
-        _LinkTile(
+        SettingsLinkTile(
           icon: Icons.privacy_tip_outlined,
           title: l10n.settingsPrivacyLabel,
           subtitle: l10n.privacyStatement,
           builder: (_) => const PrivacyStatementScreen(readOnly: true),
         ),
         ListTile(
-          leading: const Icon(Icons.info_outline),
+          leading: const RowIcon(Icons.info_outline),
           title: Text(l10n.settingsVersionLabel),
           subtitle: const Text(AppConfig.version),
         ),
       ],
-    );
-  }
-}
-
-/// A row that pushes a feature page. Subtitles wrap; nothing is ellipsized.
-class _LinkTile extends StatelessWidget {
-  const _LinkTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.builder,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final WidgetBuilder builder;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      subtitle: Text(subtitle),
-      trailing: const Icon(Icons.chevron_right),
-      onTap:
-          () => unawaited(
-            Navigator.of(
-              context,
-            ).push(MaterialPageRoute<void>(builder: builder)),
-          ),
     );
   }
 }

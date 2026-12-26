@@ -13,10 +13,10 @@ here reads a repository, a cubit or a platform service.
 |------|------:|------|
 | `notification_type_labels.dart` | 30 | `notificationTypeLabel` and `notificationTypeDescription` — map each `NotificationKind` to its localized channel name and description |
 | `notification_type_tile.dart` | 27 | `NotificationTypeTile` — one kind as a `SwitchListTile` |
-| `time_setting_tile.dart` | 51 | `TimeSettingTile` — a labelled `HH:mm` row that opens `showTimePicker` and reports minutes since midnight; reports nothing on cancel; can be disabled |
-| `permission_banner.dart` | 54 | `PermissionBanner` — non-blocking card with a title, body and one tonal action button; used for the denied-permission and exact-alarm cases |
-| `quotes_section.dart` | 89 | `QuotesSection` — quotes heading; while off only the hint, while on daily, weekly and random choices, and a `TimeSettingTile` unless random (D-07) |
-| `quiet_hours_section.dart` | 58 | `QuietHoursSection` — enable switch plus start and end `TimeSettingTile`s, enabled only while the switch is on (NOTF-10) |
+| `time_setting_tile.dart` | 52 | `TimeSettingTile` — a labelled `HH:mm` row that opens `showTimePicker` and reports minutes since midnight; reports nothing on cancel; can be disabled |
+| `permission_banner.dart` | 64 | `PermissionBanner` — non-blocking card with a title, body and one tonal action button; used for the denied-permission and exact-alarm cases |
+| `quotes_section.dart` | 75 | `QuotesSection` — quotes heading; while off only the hint, while on daily, weekly and random choices, and a `TimeSettingTile` unless random (D-07) |
+| `quiet_hours_section.dart` | 52 | `QuietHoursSection` — enable switch plus start and end `TimeSettingTile`s, enabled only while the switch is on (NOTF-10) |
 
 ## Conventions in this slice
 

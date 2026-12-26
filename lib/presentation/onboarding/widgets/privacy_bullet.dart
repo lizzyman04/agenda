@@ -1,3 +1,4 @@
+import 'package:agenda/presentation/shared/widgets/card_section.dart';
 import 'package:flutter/material.dart';
 
 /// One line of the privacy statement: a leading icon and wrapping text.
@@ -13,13 +14,15 @@ class PrivacyBullet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 24, color: theme.colorScheme.onSurfaceVariant),
-        const SizedBox(width: 16),
-        Expanded(child: Text(text, style: theme.textTheme.bodyLarge)),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      child: Row(
+        spacing: 14,
+        children: [
+          RowIcon(icon),
+          Expanded(child: Text(text, style: theme.textTheme.bodyLarge)),
+        ],
+      ),
     );
   }
 }

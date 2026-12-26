@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:agenda/application/shared/locale/locale_cubit.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/shared/widgets/card_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -20,7 +21,7 @@ class LanguageTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final locale = context.watch<LocaleCubit>().state.locale;
     return ListTile(
-      leading: const Icon(Icons.language),
+      leading: const RowIcon(Icons.language),
       title: Text(l10n.languageLabel),
       subtitle: Text(_languageName(l10n, locale)),
       trailing: const Icon(Icons.chevron_right),

@@ -1159,9 +1159,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get backupScreenTitle => 'Backup e restauração';
 
   @override
-  String get backupExportHeader => 'Exportar';
-
-  @override
   String get backupExportJson => 'Exportar backup completo (JSON)';
 
   @override
@@ -1193,9 +1190,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get backupExportCancelled => 'Exportação cancelada.';
-
-  @override
-  String get backupImportHeader => 'Importar';
 
   @override
   String get backupImportAction => 'Importar arquivo de backup';
@@ -1392,7 +1386,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacyBulletBackup =>
-      'Não há backup na nuvem. Exporte um backup JSON em Configurações > Dados para manter seus dados seguros.';
+      'Sem backup na nuvem. Exporte um em Configurações.';
 
   @override
   String get privacyBulletPin =>
@@ -2917,9 +2911,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get backupScreenTitle => 'Backup e restauração';
 
   @override
-  String get backupExportHeader => 'Exportar';
-
-  @override
   String get backupExportJson => 'Exportar backup completo (JSON)';
 
   @override
@@ -2951,9 +2942,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get backupExportCancelled => 'Exportação cancelada.';
-
-  @override
-  String get backupImportHeader => 'Importar';
 
   @override
   String get backupImportAction => 'Importar arquivo de backup';
@@ -3150,7 +3138,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get privacyBulletBackup =>
-      'Não há backup na nuvem. Exporte um backup JSON em Configurações > Dados para manter seus dados seguros.';
+      'Sem backup na nuvem. Exporte um em Configurações.';
 
   @override
   String get privacyBulletPin =>

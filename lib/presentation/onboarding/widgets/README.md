@@ -12,8 +12,9 @@ statement's bullets and language switch.
 | File | Lines | Role |
 |------|------:|------|
 | `onboarding_gate.dart` | 62 | `OnboardingGate` — reads `privacyStatementShown` synchronously in `initState` (null or a throw means not shown); builds `child` when shown, else `PrivacyStatementScreen(onGetStarted: _accept)`. `_accept` awaits `setBool` and transitions only when it returned true and the gate is still mounted |
-| `privacy_bullet.dart` | 25 | `PrivacyBullet` — icon (24, `onSurfaceVariant`) plus `Expanded` `bodyLarge` text; no `maxLines`, no ellipsis, so long translations wrap |
-| `privacy_language_switch.dart` | 40 | `PrivacyLanguageSwitch` — `SegmentedButton<Locale>` "Português" / "English" that calls `LocaleCubit.setLocale`. The labels are literal endonym constants |
+| `privacy_bullet.dart` | 28 | `PrivacyBullet` — `RowIcon` and wrapping text, a row on the card |
+| `privacy_language_switch.dart` | 33 | `PrivacyLanguageSwitch` — `ViewSwitcher` "Português" / "English" that calls `LocaleCubit.setLocale` |
+| `method_shape.dart` | 39 | `MethodShape` — the 1-3-5 day as coloured blocks; decoration, hidden from screen readers |
 
 ## Conventions in this slice
 

@@ -4,7 +4,7 @@ The PIN lock screen, the PIN setup screen and the forgot-PIN flow.
 
 ## Responsibility
 
-Render the UI-SPEC lock-screen column and forward keypad input to its own
+Render the lock screen and forward keypad input to its own
 `LockScreenCubit`. Open the D-08 biometric auto-prompt once per lock
 episode. Run "Esqueci meu PIN" (D-06) through the device credential. Render
 the PIN setup screen for creating, changing, turning off and resetting the
@@ -14,11 +14,11 @@ PIN over its own `PinSetupCubit`.
 
 | File | Lines | Role |
 |------|------:|------|
-| `lock_screen.dart` | 150 | `LockScreen` — owns `getIt<LockScreenCubit>()` (`start` in `initState`, `close` in `dispose`). After `start` and a post-frame callback it calls `autoPromptBiometric` when `WidgetsBinding.instance.lifecycleState` is `resumed`, otherwise an `AppLifecycleListener` (disposed with the screen) does it on the next `resumed`. Builds the `DeviceAuthPrompt` with `lockAuthPrompt(l10n, lockBiometricReason)`. `PopScope(canPop: false)` → `Scaffold(cs.surface)` → `SafeArea` → `Center` → `SingleChildScrollView` (no overflow at 200% text) → column: 48 gap, `lock_outline` 48, `lockEnterPinTitle`, `LockStatusLine(message: state.message)` in the fixed 40 dp slot, `PinDots(count, errorTick)`, `PinKeypad(enabled: phase == ready, leading: biometricOffered ? BiometricKey(onPressed: requestBiometric) : null)` (digits disabled while loading, verifying and during a cooldown; the biometric key never is), 24 gap, `ForgotPinButton(onConfirm: cubit.confirmForgotPin, resetPage: PinSetupScreen(mode: PinSetupMode.reset))` (enabled in every phase), 32 bottom |
-| `forgot_pin_button.dart` | 97 | `lockAuthPrompt(l10n, reason)` — the shared OS prompt text (`lockBiometricSheetTitle`, `lockBiometricSheetHint`, `lockUsePin`). `ForgotPinButton(onConfirm, resetPage)` — `TextButton(lockForgotPin)`, never disabled; on tap calls `onConfirm(lockAuthPrompt(l10n, lockForgotReason))` once at a time: `success` pushes `resetPage` on the enclosing (lock layer's) Navigator, `noDeviceCredential` shows `showForgotPinUnavailableDialog`, anything else (or a throw) does nothing. Never unlocks |
+| `lock_screen.dart` | 136 | `LockScreen` — owns `getIt<LockScreenCubit>()`. Opens the biometric prompt once, after the first frame and only while the app is resumed. `lockTheme` and `LockPageLayout`: app name, title, `PinDots`, `LockStatusLine`; then `PinKeypad` (digits disabled while loading, checking and waiting; the biometric key never is) and `ForgotPinButton` |
+| `forgot_pin_button.dart` | 99 | `lockAuthPrompt(l10n, reason)` — the shared OS prompt text (`lockBiometricSheetTitle`, `lockBiometricSheetHint`, `lockUsePin`). `ForgotPinButton(onConfirm, resetPage)` — `TextButton(lockForgotPin)`, never disabled; on tap calls `onConfirm(lockAuthPrompt(l10n, lockForgotReason))` once at a time: `success` pushes `resetPage` on the enclosing (lock layer's) Navigator, `noDeviceCredential` shows `showForgotPinUnavailableDialog`, anything else (or a throw) does nothing. Never unlocks |
 | `forgot_pin_dialog.dart` | 29 | `showForgotPinUnavailableDialog(context, body:)` — scrollable `AlertDialog` with `lockForgotUnavailableTitle`, the reason and one `TextButton(lockGotIt)`: no screen lock, or an Android version that cannot ask for the device credential alone. The app stays locked (D-06) |
 | `pin_setup_app_bar.dart` | 47 | `PinSetupAppBar(mode, cubit, onCancel)` — title by mode and the close `IconButton`, disabled while `PinSetupState.canCancel` is false; not used in reset mode |
-| `pin_setup_screen.dart` | 148 | `PinSetupScreen(mode)` — owns `getIt<PinSetupCubit>()` (`start(mode)` in `initState`, `close` in `dispose`). The lock-screen column without the lock icon, biometric key or forgot button: 48 gap, step title (`pinCurrentPrompt` / `pinCreatePrompt` / `pinConfirmPrompt`) in an `AnimatedSwitcher` cross-fading 150 ms (zero under `disableAnimations`), `LockStatusLine`, `PinDots`, `PinKeypad(enabled: phase == entering)`, 32 bottom. AppBar title by mode (`pinSetupTitle`, `lockChangePin`, `lockPinToggle`) with a close `IconButton(Icons.close, tooltip: cancelButton)` that pops `false`; system back also pops `false`. Reset mode: no AppBar, back ignored; on `done` it calls `AppLockCubit.unlock()` and shows a floating `pinChangedSnack` over the app. Other modes pop `true` on `done` (the caller shows its SnackBar) |
+| `pin_setup_screen.dart` | 150 | `PinSetupScreen(mode)` — owns `getIt<PinSetupCubit>()`. The same page without the biometric key or the forgot button. Pops `true` on success, `false` when closed or backed out. Reset mode has no AppBar and cannot be left; when done it unlocks and confirms over the app |
 
 ## Conventions in this slice
 

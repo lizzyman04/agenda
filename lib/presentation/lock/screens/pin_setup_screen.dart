@@ -10,6 +10,8 @@ import 'package:agenda/presentation/lock/keypad/pin_dots.dart';
 import 'package:agenda/presentation/lock/keypad/pin_keypad.dart';
 import 'package:agenda/presentation/lock/screens/pin_setup_app_bar.dart';
 import 'package:agenda/presentation/lock/widgets/app_messenger.dart';
+import 'package:agenda/presentation/lock/widgets/lock_page_layout.dart';
+import 'package:agenda/presentation/lock/widgets/lock_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -78,68 +80,68 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     return PopScope<bool>(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _cancel();
       },
-      child: Scaffold(
-        backgroundColor: theme.colorScheme.surface,
-        appBar:
-            _reset
-                ? null
-                : PinSetupAppBar(
-                  mode: widget.mode,
-                  cubit: _cubit,
-                  onCancel: _cancel,
-                ),
-        body: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              child: BlocConsumer<PinSetupCubit, PinSetupState>(
-                bloc: _cubit,
-                listenWhen:
-                    (a, b) =>
-                        a.phase != b.phase && b.phase == PinSetupPhase.done,
-                listener: _onDone,
-                builder:
-                    (context, state) => Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const SizedBox(height: 48),
-                        AnimatedSwitcher(
-                          duration:
-                              MediaQuery.disableAnimationsOf(context)
-                                  ? Duration.zero
-                                  : const Duration(milliseconds: 150),
-                          child: Text(
-                            _prompt(l10n, state.step),
-                            key: ValueKey(state.step),
-                            style: theme.textTheme.headlineSmall,
-                            textAlign: TextAlign.center,
+      child: Theme(
+        data: lockTheme(Theme.of(context)),
+        child: Scaffold(
+          appBar:
+              _reset
+                  ? null
+                  : PinSetupAppBar(
+                    mode: widget.mode,
+                    cubit: _cubit,
+                    onCancel: _cancel,
+                  ),
+          body: BlocConsumer<PinSetupCubit, PinSetupState>(
+            bloc: _cubit,
+            listenWhen:
+                (a, b) =>
+                    a.phase != b.phase && b.phase == PinSetupPhase.done,
+            listener: _onDone,
+            builder:
+                (context, state) => LockPageLayout(
+                  top: [
+                    AnimatedSwitcher(
+                      duration:
+                          MediaQuery.disableAnimationsOf(context)
+                              ? Duration.zero
+                              : const Duration(milliseconds: 150),
+                      layoutBuilder:
+                          (current, previous) => Stack(
+                            children: [
+                              ...previous,
+                              if (current != null) current,
+                            ],
                           ),
-                        ),
-                        const SizedBox(height: 8),
-                        LockStatusLine(message: state.message),
-                        const SizedBox(height: 24),
-                        PinDots(
-                          count: state.digitCount,
-                          errorTick: state.errorTick,
-                        ),
-                        const SizedBox(height: 48),
-                        PinKeypad(
-                          digitCount: state.digitCount,
-                          enabled: state.phase == PinSetupPhase.entering,
-                          onDigit: _cubit.addDigit,
-                          onBackspace: _cubit.removeDigit,
-                          onClear: _cubit.clearDigits,
-                        ),
-                        const SizedBox(height: 32),
-                      ],
+                      child: Text(
+                        _prompt(l10n, state.step),
+                        key: ValueKey(state.step),
+                        style: Theme.of(context).textTheme.headlineLarge,
+                      ),
                     ),
-              ),
-            ),
+                    const SizedBox(height: 26),
+                    PinDots(
+                      count: state.digitCount,
+                      errorTick: state.errorTick,
+                    ),
+                    const SizedBox(height: 12),
+                    LockStatusLine(message: state.message),
+                    const SizedBox(height: 8),
+                  ],
+                  bottom: [
+                    PinKeypad(
+                      digitCount: state.digitCount,
+                      enabled: state.phase == PinSetupPhase.entering,
+                      onDigit: _cubit.addDigit,
+                      onBackspace: _cubit.removeDigit,
+                      onClear: _cubit.clearDigits,
+                    ),
+                  ],
+                ),
           ),
         ),
       ),

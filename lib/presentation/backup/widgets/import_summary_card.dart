@@ -1,6 +1,7 @@
 import 'package:agenda/domain/backup/backup_entity.dart';
 import 'package:agenda/domain/backup/import_preview.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/tasks/widgets/detail/detail_row.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -31,44 +32,48 @@ class ImportSummaryCard extends StatelessWidget {
     final earliest = preview.earliest;
     final latest = preview.latest;
     final exportedAt = preview.exportedAt;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (final entity in BackupEntity.values)
-              if (preview.replaced.contains(entity))
-                Text(
-                  l10n.backupCountLine(
-                    _label(l10n, entity),
-                    preview.counts[entity] ?? 0,
+    return DetailCard(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final entity in BackupEntity.values)
+                if (preview.replaced.contains(entity))
+                  Text(
+                    l10n.backupCountLine(
+                      _label(l10n, entity),
+                      preview.counts[entity] ?? 0,
+                    ),
+                    style: textTheme.bodyLarge,
                   ),
-                  style: textTheme.bodyLarge,
-                ),
-            const SizedBox(height: 12),
-            if (earliest != null && latest != null)
-              Text(
-                l10n.backupConfirmDateRange(
-                  format.format(earliest),
-                  format.format(latest),
-                ),
-              ),
-            if (exportedAt != null)
-              Text(l10n.backupConfirmExportedAt(format.format(exportedAt))),
-            if (preview.softDeletedCount > 0)
-              Text(l10n.backupConfirmDeletedIncluded(preview.softDeletedCount)),
-            if (preview.danglingLinks > 0) ...[
               const SizedBox(height: 12),
-              Text(
-                l10n.backupConfirmWarningsTitle,
-                style: textTheme.titleSmall,
-              ),
-              Text(l10n.backupWarnDanglingLinks(preview.danglingLinks)),
+              if (earliest != null && latest != null)
+                Text(
+                  l10n.backupConfirmDateRange(
+                    format.format(earliest),
+                    format.format(latest),
+                  ),
+                ),
+              if (exportedAt != null)
+                Text(l10n.backupConfirmExportedAt(format.format(exportedAt))),
+              if (preview.softDeletedCount > 0)
+                Text(
+                  l10n.backupConfirmDeletedIncluded(preview.softDeletedCount),
+                ),
+              if (preview.danglingLinks > 0) ...[
+                const SizedBox(height: 12),
+                Text(
+                  l10n.backupConfirmWarningsTitle,
+                  style: textTheme.titleSmall,
+                ),
+                Text(l10n.backupWarnDanglingLinks(preview.danglingLinks)),
+              ],
             ],
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }

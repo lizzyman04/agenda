@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:agenda/application/shared/currency/currency_cubit.dart';
+import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:agenda/core/constants/currencies.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -34,11 +35,17 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
             child: TextField(
               decoration: InputDecoration(
                 hintText: l10n.currencySearchHint,
                 prefixIcon: const Icon(Icons.search),
+                filled: true,
+                fillColor: Theme.of(context).colorScheme.surfaceContainerLow,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(AgendaRadii.field),
+                  borderSide: BorderSide.none,
+                ),
               ),
               onChanged: (value) => setState(() => _query = value),
             ),

@@ -1,4 +1,5 @@
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/lock/widgets/lock_theme.dart';
 import 'package:flutter/material.dart';
 
 /// Full-bleed cover painted while the app is not in the foreground with a
@@ -11,7 +12,7 @@ class PrivacyOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = lockTheme(Theme.of(context));
     final cs = theme.colorScheme;
     // Above the app Navigator there is no Material; the transparent one
     // gives the text the theme's default style.

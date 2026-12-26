@@ -1140,9 +1140,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupScreenTitle => 'Backup and restore';
 
   @override
-  String get backupExportHeader => 'Export';
-
-  @override
   String get backupExportJson => 'Export full backup (JSON)';
 
   @override
@@ -1174,9 +1171,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupExportCancelled => 'Export cancelled.';
-
-  @override
-  String get backupImportHeader => 'Import';
 
   @override
   String get backupImportAction => 'Import a backup file';
@@ -1373,7 +1367,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyBulletBackup =>
-      'There is no cloud backup. Export a JSON backup in Settings > Data to keep your data safe.';
+      'There is no cloud backup. Export one in Settings.';
 
   @override
   String get privacyBulletPin =>

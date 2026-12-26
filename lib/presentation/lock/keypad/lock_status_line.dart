@@ -45,7 +45,8 @@ class LockStatusLine extends StatelessWidget {
     };
     return SizedBox(
       height: lockStatusLineHeight,
-      child: Center(
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
         child: Semantics(
           liveRegion: true,
           child: Text(
@@ -53,7 +54,6 @@ class LockStatusLine extends StatelessWidget {
             key: const ValueKey('lock-status-text'),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(color: color),
           ),
         ),

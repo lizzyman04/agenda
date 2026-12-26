@@ -11,6 +11,7 @@ import 'package:agenda/presentation/notifications/widgets/permission_banner.dart
 import 'package:agenda/presentation/notifications/widgets/quiet_hours_section.dart';
 import 'package:agenda/presentation/notifications/widgets/quotes_section.dart';
 import 'package:agenda/presentation/notifications/widgets/time_setting_tile.dart';
+import 'package:agenda/presentation/shared/widgets/card_section.dart';
 import 'package:flutter/material.dart';
 
 /// The order the kinds appear in on the page.
@@ -47,6 +48,7 @@ class NotificationSettingsBody extends StatelessWidget {
     final prefs = state.prefs;
     final isAndroid = Theme.of(context).platform == TargetPlatform.android;
     return ListView(
+      padding: const EdgeInsets.fromLTRB(14, 0, 14, 24),
       children: [
         if (state.permission == NotificationPermission.denied)
           PermissionBanner(
@@ -65,25 +67,25 @@ class NotificationSettingsBody extends StatelessWidget {
             actionLabel: l10n.notifSettingsExactButton,
             onAction: () => unawaited(cubit.requestExactAlarms()),
           ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-          child: Text(
-            l10n.notifSettingsTypesHeader,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-        ),
-        for (final kind in notificationKindOrder)
-          NotificationTypeTile(
-            label: notificationTypeLabel(l10n, kind),
-            description: notificationTypeDescription(l10n, kind),
-            value: prefs.isEnabled(kind),
-            onChanged: (v) => unawaited(cubit.setEnabled(kind, enabled: v)),
-          ),
-        TimeSettingTile(
-          label: l10n.notifSettingsBriefingTime,
-          minutes: prefs.briefingMinutes,
-          enabled: prefs.isEnabled(NotificationKind.morningBriefing),
-          onPicked: (m) => unawaited(cubit.setBriefingMinutes(m)),
+        CardSection(
+          title: l10n.notifSettingsTypesHeader,
+          children: [
+            for (final kind in notificationKindOrder) ...[
+              NotificationTypeTile(
+                label: notificationTypeLabel(l10n, kind),
+                description: notificationTypeDescription(l10n, kind),
+                value: prefs.isEnabled(kind),
+                onChanged: (v) => unawaited(cubit.setEnabled(kind, enabled: v)),
+              ),
+              if (kind == NotificationKind.morningBriefing)
+                TimeSettingTile(
+                  label: l10n.notifSettingsBriefingTime,
+                  minutes: prefs.briefingMinutes,
+                  enabled: prefs.isEnabled(kind),
+                  onPicked: (m) => unawaited(cubit.setBriefingMinutes(m)),
+                ),
+            ],
+          ],
         ),
         QuotesSection(
           enabled: prefs.isEnabled(NotificationKind.motivationalQuote),
@@ -102,7 +104,7 @@ class NotificationSettingsBody extends StatelessWidget {
         ),
         if (state.waitingCount > 0)
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            padding: const EdgeInsets.fromLTRB(8, 16, 8, 0),
             child: Text(l10n.notifSettingsWaiting(state.waitingCount)),
           ),
         footer,

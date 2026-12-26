@@ -79,10 +79,8 @@ void main() {
     await getIt.reset();
   });
 
-  OutlinedButton saveButton(WidgetTester tester) =>
-      tester.widget<OutlinedButton>(find.byKey(const Key('safetySave')));
-  TextButton deleteButton(WidgetTester tester) =>
-      tester.widget<TextButton>(find.byKey(const Key('safetyDelete')));
+  bool enabled(WidgetTester tester, String key) =>
+      tester.widget<ListTile>(find.byKey(Key(key))).enabled;
 
   testWidgets('shows the header, the count and loads once', (tester) async {
     final l10n = await pumpSection(
@@ -96,18 +94,18 @@ void main() {
     verify(() => safety.load()).called(1);
   });
 
-  testWidgets('both buttons are disabled for count 0', (tester) async {
+  testWidgets('both actions are disabled for count 0', (tester) async {
     await pumpSection(tester, const SafetyBackupsState());
 
-    expect(saveButton(tester).onPressed, isNull);
-    expect(deleteButton(tester).onPressed, isNull);
+    expect(enabled(tester, 'safetySave'), isFalse);
+    expect(enabled(tester, 'safetyDelete'), isFalse);
   });
 
-  testWidgets('both buttons are disabled while busy', (tester) async {
+  testWidgets('both actions are disabled while busy', (tester) async {
     await pumpSection(tester, const SafetyBackupsState(count: 2, busy: true));
 
-    expect(saveButton(tester).onPressed, isNull);
-    expect(deleteButton(tester).onPressed, isNull);
+    expect(enabled(tester, 'safetySave'), isFalse);
+    expect(enabled(tester, 'safetyDelete'), isFalse);
   });
 
   testWidgets('save calls saveLatestCopy with the save dialog title', (

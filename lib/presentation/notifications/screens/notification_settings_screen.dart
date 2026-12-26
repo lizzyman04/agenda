@@ -60,7 +60,7 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                 state: state,
                 cubit: _cubit,
                 footer: Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.fromLTRB(8, 16, 8, 0),
                   child: Text(
                     l10n.notifSettingsPrivacyNote,
                     style: Theme.of(context).textTheme.bodySmall,

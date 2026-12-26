@@ -1,16 +1,17 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Four PIN dots: [count] filled in `cs.primary`, the rest as 2 dp
+/// Four PIN dots: [count] filled in `cs.primary`, the rest as 3 dp
 /// `cs.outline` rings (UI-SPEC "PinKeypad"). Screen readers hear one label,
 /// `lockDigitsEntered(count)`, never the individual circles.
 ///
 /// Each change of [errorTick] plays the wrong-entry feedback: all four dots
-/// in `cs.error` for 300 ms, shaking ±8 dp over 3 cycles (`easeInOut`) with
+/// in coral for 300 ms, shaking ±8 dp over 3 cycles (`easeInOut`) with
 /// a medium haptic. Under `MediaQuery.disableAnimations` the shake is
 /// skipped and only the error dots show.
 class PinDots extends StatefulWidget {
@@ -79,7 +80,7 @@ class _PinDotsState extends State<PinDots> with SingleTickerProviderStateMixin {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   for (var i = 0; i < _total; i++) ...[
-                    if (i > 0) const SizedBox(width: 16),
+                    if (i > 0) const SizedBox(width: 12),
                     _Dot(
                       kind:
                           error
@@ -110,20 +111,21 @@ class _Dot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A digit entered turns the circle into a block, like a task done.
     return Container(
       key: ValueKey('pin-dot-${kind.name}'),
-      width: 16,
-      height: 16,
+      width: 38,
+      height: 38,
       decoration: BoxDecoration(
-        shape: BoxShape.circle,
+        borderRadius: BorderRadius.circular(kind == _DotKind.empty ? 19 : 13),
         color: switch (kind) {
           _DotKind.empty => Colors.transparent,
           _DotKind.filled => colors.primary,
-          _DotKind.error => colors.error,
+          _DotKind.error => AgendaColors.of(context).coral,
         },
         border:
             kind == _DotKind.empty
-                ? Border.all(color: colors.outline, width: 2)
+                ? Border.all(color: colors.outline, width: 3)
                 : null,
       ),
     );

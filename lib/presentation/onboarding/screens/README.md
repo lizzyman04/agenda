@@ -12,7 +12,7 @@ modes. The page holds no persistence logic: the first-launch caller passes
 
 | File | Lines | Role |
 |------|------:|------|
-| `privacy_statement_screen.dart` | 132 | `PrivacyStatementScreen` — first launch (`readOnly` false): language switch on top of the scroll view and a pinned "Começar" button that calls `onGetStarted` and is disabled while it runs (no double write). Read-only (D-14): `AppBar` titled `settingsPrivacyLabel` with the default back arrow, no switch, no button. The private `_StatementContent` is shared by both modes |
+| `privacy_statement_screen.dart` | 143 | `PrivacyStatementScreen` — first launch (`readOnly` false): language switch on top of the scroll view and a pinned "Começar" button that calls `onGetStarted` and is disabled while it runs (no double write). Read-only (D-14): `AppBar` titled `settingsPrivacyLabel` with the default back arrow, no switch, no button. The private `_StatementContent` is shared by both modes |
 
 ## Conventions in this slice
 
