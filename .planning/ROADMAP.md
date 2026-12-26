@@ -11,7 +11,7 @@ Six phases, executed in order. The foundation comes first, then the two halves o
 - [x] **Phase 3: Finances** - Transactions, budgets, goals, debts, recurring payments, dashboard
 - [ ] **Phase 4: Notifications and Backup** - Every reminder and alert, JSON and CSV export and import
 - [ ] **Phase 5: App Lock and Settings** - PIN and biometric lock, Settings, privacy statement
-- [ ] **Phase 6: Interface** - The AGENDA design system, three tabs, light and dark
+- [x] **Phase 6: Interface** - The AGENDA design system, three tabs, light and dark
 
 ## Phase Details
 
@@ -132,8 +132,6 @@ Plans:
 - `.planning/sketches/001-agenda/` — the design of the app, with its decisions in the README
 - `.planning/sketches/themes/agenda.css` — design tokens, the source for the Flutter theme
 
-**To draw before planning**: project screen, finance link sheet, goal link picker, editing finance records, loading and error states, import details
-
 **Success Criteria** (what must be TRUE):
 
   1. Hoje shows the balance, what is due today and the day's 1-3-5 tasks without scrolling on a 375 x 780 screen at default text size
@@ -144,7 +142,7 @@ Plans:
   6. All screens work in PT and EN, at 320 px width and 200% text, with 44 px touch targets and reduced motion respected
   7. The full test suite passes and the lock guarantees of Phase 5 still hold
 
-**Plans**: 7/8 plans executed
+**Plans**: 8/8 plans executed
 
 Plans:
 
@@ -155,7 +153,7 @@ Plans:
 - [x] 06-05-PLAN.md — Task list, 1-3-5, GTD, detail, forms and project
 - [x] 06-06-PLAN.md — Finance screens and forms
 - [x] 06-07-PLAN.md — Settings, lock, welcome, notifications and backup
-- [ ] 06-08 — Whole-app check: small screens, large text, touch targets, both languages
+- [x] 06-08-PLAN.md — Whole-app check: small screens, large text, touch targets, both languages
 
 ## Before Release
 
@@ -173,4 +171,4 @@ Known points to settle before the first release, in no fixed phase:
 | 3. Finances | 1/1 | Complete |
 | 4. Notifications and Backup | 1/1 | Phone checks pending |
 | 5. App Lock and Settings | 4/4 | Phone checks pending |
-| 6. Interface | 7/8 | In Progress |
+| 6. Interface | 8/8 | Complete |

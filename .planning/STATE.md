@@ -7,9 +7,9 @@ current_phase_name: Interface
 status: executing
 progress:
   total_phases: 6
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 16
-  completed_plans: 15
+  completed_plans: 16
 ---
 
 # Project State
@@ -25,9 +25,9 @@ See: .planning/PROJECT.md
 
 Phase: 06 (Interface)
 Plan: 8 of 8
-Status: Executing
+Status: Complete
 
-**Next:** 06-08, whole-app check: small screens, large text, touch targets, both languages
+**Next:** the phone checks of phases 4 and 5, then the points under "Before Release" in ROADMAP.md
 
 ## Accumulated Context
 
