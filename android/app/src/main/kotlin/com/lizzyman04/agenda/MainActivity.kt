@@ -30,6 +30,9 @@ class MainActivity : FlutterFragmentActivity() {
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "openNotificationSettings" -> result.success(openNotificationSettings())
+                    "autoStartManaged" -> result.success(AutoStart.isManaged())
+                    "openAutoStartSettings" ->
+                        result.success(AutoStart.open(this) || openAppDetails())
                     else -> result.notImplemented()
                 }
             }
@@ -73,6 +76,10 @@ class MainActivity : FlutterFragmentActivity() {
                 // Fall through to the app details page.
             }
         }
+        return openAppDetails()
+    }
+
+    private fun openAppDetails(): Boolean {
         return try {
             val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
                 .setData(Uri.fromParts("package", packageName, null))

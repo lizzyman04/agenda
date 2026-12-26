@@ -74,6 +74,9 @@ abstract final class StorageKeys {
   /// Whether the notification permission prompt was already shown.
   static const String notifPermissionAsked = 'notif_permission_asked';
 
+  /// Whether the user was told that the device may block closed apps.
+  static const String autoStartTold = 'auto_start_told';
+
   /// De-duplicated list of fired alert keys, such as goal-week markers
   /// (string list).
   static const String notifAlertState = 'notif_alert_state';

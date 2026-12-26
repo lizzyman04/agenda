@@ -588,7 +588,7 @@
   "@emptyBudgetsBody": {"description": "Corpo do estado vazio na tela de orçamentos"},
   "emptyGoals": "Nenhum objetivo",
   "@emptyGoals": {"description": "Título do estado vazio na tela de objetivos"},
-  "emptyGoalsBody": "Crie sua primeira meta de poupança.",
+  "emptyGoalsBody": "Crie seu primeiro objetivo de poupança.",
   "@emptyGoalsBody": {"description": "Corpo do estado vazio na tela de objetivos"},
   "emptyDebts": "Nenhuma dívida",
   "@emptyDebts": {"description": "Título do estado vazio na tela de dívidas"},
@@ -698,9 +698,9 @@
   "@notifChannelDebtsName": {"description": "Nome do canal de notificação Android: lembretes de dívidas"},
   "notifChannelDebtsDesc": "Um lembrete um dia antes do vencimento de uma dívida",
   "@notifChannelDebtsDesc": {"description": "Descrição do canal de notificação Android: lembretes de dívidas"},
-  "notifChannelGoalsName": "Alertas de metas",
+  "notifChannelGoalsName": "Alertas de objetivos",
   "@notifChannelGoalsName": {"description": "Nome do canal de notificação Android: alertas de metas"},
-  "notifChannelGoalsDesc": "Alertas quando uma meta de economia fica atrasada",
+  "notifChannelGoalsDesc": "Alertas quando um objetivo de poupança fica atrasado",
   "@notifChannelGoalsDesc": {"description": "Descrição do canal de notificação Android: alertas de metas"},
   "notifChannelPaymentsName": "Contas e assinaturas",
   "@notifChannelPaymentsName": {"description": "Nome do canal de notificação Android: contas e assinaturas"},
@@ -780,7 +780,7 @@
       "title": {"type": "String"}
     }
   },
-  "notifGoalOffTrackTitle": "Meta ficando para trás",
+  "notifGoalOffTrackTitle": "Objetivo ficando para trás",
   "@notifGoalOffTrackTitle": {"description": "Título da notificação: meta de economia atrasada"},
   "notifGoalOffTrackBody": "{title} está atrasada. Uma pequena contribuição ajuda.",
   "@notifGoalOffTrackBody": {
@@ -970,7 +970,7 @@
   "@backupEntityCategories": {"description": "Rótulo de entidade do backup: categorias"},
   "backupEntityBudgets": "Orçamentos",
   "@backupEntityBudgets": {"description": "Rótulo de entidade do backup: orçamentos"},
-  "backupEntityGoals": "Metas",
+  "backupEntityGoals": "Objetivos",
   "@backupEntityGoals": {"description": "Rótulo de entidade do backup: metas"},
   "backupEntityDebts": "Dívidas",
   "@backupEntityDebts": {"description": "Rótulo de entidade do backup: dívidas"},
@@ -1250,5 +1250,17 @@
   "inMonths": "{count} meses",
   "@inMonths": {"placeholders": {"count": {"type": "int"}}},
   "inOneYear": "1 ano",
-  "@inOneYear": {}
+  "@inOneYear": {},
+  "autoStartHeader": "Este aparelho",
+  "@autoStartHeader": {"description": "Auto-start notice: header"},
+  "autoStartTitle": "Lembretes com o app fechado",
+  "@autoStartTitle": {"description": "Auto-start notice: title"},
+  "autoStartBody": "Este aparelho bloqueia apps fechados, e os lembretes podem não chegar. Permita o início automático do Agenda.",
+  "@autoStartBody": {"description": "Auto-start notice: body"},
+  "autoStartRow": "Permitir o início automático do Agenda",
+  "@autoStartRow": {"description": "Auto-start notice: row"},
+  "autoStartOpen": "Permitir",
+  "@autoStartOpen": {"description": "Auto-start notice: open"},
+  "autoStartLater": "Agora não",
+  "@autoStartLater": {"description": "Auto-start notice: later"}
 }

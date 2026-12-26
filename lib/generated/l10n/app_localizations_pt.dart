@@ -786,7 +786,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emptyGoals => 'Nenhum objetivo';
 
   @override
-  String get emptyGoalsBody => 'Crie sua primeira meta de poupança.';
+  String get emptyGoalsBody => 'Crie seu primeiro objetivo de poupança.';
 
   @override
   String get emptyDebts => 'Nenhuma dívida';
@@ -958,11 +958,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Um lembrete um dia antes do vencimento de uma dívida';
 
   @override
-  String get notifChannelGoalsName => 'Alertas de metas';
+  String get notifChannelGoalsName => 'Alertas de objetivos';
 
   @override
   String get notifChannelGoalsDesc =>
-      'Alertas quando uma meta de economia fica atrasada';
+      'Alertas quando um objetivo de poupança fica atrasado';
 
   @override
   String get notifChannelPaymentsName => 'Contas e assinaturas';
@@ -1043,7 +1043,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get notifGoalOffTrackTitle => 'Meta ficando para trás';
+  String get notifGoalOffTrackTitle => 'Objetivo ficando para trás';
 
   @override
   String notifGoalOffTrackBody(String title) {
@@ -1316,7 +1316,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get backupEntityBudgets => 'Orçamentos';
 
   @override
-  String get backupEntityGoals => 'Metas';
+  String get backupEntityGoals => 'Objetivos';
 
   @override
   String get backupEntityDebts => 'Dívidas';
@@ -1754,6 +1754,25 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get inOneYear => '1 ano';
+
+  @override
+  String get autoStartHeader => 'Este aparelho';
+
+  @override
+  String get autoStartTitle => 'Lembretes com o app fechado';
+
+  @override
+  String get autoStartBody =>
+      'Este aparelho bloqueia apps fechados, e os lembretes podem não chegar. Permita o início automático do Agenda.';
+
+  @override
+  String get autoStartRow => 'Permitir o início automático do Agenda';
+
+  @override
+  String get autoStartOpen => 'Permitir';
+
+  @override
+  String get autoStartLater => 'Agora não';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -2538,7 +2557,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get emptyGoals => 'Nenhum objetivo';
 
   @override
-  String get emptyGoalsBody => 'Crie sua primeira meta de poupança.';
+  String get emptyGoalsBody => 'Crie seu primeiro objetivo de poupança.';
 
   @override
   String get emptyDebts => 'Nenhuma dívida';
@@ -2710,11 +2729,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Um lembrete um dia antes do vencimento de uma dívida';
 
   @override
-  String get notifChannelGoalsName => 'Alertas de metas';
+  String get notifChannelGoalsName => 'Alertas de objetivos';
 
   @override
   String get notifChannelGoalsDesc =>
-      'Alertas quando uma meta de economia fica atrasada';
+      'Alertas quando um objetivo de poupança fica atrasado';
 
   @override
   String get notifChannelPaymentsName => 'Contas e assinaturas';
@@ -2795,7 +2814,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get notifGoalOffTrackTitle => 'Meta ficando para trás';
+  String get notifGoalOffTrackTitle => 'Objetivo ficando para trás';
 
   @override
   String notifGoalOffTrackBody(String title) {
@@ -3068,7 +3087,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get backupEntityBudgets => 'Orçamentos';
 
   @override
-  String get backupEntityGoals => 'Metas';
+  String get backupEntityGoals => 'Objetivos';
 
   @override
   String get backupEntityDebts => 'Dívidas';
@@ -3506,4 +3525,23 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get inOneYear => '1 ano';
+
+  @override
+  String get autoStartHeader => 'Este aparelho';
+
+  @override
+  String get autoStartTitle => 'Lembretes com o app fechado';
+
+  @override
+  String get autoStartBody =>
+      'Este aparelho bloqueia apps fechados, e os lembretes podem não chegar. Permita o início automático do Agenda.';
+
+  @override
+  String get autoStartRow => 'Permitir o início automático do Agenda';
+
+  @override
+  String get autoStartOpen => 'Permitir';
+
+  @override
+  String get autoStartLater => 'Agora não';
 }

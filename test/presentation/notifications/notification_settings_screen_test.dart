@@ -1,3 +1,4 @@
+import 'package:agenda/application/notifications/auto_start_cubit.dart';
 import 'package:agenda/application/notifications/notification_settings_cubit.dart';
 import 'package:agenda/application/notifications/notification_settings_state.dart';
 import 'package:agenda/config/di/injection.dart';
@@ -12,9 +13,13 @@ import 'package:agenda/presentation/notifications/widgets/permission_banner.dart
 import 'package:agenda/presentation/notifications/widgets/time_setting_tile.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../support/auto_start_fake.dart';
 
 class MockSettingsCubit extends MockCubit<NotificationSettingsState>
     implements NotificationSettingsCubit {}
@@ -35,6 +40,7 @@ NotificationSettingsLoaded loadedState({
 
 void main() {
   late MockSettingsCubit cubit;
+  late SharedPreferences prefs;
 
   Future<void> pumpScreen(
     WidgetTester tester,
@@ -63,7 +69,14 @@ void main() {
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const NotificationSettingsScreen(),
+        home: BlocProvider(
+          create:
+              (_) => AutoStartCubit(
+                FakeAutoStartService(managed: false),
+                prefs,
+              ),
+          child: const NotificationSettingsScreen(),
+        ),
       ),
     );
     await tester.pump();
@@ -74,7 +87,9 @@ void main() {
     registerFallbackValue(QuoteFrequency.daily);
   });
 
-  setUp(() {
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    prefs = await SharedPreferences.getInstance();
     cubit = MockSettingsCubit();
     when(() => cubit.start()).thenAnswer((_) async {});
     when(() => cubit.refreshPermissions()).thenAnswer((_) async {});
@@ -106,7 +121,7 @@ void main() {
         'Resumo da manhã',
         'Alertas de orçamento',
         'Lembretes de dívidas',
-        'Alertas de metas',
+        'Alertas de objetivos',
         'Contas e assinaturas',
         'Frases motivacionais',
       ]) {

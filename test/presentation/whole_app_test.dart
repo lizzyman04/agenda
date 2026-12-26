@@ -1,3 +1,4 @@
+import 'package:agenda/application/notifications/auto_start_cubit.dart';
 import 'package:agenda/application/backup/backup_cubit.dart';
 import 'package:agenda/application/backup/backup_state.dart';
 import 'package:agenda/application/backup/safety_backups_cubit.dart';
@@ -61,6 +62,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/auto_start_fake.dart';
 import '../support/app_fonts.dart';
 import '../support/lock_fakes.dart';
 import '../support/screen_check.dart';
@@ -261,6 +263,10 @@ void main() {
           BlocProvider(create: (_) => AppearanceCubit(prefs)),
           BlocProvider(create: (_) => DailyQuoteCubit(prefs)),
           BlocProvider(create: (_) => CurrencyCubit(prefs)),
+          BlocProvider(
+            create:
+                (_) => AutoStartCubit(FakeAutoStartService(), prefs)..start().ignore(),
+          ),
           BlocProvider<AppLockCubit>.value(value: lock),
           BlocProvider<BackupCubit>.value(value: backup),
         ],

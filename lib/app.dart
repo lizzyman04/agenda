@@ -5,6 +5,7 @@ import 'package:agenda/application/finance/goal/goal_list_cubit.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart';
 import 'package:agenda/application/finance/transaction/transaction_cubit.dart';
 import 'package:agenda/application/lock/app_lock_cubit.dart';
+import 'package:agenda/application/notifications/auto_start_cubit.dart';
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart';
 import 'package:agenda/application/shared/currency/currency_cubit.dart';
 import 'package:agenda/application/shared/daily_quote/daily_quote_cubit.dart';
@@ -47,6 +48,9 @@ class AgendaApp extends StatelessWidget {
           create: (_) => getIt<HideAmountsCubit>(),
         ),
         BlocProvider<DailyQuoteCubit>(create: (_) => getIt<DailyQuoteCubit>()),
+        BlocProvider<AutoStartCubit>(
+          create: (_) => getIt<AutoStartCubit>()..start().ignore(),
+        ),
         BlocProvider<CurrencyCubit>(create: (_) => getIt<CurrencyCubit>()),
         // `.value`: the app-wide lock singleton must never be closed by a
         // provider. Its state is seeded synchronously, so the first frame

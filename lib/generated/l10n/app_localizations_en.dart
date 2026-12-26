@@ -1734,4 +1734,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inOneYear => '1 year';
+
+  @override
+  String get autoStartHeader => 'This device';
+
+  @override
+  String get autoStartTitle => 'Reminders with the app closed';
+
+  @override
+  String get autoStartBody =>
+      'This device blocks closed apps, so reminders may not arrive. Allow Agenda to start automatically.';
+
+  @override
+  String get autoStartRow => 'Allow Agenda to start automatically';
+
+  @override
+  String get autoStartOpen => 'Allow';
+
+  @override
+  String get autoStartLater => 'Not now';
 }

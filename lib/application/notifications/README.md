@@ -23,6 +23,7 @@ those.
 | `notification_settings_cubit.dart` | 150 | `NotificationSettingsCubit` — loads prefs, permission and exact-alarm capability, follows the waiting count and `prefs.watch()`, and persists every setter (`setEnabled`, quiet hours, briefing and quote controls) before emitting. `requestPermission` asks the OS once; after a refusal (`permissionRequested`) it opens the system settings instead. Never schedules: the coordinator reacts to the prefs stream |
 | `notification_settings_state.dart` | 83 | `NotificationSettingsInitial` and `NotificationSettingsLoaded` (prefs, permission, exact capability, waiting count, `permissionRequested`: an OS request ended without the permission) |
 | `goal_alert_evaluator.dart` | 130 | `GoalAlertEvaluator` — `evaluateOnOpen` raises at most one off-track alert per goal per week; `reseedAfterImport` marks current off-track goals silently |
+| `auto_start_cubit.dart` | 34 | `AutoStartCubit` — a `Cubit<bool>`, true on makers that block closed apps; `isDue` and `markTold` keep the notice to one time |
 
 ## Conventions in this slice
 

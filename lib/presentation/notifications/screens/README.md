@@ -13,7 +13,7 @@ here.
 | File | Lines | Role |
 |------|------:|------|
 | `notification_settings_screen.dart` | 74 | `NotificationSettingsScreen` — standalone page (D-09) that creates `NotificationSettingsCubit` from `getIt`, calls `start()`, closes it on dispose, refreshes permissions on app resume, and passes the privacy note to the body as its footer |
-| `notification_settings_body.dart` | 114 | `NotificationSettingsBody` — the loaded page: denied-permission and exact-alarm banners (exact only on Android), one switch per kind, briefing time, quotes, quiet hours and the "N reminders waiting" text; each control calls one cubit method |
+| `notification_settings_body.dart` | 116 | `NotificationSettingsBody` — the loaded page: denied-permission and exact-alarm banners (exact only on Android), one switch per kind, briefing time, quotes, quiet hours and the "N reminders waiting" text; each control calls one cubit method |
 
 ## Conventions in this slice
 

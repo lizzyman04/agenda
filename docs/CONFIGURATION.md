@@ -37,7 +37,7 @@ Names are in `lib/core/constants/storage_keys.dart`.
 | Lock | `pin_configured`, `biometric_unlock_enabled`, `lock_timeout_seconds`, `secure_storage_initialized` |
 | Quiet hours | `quiet_hours_enabled`, `quiet_hours_start`, `quiet_hours_end` (minutes of the day) |
 | Display | `currency`, `hide_amounts`, `daily_quote_enabled`, `daily_quote_shown_on` |
-| Notifications | `notif_enabled_*`, `notif_briefing_minutes`, `notif_quote_*`, `notif_permission_asked`, `notif_alert_state` |
+| Notifications | `notif_enabled_*`, `notif_briefing_minutes`, `notif_quote_*`, `notif_permission_asked`, `auto_start_told`, `notif_alert_state` |
 
 The PIN hash and the failed attempts are in secure storage, under the names in
 `secure_storage_keys.dart`.

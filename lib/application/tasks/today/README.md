@@ -12,7 +12,7 @@ survives a restart. Which task goes in which slot is a domain rule
 
 | File | Lines | Role |
 |------|------:|------|
-| `today_cubit.dart` | 103 | `TodayCubit` — `start`, `candidates` (open tasks for a free slot), `reload` (also moves to a new day) |
+| `today_cubit.dart` | 102 | `TodayCubit` — `start`, `candidates` (open tasks for a free slot), `reload` (also moves to a new day) |
 | `today_state.dart` | 27 | Sealed state family: `TodayLoading`, `TodayLoaded` (day and `TodayPlan`), `TodayError` |
 
 ## Conventions in this slice

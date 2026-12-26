@@ -9,7 +9,6 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-
 import 'package:agenda/application/backup/backup_cubit.dart' as _i768;
 import 'package:agenda/application/backup/safety_backups_cubit.dart' as _i309;
 import 'package:agenda/application/finance/budget/budget_cubit.dart' as _i759;
@@ -28,6 +27,8 @@ import 'package:agenda/application/lock/lock_screen_cubit.dart' as _i384;
 import 'package:agenda/application/lock/pin_verifier.dart' as _i1015;
 import 'package:agenda/application/lock/setup/pin_lifecycle.dart' as _i785;
 import 'package:agenda/application/lock/setup/pin_setup_cubit.dart' as _i144;
+import 'package:agenda/application/notifications/auto_start_cubit.dart'
+    as _i794;
 import 'package:agenda/application/notifications/budget_alert_evaluator.dart'
     as _i892;
 import 'package:agenda/application/notifications/goal_alert_evaluator.dart'
@@ -39,9 +40,9 @@ import 'package:agenda/application/settings/security_settings_cubit.dart'
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart'
     as _i988;
 import 'package:agenda/application/shared/currency/currency_cubit.dart'
-    as _i998;
+    as _i967;
 import 'package:agenda/application/shared/daily_quote/daily_quote_cubit.dart'
-    as _i999;
+    as _i701;
 import 'package:agenda/application/shared/hide_amounts/hide_amounts_cubit.dart'
     as _i537;
 import 'package:agenda/application/shared/locale/locale_cubit.dart' as _i101;
@@ -93,6 +94,7 @@ import 'package:agenda/domain/lock/pin_hasher.dart' as _i275;
 import 'package:agenda/domain/lock/pin_store.dart' as _i875;
 import 'package:agenda/domain/lock/secure_window_gateway.dart' as _i22;
 import 'package:agenda/domain/notifications/alert_state_store.dart' as _i183;
+import 'package:agenda/domain/notifications/auto_start_service.dart' as _i147;
 import 'package:agenda/domain/notifications/local_notification_gateway.dart'
     as _i114;
 import 'package:agenda/domain/notifications/notification_permission_service.dart'
@@ -128,6 +130,8 @@ import 'package:agenda/infrastructure/lock/secure_pin_store.dart' as _i360;
 import 'package:agenda/infrastructure/lock/secure_window_channel.dart' as _i586;
 import 'package:agenda/infrastructure/notifications/content/notification_content_builder.dart'
     as _i441;
+import 'package:agenda/infrastructure/notifications/gateway/auto_start_service_impl.dart'
+    as _i355;
 import 'package:agenda/infrastructure/notifications/gateway/flutter_local_notifications_gateway.dart'
     as _i322;
 import 'package:agenda/infrastructure/notifications/gateway/notification_permission_service_impl.dart'
@@ -241,6 +245,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i875.PinStore>(
       () => _i360.SecurePinStore(gh<_i558.FlutterSecureStorage>()),
     );
+    gh.lazySingleton<_i147.AutoStartService>(
+      () => _i355.AutoStartServiceImpl(gh<_i152.ExcursionGuard>()),
+    );
     gh.lazySingleton<_i22.SecureWindowGateway>(
       () => _i586.SecureWindowChannel(),
     );
@@ -265,12 +272,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i357.BackupRepository>(
       () => _i466.BackupRepositoryImpl(gh<_i728.BackupDao>()),
-    );
-    gh.factory<_i665.GoalListCubit>(
-      () => _i665.GoalListCubit(
-        gh<_i858.GoalRepository>(),
-        gh<_i585.TransactionRepository>(),
-      ),
     );
     gh.lazySingleton<_i385.RecurringPaymentRepository>(
       () => _i574.RecurringPaymentRepositoryImpl(
@@ -301,14 +302,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i710.DebtCubit>(
       () => _i710.DebtCubit(gh<_i169.DebtRepository>()),
     );
+    gh.factory<_i794.AutoStartCubit>(
+      () => _i794.AutoStartCubit(
+        gh<_i147.AutoStartService>(),
+        gh<_i460.SharedPreferences>(),
+      ),
+    );
     gh.factory<_i988.AppearanceCubit>(
       () => _i988.AppearanceCubit(gh<_i460.SharedPreferences>()),
     );
-    gh.factory<_i998.CurrencyCubit>(
-      () => _i998.CurrencyCubit(gh<_i460.SharedPreferences>()),
+    gh.factory<_i967.CurrencyCubit>(
+      () => _i967.CurrencyCubit(gh<_i460.SharedPreferences>()),
     );
-    gh.factory<_i999.DailyQuoteCubit>(
-      () => _i999.DailyQuoteCubit(gh<_i460.SharedPreferences>()),
+    gh.factory<_i701.DailyQuoteCubit>(
+      () => _i701.DailyQuoteCubit(gh<_i460.SharedPreferences>()),
     );
     gh.factory<_i537.HideAmountsCubit>(
       () => _i537.HideAmountsCubit(gh<_i460.SharedPreferences>()),
@@ -348,6 +355,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i316.GoalCubit>(
       () => _i316.GoalCubit(
+        gh<_i858.GoalRepository>(),
+        gh<_i585.TransactionRepository>(),
+      ),
+    );
+    gh.factory<_i665.GoalListCubit>(
+      () => _i665.GoalListCubit(
         gh<_i858.GoalRepository>(),
         gh<_i585.TransactionRepository>(),
       ),

@@ -5,6 +5,7 @@ import 'package:agenda/application/notifications/notification_settings_state.dar
 import 'package:agenda/domain/notifications/model/notification_kind.dart';
 import 'package:agenda/domain/notifications/notification_permission_service.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/notifications/widgets/auto_start_section.dart';
 import 'package:agenda/presentation/notifications/widgets/notification_type_labels.dart';
 import 'package:agenda/presentation/notifications/widgets/notification_type_tile.dart';
 import 'package:agenda/presentation/notifications/widgets/permission_banner.dart';
@@ -102,6 +103,7 @@ class NotificationSettingsBody extends StatelessWidget {
           onStart: (m) => unawaited(cubit.setQuietStart(m)),
           onEnd: (m) => unawaited(cubit.setQuietEnd(m)),
         ),
+        const AutoStartSection(),
         if (state.waitingCount > 0)
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 16, 8, 0),

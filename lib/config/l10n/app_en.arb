@@ -1250,5 +1250,17 @@
   "inMonths": "{count} months",
   "@inMonths": {"placeholders": {"count": {"type": "int"}}},
   "inOneYear": "1 year",
-  "@inOneYear": {}
+  "@inOneYear": {},
+  "autoStartHeader": "This device",
+  "@autoStartHeader": {"description": "Auto-start notice: header"},
+  "autoStartTitle": "Reminders with the app closed",
+  "@autoStartTitle": {"description": "Auto-start notice: title"},
+  "autoStartBody": "This device blocks closed apps, so reminders may not arrive. Allow Agenda to start automatically.",
+  "@autoStartBody": {"description": "Auto-start notice: body"},
+  "autoStartRow": "Allow Agenda to start automatically",
+  "@autoStartRow": {"description": "Auto-start notice: row"},
+  "autoStartOpen": "Allow",
+  "@autoStartOpen": {"description": "Auto-start notice: open"},
+  "autoStartLater": "Not now",
+  "@autoStartLater": {"description": "Auto-start notice: later"}
 }

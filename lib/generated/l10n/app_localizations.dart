@@ -1554,7 +1554,7 @@ abstract class AppLocalizations {
   /// Corpo do estado vazio na tela de objetivos
   ///
   /// In pt_BR, this message translates to:
-  /// **'Crie sua primeira meta de poupança.'**
+  /// **'Crie seu primeiro objetivo de poupança.'**
   String get emptyGoalsBody;
 
   /// Título do estado vazio na tela de dívidas
@@ -1884,13 +1884,13 @@ abstract class AppLocalizations {
   /// Nome do canal de notificação Android: alertas de metas
   ///
   /// In pt_BR, this message translates to:
-  /// **'Alertas de metas'**
+  /// **'Alertas de objetivos'**
   String get notifChannelGoalsName;
 
   /// Descrição do canal de notificação Android: alertas de metas
   ///
   /// In pt_BR, this message translates to:
-  /// **'Alertas quando uma meta de economia fica atrasada'**
+  /// **'Alertas quando um objetivo de poupança fica atrasado'**
   String get notifChannelGoalsDesc;
 
   /// Nome do canal de notificação Android: contas e assinaturas
@@ -2004,7 +2004,7 @@ abstract class AppLocalizations {
   /// Título da notificação: meta de economia atrasada
   ///
   /// In pt_BR, this message translates to:
-  /// **'Meta ficando para trás'**
+  /// **'Objetivo ficando para trás'**
   String get notifGoalOffTrackTitle;
 
   /// Corpo da notificação: título da meta e um incentivo (sem valores)
@@ -2418,7 +2418,7 @@ abstract class AppLocalizations {
   /// Rótulo de entidade do backup: metas
   ///
   /// In pt_BR, this message translates to:
-  /// **'Metas'**
+  /// **'Objetivos'**
   String get backupEntityGoals;
 
   /// Rótulo de entidade do backup: dívidas
@@ -3170,6 +3170,42 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'1 ano'**
   String get inOneYear;
+
+  /// Auto-start notice: header
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Este aparelho'**
+  String get autoStartHeader;
+
+  /// Auto-start notice: title
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Lembretes com o app fechado'**
+  String get autoStartTitle;
+
+  /// Auto-start notice: body
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Este aparelho bloqueia apps fechados, e os lembretes podem não chegar. Permita o início automático do Agenda.'**
+  String get autoStartBody;
+
+  /// Auto-start notice: row
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Permitir o início automático do Agenda'**
+  String get autoStartRow;
+
+  /// Auto-start notice: open
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Permitir'**
+  String get autoStartOpen;
+
+  /// Auto-start notice: later
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Agora não'**
+  String get autoStartLater;
 }
 
 class _AppLocalizationsDelegate
