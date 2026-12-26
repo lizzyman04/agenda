@@ -28,7 +28,8 @@ widgets/
 | `task_check.dart` | 73 | The round check of a task, and `shapeDuration` (zero with reduced motion) |
 | `priority_name.dart` | 12 | `priorityName` — the name of a priority in the app language |
 | `pick_task_sheet.dart` | 88 | `showPickTaskSheet` — an open task or a new one for a free 1-3-5 slot |
-| `add_subtask_sheet.dart` | 90 | Bottom sheet for adding a subtask to a project; owns and disposes its own `TextEditingController` |
+| `add_subtask_sheet.dart` | 83 | Bottom sheet for adding a subtask to a project; owns its own `TextEditingController` |
+| `project_header.dart` | 59 | The project block: title, date, description and progress |
 
 ## Conventions in this slice
 

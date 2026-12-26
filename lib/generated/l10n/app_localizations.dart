@@ -789,18 +789,6 @@ abstract class AppLocalizations {
   /// **'8 perguntas para esclarecer e priorizar'**
   String get gtdGuideDesc;
 
-  /// Etiqueta: Datas
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Datas'**
-  String get detailDates;
-
-  /// Etiqueta: Marcadores
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Marcadores'**
-  String get detailFlags;
-
   /// Etiqueta: Remover
   ///
   /// In pt_BR, this message translates to:
@@ -1442,18 +1430,6 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Status'**
   String get labelStatus;
-
-  /// Valor de status quando a tarefa está concluída
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Concluída'**
-  String get statusCompleted;
-
-  /// Valor de status quando a tarefa está pendente
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Pendente'**
-  String get statusPending;
 
   /// Rótulo da aba de finanças na barra de navegação inferior
   ///

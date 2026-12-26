@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:agenda/application/tasks/project/project_cubit.dart';
 import 'package:agenda/application/tasks/project/project_state.dart';
 import 'package:agenda/core/failures/result.dart';
@@ -45,6 +47,9 @@ void main() {
 
   setUp(() {
     repository = MockItemRepository();
+    when(
+      () => repository.watchChanges(),
+    ).thenAnswer((_) => const Stream<void>.empty());
   });
 
   group('ProjectCubit', () {
@@ -109,7 +114,7 @@ void main() {
     );
 
     blocTest<ProjectCubit, ProjectState>(
-      'completeSubtask() emits ProjectLoaded with updated completedCount',
+      'toggleSubtask() emits ProjectLoaded with updated completedCount',
       build: () {
         final project = makeProject();
         final subtask = makeSubtask();
@@ -128,7 +133,7 @@ void main() {
       },
       act: (cubit) async {
         await cubit.loadProject(10);
-        await cubit.completeSubtask(makeSubtask());
+        await cubit.toggleSubtask(makeSubtask());
       },
       expect: () => [
         const ProjectLoading(),
@@ -144,6 +149,50 @@ void main() {
         ),
       ],
     );
+
+    test('follows changes and keeps the page while it reads', () async {
+      final changes = StreamController<void>.broadcast();
+      addTearDown(changes.close);
+      when(() => repository.watchChanges()).thenAnswer((_) => changes.stream);
+      when(
+        () => repository.getItem(10),
+      ).thenAnswer((_) async => Success<Item>(makeProject()));
+      when(
+        () => repository.getSubtaskCounts(10),
+      ).thenAnswer((_) async => const Success<(int, int)>((0, 0)));
+      when(
+        () => repository.getSubtasks(10),
+      ).thenAnswer((_) async => const Success<List<Item>>([]));
+      final cubit = ProjectCubit(repository);
+      addTearDown(cubit.close);
+      await cubit.loadProject(10);
+      final states = <ProjectState>[];
+      cubit.stream.listen(states.add);
+
+      when(() => repository.getItem(10)).thenAnswer(
+        (_) async => Success<Item>(makeProject().copyWith(title: 'Renamed')),
+      );
+      changes.add(null);
+      await pumpEventQueue();
+
+      expect(states, hasLength(1));
+      expect((states.single as ProjectLoaded).project.title, 'Renamed');
+    });
+
+    test('toggleSubtask() opens a completed subtask again', () async {
+      when(
+        () => repository.updateItem(any()),
+      ).thenAnswer((_) async => Success<Item>(makeSubtask()));
+      final cubit = ProjectCubit(repository);
+      addTearDown(cubit.close);
+      await cubit.toggleSubtask(makeSubtask(completed: true));
+
+      final saved =
+          verify(() => repository.updateItem(captureAny())).captured.single
+              as Item;
+      expect(saved.isCompleted, isFalse);
+      expect(saved.completedAt, isNull);
+    });
 
     blocTest<ProjectCubit, ProjectState>(
       'deleteSubtask() calls repository.softDelete and refreshes rollup',

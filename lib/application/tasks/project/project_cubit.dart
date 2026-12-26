@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:agenda/application/tasks/project/project_state.dart';
 import 'package:agenda/core/failures/result.dart';
 import 'package:agenda/domain/tasks/item.dart';
@@ -14,11 +16,21 @@ class ProjectCubit extends Cubit<ProjectState> {
   ProjectCubit(this._repository) : super(const ProjectInitial());
 
   final ItemRepository _repository;
+  StreamSubscription<void>? _changes;
 
-  /// Loads the project with [projectId] and its subtasks.
+  /// Loads the project with [projectId] and its subtasks, and follows
+  /// changes made on the pages opened from it.
   Future<void> loadProject(int projectId) async {
     emit(const ProjectLoading());
+    _changes ??= _repository.watchChanges().listen(
+      (_) => unawaited(_read(projectId)),
+    );
+    await _read(projectId);
+  }
+
+  Future<void> _read(int projectId) async {
     final projectResult = await _repository.getItem(projectId);
+    if (isClosed) return;
     final Item project;
     switch (projectResult) {
       case Err<Item>():
@@ -56,11 +68,11 @@ class ProjectCubit extends Cubit<ProjectState> {
     }
   }
 
-  /// Marks a subtask as complete and refreshes the rollup (TASK-06).
-  Future<void> completeSubtask(Item subtask) async {
+  /// Completes a subtask, or opens it again (TASK-06).
+  Future<void> toggleSubtask(Item subtask) async {
     final updated = subtask.copyWith(
-      isCompleted: true,
-      completedAt: DateTime.now(),
+      isCompleted: !subtask.isCompleted,
+      completedAt: subtask.isCompleted ? null : DateTime.now(),
       updatedAt: DateTime.now(),
     );
     final result = await _repository.updateItem(updated);
@@ -85,9 +97,20 @@ class ProjectCubit extends Cubit<ProjectState> {
     }
   }
 
+  /// Brings back a subtask deleted by [deleteSubtask].
+  Future<void> restoreSubtask(int subtaskId) async {
+    final result = await _repository.restoreItem(subtaskId);
+    if (isClosed) return;
+    if (result is Err<Item>) return emit(ProjectError(result.failure));
+    if (state case ProjectLoaded(:final project)) {
+      await _refreshSubtasks(project);
+    }
+  }
+
   Future<void> _refreshSubtasks(Item project) async {
     final countsResult = await _repository.getSubtaskCounts(project.id);
     final subtasksResult = await _repository.getSubtasks(project.id);
+    if (isClosed) return;
 
     final int completed;
     final int total;
@@ -115,5 +138,11 @@ class ProjectCubit extends Cubit<ProjectState> {
       completedCount: completed,
       totalCount: total,
     ));
+  }
+
+  @override
+  Future<void> close() async {
+    await _changes?.cancel();
+    return super.close();
   }
 }

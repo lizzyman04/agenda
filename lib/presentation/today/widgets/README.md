@@ -13,7 +13,7 @@ The pieces of Hoje. Plain data and callbacks in, widgets out; only the quote gat
 | `daily_quote_dialog.dart` | 85 | The quote as one block of colour |
 | `money_strip.dart` | 147 | Balance and the oldest payment due; `MoneyStrip.dueBy` picks the payments |
 | `today_board.dart` | 136 | The 1-3-5 layout, with free slots and "Mais para hoje" |
-| `task_block.dart` | 124 | A big or medium task as a block of colour |
+| `task_block.dart` | 137 | A big or medium task as a block of colour |
 | `small_task_tile.dart` | 86 | A small task |
 | `empty_slot.dart` | 49 | A free slot that adds a task of that size |
 

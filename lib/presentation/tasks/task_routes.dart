@@ -16,20 +16,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 void openTaskForm(BuildContext context, {Item? draft}) =>
     _push(context, TaskFormScreen(draft: draft));
 
+/// Opens the form to edit [item].
+void openEditForm(BuildContext context, Item item) =>
+    _push(context, TaskFormScreen(item: item));
+
 /// Opens [item]: a project on its own screen, anything else on the detail.
 void openItem(BuildContext context, Item item) {
   if (item.type != ItemType.project) {
     return _push(context, TaskDetailScreen(item: item));
   }
-  unawaited(
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder:
-            (_) => BlocProvider<ProjectCubit>(
-              create: (_) => getIt<ProjectCubit>(),
-              child: ProjectScreen(projectId: item.id),
-            ),
-      ),
+  _push(
+    context,
+    BlocProvider<ProjectCubit>(
+      create: (_) => getIt<ProjectCubit>(),
+      child: ProjectScreen(projectId: item.id),
     ),
   );
 }

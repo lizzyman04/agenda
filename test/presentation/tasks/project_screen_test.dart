@@ -4,6 +4,7 @@ import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/screens/project_screen.dart';
+import 'package:agenda/presentation/today/widgets/empty_slot.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -47,7 +48,7 @@ void main() {
     });
 
     testWidgets(
-        'tapping FAB opens AddSubtaskSheet with a title field and submit '
+        'the add slot opens AddSubtaskSheet with a title field and submit '
         'button', (tester) async {
       final project = _makeProject(1);
       final loaded = ProjectLoaded(
@@ -66,11 +67,11 @@ void main() {
       await tester.pumpWidget(_buildTestWidget(cubit));
       await tester.pump();
 
-      await tester.tap(find.byType(FloatingActionButton));
+      await tester.tap(find.byType(EmptySlot));
       await tester.pumpAndSettle();
 
       expect(find.text('Subtask title'), findsOneWidget);
-      expect(find.widgetWithText(ElevatedButton, 'Add subtask'),
+      expect(find.widgetWithText(FilledButton, 'Add subtask'),
           findsOneWidget);
     });
 
@@ -98,11 +99,11 @@ void main() {
       await tester.pumpWidget(_buildTestWidget(cubit));
       await tester.pump();
 
-      await tester.tap(find.byType(FloatingActionButton));
+      await tester.tap(find.byType(EmptySlot));
       await tester.pumpAndSettle();
 
       await tester.enterText(find.byType(TextField), 'Buy milk');
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Add subtask'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Add subtask'));
       await tester.pumpAndSettle();
 
       verify(() => cubit.addSubtask(projectId: 1, title: 'Buy milk'))
@@ -130,10 +131,10 @@ void main() {
       await tester.pumpWidget(_buildTestWidget(cubit));
       await tester.pump();
 
-      await tester.tap(find.byType(FloatingActionButton));
+      await tester.tap(find.byType(EmptySlot));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Add subtask'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Add subtask'));
       await tester.pumpAndSettle();
 
       verifyNever(

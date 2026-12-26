@@ -374,12 +374,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gtdGuideDesc => '8 questions to clarify and prioritize';
 
   @override
-  String get detailDates => 'Dates';
-
-  @override
-  String get detailFlags => 'Flags';
-
-  @override
   String get removeButton => 'Remove';
 
   @override
@@ -715,12 +709,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get labelStatus => 'Status';
-
-  @override
-  String get statusCompleted => 'Completed';
-
-  @override
-  String get statusPending => 'Pending';
 
   @override
   String get financeTabLabel => 'Finance';

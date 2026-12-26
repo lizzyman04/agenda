@@ -3,16 +3,9 @@ import 'package:agenda/application/tasks/project/project_state.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-// ---------------------------------------------------------------------------
-// Add-subtask sheet — StatefulWidget owning/disposing its controller
-// ---------------------------------------------------------------------------
-
 /// Bottom sheet for adding a subtask to a project.
 ///
-/// Owns and disposes its own [TextEditingController] — this is
-/// the correct controller-lifecycle pattern the rest of the codebase is
-/// being retrofitted to match. Do not alter where the controller is
-/// created or disposed.
+/// Owns its [TextEditingController], so it lives as long as the field.
 class AddSubtaskSheet extends StatefulWidget {
   const AddSubtaskSheet({
     required this.projectId,
@@ -50,7 +43,7 @@ class AddSubtaskSheetState extends State<AddSubtaskSheet> {
     final state = widget.cubit.state;
     if (state is ProjectError) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(state.failure.message)),
+        SnackBar(content: Text(AppLocalizations.of(context).errorSaveFailed)),
       );
       return; // keep sheet open so user can retry
     }
@@ -62,24 +55,24 @@ class AddSubtaskSheetState extends State<AddSubtaskSheet> {
     final l10n = AppLocalizations.of(context);
     return Padding(
       padding: EdgeInsets.only(
-        left: 16,
-        right: 16,
-        top: 16,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 16,
+        left: 20,
+        right: 20,
+        top: 24,
+        bottom: MediaQuery.of(context).viewInsets.bottom + 20,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           TextField(
             controller: _controller,
             autofocus: true,
-            decoration: InputDecoration(
-              hintText: l10n.subtaskTitleHint,
-              border: const OutlineInputBorder(),
-            ),
+            textCapitalization: TextCapitalization.sentences,
+            onSubmitted: (_) => _submit(),
+            decoration: InputDecoration(labelText: l10n.subtaskTitleHint),
           ),
           const SizedBox(height: 12),
-          ElevatedButton(
+          FilledButton(
             onPressed: _submit,
             child: Text(l10n.addSubtask),
           ),

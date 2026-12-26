@@ -386,12 +386,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get gtdGuideDesc => '8 perguntas para esclarecer e priorizar';
 
   @override
-  String get detailDates => 'Datas';
-
-  @override
-  String get detailFlags => 'Marcadores';
-
-  @override
   String get removeButton => 'Remover';
 
   @override
@@ -729,12 +723,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get labelStatus => 'Status';
-
-  @override
-  String get statusCompleted => 'Concluída';
-
-  @override
-  String get statusPending => 'Pendente';
 
   @override
   String get financeTabLabel => 'Finanças';
@@ -2044,12 +2032,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get gtdGuideDesc => '8 perguntas para esclarecer e priorizar';
 
   @override
-  String get detailDates => 'Datas';
-
-  @override
-  String get detailFlags => 'Marcadores';
-
-  @override
   String get removeButton => 'Remover';
 
   @override
@@ -2387,12 +2369,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get labelStatus => 'Status';
-
-  @override
-  String get statusCompleted => 'Concluída';
-
-  @override
-  String get statusPending => 'Pendente';
 
   @override
   String get financeTabLabel => 'Finanças';

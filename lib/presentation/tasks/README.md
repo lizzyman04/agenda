@@ -18,6 +18,7 @@ tasks/
 │   └── detail/  the task detail screen's cards and chips
 ├── task_routes.dart  opens the form, a task or a project from any tab
 ├── task_actions.dart  completes, undoes, and fills a 1-3-5 slot from any tab
+├── task_delete.dart  asks, deletes a task or project, and offers undo
 └── form/      the create/edit form and its GTD clarification guide —
                 a self-contained sub-slice with its own README
 ```

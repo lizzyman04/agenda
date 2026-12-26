@@ -136,18 +136,17 @@ void main() {
       await tester.pumpWidget(_buildTestWidget(cubit, item));
       await tester.pump();
 
-      // Hero card: title + description
+      // Hero card
       expect(find.text('Plan the trip'), findsOneWidget);
-      expect(find.text('Book flights and hotel'), findsOneWidget);
 
-      // Dates card
-      expect(find.text('Dates'), findsOneWidget);
+      // Classification and dates
+      expect(find.text('Do Now'), findsOneWidget);
+      expect(find.text('Medium'), findsOneWidget);
+      expect(find.text('Next action'), findsOneWidget);
+      expect(find.textContaining('09:00'), findsWidgets);
+      expect(find.text('Weekly'), findsOneWidget);
 
-      // Flags card
-      expect(find.text('Flags'), findsOneWidget);
-
-      // GTD card
-      expect(find.text('GTD'), findsOneWidget);
+      // GTD
       expect(find.text('@home'), findsOneWidget);
       expect(find.text('Travel agent'), findsOneWidget);
 
@@ -157,6 +156,8 @@ void main() {
       // Action bar
       expect(find.byIcon(Icons.delete_outline), findsOneWidget);
       expect(find.byIcon(Icons.edit_outlined), findsOneWidget);
+
+      await tester.scrollUntilVisible(find.text('Book flights and hotel'), 100);
     });
 
     testWidgets(
@@ -212,7 +213,7 @@ void main() {
     // The finance chip once rendered "Ligado a Dívidas #1" —
     // the entity kind plus a raw Isar id — instead of naming the linked debt.
     // The fixture title stays PT because that is the default
-    // language; the harness runs the `en` locale, so the prefix is "Linked to".
+    // language.
     testWidgets('finance chip names the linked debt instead of its raw id',
         (tester) async {
       final item = Item(
@@ -244,7 +245,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final l10n = await AppLocalizations.delegate.load(const Locale('en'));
-      expect(find.text('${l10n.linkedTo} Empréstimo Joao'), findsOneWidget);
+      expect(find.text('Empréstimo Joao'), findsOneWidget);
       expect(find.textContaining('#1'), findsNothing);
     });
 

@@ -31,7 +31,7 @@ Future<void> completeWithUndo(BuildContext context, Item item) async {
   final l10n = AppLocalizations.of(context);
   await tasks.completeItem(item);
   if (item.recurrenceRule != null || tasks.state is TaskListError) return;
-  _offerUndo(
+  offerUndo(
     messenger,
     l10n,
     l10n.taskCompleted,
@@ -74,7 +74,7 @@ Future<void> _placeToday(
     dueDate: late ? due : day,
   );
   if (!await tasks.updateItem(placed)) return;
-  _offerUndo(messenger, l10n, l10n.slotPlaced(item.title), () async {
+  offerUndo(messenger, l10n, l10n.slotPlaced(item.title), () async {
     // As it is now, so an edit or a completion made meanwhile is kept.
     final state = today.state;
     final found =
@@ -88,7 +88,8 @@ Future<void> _placeToday(
   });
 }
 
-void _offerUndo(
+/// Shows [message] with a way back for a few seconds.
+void offerUndo(
   ScaffoldMessengerState messenger,
   AppLocalizations l10n,
   String message,
