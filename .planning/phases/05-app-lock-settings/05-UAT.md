@@ -27,7 +27,7 @@ result: [pending]
 
 ### 4. Android and iOS: forgot PIN
 expected: Coming back after the timeout asks for the device check again; with biometric unlock off, only the device PIN, pattern or password is accepted
-result: [pending]
+result: [pending] — seen on 2026-12-26 (Android): with biometric unlock off, only the device password is offered. Left: finish the reset, the timeout, iOS
 
 ### 5. Android 7 to 10: forgot PIN with biometric unlock off
 expected: With a fingerprint enrolled, a dialog explains why the reset is refused; without one, the system asks for the device credential
@@ -35,7 +35,7 @@ result: [pending]
 
 ### 6. Android: lock right after deleting a task
 expected: No Undo bar shows on the lock screen, with TalkBack off and on
-result: [pending]
+result: [pending] — seen on 2026-12-26: no Undo on the lock screen with TalkBack off. Left: TalkBack on
 
 ### 7. iOS: forgot PIN with biometric unlock off
 expected: The passcode sheet opens at once and never scans a face or finger; cancel returns to the keypad

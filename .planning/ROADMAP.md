@@ -85,7 +85,7 @@ Plans:
   4. JSON and CSV exports contain every record type
   5. An import shows a preview, saves a safety backup and either completes or changes nothing
 
-**Plans**: 1/1 complete; 10 phone checks remain in `04-UAT.md`
+**Plans**: 1/1 complete; 7 of 10 phone checks remain in `04-UAT.md`
 
 Plans:
 
