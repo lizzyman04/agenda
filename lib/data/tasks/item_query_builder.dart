@@ -5,9 +5,9 @@ import 'package:isar_community/isar.dart';
 ///
 /// Extracted from `ItemDao` as a top-level function because it is pure
 /// `QueryBuilder` composition — no private DAO state is required, only the
-/// public [IsarCollection] type.
+/// public query type. [rows] sets the order the rows are read in.
 QueryBuilder<ItemModel, ItemModel, QAfterFilterCondition> buildItemFilterQuery(
-  IsarCollection<ItemModel> collection, {
+  QueryBuilder<ItemModel, ItemModel, QAfterWhere> rows, {
   ItemType? type,
   bool? isUrgent,
   bool? isImportant,
@@ -29,7 +29,7 @@ QueryBuilder<ItemModel, ItemModel, QAfterFilterCondition> buildItemFilterQuery(
   final resolvedDateFrom = dueDateFrom;
   final resolvedDateTo = dueDateTo;
   final resolvedParentId = parentId;
-  return collection
+  return rows
       .filter()
       .deletedAtIsNull()
       .optional(
@@ -58,7 +58,11 @@ QueryBuilder<ItemModel, ItemModel, QAfterFilterCondition> buildItemFilterQuery(
       )
       .optional(
         resolvedDateTo != null && resolvedDateFrom == null,
-        (q) => q.and().dueDateLessThan(resolvedDateTo, include: true),
+        // Isar sorts null before every date, so undated tasks need excluding.
+        (q) => q.and().dueDateIsNotNull().and().dueDateLessThan(
+          resolvedDateTo,
+          include: true,
+        ),
       )
       .optional(
         resolvedParentId != null,

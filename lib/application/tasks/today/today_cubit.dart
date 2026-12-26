@@ -63,8 +63,7 @@ class TodayCubit extends Cubit<TodayState> {
     final day = _clock();
     final tomorrow = DateTime(day.year, day.month, day.day + 1);
     final results = await Future.wait([
-      // A closed range: an open one also returns tasks with no due date,
-      // and enough of those would push today's past the query limit.
+      // A closed range, like the one below, so both read the same way.
       _items.filterItems(
         dueDateFrom: DateTime(2000),
         dueDateTo: tomorrow,

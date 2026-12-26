@@ -16,7 +16,7 @@ abstract class ItemRepository {
   AsyncResult<Item> getItem(int id);
 
   /// Returns all active (non-deleted) items of [type].
-  /// Apply limit(500) inside the implementation — T-02-02.
+  /// Capped at the 500 newest.
   AsyncResult<List<Item>> getItemsByType(ItemType type);
 
   /// Returns all active subtasks whose parentId == [projectId].
@@ -40,7 +40,7 @@ abstract class ItemRepository {
 
   /// Multi-criteria filter — all parameters are optional (TASK-12).
   /// null parameter = not filtered on that axis.
-  /// All queries apply deletedAtIsNull() first and limit(500) — T-02-02.
+  /// Skips deleted items; capped at the 500 newest.
   AsyncResult<List<Item>> filterItems({
     ItemType? type,
     EisenhowerQuadrant? quadrant,

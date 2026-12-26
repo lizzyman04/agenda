@@ -4,10 +4,9 @@ import 'package:isar_community/isar.dart';
 /// Reminder-planning reads over [ItemModel].
 ///
 /// These are deliberately NOT display-list reads. Every list query on
-/// `ItemDao` applies `.limit(500)` with no `sortBy`; Isar returns unsorted
-/// rows in id order, so that cap silently keeps the OLDEST 500 and drops the
-/// rest. A reminder or briefing count built on such a read would ignore
-/// every task past row 500 without any error. The two functions below avoid
+/// `ItemDao` keeps the 500 newest tasks, whatever their due date. A reminder
+/// or briefing count built on such a read would ignore the older ones
+/// without any error. The two functions below avoid
 /// that: one sorts BEFORE it limits, the other does not limit at all.
 
 /// Returns the [limit] soonest remindable items, ascending by due date.

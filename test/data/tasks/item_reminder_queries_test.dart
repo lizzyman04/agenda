@@ -1,10 +1,7 @@
 // Behavioral regression coverage for the reminder-planning item reads.
 //
-// Every list query on `ItemDao` applies `.limit(500)` with no `sortBy`. Isar
-// returns unsorted rows in id order, so that cap keeps the OLDEST 500 rows and
-// silently drops the rest. A reminder read built on
-// it would plan notifications for the lowest ids rather than the soonest due
-// dates. These tests run against a real Isar collection (via
+// Every list query on `ItemDao` caps by id. A reminder read built on one would
+// plan notifications for a range of ids rather than the soonest due dates. These tests run against a real Isar collection (via
 // `IsarTestHarness`), with ids deliberately in the OPPOSITE order of due
 // dates, so an id-ordered cap returns visibly wrong rows. Only `IsarService`
 // (a thin wrapper whose `db` getter the DAO calls) is mocked.

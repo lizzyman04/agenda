@@ -6,7 +6,7 @@ import 'package:isar_community/isar.dart';
 
 /// Raw Isar query access for [ItemModel].
 ///
-/// All list queries apply .deletedAtIsNull() and .limit(500) — T-02-02.
+/// List queries skip deleted rows and stop at 500, keeping the newest.
 /// Never use findSync, putSync, deleteSync — async only.
 class ItemDao {
   const ItemDao(this._isarService);
@@ -16,33 +16,33 @@ class ItemDao {
   IsarCollection<ItemModel> get _collection =>
       _isarService.db.collection<ItemModel>();
 
+  /// Newest first, so that a cap drops the oldest rows and not the task just
+  /// created. Lists are turned back to oldest first by [_newest].
+  QueryBuilder<ItemModel, ItemModel, QAfterWhere> get _newestFirst =>
+      _collection.where(sort: Sort.desc).anyId();
+
+  Future<List<ItemModel>> _newest(
+    QueryBuilder<ItemModel, ItemModel, QAfterFilterCondition> query,
+  ) async => (await query.limit(500).findAll()).reversed.toList();
+
   // --- Reads ---
 
   Future<ItemModel?> findById(int id) async => _collection.get(id);
 
-  Future<List<ItemModel>> findByType(ItemType type) async => _collection
-      .filter()
-      .typeEqualTo(type)
-      .and()
-      .deletedAtIsNull()
-      .limit(500)
-      .findAll();
+  Future<List<ItemModel>> findByType(ItemType type) => _newest(
+    _newestFirst.filter().typeEqualTo(type).and().deletedAtIsNull(),
+  );
 
-  Future<List<ItemModel>> findSubtasks(int projectId) async => _collection
-      .filter()
-      .parentIdEqualTo(projectId)
-      .and()
-      .deletedAtIsNull()
-      .limit(500)
-      .findAll();
+  Future<List<ItemModel>> findSubtasks(int projectId) => _newest(
+    _newestFirst.filter().parentIdEqualTo(projectId).and().deletedAtIsNull(),
+  );
 
-  Future<List<ItemModel>> searchByTitle(String query) async => _collection
-      .filter()
-      .deletedAtIsNull()
-      .and()
-      .titleContains(query, caseSensitive: false)
-      .limit(500)
-      .findAll();
+  Future<List<ItemModel>> searchByTitle(String query) => _newest(
+    _newestFirst.filter().deletedAtIsNull().and().titleContains(
+      query,
+      caseSensitive: false,
+    ),
+  );
 
   Future<List<ItemModel>> filterItems({
     ItemType? type,
@@ -53,9 +53,9 @@ class ItemDao {
     DateTime? dueDateTo,
     int? parentId,
     bool showCompleted = false,
-  }) async {
-    return buildItemFilterQuery(
-      _collection,
+  }) => _newest(
+    buildItemFilterQuery(
+      _newestFirst,
       type: type,
       isUrgent: isUrgent,
       isImportant: isImportant,
@@ -64,38 +64,38 @@ class ItemDao {
       dueDateTo: dueDateTo,
       parentId: parentId,
       showCompleted: showCompleted,
-    ).limit(500).findAll();
-  }
+    ),
+  );
 
   /// Count subtasks for rollup — O(1) with index.
-  Future<int> countSubtasks(int projectId) async => _collection
-      .filter()
-      .parentIdEqualTo(projectId)
-      .and()
-      .deletedAtIsNull()
-      .count();
+  Future<int> countSubtasks(int projectId) async =>
+      _collection
+          .filter()
+          .parentIdEqualTo(projectId)
+          .and()
+          .deletedAtIsNull()
+          .count();
 
-  Future<int> countCompletedSubtasks(int projectId) async => _collection
-      .filter()
-      .parentIdEqualTo(projectId)
-      .and()
-      .deletedAtIsNull()
-      .and()
-      .isCompletedEqualTo(true)
-      .count();
+  Future<int> countCompletedSubtasks(int projectId) async =>
+      _collection
+          .filter()
+          .parentIdEqualTo(projectId)
+          .and()
+          .deletedAtIsNull()
+          .and()
+          .isCompletedEqualTo(true)
+          .count();
 
   /// Reminder reads (see item_reminder_queries.dart); never display lists.
   Future<List<ItemModel>> findRemindable({
     required DateTime from,
     required int limit,
-  }) =>
-      findRemindableItems(_collection, from: from, limit: limit);
+  }) => findRemindableItems(_collection, from: from, limit: limit);
 
   Future<List<ItemModel>> findDueInWindow({
     required DateTime from,
     required DateTime toExclusive,
-  }) =>
-      findItemsDueInWindow(_collection, from: from, toExclusive: toExclusive);
+  }) => findItemsDueInWindow(_collection, from: from, toExclusive: toExclusive);
 
   // --- Writes ---
 
@@ -131,16 +131,13 @@ class ItemDao {
   /// Queries only the gtdContext field — avoids loading full ItemModel
   /// objects for what is logically a projection query.
   Future<List<String>> findDistinctGtdContexts() async {
-    final models = await _collection
-        .filter()
-        .deletedAtIsNull()
-        .gtdContextIsNotNull()
-        .findAll();
-    return models
-        .map((m) => m.gtdContext!)
-        .toSet()
-        .toList()
-      ..sort();
+    final models =
+        await _collection
+            .filter()
+            .deletedAtIsNull()
+            .gtdContextIsNotNull()
+            .findAll();
+    return models.map((m) => m.gtdContext!).toSet().toList()..sort();
   }
 
   // --- Watch ---
