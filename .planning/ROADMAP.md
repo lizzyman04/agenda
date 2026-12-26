@@ -144,7 +144,7 @@ Plans:
   6. All screens work in PT and EN, at 320 px width and 200% text, with 44 px touch targets and reduced motion respected
   7. The full test suite passes and the lock guarantees of Phase 5 still hold
 
-**Plans**: 6/8 plans executed
+**Plans**: 7/8 plans executed
 
 Plans:
 
@@ -154,7 +154,7 @@ Plans:
 - [x] 06-04-PLAN.md — Matriz with drag, "Mover" and undo
 - [x] 06-05-PLAN.md — Task list, 1-3-5, GTD, detail, forms and project
 - [x] 06-06-PLAN.md — Finance screens and forms
-- [ ] 06-07 — Settings, lock, welcome, notifications and backup
+- [x] 06-07-PLAN.md — Settings, lock, welcome, notifications and backup
 - [ ] 06-08 — Whole-app check: small screens, large text, touch targets, both languages
 
 ## Before Release
@@ -173,4 +173,4 @@ Known points to settle before the first release, in no fixed phase:
 | 3. Finances | 1/1 | Complete |
 | 4. Notifications and Backup | 1/1 | Phone checks pending |
 | 5. App Lock and Settings | 4/4 | Phone checks pending |
-| 6. Interface | 6/8 | In Progress |
+| 6. Interface | 7/8 | In Progress |

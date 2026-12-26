@@ -9,7 +9,7 @@ progress:
   total_phases: 6
   completed_phases: 3
   total_plans: 16
-  completed_plans: 14
+  completed_plans: 15
 ---
 
 # Project State
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md
 ## Current Position
 
 Phase: 06 (Interface)
-Plan: 7 of 8
+Plan: 8 of 8
 Status: Executing
 
-**Next:** 06-07, settings, lock, welcome, notifications and backup
+**Next:** 06-08, whole-app check: small screens, large text, touch targets, both languages
 
 ## Accumulated Context
 
