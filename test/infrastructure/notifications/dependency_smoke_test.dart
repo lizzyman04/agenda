@@ -17,7 +17,7 @@ import 'package:timezone/timezone.dart' as tz;
 void main() {
   test('flutter_local_notifications 21.0.0 API names compile', () {
     const settings = InitializationSettings(
-      android: AndroidInitializationSettings('ic_notification'),
+      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
       iOS: DarwinInitializationSettings(
         requestAlertPermission: false,
         requestBadgePermission: false,
