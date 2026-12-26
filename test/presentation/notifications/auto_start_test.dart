@@ -96,6 +96,25 @@ void main() {
     expect(prefs.get(StorageKeys.autoStartTold), isNull);
   });
 
+  testWidgets('shows after the PIN is typed', (tester) async {
+    whenListen(
+      lock,
+      Stream.fromFuture(
+        Future.delayed(
+          const Duration(seconds: 5),
+          () => const AppLockState(pinEnabled: true, locked: false),
+        ),
+      ),
+      initialState: const AppLockState(pinEnabled: true, locked: true),
+    );
+    await pump(tester, gate);
+    expect(notice, findsNothing);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(notice, findsOneWidget);
+  });
+
   testWidgets('other makers see neither the notice nor the row', (
     tester,
   ) async {

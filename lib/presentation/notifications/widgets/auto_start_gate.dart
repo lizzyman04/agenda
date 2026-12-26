@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:agenda/application/lock/app_lock_cubit.dart';
+import 'package:agenda/application/lock/app_lock_state.dart';
 import 'package:agenda/application/notifications/auto_start_cubit.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// Tells the user once, over [child], that this device may drop reminders
 /// while the app is closed.
 ///
-/// It checks on every return to the app, and waits while the lock or another
+/// It checks on every return to the app and every unlock, and waits while the lock or another
 /// screen or dialog is in view.
 class AutoStartGate extends StatefulWidget {
   const AutoStartGate({required this.child, super.key});
@@ -76,8 +77,14 @@ class _AutoStartGateState extends State<AutoStartGate> {
   }
 
   @override
-  Widget build(BuildContext context) => BlocListener<AutoStartCubit, bool>(
-    listener: (_, _) => _schedule(),
+  Widget build(BuildContext context) => MultiBlocListener(
+    listeners: [
+      BlocListener<AutoStartCubit, bool>(listener: (_, _) => _schedule()),
+      BlocListener<AppLockCubit, AppLockState>(
+        listenWhen: (before, after) => before.locked && !after.locked,
+        listener: (_, _) => _schedule(),
+      ),
+    ],
     child: widget.child,
   );
 }
