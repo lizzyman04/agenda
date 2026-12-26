@@ -31,22 +31,12 @@ class DebtCubit extends Cubit<DebtState> {
   }
 
   /// Creates a new debt.
-  Future<void> createDebt(Debt debt) async {
-    final result = await _repository.createDebt(debt);
-    if (result is Err<Debt>) {
-      emit(DebtError(result.failure));
-    }
-    // watchChanges() fires reload automatically
-  }
+  Future<bool> createDebt(Debt debt) async =>
+      await _repository.createDebt(debt) is Success<Debt>;
 
   /// Updates an existing debt.
-  Future<void> updateDebt(Debt debt) async {
-    final result = await _repository.updateDebt(debt);
-    if (result is Err<Debt>) {
-      emit(DebtError(result.failure));
-    }
-    // watchChanges() fires reload automatically
-  }
+  Future<bool> updateDebt(Debt debt) async =>
+      await _repository.updateDebt(debt) is Success<Debt>;
 
   /// Toggles the paid status for the debt with [id].
   ///

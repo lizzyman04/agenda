@@ -1,6 +1,7 @@
 import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// A small heading above a group of fields.
 class FormHeading extends StatelessWidget {
@@ -28,6 +29,8 @@ class FormInput extends StatelessWidget {
     this.autofocus = false,
     this.maxLines = 1,
     this.validator,
+    this.keyboardType,
+    this.inputFormatters,
     super.key,
   });
 
@@ -38,6 +41,8 @@ class FormInput extends StatelessWidget {
   final bool autofocus;
   final int maxLines;
   final FormFieldValidator<String>? validator;
+  final TextInputType? keyboardType;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +60,8 @@ class FormInput extends StatelessWidget {
       maxLines: maxLines,
       textCapitalization: TextCapitalization.sentences,
       validator: validator,
+      keyboardType: keyboardType,
+      inputFormatters: inputFormatters,
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
@@ -72,6 +79,10 @@ class FormInput extends StatelessWidget {
     );
   }
 }
+
+/// Refuses an empty field with [message].
+FormFieldValidator<String> requiredText(String message) =>
+    (text) => text == null || text.trim().isEmpty ? message : null;
 
 /// One choice out of a few, as pills that wrap.
 class ChoicePills<T> extends StatelessWidget {

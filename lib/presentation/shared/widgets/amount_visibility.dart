@@ -39,6 +39,11 @@ String shownAmount(BuildContext context, int amountCents, Locale locale) {
       : formatAmount(amountCents, symbol, locale);
 }
 
+/// The symbol of the chosen currency.
+String currencySymbolOf(BuildContext context) =>
+    AmountVisibility._of(context)?.currencySymbol ??
+    Currencies.fallback.symbol;
+
 /// The eye that hides or shows every amount in the app.
 class HideAmountsButton extends StatelessWidget {
   const HideAmountsButton({super.key});

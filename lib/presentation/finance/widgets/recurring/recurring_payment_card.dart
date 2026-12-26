@@ -2,7 +2,7 @@ import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/widgets/money_row.dart';
-import 'package:agenda/presentation/finance/widgets/recurring/recurring_payment_schedule_fields.dart';
+import 'package:agenda/presentation/finance/widgets/recurring/cycle_name.dart';
 import 'package:agenda/presentation/finance/widgets/swipe_to_delete.dart';
 import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';

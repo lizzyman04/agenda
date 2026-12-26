@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:agenda/application/finance/transaction/transaction_cubit.dart';
 import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/core/utils/amount_parser.dart';
@@ -8,17 +10,18 @@ import 'package:agenda/domain/finance/transaction/transaction_type.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/transaction_form_logic.dart';
 import 'package:agenda/presentation/finance/transaction_form_model.dart';
-import 'package:agenda/presentation/finance/widgets/transaction/transaction_form_fields.dart';
-import 'package:agenda/presentation/finance/widgets/transaction/transaction_form_pickers.dart';
-import 'package:agenda/presentation/finance/widgets/transaction/transaction_form_scaffold.dart';
-import 'package:agenda/presentation/finance/widgets/transaction/transaction_form_submit.dart';
+import 'package:agenda/presentation/finance/widgets/form/amount_display.dart';
+import 'package:agenda/presentation/finance/widgets/form/category_strip.dart';
+import 'package:agenda/presentation/finance/widgets/form/date_pills.dart';
+import 'package:agenda/presentation/finance/widgets/form/finance_form_page.dart';
+import 'package:agenda/presentation/finance/widgets/form/number_pad.dart';
+import 'package:agenda/presentation/shared/widgets/view_switcher.dart';
+import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Form screen for creating/editing a transaction.
-///
-/// Owns the text controllers and the mutable [TransactionFormModel]; load,
-/// save and picker logic live in the sibling `transaction_form_*` files.
+/// Creates or edits a transaction: the amount on a number pad, then the
+/// category, note and date.
 class TransactionFormScreen extends StatefulWidget {
   const TransactionFormScreen({super.key, this.transaction});
 
@@ -29,122 +32,109 @@ class TransactionFormScreen extends StatefulWidget {
 }
 
 class _TransactionFormScreenState extends State<TransactionFormScreen> {
-  final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _amountController;
-  late final TextEditingController _noteController;
-  late TransactionFormModel _model;
-
-  bool get _isEditing => widget.transaction != null;
+  late final TextEditingController _note;
+  late final TransactionFormModel _model;
 
   @override
   void initState() {
     super.initState();
-    final tx = widget.transaction;
-    _amountController = TextEditingController(
-      text: formatCentsForInput(tx?.amountCents ?? 0),
-    );
-    _noteController = TextEditingController(text: tx?.note ?? '');
-    _model = TransactionFormModel.from(tx);
-    _loadFormData();
+    _note = TextEditingController(text: widget.transaction?.note ?? '');
+    _model = TransactionFormModel.from(widget.transaction);
+    unawaited(_load());
   }
 
   @override
   void dispose() {
-    _amountController.dispose();
-    _noteController.dispose();
+    _note.dispose();
     super.dispose();
   }
 
-  Future<void> _loadFormData() async {
-    setState(() => _model.loadingCategories = true);
+  Future<void> _load() async {
     final data = await loadTransactionFormData(
       getIt<TransactionCategoryRepository>(),
       getIt<GoalRepository>(),
-      preselectedCategoryId: widget.transaction?.categoryId,
     );
     if (!mounted) return;
     setState(() {
-      _model.allCategories = data.categories;
-      _model.activeGoals = data.activeGoals;
-      _model.loadingCategories = false;
-      if (_isEditing && _model.category == null) {
-        _model.category = data.preselectedCategory;
-      }
+      _model
+        ..allCategories = data.categories
+        ..activeGoals = data.activeGoals;
     });
   }
 
-  Future<void> _pickCategory() async {
-    final picked = await pickTransactionCategory(
-      context: context,
-      categories: _model.filteredCategories,
-      selectedCategoryId: _model.category?.id,
-    );
-    if (picked != null && mounted) setState(() => _model.category = picked);
-  }
-
-  Future<void> _pickDate() async {
-    final picked = await pickTransactionDate(context, _model.date);
-    if (picked != null && mounted) setState(() => _model.date = picked);
-  }
-
-  Future<void> _pickGoal() async {
-    if (_model.activeGoals.isEmpty) return;
-    final picked = await pickTransactionGoal(
-      context: context,
-      activeGoals: _model.activeGoals,
-      selectedGoalId: _model.goalId,
-    );
-    if (mounted) setState(() => _model.goalId = picked);
-  }
-
-  Future<void> _save() async {
-    final saved = await submitTransactionForm(
-      context: context,
-      formKey: _formKey,
-      cubit: context.read<TransactionCubit>(),
-      isEditing: _isEditing,
-      original: widget.transaction,
+  Future<bool> _save() {
+    final original = widget.transaction;
+    final note = _note.text.trim();
+    final cubit = context.read<TransactionCubit>();
+    final transaction = buildTransactionToSave(
+      original: original,
       type: _model.type,
-      category: _model.category,
+      amountCents: parseAmountCentsOrNull(_model.amountText)!,
+      categoryId: _model.categoryId!,
       date: _model.date,
+      note: note.isEmpty ? null : note,
       linkedGoalId: _model.goalId,
-      amountText: _amountController.text,
-      noteText: _noteController.text,
+      now: DateTime.now(),
     );
-    if (saved && mounted) Navigator.of(context).pop();
+    return original == null
+        ? cubit.createTransaction(transaction)
+        : cubit.updateTransaction(transaction);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return TransactionFormScaffold(
-      formKey: _formKey,
-      isEditing: _isEditing,
+    return FinanceFormPage(
+      title:
+          widget.transaction == null
+              ? l10n.newTransaction
+              : l10n.editTransaction,
+      saveLabel: l10n.saveTransaction,
       onSave: _save,
-      fields: TransactionFormFields(
-        amountController: _amountController,
-        noteController: _noteController,
-        selectedType: _model.type,
-        categoryDisplay: resolveCategoryDisplay(
-          _model.category,
-          preferEnglish: Localizations.localeOf(context).languageCode == 'en',
-          fallback: l10n.fieldCategory,
-        ),
-        loadingCategories: _model.loadingCategories,
-        selectedDate: _model.date,
-        goalDisplay:
-            resolveGoalDisplay(_model.goalId, _model.activeGoals, l10n.noLink),
-        showGoalLink: _model.showGoalLink,
-        onTypeChanged:
-            (type) => setState(() {
-              _model.type = type;
-              _model.category = null;
-              if (type == TransactionType.income) _model.goalId = null;
-            }),
-        onPickCategory: _pickCategory,
-        onPickDate: _pickDate,
-        onPickGoal: _model.activeGoals.isNotEmpty ? _pickGoal : null,
+      keypad: NumberPad(
+        text: _model.amountText,
+        onChanged: (text) => setState(() => _model.amountText = text),
       ),
+      children: [
+        ViewSwitcher<TransactionType>(
+          options: {
+            TransactionType.expense: l10n.expense,
+            TransactionType.income: l10n.income,
+          },
+          selected: _model.type,
+          onSelected: (type) => setState(() => _model.changeType(type)),
+        ),
+        AmountDisplay(text: _model.amountText),
+        CategoryStrip(
+          categories: _model.categories,
+          selectedId: _model.categoryId,
+          onSelected: (id) => setState(() => _model.categoryId = id),
+        ),
+        const SizedBox(height: 12),
+        FormInput(controller: _note, label: l10n.fieldNote),
+        DatePills(
+          heading: l10n.fieldDate,
+          presets: [
+            (dayFromToday(), l10n.dueToday),
+            (dayFromToday(days: -1), l10n.dayYesterday),
+          ],
+          date: _model.date,
+          first: DateTime(2020),
+          last: DateTime(2100),
+          onChanged: (date) => setState(() => _model.date = date),
+        ),
+        if (_model.offersGoal) ...[
+          FormHeading(l10n.transactionGoal),
+          ChoicePills<int?>(
+            options: [
+              (null, l10n.noLink),
+              for (final goal in _model.activeGoals) (goal.id, goal.title),
+            ],
+            selected: _model.goalId,
+            onSelected: (id) => setState(() => _model.goalId = id),
+          ),
+        ],
+      ],
     );
   }
 }

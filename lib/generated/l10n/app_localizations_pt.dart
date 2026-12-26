@@ -1720,6 +1720,46 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get spendingOther => 'Outras';
+
+  @override
+  String get newTransaction => 'Nova transação';
+
+  @override
+  String get newDebt => 'Nova dívida';
+
+  @override
+  String get newRecurring => 'Novo pagamento';
+
+  @override
+  String get editDebt => 'Editar dívida';
+
+  @override
+  String get editGoal => 'Editar objetivo';
+
+  @override
+  String get editRecurring => 'Editar pagamento';
+
+  @override
+  String get fieldDate => 'Data';
+
+  @override
+  String get transactionGoal => 'Conta para um objetivo';
+
+  @override
+  String get amountErase => 'Apagar dígito';
+
+  @override
+  String inDays(int count) {
+    return 'Em $count dias';
+  }
+
+  @override
+  String inMonths(int count) {
+    return '$count meses';
+  }
+
+  @override
+  String get inOneYear => '1 ano';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -3438,4 +3478,44 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get spendingOther => 'Outras';
+
+  @override
+  String get newTransaction => 'Nova transação';
+
+  @override
+  String get newDebt => 'Nova dívida';
+
+  @override
+  String get newRecurring => 'Novo pagamento';
+
+  @override
+  String get editDebt => 'Editar dívida';
+
+  @override
+  String get editGoal => 'Editar objetivo';
+
+  @override
+  String get editRecurring => 'Editar pagamento';
+
+  @override
+  String get fieldDate => 'Data';
+
+  @override
+  String get transactionGoal => 'Conta para um objetivo';
+
+  @override
+  String get amountErase => 'Apagar dígito';
+
+  @override
+  String inDays(int count) {
+    return 'Em $count dias';
+  }
+
+  @override
+  String inMonths(int count) {
+    return '$count meses';
+  }
+
+  @override
+  String get inOneYear => '1 ano';
 }

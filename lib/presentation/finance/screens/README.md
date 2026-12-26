@@ -16,32 +16,24 @@ files in `../`.
 | `finance_overview_screen.dart` | 108 | The Finanças tab: `DashboardFigures` and the list of sections, which stays usable while the figures load or fail |
 | `finance_section_screen.dart` | 62 | `FinanceSection` and `FinanceSectionScreen` — one finance list as a page with a title |
 | `transaction_list_screen.dart` | 132 | Transactions by day, filtered by all, income or expenses; a swipe deletes, with undo |
-| `transaction_form_screen.dart` | 150 | Create/edit a transaction; owns the controllers and `TransactionFormModel`, delegates loading, submission and pickers |
+| `transaction_form_screen.dart` | 140 | Create or edit a transaction, with the amount on a number pad |
 | `budget_overview_screen.dart` | 145 | This month's total, the categories with a limit and those without one |
 | `debt_list_screen.dart` | 130 | Totals and the debts to pay, to receive and paid; the check marks as paid, a swipe deletes, with undo |
-| `debt_form_screen.dart` | 150 | Create/edit a debt |
-| `recurring_payment_screen.dart` | 110 | Recurring payments, paused ones included, each with a switch; a swipe deletes, with undo |
-| `recurring_payment_form_screen.dart` | 147 | Create/edit a recurring payment |
+| `debt_form_screen.dart` | 111 | Create/edit a debt |
+| `recurring_payment_screen.dart` | 114 | Recurring payments, paused ones included, each with a switch; a swipe deletes, with undo |
+| `recurring_payment_form_screen.dart` | 128 | Create/edit a recurring payment |
 
 ## Conventions in this slice
 
-- **The screen owns the controllers and the `GlobalKey<FormState>`**, and
-  disposes them. Everything else about a form — the fields, the app bar,
-  the pickers, the submit — is a helper under `../widgets/<entity>/` or a
-  pure function in `../`.
+- **The screen owns the controllers** and disposes them. The page, the
+  fields and the checks come from `../widgets/form/`.
 - **Awaited pop, then cubit.** A picker or sheet returns a value; the
   screen applies it in `setState` and only then calls the cubit. Never
   `unawaited(...)` from inside a sheet — that emits during teardown and
   races controller disposal.
-- **An undo SnackBar hides the current one before showing itself.**
-  `ScaffoldMessenger` queues SnackBars FIFO, so a destructive action must
-  capture the messenger once, call `hideCurrentSnackBar()` and only then
-  `showSnackBar(...)`. Without it a second delete inside the undo window
-  queues behind the first, and the SnackBar the user sees carries the
-  earlier delete's action closure — undo restores the wrong record. The
-  visible undo must always belong to the most recent action.
-- **Form screens sit close to the 150-line cap by design.** Adding a field
-  means adding it to the corresponding `*_form_fields.dart`, not here.
+- **Undo goes through `offerUndo`** (`presentation/tasks/task_actions.dart`),
+  which hides the previous message first: the visible undo always belongs to
+  the last delete.
 
 ## Upstream dependencies
 

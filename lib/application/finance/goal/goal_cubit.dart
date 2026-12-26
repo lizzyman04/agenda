@@ -56,22 +56,17 @@ class GoalCubit extends Cubit<GoalState> {
   }
 
   /// Creates a new savings goal.
-  Future<void> createGoal(SavingsGoal goal) async {
-    final result = await _goalRepository.createGoal(goal);
-    if (result is Err<SavingsGoal>) {
-      emit(GoalError(result.failure));
-    }
-  }
+  Future<bool> createGoal(SavingsGoal goal) async =>
+      await _goalRepository.createGoal(goal) is Success<SavingsGoal>;
 
   /// Updates an existing savings goal.
-  Future<void> updateGoal(SavingsGoal goal) async {
-    final result = await _goalRepository.updateGoal(goal);
-    switch (result) {
-      case Err<SavingsGoal>(:final failure):
-        emit(GoalError(failure));
-        return;
+  Future<bool> updateGoal(SavingsGoal goal) async {
+    switch (await _goalRepository.updateGoal(goal)) {
+      case Err<SavingsGoal>():
+        return false;
       case Success<SavingsGoal>(:final value):
         await _refreshGoal(value);
+        return true;
     }
   }
 

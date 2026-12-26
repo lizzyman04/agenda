@@ -1700,4 +1700,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spendingOther => 'Other';
+
+  @override
+  String get newTransaction => 'New transaction';
+
+  @override
+  String get newDebt => 'New debt';
+
+  @override
+  String get newRecurring => 'New payment';
+
+  @override
+  String get editDebt => 'Edit debt';
+
+  @override
+  String get editGoal => 'Edit goal';
+
+  @override
+  String get editRecurring => 'Edit payment';
+
+  @override
+  String get fieldDate => 'Date';
+
+  @override
+  String get transactionGoal => 'Counts towards a goal';
+
+  @override
+  String get amountErase => 'Erase digit';
+
+  @override
+  String inDays(int count) {
+    return 'In $count days';
+  }
+
+  @override
+  String inMonths(int count) {
+    return '$count months';
+  }
+
+  @override
+  String get inOneYear => '1 year';
 }

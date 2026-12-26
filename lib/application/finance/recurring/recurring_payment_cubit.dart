@@ -28,23 +28,19 @@ class RecurringPaymentCubit extends Cubit<RecurringPaymentState> {
   }
 
   /// Creates a new recurring payment.
-  Future<void> createPayment(RecurringPayment payment) async {
+  Future<bool> createPayment(RecurringPayment payment) async {
     final result = await _repository.createPayment(payment);
-    if (result is Err<RecurringPayment>) {
-      emit(RecurringPaymentError(result.failure));
-      return;
-    }
+    if (result is Err<RecurringPayment>) return false;
     await _reload();
+    return true;
   }
 
   /// Updates an existing recurring payment.
-  Future<void> updatePayment(RecurringPayment payment) async {
+  Future<bool> updatePayment(RecurringPayment payment) async {
     final result = await _repository.updatePayment(payment);
-    if (result is Err<RecurringPayment>) {
-      emit(RecurringPaymentError(result.failure));
-      return;
-    }
+    if (result is Err<RecurringPayment>) return false;
     await _reload();
+    return true;
   }
 
   /// Soft-deletes a recurring payment by id.

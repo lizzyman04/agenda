@@ -11,7 +11,7 @@ a controller or calls a cubit — `TaskFormScreen` owns both.
 
 | File | Lines | Role |
 |------|------:|------|
-| `form_primitives.dart` | 113 | `FormHeading`, `FormInput` and `ChoicePills` — the shared pieces of this form |
+| `form_primitives.dart` | 124 | `FormHeading`, `FormInput` and `ChoicePills` — the shared pieces of this form |
 | `task_form_fields.dart` | 95 | The scrollable body: puts the groups below in order |
 | `title_type_fields.dart` | 53 | Title, and task or project; a subtask has no choice |
 | `gtd_guide_card.dart` | 34 | Opens the GTD guide |

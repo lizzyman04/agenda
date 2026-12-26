@@ -60,6 +60,15 @@ class _RecurringPaymentScreenState
     );
   }
 
+  Future<void> _toggle(RecurringPayment payment) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = AppLocalizations.of(context).errorSaveFailed;
+    final saved = await context.read<RecurringPaymentCubit>().updatePayment(
+      payment.copyWith(isActive: !payment.isActive),
+    );
+    if (!saved) messenger.showSnackBar(SnackBar(content: Text(failed)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -91,12 +100,7 @@ class _RecurringPaymentScreenState
                       payment: payment,
                       locale: locale,
                       onTap: () => _openForm(payment: payment),
-                      onToggleActive:
-                          () => unawaited(
-                            context.read<RecurringPaymentCubit>().updatePayment(
-                              payment.copyWith(isActive: !payment.isActive),
-                            ),
-                          ),
+                      onToggleActive: () => unawaited(_toggle(payment)),
                       onDelete: () => _delete(context, payment),
                     ),
                 ],

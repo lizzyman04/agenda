@@ -3110,6 +3110,78 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Outras'**
   String get spendingOther;
+
+  /// No description provided for @newTransaction.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nova transação'**
+  String get newTransaction;
+
+  /// No description provided for @newDebt.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nova dívida'**
+  String get newDebt;
+
+  /// No description provided for @newRecurring.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Novo pagamento'**
+  String get newRecurring;
+
+  /// No description provided for @editDebt.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Editar dívida'**
+  String get editDebt;
+
+  /// No description provided for @editGoal.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Editar objetivo'**
+  String get editGoal;
+
+  /// No description provided for @editRecurring.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Editar pagamento'**
+  String get editRecurring;
+
+  /// No description provided for @fieldDate.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Data'**
+  String get fieldDate;
+
+  /// No description provided for @transactionGoal.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Conta para um objetivo'**
+  String get transactionGoal;
+
+  /// No description provided for @amountErase.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Apagar dígito'**
+  String get amountErase;
+
+  /// No description provided for @inDays.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Em {count} dias'**
+  String inDays(int count);
+
+  /// No description provided for @inMonths.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{count} meses'**
+  String inMonths(int count);
+
+  /// No description provided for @inOneYear.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'1 ano'**
+  String get inOneYear;
 }
 
 class _AppLocalizationsDelegate

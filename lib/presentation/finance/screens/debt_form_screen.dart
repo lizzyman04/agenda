@@ -4,13 +4,15 @@ import 'package:agenda/domain/finance/debt/debt.dart';
 import 'package:agenda/domain/finance/debt/debt_direction.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/debt_form_logic.dart';
-import 'package:agenda/presentation/finance/widgets/debt/debt_direction_toggle.dart';
-import 'package:agenda/presentation/finance/widgets/debt/debt_form_fields.dart';
+import 'package:agenda/presentation/finance/widgets/form/amount_field.dart';
+import 'package:agenda/presentation/finance/widgets/form/date_pills.dart';
+import 'package:agenda/presentation/finance/widgets/form/finance_form_page.dart';
+import 'package:agenda/presentation/shared/widgets/view_switcher.dart';
+import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Form screen for creating or editing a debt (title, amount, direction,
-/// counterparty, due date).
+/// Creates or edits a debt.
 class DebtFormScreen extends StatefulWidget {
   const DebtFormScreen({super.key, this.debt});
 
@@ -21,130 +23,89 @@ class DebtFormScreen extends StatefulWidget {
 }
 
 class _DebtFormScreenState extends State<DebtFormScreen> {
-  final _formKey = GlobalKey<FormState>();
-
-  late final TextEditingController _titleController;
-  late final TextEditingController _amountController;
-  late final TextEditingController _counterpartyController;
+  late final TextEditingController _title;
+  late final TextEditingController _amount;
+  late final TextEditingController _counterparty;
   late DebtDirection _direction;
   late DateTime _dueDate;
-  bool get _isEditing => widget.debt != null;
 
   @override
   void initState() {
     super.initState();
     final debt = widget.debt;
-    _titleController = TextEditingController(text: debt?.title ?? '');
-    final amountStr =
-        debt != null
-            ? (debt.amountCents / 100).toStringAsFixed(2).replaceAll('.', ',')
-            : '';
-    _amountController = TextEditingController(text: amountStr);
-    _counterpartyController = TextEditingController(
-      text: debt?.counterparty ?? '',
+    _title = TextEditingController(text: debt?.title);
+    _amount = TextEditingController(
+      text: formatCentsForInput(debt?.amountCents ?? 0),
     );
+    _counterparty = TextEditingController(text: debt?.counterparty);
     _direction = debt?.direction ?? DebtDirection.toPay;
-    _dueDate = debt?.dueDate ?? DateTime.now().add(const Duration(days: 30));
+    _dueDate = debt?.dueDate ?? dayFromToday(days: 30);
   }
 
   @override
   void dispose() {
-    _titleController.dispose();
-    _amountController.dispose();
-    _counterpartyController.dispose();
+    _title.dispose();
+    _amount.dispose();
+    _counterparty.dispose();
     super.dispose();
   }
 
-  Future<void> _pickDate() async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _dueDate,
-      firstDate: DateTime(2020),
-      lastDate: DateTime(2100),
-    );
-    if (picked != null && mounted) setState(() => _dueDate = picked);
-  }
-
-  Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) return;
-
-    final amountCents = parseAmountCentsOrNull(_amountController.text);
-    if (amountCents == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context).errorAmountRequired),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-      return;
-    }
-
+  Future<bool> _save() {
+    final original = widget.debt;
+    final cubit = context.read<DebtCubit>();
     final debt = buildDebtToSave(
-      isEditing: _isEditing,
-      original: widget.debt,
-      title: _titleController.text.trim(),
-      amountCents: amountCents,
+      isEditing: original != null,
+      original: original,
+      title: _title.text.trim(),
+      amountCents: parseAmountCentsOrNull(_amount.text)!,
       direction: _direction,
-      counterparty: _counterpartyController.text.trim(),
+      counterparty: _counterparty.text.trim(),
       dueDate: _dueDate,
       now: DateTime.now(),
     );
-    await _persist(debt);
-
-    if (!mounted) return;
-    Navigator.of(context).pop();
-  }
-
-  Future<void> _persist(Debt debt) {
-    final cubit = context.read<DebtCubit>();
-    return _isEditing ? cubit.updateDebt(debt) : cubit.createDebt(debt);
+    return original == null ? cubit.createDebt(debt) : cubit.updateDebt(debt);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-
-    return Scaffold(
-      backgroundColor: cs.surface,
-      appBar: AppBar(
-        title: Text(
-          _isEditing ? l10n.debtsTabLabel : l10n.addDebt,
-          style: theme.textTheme.titleLarge,
+    return FinanceFormPage(
+      title: widget.debt == null ? l10n.newDebt : l10n.editDebt,
+      saveLabel: l10n.saveDebt,
+      onSave: _save,
+      children: [
+        ViewSwitcher<DebtDirection>(
+          options: {
+            DebtDirection.toPay: l10n.toPay,
+            DebtDirection.toReceive: l10n.toReceive,
+          },
+          selected: _direction,
+          onSelected: (value) => setState(() => _direction = value),
         ),
-        centerTitle: false,
-        elevation: 0,
-        scrolledUnderElevation: 1,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: FilledButton(onPressed: _save, child: Text(l10n.saveDebt)),
-          ),
-        ],
-      ),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          children: [
-            DebtDirectionToggle(
-              direction: _direction,
-              onChanged: (d) => setState(() => _direction = d),
-            ),
-            const SizedBox(height: 12),
-            DebtFormFields(
-              titleController: _titleController,
-              amountController: _amountController,
-              counterpartyController: _counterpartyController,
-              isEditing: _isEditing,
-              dueDate: _dueDate,
-              onPickDate: _pickDate,
-            ),
-            const SizedBox(height: 32),
-          ],
+        const SizedBox(height: 12),
+        FormInput(
+          controller: _title,
+          label: l10n.fieldTitle,
+          autofocus: widget.debt == null,
+          validator: requiredText(l10n.errorTitleRequired),
         ),
-      ),
+        const SizedBox(height: 12),
+        AmountField(controller: _amount),
+        const SizedBox(height: 12),
+        FormInput(
+          controller: _counterparty,
+          label: l10n.fieldCounterparty,
+          validator: requiredText(l10n.errorCounterpartyRequired),
+        ),
+        DatePills(
+          heading: l10n.fieldDueDate,
+          presets: comingDays(l10n),
+          date: _dueDate,
+          first: DateTime(2020),
+          last: DateTime(2100),
+          onChanged: (date) => setState(() => _dueDate = date),
+        ),
+      ],
     );
   }
 }

@@ -1,19 +1,21 @@
+import 'dart:async';
+
 import 'package:agenda/application/finance/goal/goal_cubit.dart';
 import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/core/utils/amount_parser.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/goal_form_logic.dart';
-import 'package:agenda/presentation/finance/goals/widgets/goal_form_fields.dart';
+import 'package:agenda/presentation/finance/widgets/form/amount_field.dart';
+import 'package:agenda/presentation/finance/widgets/form/date_pills.dart';
+import 'package:agenda/presentation/finance/widgets/form/finance_form_page.dart';
+import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
 import 'package:flutter/material.dart';
 
-/// Form screen for creating or editing a savings goal.
-///
-/// Fields: title, target amount, optional deadline.
+/// Creates or edits a savings goal. The date is optional.
 class GoalFormScreen extends StatefulWidget {
   const GoalFormScreen({super.key, this.goal});
 
-  /// If non-null, the form is in edit mode pre-filled with [goal].
   final SavingsGoal? goal;
 
   @override
@@ -21,130 +23,73 @@ class GoalFormScreen extends StatefulWidget {
 }
 
 class _GoalFormScreenState extends State<GoalFormScreen> {
-  final _formKey = GlobalKey<FormState>();
-
-  late final TextEditingController _titleController;
-  late final TextEditingController _targetController;
-
+  final GoalCubit _cubit = getIt<GoalCubit>();
+  late final TextEditingController _title;
+  late final TextEditingController _target;
   DateTime? _deadline;
-
-  bool get _isEditing => widget.goal != null;
 
   @override
   void initState() {
     super.initState();
     final goal = widget.goal;
-    _titleController = TextEditingController(text: goal?.title ?? '');
-    final targetStr = goal != null
-        ? (goal.targetAmountCents / 100).toStringAsFixed(2).replaceAll('.', ',')
-        : '';
-    _targetController = TextEditingController(text: targetStr);
+    _title = TextEditingController(text: goal?.title);
+    _target = TextEditingController(
+      text: formatCentsForInput(goal?.targetAmountCents ?? 0),
+    );
     _deadline = goal?.deadline;
   }
 
   @override
   void dispose() {
-    _titleController.dispose();
-    _targetController.dispose();
+    _title.dispose();
+    _target.dispose();
+    unawaited(_cubit.close());
     super.dispose();
   }
 
-  Future<void> _pickDeadline() async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _deadline ?? DateTime.now().add(const Duration(days: 30)),
-      firstDate: DateTime.now(),
-      lastDate: DateTime(2100),
-    );
-    if (picked != null && mounted) {
-      setState(() => _deadline = picked);
-    }
-  }
-
-  Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) return;
-
-    final targetCents = parseAmountCentsOrNull(_targetController.text);
-    if (targetCents == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context).errorAmountRequired),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-      return;
-    }
-    final now = DateTime.now();
-
+  Future<bool> _save() {
+    final original = widget.goal;
     final goal = buildGoalToSave(
-      isEditing: _isEditing,
-      original: widget.goal,
-      title: _titleController.text.trim(),
-      targetAmountCents: targetCents,
+      isEditing: original != null,
+      original: original,
+      title: _title.text.trim(),
+      targetAmountCents: parseAmountCentsOrNull(_target.text)!,
       deadline: _deadline,
-      now: now,
+      now: DateTime.now(),
     );
-
-    if (_isEditing) {
-      final goalCubit = getIt<GoalCubit>();
-      await goalCubit.updateGoal(goal);
-    } else {
-      // Use GoalListCubit from context if available, else create via GoalCubit
-      try {
-        final goalCubit = getIt<GoalCubit>();
-        await goalCubit.createGoal(goal);
-      } catch (_) {
-        // fallback: already covered by BlocProvider in parent
-      }
-    }
-
-    if (!mounted) return;
-    Navigator.of(context).pop();
+    return original == null ? _cubit.createGoal(goal) : _cubit.updateGoal(goal);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-
-    return Scaffold(
-      backgroundColor: cs.surface,
-      appBar: AppBar(
-        title: Text(
-          _isEditing ? l10n.goalsTabLabel : l10n.addGoal,
-          style: theme.textTheme.titleLarge,
+    return FinanceFormPage(
+      title: widget.goal == null ? l10n.addGoal : l10n.editGoal,
+      saveLabel: l10n.saveGoal,
+      onSave: _save,
+      children: [
+        FormInput(
+          controller: _title,
+          label: l10n.fieldTitle,
+          autofocus: widget.goal == null,
+          validator: requiredText(l10n.errorTitleRequired),
         ),
-        centerTitle: false,
-        elevation: 0,
-        scrolledUnderElevation: 1,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: FilledButton(
-              onPressed: _save,
-              child: Text(l10n.saveGoal),
-            ),
-          ),
-        ],
-      ),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          children: [
-            GoalFormFields(
-              titleController: _titleController,
-              targetController: _targetController,
-              isEditing: _isEditing,
-              deadline: _deadline,
-              onPickDeadline: _pickDeadline,
-              onClearDeadline: () => setState(() => _deadline = null),
-            ),
-            const SizedBox(height: 32),
+        const SizedBox(height: 12),
+        AmountField(controller: _target),
+        DatePills(
+          heading: l10n.fieldDueDate,
+          presets: [
+            (dayFromToday(months: 3), l10n.inMonths(3)),
+            (dayFromToday(months: 6), l10n.inMonths(6)),
+            (dayFromToday(months: 12), l10n.inOneYear),
           ],
+          date: _deadline,
+          first: dayFromToday(),
+          last: DateTime(2100),
+          onChanged: (date) => setState(() => _deadline = date),
+          onCleared: () => setState(() => _deadline = null),
         ),
-      ),
+      ],
     );
   }
 }

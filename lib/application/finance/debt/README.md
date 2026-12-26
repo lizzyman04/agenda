@@ -12,7 +12,7 @@ invented here.
 
 | File | Lines | Role |
 |------|------:|------|
-| `debt_cubit.dart` | 129 | `DebtCubit` — subscribes to `DebtRepository.watchChanges()`; `createDebt`, `updateDebt`, `togglePaid`, `softDelete`, `restoreDebt` |
+| `debt_cubit.dart` | 119 | `DebtCubit` — subscribes to `DebtRepository.watchChanges()`; `createDebt`, `updateDebt`, `togglePaid`, `softDelete`, `restoreDebt` |
 | `debt_state.dart` | 41 | Sealed state family: `DebtInitial`, `DebtLoading`, `DebtLoaded`, `DebtError` |
 
 ## Conventions in this slice

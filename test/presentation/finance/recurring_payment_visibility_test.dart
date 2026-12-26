@@ -164,7 +164,7 @@ void main() {
       controller = StreamController<RecurringPaymentState>();
 
       when(cubit.start).thenAnswer((_) async {});
-      when(() => cubit.updatePayment(any())).thenAnswer((_) async {});
+      when(() => cubit.updatePayment(any())).thenAnswer((_) async => true);
 
       whenListen(
         cubit,

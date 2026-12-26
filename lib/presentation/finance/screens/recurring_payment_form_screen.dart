@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart';
 import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/core/utils/amount_parser.dart';
@@ -7,13 +9,16 @@ import 'package:agenda/domain/finance/recurring/recurring_cycle.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/recurring_payment_form_logic.dart';
-import 'package:agenda/presentation/finance/widgets/recurring/recurring_payment_form_app_bar.dart';
-import 'package:agenda/presentation/finance/widgets/recurring/recurring_payment_form_fields.dart';
-import 'package:agenda/presentation/finance/widgets/recurring/recurring_payment_form_pickers.dart';
+import 'package:agenda/presentation/finance/widgets/form/amount_field.dart';
+import 'package:agenda/presentation/finance/widgets/form/category_strip.dart';
+import 'package:agenda/presentation/finance/widgets/form/date_pills.dart';
+import 'package:agenda/presentation/finance/widgets/form/finance_form_page.dart';
+import 'package:agenda/presentation/finance/widgets/recurring/cycle_name.dart';
+import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Form screen for creating or editing a recurring payment.
+/// Creates or edits a recurring payment.
 class RecurringPaymentFormScreen extends StatefulWidget {
   const RecurringPaymentFormScreen({super.key, this.payment});
 
@@ -26,122 +31,98 @@ class RecurringPaymentFormScreen extends StatefulWidget {
 
 class _RecurringPaymentFormScreenState
     extends State<RecurringPaymentFormScreen> {
-  final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _titleController;
-  late final TextEditingController _amountController;
+  late final TextEditingController _title;
+  late final TextEditingController _amount;
   late RecurringCycle _cycle;
   late DateTime _nextDueDate;
-  TransactionCategory? _selectedCategory;
-  List<TransactionCategory> _expenseCategories = [];
-  bool _loadingCategories = false;
-
-  bool get _isEditing => widget.payment != null;
+  int? _categoryId;
+  List<TransactionCategory> _categories = [];
 
   @override
   void initState() {
     super.initState();
     final payment = widget.payment;
-    _titleController = TextEditingController(text: payment?.title ?? '');
-    _amountController = TextEditingController(
-        text: payment != null ? formatCentsForInput(payment.amountCents) : '');
+    _title = TextEditingController(text: payment?.title);
+    _amount = TextEditingController(
+      text: formatCentsForInput(payment?.amountCents ?? 0),
+    );
     _cycle = payment?.cycle ?? RecurringCycle.monthly;
-    _nextDueDate =
-        payment?.nextDueDate ?? DateTime.now().add(const Duration(days: 30));
-    _loadCategories(payment?.categoryId);
+    _nextDueDate = payment?.nextDueDate ?? dayFromToday(days: 30);
+    _categoryId = payment?.categoryId;
+    unawaited(_loadCategories());
   }
 
   @override
   void dispose() {
-    _titleController.dispose();
-    _amountController.dispose();
+    _title.dispose();
+    _amount.dispose();
     super.dispose();
   }
 
-  Future<void> _loadCategories(int? preselectedId) async {
-    setState(() => _loadingCategories = true);
-    final categories =
-        await loadExpenseCategories(getIt<TransactionCategoryRepository>());
-    if (!mounted) return;
-    setState(() {
-      _expenseCategories = categories;
-      _loadingCategories = false;
-      _selectedCategory =
-          findCategoryById(categories, preselectedId) ?? _selectedCategory;
-    });
-  }
-
-  Future<void> _pickCategory() async {
-    final picked = await pickExpenseCategory(
-        context: context,
-        categories: _expenseCategories,
-        selectedCategoryId: _selectedCategory?.id);
-    if (picked != null && mounted) setState(() => _selectedCategory = picked);
-  }
-
-  Future<void> _pickDate() async {
-    final picked = await pickNextDueDate(context, _nextDueDate);
-    if (picked != null && mounted) setState(() => _nextDueDate = picked);
-  }
-
-  Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) return;
-    final l10n = AppLocalizations.of(context);
-    if (_selectedCategory == null) {
-      return showFormError(context, l10n.errorCategoryRequired);
-    }
-    final amountCents = parseAmountCentsOrNull(_amountController.text);
-    if (amountCents == null) {
-      return showFormError(context, l10n.errorAmountRequired);
-    }
-    final payment = buildRecurringPaymentToSave(
-      isEditing: _isEditing, original: widget.payment,
-      title: _titleController.text.trim(), amountCents: amountCents,
-      categoryId: _selectedCategory!.id, cycle: _cycle,
-      nextDueDate: _nextDueDate, now: DateTime.now(),
+  Future<void> _loadCategories() async {
+    final categories = await loadExpenseCategories(
+      getIt<TransactionCategoryRepository>(),
     );
-    await _persist(payment);
-    if (!mounted) return;
-    Navigator.of(context).pop();
+    if (mounted) setState(() => _categories = categories);
   }
 
-  Future<void> _persist(RecurringPayment payment) {
+  Future<bool> _save() {
+    final original = widget.payment;
     final cubit = context.read<RecurringPaymentCubit>();
-    return _isEditing
-        ? cubit.updatePayment(payment)
-        : cubit.createPayment(payment);
+    final payment = buildRecurringPaymentToSave(
+      isEditing: original != null,
+      original: original,
+      title: _title.text.trim(),
+      amountCents: parseAmountCentsOrNull(_amount.text)!,
+      categoryId: _categoryId!,
+      cycle: _cycle,
+      nextDueDate: _nextDueDate,
+      now: DateTime.now(),
+    );
+    return original == null
+        ? cubit.createPayment(payment)
+        : cubit.updatePayment(payment);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final cs = Theme.of(context).colorScheme;
-
-    return Scaffold(
-      backgroundColor: cs.surface,
-      appBar: buildRecurringPaymentFormAppBar(
-          context: context, isEditing: _isEditing, onSave: _save),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          children: [
-            RecurringPaymentFormFields(
-              titleController: _titleController,
-              amountController: _amountController,
-              isEditing: _isEditing,
-              cycle: _cycle,
-              selectedCategory: _selectedCategory,
-              categoryFallbackLabel: l10n.fieldCategory,
-              loadingCategories: _loadingCategories,
-              nextDueDate: _nextDueDate,
-              onPickCategory: _pickCategory,
-              onCycleChanged: (val) => setState(() => _cycle = val),
-              onPickDate: _pickDate,
-            ),
-            const SizedBox(height: 32),
-          ],
+    return FinanceFormPage(
+      title: widget.payment == null ? l10n.newRecurring : l10n.editRecurring,
+      saveLabel: l10n.saveRecurringPayment,
+      onSave: _save,
+      children: [
+        FormInput(
+          controller: _title,
+          label: l10n.fieldTitle,
+          autofocus: widget.payment == null,
+          validator: requiredText(l10n.errorTitleRequired),
         ),
-      ),
+        const SizedBox(height: 12),
+        AmountField(controller: _amount),
+        CategoryStrip(
+          categories: _categories,
+          selectedId: _categoryId,
+          onSelected: (id) => setState(() => _categoryId = id),
+        ),
+        FormHeading(l10n.cycleLabel),
+        ChoicePills<RecurringCycle>(
+          options: [
+            for (final cycle in RecurringCycle.values)
+              (cycle, cycleName(l10n, cycle)),
+          ],
+          selected: _cycle,
+          onSelected: (value) => setState(() => _cycle = value),
+        ),
+        DatePills(
+          heading: l10n.nextDue,
+          presets: comingDays(l10n),
+          date: _nextDueDate,
+          first: dayFromToday(),
+          last: DateTime(2100),
+          onChanged: (date) => setState(() => _nextDueDate = date),
+        ),
+      ],
     );
   }
 }

@@ -54,22 +54,12 @@ class TransactionCubit extends Cubit<TransactionState> {
   ///
   /// The watchChanges() stream fires automatically after the write,
   /// triggering _reload() via the listener.
-  Future<void> createTransaction(Transaction transaction) async {
-    final result = await _repository.createTransaction(transaction);
-    if (result is Err<Transaction>) {
-      emit(TransactionError(result.failure));
-    }
-    // watchChanges() fires reload automatically
-  }
+  Future<bool> createTransaction(Transaction transaction) async =>
+      await _repository.createTransaction(transaction) is Success<Transaction>;
 
   /// Updates an existing transaction.
-  Future<void> updateTransaction(Transaction transaction) async {
-    final result = await _repository.updateTransaction(transaction);
-    if (result is Err<Transaction>) {
-      emit(TransactionError(result.failure));
-    }
-    // watchChanges() fires reload automatically
-  }
+  Future<bool> updateTransaction(Transaction transaction) async =>
+      await _repository.updateTransaction(transaction) is Success<Transaction>;
 
   /// Soft-deletes a transaction by id.
   ///

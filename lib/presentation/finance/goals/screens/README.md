@@ -15,7 +15,7 @@ built by `../../goal_form_logic.dart`.
 |------|------:|------|
 | `goal_list_screen.dart` | 89 | Objetivos tab — lists active goals, entry point to create/detail |
 | `goal_detail_screen.dart` | 127 | One goal: progress, contributions, edit/delete actions |
-| `goal_form_screen.dart` | 150 | Create/edit a goal; owns the controllers and delegates the build to `goal_form_logic.dart` |
+| `goal_form_screen.dart` | 95 | Create/edit a goal; owns the controllers and delegates the build to `goal_form_logic.dart` |
 
 ## Conventions in this slice
 
@@ -28,7 +28,7 @@ built by `../../goal_form_logic.dart`.
   races controller disposal. See `../README.md` for the crash this
   prevents.
 - **`goal_form_screen.dart` sits at the 150-line cap.** Adding a field
-  means adding it to `../widgets/goal_form_fields.dart`.
+  means adding it to `goal_form_screen.dart`.
 
 ## Upstream dependencies
 
