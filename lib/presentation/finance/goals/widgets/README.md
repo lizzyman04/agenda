@@ -17,7 +17,7 @@ Render goals. Nothing here owns a cubit; progress arithmetic lives in
 | `goal_progress_card.dart` | 106 | A goal as a block of colour; `large` shows the percentage on its own page |
 | `contribution_history_list.dart` | 44 | The contributions of a goal, newest first |
 | `add_contribution_sheet.dart` | 69 | Bottom sheet that builds a `SavingsGoalContribution`; owns and disposes its own controllers |
-| `delete_goal_dialog.dart` | 40 | Confirmation dialog before soft delete |
+| `delete_goal_dialog.dart` | 43 | Confirmation dialog before soft delete |
 
 ## Conventions in this slice
 

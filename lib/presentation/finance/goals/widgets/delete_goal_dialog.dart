@@ -31,7 +31,10 @@ class _DeleteGoalDialog extends StatelessWidget {
         ),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(true),
-          style: FilledButton.styleFrom(backgroundColor: cs.error),
+          style: FilledButton.styleFrom(
+            backgroundColor: cs.error,
+            foregroundColor: cs.onError,
+          ),
           child: Text(l10n.deleteButton),
         ),
       ],

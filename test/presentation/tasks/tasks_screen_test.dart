@@ -16,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../support/app_fonts.dart';
+import '../../support/screen_check.dart';
 
 class _Tasks extends MockCubit<TaskListState> implements TaskListCubit {}
 
@@ -248,6 +249,20 @@ void main() {
     ('light', AgendaTheme.light),
     ('dark', AgendaTheme.dark),
   ]) {
+    testWidgets('every view can be read and tapped: $name', (tester) async {
+      final l10n = await pump(
+        tester,
+        size: const Size(400, 1600),
+        theme: theme,
+      );
+      final problems = await screenProblems(tester, 'list');
+      for (final view in [l10n.navEisenhower, l10n.tasksViewPlanner, l10n.navGtd]) {
+        await open(tester, view);
+        problems.addAll(await screenProblems(tester, view));
+      }
+      expect(problems, isEmpty, reason: problems.join('\n'));
+    });
+
     for (final locale in AppLocalizations.supportedLocales) {
       testWidgets('320 px and 200% text do not overflow: $name $locale', (
         tester,

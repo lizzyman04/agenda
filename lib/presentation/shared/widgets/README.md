@@ -15,6 +15,7 @@ repository, no slice imports.
 | `amount_visibility.dart` | 66 | `AmountVisibility` (installed by `AgendaApp`), `shownAmount`, the only way to print an amount on screen, and the eye button |
 | `view_switcher.dart` | 92 | `ViewSwitcher` — a row of views with the chosen one raised; two per row with large text |
 | `card_section.dart` | 45 | `CardSection(title, children)` — rows on one card; `RowIcon` — the icon at the start of a row |
+| `search_field.dart` | 33 | `SearchField(hint, onChanged, controller)` — the search field of a list |
 
 ## Conventions in this directory
 

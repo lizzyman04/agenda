@@ -33,7 +33,10 @@ class GtdSheetScaffold extends StatelessWidget {
             header,
             Expanded(
               child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 220),
+                duration:
+                    MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 220),
                 layoutBuilder: (current, previous) => Stack(
                   alignment: Alignment.topCenter,
                   children: [...previous, if (current != null) current],

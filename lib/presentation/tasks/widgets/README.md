@@ -24,7 +24,7 @@ widgets/
 |------|------:|------|
 | `task_card.dart` | 80 | One task in a list: check, title, date and time; a swipe (or a screen reader action) deletes it |
 | `due_text.dart` | 18 | `dueText` — the due date and time in the app language |
-| `task_list_view.dart` | 140 | `TaskListEmptyState` (UX-04), `TaskSearchBar`, `TaskListView` (tasks grouped by when they are due) and `TaskGroupTitle` |
+| `task_list_view.dart` | 139 | `TaskListEmptyState` (UX-04), `TaskSearchBar`, `TaskListView` (tasks grouped by when they are due) and `TaskGroupTitle` |
 | `task_check.dart` | 73 | The round check of a task, and `shapeDuration` (zero with reduced motion) |
 | `priority_name.dart` | 12 | `priorityName` — the name of a priority in the app language |
 | `pick_task_sheet.dart` | 88 | `showPickTaskSheet` — an open task or a new one for a free 1-3-5 slot |

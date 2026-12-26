@@ -21,7 +21,10 @@ Future<bool> confirmDeleteSafetyBackups(BuildContext context) async {
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            style: FilledButton.styleFrom(backgroundColor: colors.error),
+            style: FilledButton.styleFrom(
+              backgroundColor: colors.error,
+              foregroundColor: colors.onError,
+            ),
             child: Text(l10n.backupSafetyDeleteButton),
           ),
         ],

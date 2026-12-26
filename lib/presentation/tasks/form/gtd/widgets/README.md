@@ -16,7 +16,7 @@ tree's job in `../` — and nothing here navigates.
 | `gtd_text_node.dart` | 46 | Renders a `GtdTextSpec`: question heading, text field, Next button |
 | `gtd_review_node.dart` | 102 | Terminal step: a summary of everything the tree decided, with go-back-and-edit or save |
 | `gtd_sheet_header.dart` | 73 | Back, close and the progress bar over the tree's main path |
-| `gtd_sheet_scaffold.dart` | 65 | Sheet sizing, the scroll view, and the slide/fade transition between nodes |
+| `gtd_sheet_scaffold.dart` | 68 | Sheet sizing, the scroll view, and the slide/fade transition between nodes |
 | `gtd_question.dart` | 40 | `GtdQuestion` — the heading of a step, with its hint |
 | `gtd_cancel_dialog.dart` | 30 | Discard-confirmation dialog; returns `true` when the user chooses to discard, and the caller owns the actual abandon |
 

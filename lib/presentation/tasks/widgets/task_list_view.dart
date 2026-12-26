@@ -7,6 +7,7 @@ import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/shared/widgets/app_empty_state.dart';
 import 'package:agenda/presentation/tasks/task_actions.dart';
 import 'package:agenda/presentation/tasks/widgets/task_card.dart';
+import 'package:agenda/presentation/shared/widgets/search_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -66,11 +67,9 @@ class TaskSearchBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 4, 14, 8),
-      child: SearchBar(
+      child: SearchField(
         controller: controller,
-        hintText: hintText,
-        elevation: const WidgetStatePropertyAll(0),
-        leading: const Icon(Icons.search),
+        hint: hintText,
         onChanged: onChanged,
       ),
     );

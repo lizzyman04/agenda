@@ -28,6 +28,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../support/app_fonts.dart';
+import '../../support/screen_check.dart';
 
 class _Tx extends MockCubit<TransactionState> implements TransactionCubit {}
 
@@ -283,6 +284,19 @@ void main() {
     ('light', AgendaTheme.light),
     ('dark', AgendaTheme.dark),
   ]) {
+    testWidgets('every list can be read and tapped: $name', (tester) async {
+      final problems = <String>[];
+      for (final (i, page) in [
+        for (final section in FinanceSection.values)
+          FinanceSectionScreen(section),
+        detail(),
+      ].indexed) {
+        await pump(tester, page, size: const Size(400, 2400), theme: theme);
+        problems.addAll(await screenProblems(tester, '${page.runtimeType} $i'));
+      }
+      expect(problems, isEmpty, reason: problems.join('\n'));
+    });
+
     for (final locale in AppLocalizations.supportedLocales) {
       testWidgets('320 px and 200% text do not overflow: $name $locale', (
         tester,

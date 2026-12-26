@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:agenda/application/shared/currency/currency_cubit.dart';
-import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:agenda/core/constants/currencies.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/shared/widgets/search_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -36,17 +36,8 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: l10n.currencySearchHint,
-                prefixIcon: const Icon(Icons.search),
-                filled: true,
-                fillColor: Theme.of(context).colorScheme.surfaceContainerLow,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AgendaRadii.field),
-                  borderSide: BorderSide.none,
-                ),
-              ),
+            child: SearchField(
+              hint: l10n.currencySearchHint,
               onChanged: (value) => setState(() => _query = value),
             ),
           ),

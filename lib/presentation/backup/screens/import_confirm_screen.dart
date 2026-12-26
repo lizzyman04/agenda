@@ -69,8 +69,11 @@ class ImportConfirmScreen extends StatelessWidget {
             bottomNavigationBar: SafeArea(
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
+                // Side by side when both fit, stacked when they do not.
+                child: OverflowBar(
+                  alignment: MainAxisAlignment.end,
+                  overflowAlignment: OverflowBarAlignment.end,
+                  spacing: 8,
                   children: [
                     TextButton(
                       onPressed:
@@ -79,11 +82,11 @@ class ImportConfirmScreen extends StatelessWidget {
                               : () => Navigator.of(context).maybePop(),
                       child: Text(l10n.cancelButton),
                     ),
-                    const SizedBox(width: 8),
                     FilledButton(
                       onPressed: working ? null : cubit.confirmImport,
                       style: FilledButton.styleFrom(
                         backgroundColor: Theme.of(context).colorScheme.error,
+                        foregroundColor: Theme.of(context).colorScheme.onError,
                       ),
                       child: Text(l10n.backupConfirmButton),
                     ),
