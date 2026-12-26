@@ -27,8 +27,6 @@ built by `../../goal_form_logic.dart`.
   `unawaited(...)` from inside the sheet, which emits during teardown and
   races controller disposal. See `../README.md` for the crash this
   prevents.
-- **`goal_form_screen.dart` sits at the 150-line cap.** Adding a field
-  means adding it to `goal_form_screen.dart`.
 
 ## Upstream dependencies
 
