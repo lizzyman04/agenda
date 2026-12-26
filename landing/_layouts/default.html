@@ -61,8 +61,9 @@ polyglot does not re-prefix it with the active language.
   <link rel="alternate" hreflang="x-default" href="{{ en_url }}" />
   <title>{{ meta_title | default: site.title }}{% unless meta_title == nil or meta_title == site.title %} — {{
     site.title }}{% endunless %}</title>
-  <link rel="shortcut icon" href="{{ '/assets/img/agenda-logo.png' | relative_url }}" type="image/png" />
-  <link rel="apple-touch-icon" href="{{ '/assets/img/agenda-logo.png' | relative_url }}" />
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml" />
+  <link rel="alternate icon" href="{{ '/assets/img/agenda-logo.png' | relative_url }}" type="image/png" />
+  <link rel="apple-touch-icon" href="{{ '/assets/img/agenda-touch.png' | relative_url }}" />
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }} Blog" href="{{ '/feed.xml' | relative_url }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

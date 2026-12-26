@@ -37,7 +37,7 @@ class FlutterLocalNotificationsGateway implements LocalNotificationGateway {
       // in context (Pitfall 10, T-04-10-04).
       await _plugin.initialize(
         settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          android: AndroidInitializationSettings('ic_notification'),
           iOS: DarwinInitializationSettings(
             requestAlertPermission: false,
             requestSoundPermission: false,
