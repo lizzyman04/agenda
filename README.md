@@ -1,73 +1,102 @@
 <div align="center">
 
-<h1>AGENDA</h1>
+<a href="https://lizzyman04.com/agenda/"><img src="landing/assets/img/agenda.png" alt="AGENDA" width="440"></a>
 
-**Your tasks and your money, together. Private and offline.**
+### Your tasks and your money, together.
 
-[![CI](https://github.com/lizzyman04/agenda/actions/workflows/ci.yml/badge.svg)](https://github.com/lizzyman04/agenda/actions/workflows/ci.yml)
-[![Flutter](https://img.shields.io/badge/Flutter-3.41.4-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS-3DDC84?logo=android&logoColor=white)](#getting-started)
-[![Privacy](https://img.shields.io/badge/privacy-100%25%20offline-0366ff)](#privacy)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+Private, offline and always on your phone.
 
-[Website](https://lizzyman04.com/agenda/) ·
-[Demo](https://lizzyman04.com/agenda/demo/) ·
-[Documentation](#documentation) ·
+[![CI](https://img.shields.io/github/actions/workflow/status/lizzyman04/agenda/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/lizzyman04/agenda/actions/workflows/ci.yml)
+[![Flutter](https://img.shields.io/badge/Flutter-3.41.4-0366ff?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Platforms](https://img.shields.io/badge/Android%20%7C%20iOS-0366ff?style=flat-square)](#getting-started)
+[![Privacy](https://img.shields.io/badge/100%25-offline-0366ff?style=flat-square)](#privacy)
+[![License](https://img.shields.io/badge/license-MIT-0366ff?style=flat-square)](LICENSE)
+
+**[Try the demo](https://lizzyman04.com/agenda/demo/)** &nbsp;·&nbsp;
+[Website](https://lizzyman04.com/agenda/) &nbsp;·&nbsp;
+[Documentation](#documentation) &nbsp;·&nbsp;
 [Contributing](CONTRIBUTING.md)
+
+<br>
+
+<img src="landing/assets/img/screens/today-en.webp" alt="Today: the balance, the big task and the smaller ones" width="30%">
+&nbsp;
+<img src="landing/assets/img/screens/matrix-en.webp" alt="Tasks: the Eisenhower Matrix with a count per quadrant" width="30%">
+&nbsp;
+<img src="landing/assets/img/screens/finance-en.webp" alt="Finance: the balance and spending by category" width="30%">
+
+<sub><b>Today</b>, <b>Tasks</b> and <b>Finance</b>, with sample data</sub>
 
 </div>
 
----
+<br>
 
 Open AGENDA at any moment and see **what needs doing** and **where your money
 stands**, without an internet connection.
 
-> **Status:** in development, not on the app stores yet. The
-> [demo](https://lizzyman04.com/agenda/demo/) shows the design of the app in
-> your browser.
+> [!NOTE]
+> AGENDA is in development and not on the app stores yet. The
+> [demo](https://lizzyman04.com/agenda/demo/) shows its design in your browser.
 
 ## Features
 
-**Tasks**
+<table>
+<tr>
+<td width="50%" valign="top">
 
-- Projects with subtasks and progress
-- Eisenhower Matrix, 1-3-5 Rule and GTD over the same tasks
-- Recurring tasks, search, filters and a 5-second undo
+### Tasks
 
-**Money**
+- The day as 1 big, 3 medium and 5 small tasks
+- Eisenhower Matrix, moved by drag and drop
+- GTD contexts and a step-by-step guide
+- Projects, subtasks and recurring tasks
 
-- Income and expenses by category, with monthly budgets
+</td>
+<td width="50%" valign="top">
+
+### Money
+
+- Income and expenses, in the currency you choose
+- Monthly budgets with alerts
 - Savings goals, debts and recurring payments
-- One dashboard for balance, net worth and spending
-- A task can point to a savings goal or a debt
+- One tap hides every amount
 
-**Around both**
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-- Reminders and alerts scheduled on the device, with quiet hours
-- Export and import in JSON or CSV
-- PIN lock with biometric unlock
+### Every day
+
+- Reminders with quiet hours
+- A motivational quote, once a day
+- Light and dark mode
 - Portuguese and English
 
-## Screenshots
+</td>
+<td width="50%" valign="top">
 
-<div align="center">
+### Yours
 
-| Tasks | Finances | Dashboard |
-|:-----:|:--------:|:---------:|
-| *(coming soon)* | *(coming soon)* | *(coming soon)* |
+- PIN lock with fingerprint or face
+- Full backup in one JSON file
+- Spreadsheets in CSV
+- No account, ever
 
-</div>
+</td>
+</tr>
+</table>
 
 ## Privacy
 
 **Your data never leaves your device.**
 
-- No account, no server, no cloud sync
-- No analytics and no crash reporting
+- No server, no cloud sync, no analytics and no crash reporting
 - No network packages: CI fails if one is added
 - No internet permission in the Android release build
 
 Backup files are saved where you choose and are not encrypted.
+Read the [privacy policy](https://lizzyman04.com/agenda/privacy/).
 
 ## Getting Started
 
@@ -83,7 +112,10 @@ flutter run
 
 The full setup is in [Getting Started](docs/GETTING-STARTED.md).
 
-## Tech Stack
+<details>
+<summary><b>Tech stack</b></summary>
+
+<br>
 
 | Area | Choice |
 |------|--------|
@@ -96,6 +128,8 @@ The full setup is in [Getting Started](docs/GETTING-STARTED.md).
 | Charts | `fl_chart` |
 | Tests | `flutter_test`, `bloc_test`, `mocktail` |
 
+</details>
+
 ## Documentation
 
 | Guide | What it covers |
@@ -106,18 +140,7 @@ The full setup is in [Getting Started](docs/GETTING-STARTED.md).
 | [Testing](docs/TESTING.md) | Running and writing tests |
 | [Configuration](docs/CONFIGURATION.md) | Build settings, stored preferences, CI |
 
-## Roadmap
-
-| Phase | Delivers | Status |
-|:-----:|----------|--------|
-| 1 | Foundation | Done |
-| 2 | Tasks | Done |
-| 3 | Finances | Done |
-| 4 | Notifications and backup | Built, phone checks pending |
-| 5 | App lock and settings | In progress |
-| 6 | Interface | Next |
-
-Details are in [.planning/ROADMAP.md](.planning/ROADMAP.md).
+What comes next is in the [roadmap](.planning/ROADMAP.md).
 
 ## Contributing
 
@@ -125,6 +148,11 @@ Issues and ideas are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before
 opening a pull request, and report security problems privately as described in
 [SECURITY.md](SECURITY.md).
 
-## License
+<div align="center">
+<br>
 
-[MIT](LICENSE) © [lizzyman04](https://github.com/lizzyman04)
+<img src="landing/assets/img/agenda-logo.svg" alt="" width="40">
+
+<sub><a href="LICENSE">MIT</a> © <a href="https://github.com/lizzyman04">lizzyman04</a></sub>
+
+</div>
