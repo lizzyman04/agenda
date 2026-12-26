@@ -159,7 +159,6 @@ Plans:
 
 Known points to settle before the first release, in no fixed phase:
 
-- The task DAO has no test against a real database
 - The upload key does not exist yet, so release builds use the debug key (`docs/DEVELOPMENT.md`)
 
 ## Progress
