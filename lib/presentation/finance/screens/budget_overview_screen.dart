@@ -1,16 +1,18 @@
 import 'package:agenda/application/finance/budget/budget_cubit.dart';
 import 'package:agenda/application/finance/budget/budget_state.dart';
+import 'package:agenda/domain/finance/category/transaction_category.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/widgets/budget/budget_limit_sheet.dart';
-import 'package:agenda/presentation/finance/widgets/budget_progress_bar.dart';
+import 'package:agenda/presentation/finance/widgets/budget/budget_progress_bar.dart';
+import 'package:agenda/presentation/finance/widgets/budget/budget_total.dart';
 import 'package:agenda/presentation/finance/widgets/finance_empty_state.dart';
+import 'package:agenda/presentation/finance/widgets/finance_list.dart';
+import 'package:agenda/presentation/tasks/widgets/detail/detail_row.dart';
+import 'package:agenda/presentation/tasks/widgets/task_list_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Displays budget progress for all expense categories.
-///
-/// Each category row shows a [BudgetProgressBar]. Tapping a row opens a
-/// BottomSheet to set or update the monthly limit for that category.
+/// This month's limits by category. A tap sets or changes one.
 class BudgetOverviewScreen extends StatefulWidget {
   const BudgetOverviewScreen({super.key});
 
@@ -25,34 +27,23 @@ class _BudgetOverviewScreenState extends State<BudgetOverviewScreen> {
     context.read<BudgetCubit>().start();
   }
 
-  Future<void> _openLimitSheet(
-    BuildContext context,
-    int categoryId,
-    String categoryName,
-    int existingLimitCents,
-  ) async {
+  Future<void> _openLimitSheet(int id, String name, int limitCents) async {
     final cubit = context.read<BudgetCubit>();
 
-    // The sheet owns its own TextEditingController (see BudgetLimitSheet) and
-    // returns the parsed limit via Navigator.pop. We apply the mutation only
-    // after the sheet has fully closed, so no emit interleaves with teardown
-    // and no controller is touched after disposal.
-    final limitCents = await showModalBottomSheet<int>(
+    // Saved only once the sheet has closed.
+    final picked = await showModalBottomSheet<int>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
       builder: (_) => BudgetLimitSheet(
-        categoryName: categoryName,
-        existingLimitCents: existingLimitCents,
+        categoryName: name,
+        existingLimitCents: limitCents,
       ),
     );
 
-    if (limitCents != null) {
+    if (picked != null) {
       final now = DateTime.now();
-      await cubit.setLimit(categoryId, now.month, now.year, limitCents);
+      await cubit.setLimit(id, now.month, now.year, picked);
     }
   }
 
@@ -66,8 +57,8 @@ class _BudgetOverviewScreenState extends State<BudgetOverviewScreen> {
         return switch (state) {
           BudgetInitial() || BudgetLoading() =>
             const Center(child: CircularProgressIndicator()),
-          BudgetError(:final failure) =>
-            Center(child: Text(failure.message)),
+          BudgetError() =>
+            Center(child: Text(l10n.errorLoadFailed)),
           BudgetLoaded(: final categories)
               when categories.isEmpty =>
             FinanceEmptyState(
@@ -77,48 +68,78 @@ class _BudgetOverviewScreenState extends State<BudgetOverviewScreen> {
               ctaLabel: l10n.setBudgetLimit,
               onCta: () {}, // No categories yet — inform user
             ),
-          BudgetLoaded(:final budgets, :final categories) => ListView.builder(
-              padding:
-                  const EdgeInsets.symmetric(vertical: 8),
-              itemCount: categories.length,
-              itemBuilder: (ctx, i) {
-                final cat = categories[i];
-                final langCode = locale.languageCode;
-                final catName =
-                    langCode == 'en' && cat.nameEn != null
-                        ? cat.nameEn!
-                        : cat.namePtBr;
-                final budgetData =
-                    budgets[cat.id] ?? (limitCents: 0, spentCents: 0);
-
-                return Card(
-                  elevation: 0,
-                  color: Theme.of(ctx).colorScheme.surfaceContainerLow,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16)),
-                  margin: const EdgeInsets.symmetric(
-                      horizontal: 8, vertical: 4),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(16),
-                    onTap: () => _openLimitSheet(
-                      context,
-                      cat.id,
-                      catName,
-                      budgetData.limitCents,
-                    ),
-                    child: BudgetProgressBar(
-                      categoryName: catName,
-                      spentCents: budgetData.spentCents,
-                      limitCents: budgetData.limitCents,
-                      locale: locale,
-                      noLimitLabel: l10n.noLimitSet,
-                    ),
-                  ),
-                );
-              },
-            ),
+          BudgetLoaded(:final budgets, :final categories) => _buildList(
+            budgets,
+            categories,
+            l10n,
+            locale,
+          ),
         };
       },
+    );
+  }
+
+  Widget _buildList(
+    Map<int, ({int limitCents, int spentCents})> budgets,
+    List<TransactionCategory> categories,
+    AppLocalizations l10n,
+    Locale locale,
+  ) {
+    String name(TransactionCategory c) => c.nameIn(locale.languageCode);
+    final limited = [
+      for (final c in categories)
+        if ((budgets[c.id]?.limitCents ?? 0) > 0) (c, budgets[c.id]!),
+    ];
+    final free = [
+      for (final c in categories)
+        if ((budgets[c.id]?.limitCents ?? 0) == 0) c,
+    ];
+    return FinanceList(
+      children: [
+        BudgetTotal(
+          spentCents: budgets.values.fold(0, (sum, b) => sum + b.spentCents),
+          limitCents: budgets.values.fold(0, (sum, b) => sum + b.limitCents),
+        ),
+        const SizedBox(height: 10),
+        if (limited.isNotEmpty)
+          DetailCard(
+            children: [
+              for (final (category, budget) in limited)
+                BudgetProgressBar(
+                  categoryName: name(category),
+                  spentCents: budget.spentCents,
+                  limitCents: budget.limitCents,
+                  locale: locale,
+                  onTap:
+                      () => _openLimitSheet(
+                        category.id,
+                        name(category),
+                        budget.limitCents,
+                      ),
+                ),
+            ],
+          ),
+        if (free.isNotEmpty) ...[
+          TaskGroupTitle(l10n.budgetNoLimit),
+          DetailCard(
+            children: [
+              for (final category in free)
+                ListTile(
+                  minTileHeight: 60,
+                  title: Text(name(category)),
+                  trailing: Text(
+                    l10n.setBudgetLimit,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  onTap:
+                      () => _openLimitSheet(category.id, name(category), 0),
+                ),
+            ],
+          ),
+        ],
+      ],
     );
   }
 }

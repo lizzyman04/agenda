@@ -1,19 +1,11 @@
-import 'dart:math';
-
 import 'package:agenda/domain/finance/category/transaction_category.dart';
-import 'package:agenda/presentation/finance/widgets/spending_pie_chart.dart';
+import 'package:agenda/presentation/finance/widgets/dashboard/spending_pie_chart.dart';
+import 'package:agenda/presentation/finance/widgets/dashboard/spending_slices.dart';
 import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
-/// Horizontal-comparison bar chart of expense spending per category.
-///
-/// Renders one [BarChartGroupData] per entry in [categorySpend]
-/// (categoryId → totalCents), using the same color palette as
-/// [SpendingPieChart] so slices and bars stay visually consistent.
-///
-/// When [categorySpend] is empty, no [BarChart] is built — a centered
-/// [emptyChartMessage] is shown instead (threat T-03-05-04).
+/// The same spending as [SpendingPieChart], as bars and in the same colours.
 class SpendingBarChart extends StatelessWidget {
   const SpendingBarChart({
     required this.categorySpend,
@@ -36,16 +28,8 @@ class SpendingBarChart extends StatelessWidget {
   /// Centered message shown when [categorySpend] is empty.
   final String emptyChartMessage;
 
-  String _shortName(int categoryId) {
-    var name = '#$categoryId';
-    for (final c in categories) {
-      if (c.id == categoryId) {
-        name = c.nameIn(locale.languageCode);
-        break;
-      }
-    }
-    return name.length > 6 ? '${name.substring(0, 5)}…' : name;
-  }
+  String _shortName(String name) =>
+      name.length > 6 ? '${name.substring(0, 5)}…' : name;
 
   @override
   Widget build(BuildContext context) {
@@ -67,8 +51,8 @@ class SpendingBarChart extends StatelessWidget {
       );
     }
 
-    final entries = categorySpend.entries.toList();
-    final maxCents = entries.map((e) => e.value).reduce(max);
+    final slices = spendingSlices(context, categorySpend, categories, locale);
+    final maxCents = slices.first.cents;
 
     return SizedBox(
       height: 180,
@@ -80,23 +64,19 @@ class SpendingBarChart extends StatelessWidget {
               getTooltipColor: (_) => cs.inverseSurface,
               getTooltipItem:
                   (_, index, _, _) => BarTooltipItem(
-                    shownAmount(
-                      context,
-                      entries[index].value,
-                      locale,
-                    ),
+                    shownAmount(context, slices[index].cents, locale),
                     TextStyle(color: cs.onInverseSurface),
                   ),
             ),
           ),
           barGroups: [
-            for (final indexed in entries.asMap().entries)
+            for (final (index, slice) in slices.indexed)
               BarChartGroupData(
-                x: indexed.key,
+                x: index,
                 barRods: [
                   BarChartRodData(
-                    toY: indexed.value.value / 100.0,
-                    color: SpendingPieChart.categoryColor(indexed.value.key),
+                    toY: slice.cents / 100,
+                    color: slice.color,
                     width: 20,
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(4),
@@ -112,13 +92,13 @@ class SpendingBarChart extends StatelessWidget {
                 reservedSize: 36,
                 getTitlesWidget: (value, _) {
                   final index = value.toInt();
-                  if (index < 0 || index >= entries.length) {
+                  if (index < 0 || index >= slices.length) {
                     return const SizedBox.shrink();
                   }
                   return Padding(
                     padding: const EdgeInsets.only(top: 6),
                     child: Text(
-                      _shortName(entries[index].key),
+                      _shortName(slices[index].name),
                       style: const TextStyle(fontSize: 10),
                     ),
                   );

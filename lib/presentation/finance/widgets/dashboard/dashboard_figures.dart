@@ -2,9 +2,9 @@ import 'package:agenda/application/finance/dashboard/home_dashboard_cubit.dart';
 import 'package:agenda/application/finance/dashboard/home_dashboard_state.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/widgets/dashboard/dashboard_month_header.dart';
-import 'package:agenda/presentation/finance/widgets/dashboard_summary_card.dart';
-import 'package:agenda/presentation/finance/widgets/spending_bar_chart.dart';
-import 'package:agenda/presentation/finance/widgets/spending_pie_chart.dart';
+import 'package:agenda/presentation/finance/widgets/dashboard/dashboard_summary_card.dart';
+import 'package:agenda/presentation/finance/widgets/dashboard/spending_bar_chart.dart';
+import 'package:agenda/presentation/finance/widgets/dashboard/spending_pie_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

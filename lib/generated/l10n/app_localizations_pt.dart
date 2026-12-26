@@ -1668,6 +1668,58 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get gtdSomedayContext => '@algum dia';
+
+  @override
+  String get transactionsAll => 'Todas';
+
+  @override
+  String get transactionsIncome => 'Receitas';
+
+  @override
+  String get transactionsExpenses => 'Despesas';
+
+  @override
+  String get transactionsNoneOfType => 'Nenhuma transação deste tipo.';
+
+  @override
+  String get dayYesterday => 'Ontem';
+
+  @override
+  String debtMarkPaid(String title) {
+    return 'Pago: $title';
+  }
+
+  @override
+  String debtWhoUntil(String who, String date) {
+    return '$who, até $date';
+  }
+
+  @override
+  String get debtsPaid => 'Pagas';
+
+  @override
+  String amountOf(String part, String total) {
+    return '$part de $total';
+  }
+
+  @override
+  String get goalLeft => 'Falta';
+
+  @override
+  String budgetSpentIn(String month) {
+    return 'Gasto em $month';
+  }
+
+  @override
+  String budgetOfLimits(String amount) {
+    return 'de $amount em limites';
+  }
+
+  @override
+  String get budgetNoLimit => 'Sem limite';
+
+  @override
+  String get spendingOther => 'Outras';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -3334,4 +3386,56 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get gtdSomedayContext => '@algum dia';
+
+  @override
+  String get transactionsAll => 'Todas';
+
+  @override
+  String get transactionsIncome => 'Receitas';
+
+  @override
+  String get transactionsExpenses => 'Despesas';
+
+  @override
+  String get transactionsNoneOfType => 'Nenhuma transação deste tipo.';
+
+  @override
+  String get dayYesterday => 'Ontem';
+
+  @override
+  String debtMarkPaid(String title) {
+    return 'Pago: $title';
+  }
+
+  @override
+  String debtWhoUntil(String who, String date) {
+    return '$who, até $date';
+  }
+
+  @override
+  String get debtsPaid => 'Pagas';
+
+  @override
+  String amountOf(String part, String total) {
+    return '$part de $total';
+  }
+
+  @override
+  String get goalLeft => 'Falta';
+
+  @override
+  String budgetSpentIn(String month) {
+    return 'Gasto em $month';
+  }
+
+  @override
+  String budgetOfLimits(String amount) {
+    return 'de $amount em limites';
+  }
+
+  @override
+  String get budgetNoLimit => 'Sem limite';
+
+  @override
+  String get spendingOther => 'Outras';
 }

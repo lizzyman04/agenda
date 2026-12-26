@@ -7,7 +7,7 @@ monthly limit.
 
 Collect a limit amount and pop it. The merge of limits with actual spend
 happens in `application/finance/budget/budget_aggregator.dart`; the bar
-that renders the result is `../budget_progress_bar.dart`, shared with the
+that renders the result is `budget_progress_bar.dart`, next to it, for the
 dashboard.
 
 ## Files
@@ -15,6 +15,8 @@ dashboard.
 | File | Lines | Role |
 |------|------:|------|
 | `budget_limit_sheet.dart` | 121 | `BudgetLimitSheet` — bottom-sheet body for setting a category budget limit; owns and disposes its own `TextEditingController` |
+| `budget_progress_bar.dart` | 85 | What is spent of one limit, with the percentage and the bar |
+| `budget_total.dart` | 60 | This month's expenses against the sum of the limits |
 
 ## Conventions in this slice
 

@@ -21,6 +21,7 @@ Render and assist the transaction form. Pure construction logic lives in
 | `transaction_form_pickers.dart` | 85 | `BuildContext`-driven category/date/goal picker helpers, extracted from the screen's `_showSheet`/`_pickCategory`/`_pickDate`/`_pickGoal`. Mirrors `../recurring/recurring_payment_form_pickers.dart` |
 | `transaction_form_submit.dart` | 60 | Validates, builds the `Transaction`, and persists it through the cubit passed in |
 | `goal_link_picker_sheet.dart` | 81 | Bottom sheet for linking (or clearing the link to) a `SavingsGoal` on an expense; resolves via `Navigator.pop(int?)` where `null` means "no link" |
+| `transaction_day.dart` | 69 | The transactions of one day, under its name |
 
 ## Conventions in this slice
 

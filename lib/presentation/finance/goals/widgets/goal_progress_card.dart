@@ -1,118 +1,102 @@
-import 'dart:math';
-
 import 'package:agenda/config/theme/agenda_colors.dart';
+import 'package:agenda/config/theme/agenda_theme.dart';
+import 'package:agenda/config/theme/agenda_type.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
-/// Card widget displaying progress for a single savings goal.
+/// A goal as a block of colour with what is saved so far.
 ///
-/// Shows goal title, progress bar, saved vs. target amounts, and optional
-/// deadline. Tapping the card navigates to the goal detail screen.
-///
-/// Per Phase 3 UI-SPEC Goal Progress Card Contract.
+/// In the list it shows the title; on the goal's own page, with [large], the
+/// percentage takes its place.
 class GoalProgressCard extends StatelessWidget {
   const GoalProgressCard({
     required this.goal,
     required this.taggedTransactionsCents,
-    required this.onTap,
     required this.locale,
+    this.large = false,
+    this.onTap,
     super.key,
   });
 
   final SavingsGoal goal;
 
-  /// Sum of amountCents for all transactions tagged to this goal.
+  /// Sum of the transactions linked to this goal.
   final int taggedTransactionsCents;
-
-  final VoidCallback onTap;
   final Locale locale;
+  final bool large;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-
-    final progressRatio = goal.progressPercent(taggedTransactionsCents);
-    final cappedRatio = min(1.0, progressRatio);
-    final percentText = '${(cappedRatio * 100).toStringAsFixed(0)}%';
-    final savedCents = goal.amountSavedCents(taggedTransactionsCents);
-    final savedLabel = shownAmount(context, savedCents, locale);
-    final targetLabel = shownAmount(
-      context,
-      goal.targetAmountCents,
-      locale,
-    );
-
-    return Card(
-      elevation: 0,
-      color: cs.surfaceContainerLow,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final colors = AgendaColors.of(context);
+    final ink = colors.onBlock;
+    final progress = goal.progressPercent(taggedTransactionsCents);
+    final percent = '${(progress * 100).floor()}%';
+    final numbers = agendaNumbers(text.bodyMedium!.copyWith(color: ink));
+    return Material(
+      // By id, so a goal keeps its colour from the list to its page.
+      color: [colors.mint, colors.coral, colors.sun][goal.id % 3],
+      borderRadius: BorderRadius.circular(AgendaRadii.block),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (large)
+                Text(
+                  percent,
+                  textScaler: MediaQuery.textScalerOf(
+                    context,
+                  ).clamp(maxScaleFactor: 1.4),
+                  style: agendaNumbers(
+                    TextStyle(fontSize: 56, height: 1.1, color: ink),
+                  ).copyWith(fontWeight: FontWeight.w600),
+                )
+              else
+                Text(
+                  goal.title,
+                  style: text.headlineSmall?.copyWith(color: ink),
+                ),
+              SizedBox(height: large ? 48 : 20),
               Row(
                 children: [
                   Expanded(
                     child: Text(
-                      goal.title,
-                      style: theme.textTheme.titleMedium,
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
+                      l10n.amountOf(
+                        shownAmount(
+                          context,
+                          goal.amountSavedCents(taggedTransactionsCents),
+                          locale,
+                        ),
+                        shownAmount(context, goal.targetAmountCents, locale),
+                      ),
+                      style: numbers,
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  if (goal.isCompleted)
-                    Icon(
-                      Icons.check_circle,
-                      color: AgendaColors.of(context).ok,
-                      size: 20,
-                    )
-                  else
+                  if (!large)
                     Text(
-                      percentText,
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: cs.primary,
-                      ),
+                      percent,
+                      style: numbers.copyWith(fontWeight: FontWeight.w600),
                     ),
                 ],
               ),
-              const SizedBox(height: 4),
-              Text(
-                '$savedLabel de $targetLabel',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: cs.onSurfaceVariant,
-                ),
-              ),
               const SizedBox(height: 8),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
+              ExcludeSemantics(
                 child: LinearProgressIndicator(
-                  value: cappedRatio,
-                  minHeight: 8,
-                  color: cs.primary,
-                  backgroundColor: cs.surfaceContainerHighest,
+                  value: progress.clamp(0, 1).toDouble(),
+                  minHeight: 10,
+                  borderRadius: BorderRadius.circular(5),
+                  color: ink,
+                  backgroundColor: ink.withValues(alpha: 0.18),
                 ),
               ),
-              if (goal.deadline != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  AppLocalizations.of(context).goalDeadline(
-                    DateFormat('dd/MM/yyyy').format(goal.deadline!),
-                  ),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: cs.onSurfaceVariant,
-                  ),
-                ),
-              ],
             ],
           ),
         ),

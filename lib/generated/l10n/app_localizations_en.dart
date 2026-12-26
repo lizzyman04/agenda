@@ -1648,4 +1648,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gtdSomedayContext => '@someday';
+
+  @override
+  String get transactionsAll => 'All';
+
+  @override
+  String get transactionsIncome => 'Income';
+
+  @override
+  String get transactionsExpenses => 'Expenses';
+
+  @override
+  String get transactionsNoneOfType => 'No transactions of this type.';
+
+  @override
+  String get dayYesterday => 'Yesterday';
+
+  @override
+  String debtMarkPaid(String title) {
+    return 'Paid: $title';
+  }
+
+  @override
+  String debtWhoUntil(String who, String date) {
+    return '$who, by $date';
+  }
+
+  @override
+  String get debtsPaid => 'Paid';
+
+  @override
+  String amountOf(String part, String total) {
+    return '$part of $total';
+  }
+
+  @override
+  String get goalLeft => 'Left to save';
+
+  @override
+  String budgetSpentIn(String month) {
+    return 'Spent in $month';
+  }
+
+  @override
+  String budgetOfLimits(String amount) {
+    return 'of $amount in limits';
+  }
+
+  @override
+  String get budgetNoLimit => 'No limit';
+
+  @override
+  String get spendingOther => 'Other';
 }

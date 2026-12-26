@@ -3026,6 +3026,90 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'@algum dia'**
   String get gtdSomedayContext;
+
+  /// No description provided for @transactionsAll.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Todas'**
+  String get transactionsAll;
+
+  /// No description provided for @transactionsIncome.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Receitas'**
+  String get transactionsIncome;
+
+  /// No description provided for @transactionsExpenses.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Despesas'**
+  String get transactionsExpenses;
+
+  /// No description provided for @transactionsNoneOfType.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nenhuma transação deste tipo.'**
+  String get transactionsNoneOfType;
+
+  /// No description provided for @dayYesterday.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Ontem'**
+  String get dayYesterday;
+
+  /// No description provided for @debtMarkPaid.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pago: {title}'**
+  String debtMarkPaid(String title);
+
+  /// No description provided for @debtWhoUntil.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{who}, até {date}'**
+  String debtWhoUntil(String who, String date);
+
+  /// No description provided for @debtsPaid.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pagas'**
+  String get debtsPaid;
+
+  /// No description provided for @amountOf.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{part} de {total}'**
+  String amountOf(String part, String total);
+
+  /// No description provided for @goalLeft.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Falta'**
+  String get goalLeft;
+
+  /// No description provided for @budgetSpentIn.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Gasto em {month}'**
+  String budgetSpentIn(String month);
+
+  /// No description provided for @budgetOfLimits.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'de {amount} em limites'**
+  String budgetOfLimits(String amount);
+
+  /// No description provided for @budgetNoLimit.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Sem limite'**
+  String get budgetNoLimit;
+
+  /// No description provided for @spendingOther.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Outras'**
+  String get spendingOther;
 }
 
 class _AppLocalizationsDelegate

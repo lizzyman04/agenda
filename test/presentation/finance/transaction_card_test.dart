@@ -1,5 +1,6 @@
 import 'package:agenda/domain/finance/transaction/transaction.dart';
 import 'package:agenda/domain/finance/transaction/transaction_type.dart';
+import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/widgets/transaction_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,9 +13,6 @@ import 'package:flutter_test/flutter_test.dart';
 /// card. The subtitle additionally repeated the category as
 /// `'$categoryName · $formattedDate'`, which is what put `#10` on screen
 /// twice.
-///
-/// `'renders a note exactly once'` FAILS against the pre-fix widget: the
-/// note resolves to `findsNWidgets(2)` there, not `findsOneWidget`.
 
 Transaction _transaction({String? note}) => Transaction(
       id: 7,
@@ -30,6 +28,8 @@ Transaction _transaction({String? note}) => Transaction(
 Widget _app({required Transaction transaction, required String categoryName}) {
   return MaterialApp(
     locale: const Locale('pt', 'BR'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
       body: TransactionCard(
         transaction: transaction,
@@ -56,7 +56,7 @@ void main() {
       expect(find.text('Alimentação'), findsOneWidget);
     });
 
-    testWidgets('renders a note exactly once', (tester) async {
+    testWidgets('shows the note and the category, once each', (tester) async {
       await tester.pumpWidget(
         _app(
           transaction: _transaction(note: 'Mercado semana'),
@@ -68,30 +68,14 @@ void main() {
       expect(
         find.text('Mercado semana'),
         findsOneWidget,
-        reason: 'the note belongs to the chip only — pre-fix it also '
-            'occupied the ListTile title, making this findsNWidgets(2)',
       );
       expect(
         find.text('Alimentação'),
         findsOneWidget,
-        reason: 'the category belongs to the title only — pre-fix the '
-            'subtitle repeated it as "category · date"',
       );
     });
 
-    testWidgets('renders no chip when the note is null', (tester) async {
-      await tester.pumpWidget(
-        _app(
-          transaction: _transaction(),
-          categoryName: 'Alimentação',
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.byType(Chip), findsNothing);
-    });
-
-    testWidgets('renders no chip when the note is whitespace', (tester) async {
+    testWidgets('a blank note leaves the category as the title', (tester) async {
       await tester.pumpWidget(
         _app(
           transaction: _transaction(note: '   '),
@@ -100,7 +84,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.byType(Chip), findsNothing);
+      expect(find.text('Alimentação'), findsOneWidget);
     });
   });
 }

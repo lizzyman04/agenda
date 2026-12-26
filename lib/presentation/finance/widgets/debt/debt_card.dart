@@ -1,11 +1,13 @@
+import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/domain/finance/debt/debt.dart';
-import 'package:agenda/domain/finance/debt/debt_direction.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/finance/widgets/money_row.dart';
+import 'package:agenda/presentation/finance/widgets/swipe_to_delete.dart';
 import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-/// A single debt row: swipe-to-delete, tap to edit, paid-status toggle.
+/// One debt: the check marks it as paid, a tap opens it and a swipe deletes.
 class DebtCard extends StatelessWidget {
   const DebtCard({
     required this.debt,
@@ -24,93 +26,30 @@ class DebtCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
     final l10n = AppLocalizations.of(context);
-
-    final directionLabel = debt.direction == DebtDirection.toPay
-        ? l10n.toPay
-        : l10n.toReceive;
-
-    return Dismissible(
-      key: Key('debt-${debt.id}'),
-      direction: DismissDirection.endToStart,
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 20),
-        decoration: BoxDecoration(
-          color: cs.error,
-          borderRadius: BorderRadius.circular(12),
+    final colors = AgendaColors.of(context);
+    final today = DateUtils.dateOnly(DateTime.now());
+    final late = !debt.isPaid && debt.dueDate.isBefore(today);
+    return SwipeToDelete(
+      id: 'debt-${debt.id}',
+      onDelete: onDelete,
+      child: MoneyRow(
+        leading: Checkbox(
+          value: debt.isPaid,
+          onChanged: (_) => onTogglePaid(),
+          semanticLabel: l10n.debtMarkPaid(debt.title),
+          shape: const CircleBorder(),
+          activeColor: colors.fill,
+          checkColor: colors.onFill,
         ),
-        child: Icon(Icons.delete, color: cs.onError),
-      ),
-      onDismissed: (_) => onDelete(),
-      child: Card(
-        elevation: 0,
-        color: cs.surfaceContainerLow,
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(12),
-          child: Column(
-            children: [
-              ListTile(
-                title: Text(
-                  debt.title,
-                  style: theme.textTheme.titleMedium,
-                ),
-                subtitle: Text(
-                  '${debt.counterparty} · '
-                  '${DateFormat('dd/MM/yyyy').format(debt.dueDate)}',
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: cs.onSurfaceVariant),
-                ),
-                trailing: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      shownAmount(
-                        context,
-                        debt.amountCents,
-                        locale,
-                      ),
-                      style: theme.textTheme.bodyLarge
-                          ?.copyWith(fontWeight: FontWeight.w500),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: debt.direction == DebtDirection.toPay
-                            ? cs.errorContainer
-                            : cs.secondaryContainer,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        directionLabel,
-                        style: const TextStyle(fontSize: 11),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SwitchListTile(
-                dense: true,
-                title: Text(
-                  debt.isPaid ? l10n.debtPaid : l10n.debtPending,
-                  style: theme.textTheme.bodySmall,
-                ),
-                value: debt.isPaid,
-                onChanged: (_) => onTogglePaid(),
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 16),
-              ),
-            ],
-          ),
+        title: debt.title,
+        subtitle: l10n.debtWhoUntil(
+          debt.counterparty,
+          DateFormat.yMMMd(l10n.localeName).format(debt.dueDate),
         ),
+        subtitleColor: late ? colors.bad : null,
+        amount: shownAmount(context, debt.amountCents, locale),
+        onTap: onTap,
       ),
     );
   }

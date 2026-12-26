@@ -47,9 +47,6 @@ class _GoalDetailView extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
       builder: (_) => const AddContributionSheet(),
     );
 
@@ -68,25 +65,29 @@ class _GoalDetailView extends StatelessWidget {
     }
   }
 
-  void _openEditForm(BuildContext context) {
-    final state = context.read<GoalCubit>().state;
+  Future<void> _openEditForm(BuildContext context) async {
+    final cubit = context.read<GoalCubit>();
+    final state = cubit.state;
     if (state is! GoalLoaded) return;
-    Navigator.of(context).push(
+    await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => GoalFormScreen(goal: state.goal),
       ),
     );
+    // The form saves on its own; show what it saved.
+    if (!cubit.isClosed) await cubit.loadGoal(goalId);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final state = context.watch<GoalCubit>().state;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.goalsTabLabel),
-        elevation: 0,
-        scrolledUnderElevation: 1,
+        title: Text(
+          state is GoalLoaded ? state.goal.title : l10n.goalsTabLabel,
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.edit_outlined),
@@ -100,19 +101,27 @@ class _GoalDetailView extends StatelessWidget {
           ),
         ],
       ),
-      body: BlocBuilder<GoalCubit, GoalState>(
-        builder: (context, state) => switch (state) {
-          GoalInitial() || GoalLoading() =>
-            const Center(child: CircularProgressIndicator()),
-          GoalError(:final failure) => Center(child: Text(failure.message)),
-          GoalLoaded(:final goal, :final taggedTransactionsCents) =>
-            GoalDetailBody(
-              goal: goal,
-              taggedTransactionsCents: taggedTransactionsCents,
-              onAddContribution: () => _addContribution(context),
-            ),
-        },
-      ),
+      body: switch (state) {
+        GoalInitial() || GoalLoading() => const Center(
+          child: CircularProgressIndicator(),
+        ),
+        GoalError() => Center(child: Text(l10n.errorLoadFailed)),
+        GoalLoaded(:final goal, :final taggedTransactionsCents) =>
+          GoalDetailBody(
+            goal: goal,
+            taggedTransactionsCents: taggedTransactionsCents,
+          ),
+      },
+      bottomNavigationBar:
+          state is GoalLoaded
+              ? SafeArea(
+                minimum: const EdgeInsets.fromLTRB(14, 8, 14, 14),
+                child: FilledButton(
+                  onPressed: () => _addContribution(context),
+                  child: Text(l10n.addContribution),
+                ),
+              )
+              : null,
     );
   }
 }

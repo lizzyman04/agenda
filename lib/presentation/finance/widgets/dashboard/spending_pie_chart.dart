@@ -1,20 +1,11 @@
 import 'package:agenda/domain/finance/category/transaction_category.dart';
+import 'package:agenda/presentation/finance/widgets/dashboard/spending_slices.dart';
 import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
-/// Donut pie chart of expense spending grouped by category for a month.
-///
-/// Renders one [PieChartSectionData] per entry in [categorySpend]
-/// (categoryId → totalCents). A legend below the chart shows the category
-/// name and formatted amount for each slice.
-///
-/// When [categorySpend] is empty, no [PieChart] is built — instead a centered
-/// [emptyChartMessage] is shown. This guards against fl_chart's empty-sections
-/// edge case (threat T-03-05-04).
-///
-/// Pure presentation widget — amount cents are divided by 100.0 for the chart
-/// value only and never fed back into business logic (threat T-03-05-01).
+/// Spending by category of a month as a donut, with names and amounts below.
+/// Without spending, only [emptyChartMessage].
 class SpendingPieChart extends StatelessWidget {
   const SpendingPieChart({
     required this.categorySpend,
@@ -37,29 +28,6 @@ class SpendingPieChart extends StatelessWidget {
   /// Centered message shown when [categorySpend] is empty.
   final String emptyChartMessage;
 
-  /// 8-color palette indexed by `categoryId % 8`.
-  static const List<Color> _palette = [
-    Color(0xFF1565C0),
-    Color(0xFF6A1B9A),
-    Color(0xFF00695C),
-    Color(0xFFE65100),
-    Color(0xFF4E342E),
-    Color(0xFF37474F),
-    Color(0xFF558B2F),
-    Color(0xFFAD1457),
-  ];
-
-  /// Deterministic color for [categoryId], wrapping at the palette length.
-  static Color categoryColor(int categoryId) =>
-      _palette[categoryId % _palette.length];
-
-  String _categoryName(int categoryId) {
-    for (final c in categories) {
-      if (c.id == categoryId) return c.nameIn(locale.languageCode);
-    }
-    return '#$categoryId';
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -77,7 +45,7 @@ class SpendingPieChart extends StatelessWidget {
       );
     }
 
-    final entries = categorySpend.entries.toList();
+    final slices = spendingSlices(context, categorySpend, categories, locale);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,11 +56,11 @@ class SpendingPieChart extends StatelessWidget {
           child: PieChart(
             PieChartData(
               sections: [
-                for (final e in entries)
+                for (final e in slices)
                   PieChartSectionData(
-                    value: e.value / 100.0,
+                    value: e.cents / 100,
                     title: '',
-                    color: categoryColor(e.key),
+                    color: e.color,
                     radius: 64,
                   ),
               ],
@@ -102,7 +70,7 @@ class SpendingPieChart extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        for (final e in entries)
+        for (final e in slices)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Row(
@@ -111,16 +79,15 @@ class SpendingPieChart extends StatelessWidget {
                   width: 12,
                   height: 12,
                   decoration: BoxDecoration(
-                    color: categoryColor(e.key),
+                    color: e.color,
                     borderRadius: BorderRadius.circular(3),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    '${_categoryName(e.key)} · '
-                    '${shownAmount(context, e.value, locale)}',
-                    style: theme.textTheme.bodySmall,
+                    '${e.name} · ${shownAmount(context, e.cents, locale)}',
+                    style: theme.textTheme.bodyMedium,
                   ),
                 ),
               ],

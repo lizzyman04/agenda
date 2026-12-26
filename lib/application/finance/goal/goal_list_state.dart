@@ -23,13 +23,16 @@ final class GoalListLoading extends GoalListState {
 
 /// Emitted when goals are loaded and ready for display.
 final class GoalListLoaded extends GoalListState {
-  const GoalListLoaded({required this.goals});
+  const GoalListLoaded({required this.goals, this.taggedCents = const {}});
 
   /// Active (non-deleted) savings goals.
   final List<SavingsGoal> goals;
 
+  /// Sum of the transactions linked to each goal, by goal id.
+  final Map<int, int> taggedCents;
+
   @override
-  List<Object?> get props => [goals];
+  List<Object?> get props => [goals, taggedCents];
 }
 
 /// Emitted when the repository returns an Err.

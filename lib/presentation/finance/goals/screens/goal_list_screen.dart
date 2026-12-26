@@ -3,8 +3,9 @@ import 'package:agenda/application/finance/goal/goal_list_state.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/goals/screens/goal_detail_screen.dart';
 import 'package:agenda/presentation/finance/goals/screens/goal_form_screen.dart';
-import 'package:agenda/presentation/finance/widgets/finance_empty_state.dart';
 import 'package:agenda/presentation/finance/goals/widgets/goal_progress_card.dart';
+import 'package:agenda/presentation/finance/widgets/finance_empty_state.dart';
+import 'package:agenda/presentation/finance/widgets/finance_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -55,8 +56,8 @@ class _GoalListScreenState extends State<GoalListScreen> {
         return switch (state) {
           GoalListInitial() || GoalListLoading() =>
             const Center(child: CircularProgressIndicator()),
-          GoalListError(:final failure) =>
-            Center(child: Text(failure.message)),
+          GoalListError() =>
+            Center(child: Text(l10n.errorLoadFailed)),
           GoalListLoaded(:final goals) when goals.isEmpty =>
             FinanceEmptyState(
               icon: Icons.savings_outlined,
@@ -65,32 +66,22 @@ class _GoalListScreenState extends State<GoalListScreen> {
               ctaLabel: l10n.addGoal,
               onCta: _openForm,
             ),
-          GoalListLoaded(:final goals) => Stack(
-              children: [
-                ListView.builder(
-                  padding: const EdgeInsets.only(top: 8, bottom: 88),
-                  itemCount: goals.length,
-                  itemBuilder: (_, i) {
-                    final goal = goals[i];
-                    return GoalProgressCard(
-                      goal: goal,
-                      taggedTransactionsCents: 0, // full in detail screen
-                      locale: locale,
-                      onTap: () => _openDetail(goal.id),
-                    );
-                  },
-                ),
-                Positioned(
-                  right: 16,
-                  bottom: 16,
-                  child: FloatingActionButton(
-                    tooltip: l10n.addGoal,
-                    onPressed: _openForm,
-                    child: const Icon(Icons.add),
+          GoalListLoaded(:final goals, :final taggedCents) => FinanceList(
+            addLabel: l10n.addGoal,
+            onAdd: _openForm,
+            children: [
+              for (final goal in goals)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: GoalProgressCard(
+                    goal: goal,
+                    taggedTransactionsCents: taggedCents[goal.id] ?? 0,
+                    locale: locale,
+                    onTap: () => _openDetail(goal.id),
                   ),
                 ),
-              ],
-            ),
+            ],
+          ),
         };
       },
     );

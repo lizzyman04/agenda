@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:agenda/domain/finance/category/transaction_category.dart';
 import 'package:agenda/domain/finance/transaction/transaction_type.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
-import 'package:agenda/presentation/finance/widgets/budget_progress_bar.dart';
-import 'package:agenda/presentation/finance/widgets/dashboard_summary_card.dart';
-import 'package:agenda/presentation/finance/widgets/spending_bar_chart.dart';
-import 'package:agenda/presentation/finance/widgets/spending_pie_chart.dart';
+import 'package:agenda/presentation/finance/widgets/budget/budget_progress_bar.dart';
+import 'package:agenda/presentation/finance/widgets/dashboard/dashboard_summary_card.dart';
+import 'package:agenda/presentation/finance/widgets/dashboard/spending_bar_chart.dart';
+import 'package:agenda/presentation/finance/widgets/dashboard/spending_pie_chart.dart';
 import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -52,8 +52,8 @@ class _HostState extends State<_Host> {
             netWorthCents: 6000000,
             locale: _pt,
           ),
-          const BudgetProgressBar(
-            noLimitLabel: '',
+          BudgetProgressBar(
+            onTap: () {},
             categoryName: 'Comida',
             spentCents: 123400,
             limitCents: 567800,

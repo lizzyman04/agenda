@@ -76,7 +76,7 @@ void main() {
 
   testWidgets('a swipe deletes and Desfazer brings it back', (tester) async {
     final repository = await pump(tester, const Locale('pt', 'BR'));
-    expect(find.text('Mensal · Próximo: 10/01/2027'), findsNWidgets(2));
+    expect(find.text('Mensal · Próximo: 10 de jan. de 2027'), findsNWidgets(2));
     await swipe(tester, 1);
     expect(find.text('Luz'), findsNothing);
     expect(repository.rows[1]!.deletedAt, isNotNull);
@@ -89,7 +89,7 @@ void main() {
 
   testWidgets('Undo belongs to the last delete', (tester) async {
     final repository = await pump(tester, const Locale('en'));
-    expect(find.text('Monthly · Next: 10/01/2027'), findsNWidgets(2));
+    expect(find.text('Monthly · Next: Jan 10, 2027'), findsNWidgets(2));
     await swipe(tester, 1);
     await swipe(tester, 2);
     await tester.tap(find.text('Undo'));

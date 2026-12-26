@@ -267,7 +267,10 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i466.BackupRepositoryImpl(gh<_i728.BackupDao>()),
     );
     gh.factory<_i665.GoalListCubit>(
-      () => _i665.GoalListCubit(gh<_i858.GoalRepository>()),
+      () => _i665.GoalListCubit(
+        gh<_i858.GoalRepository>(),
+        gh<_i585.TransactionRepository>(),
+      ),
     );
     gh.lazySingleton<_i385.RecurringPaymentRepository>(
       () => _i574.RecurringPaymentRepositoryImpl(

@@ -14,8 +14,8 @@ tagged-transaction half.
 
 | File | Lines | Role |
 |------|------:|------|
-| `goal_list_cubit.dart` | 55 | `GoalListCubit` — all active goals; subscribes to `GoalRepository.watchChanges()` |
-| `goal_list_state.dart` | 41 | Sealed state family for the list: Initial / Loading / Loaded / Error |
+| `goal_list_cubit.dart` | 80 | `GoalListCubit` — all active goals; subscribes to `GoalRepository.watchChanges()` |
+| `goal_list_state.dart` | 44 | Sealed state family for the list: Initial / Loading / Loaded / Error |
 | `goal_cubit.dart` | 106 | `GoalCubit` — one goal; `loadGoal`, `addContribution`, `createGoal`, `updateGoal`, `softDeleteGoal`, each followed by a `_refreshGoal` that recomputes the tagged total |
 | `goal_state.dart` | 51 | Sealed state family for the detail view; `GoalLoaded` carries the goal plus `taggedTransactionsCents` |
 
