@@ -3,10 +3,10 @@ import 'package:agenda/domain/notifications/quotes/quote_moment.dart';
 
 /// The quotes of one language (D-07).
 ///
-/// A quote is an opening that names the hour, the weekday, the part of the
-/// month or the season, followed by a piece of advice. Both parts are written
-/// by hand; joining them gives thousands of quotes, and none of them can
-/// contradict the moment it is read in.
+/// A quote is an opening chosen for the hour, the weekday, the part of the
+/// month or the season, followed by a piece of advice. It suits the moment
+/// without announcing it: no quote says which day, month or season it is.
+/// Both parts are written by hand; joining them gives thousands of quotes.
 final class QuoteBook {
   const QuoteBook({
     required this.periods,

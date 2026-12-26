@@ -40,7 +40,18 @@ void main() {
         expect(most, lessThanOrEqualTo(140));
       });
 
-      test('a year of hours never names another moment', () {
+      test('no quote says which day, month or season it is', () {
+        final named = RegExp(
+          'segunda|terça|quarta|quinta|sexta|sábado|domingo|feira|'
+          'primavera|verão|outono|inverno|(^| )mês|'
+          'monday|tuesday|wednesday|thursday|friday|saturday|sunday|'
+          'spring|summer|autumn|winter|month',
+          caseSensitive: false,
+        );
+        expect([..._openings(book), ...advice].where(named.hasMatch), isEmpty);
+      });
+
+      test('a year of hours always suits the moment', () {
         for (var hour = 0; hour < 365 * 24; hour++) {
           final at = _at(DateTime(2027, 1, 1, hour));
           final quote = book.quoteFor(at, slot: hour, seed: 42);
