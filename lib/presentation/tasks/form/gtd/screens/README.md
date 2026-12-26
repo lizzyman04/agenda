@@ -12,7 +12,7 @@ history stack, the text controllers, the accumulated `GtdAnswers`, and the
 
 | File | Lines | Role |
 |------|------:|------|
-| `gtd_guide_sheet.dart` | 139 | `GtdGuideSheet` — walks the user through clarification; resolves each `GtdNode` to a spec, renders it via the node widgets, and pops a `GtdResult` |
+| `gtd_guide_sheet.dart` | 144 | `GtdGuideSheet` — walks the user through clarification; resolves each `GtdNode` to a spec, renders it via the node widgets, and pops a `GtdResult` |
 
 ## Conventions in this slice
 

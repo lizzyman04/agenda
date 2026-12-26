@@ -17,15 +17,15 @@ import 'package:agenda/domain/tasks/size_category.dart';
 extension ItemCopyWith on Item {
   /// Returns a copy with the specified fields replaced.
   ///
-  /// Nullable fields use the [clearField] sentinel to distinguish
-  /// "not provided" (keep existing value) from "explicitly set to null".
+  /// Nullable fields default to [clearField], which means "not provided":
+  /// keep the value. Pass null to clear one.
   ///
   /// ```dart
   /// // Keep existing dueDate:
   /// item.copyWith(title: 'New title');
   ///
   /// // Clear dueDate (set to null):
-  /// item.copyWith(dueDate: clearField);
+  /// item.copyWith(dueDate: null);
   /// ```
   Item copyWith({
     int? id,

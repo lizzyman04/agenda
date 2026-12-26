@@ -444,7 +444,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navGtd => 'GTD';
 
   @override
-  String get advancedOptions => 'Advanced options';
+  String get advancedOptions => 'More options';
 
   @override
   String get gtdGuide => 'GTD Guide';
@@ -616,12 +616,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gtdCancelDiscard => 'Discard';
-
-  @override
-  String get gtdSomedayMessage => 'Saved as Someday/Maybe.';
-
-  @override
-  String get gtdIdeaSavedMessage => 'Saved as an idea.';
 
   @override
   String get gtdDoItNowMessage => 'Do it now! Under 10 minutes — just do it. ✅';
@@ -873,7 +867,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toReceive => 'To receive';
 
   @override
-  String get linkToFinance => 'Link to...';
+  String get linkToFinance => 'Link to finances';
 
   @override
   String get linkedTo => 'Linked to';
@@ -1628,4 +1622,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gtdAllContexts => 'All';
+
+  @override
+  String get formPickDate => 'Pick a date';
+
+  @override
+  String get formPickTime => 'Pick a time';
+
+  @override
+  String get formMatrixTitle => 'Place in the matrix';
+
+  @override
+  String formMatrixGoesTo(String name) {
+    return 'Goes to: $name';
+  }
+
+  @override
+  String get formFewerOptions => 'Fewer options';
+
+  @override
+  String get formDetails => 'Details';
+
+  @override
+  String get formContextHint => '@home, @computer';
+
+  @override
+  String get gtdSomedayContext => '@someday';
 }

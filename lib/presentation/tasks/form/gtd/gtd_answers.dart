@@ -11,6 +11,9 @@ class GtdAnswers {
   Priority priority = Priority.medium;
   bool isUrgent = false;
   bool isImportant = false;
+
+  /// False for what is only kept for later.
+  bool isNextAction = true;
   String? waitingFor;
   String? gtdContext;
   String? description;
@@ -28,6 +31,7 @@ class GtdAnswers {
         priority: priority,
         isUrgent: isUrgent,
         isImportant: isImportant,
+        isNextAction: isNextAction,
         dueDate: dueDate,
         waitingFor: waitingFor,
         gtdContext: gtdContext,
@@ -38,6 +42,12 @@ class GtdAnswers {
   static DateTime today() {
     final now = DateTime.now();
     return DateTime(now.year, now.month, now.day);
+  }
+
+  /// The date [days] after today.
+  static DateTime inDays(int days) {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day + days);
   }
 
   /// Best-effort GTD context guessed from the task title.

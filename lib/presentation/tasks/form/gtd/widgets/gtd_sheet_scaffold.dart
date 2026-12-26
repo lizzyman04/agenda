@@ -34,6 +34,10 @@ class GtdSheetScaffold extends StatelessWidget {
             Expanded(
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 220),
+                layoutBuilder: (current, previous) => Stack(
+                  alignment: Alignment.topCenter,
+                  children: [...previous, if (current != null) current],
+                ),
                 transitionBuilder: (child, anim) => SlideTransition(
                   position: Tween<Offset>(
                     begin: const Offset(0.06, 0),

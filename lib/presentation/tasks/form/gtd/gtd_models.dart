@@ -14,6 +14,7 @@ class GtdResult {
     required this.priority,
     required this.isUrgent,
     required this.isImportant,
+    this.isNextAction = true,
     this.dueDate,
     this.waitingFor,
     this.gtdContext,
@@ -24,6 +25,7 @@ class GtdResult {
   final Priority priority;
   final bool isUrgent;
   final bool isImportant;
+  final bool isNextAction;
   final DateTime? dueDate;
   final String? waitingFor;
   final String? gtdContext;

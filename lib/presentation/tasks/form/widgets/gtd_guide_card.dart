@@ -1,74 +1,33 @@
+import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Entry-point card that opens the GTD clarification guide.
-///
-/// Presentational only — the caller owns the sheet and passes [onTap].
+/// Opens the GTD guide.
 class GtdGuideCard extends StatelessWidget {
-  const GtdGuideCard({
-    required this.onTap,
-    required this.colorScheme,
-    required this.theme,
-    required this.label,
-    super.key,
-  });
+  const GtdGuideCard({required this.onTap, super.key});
 
   final VoidCallback onTap;
-  final ColorScheme colorScheme;
-  final ThemeData theme;
-  final String label;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 0,
-      color: colorScheme.primaryContainer,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+    final l10n = AppLocalizations.of(context);
+    final colors = AgendaColors.of(context);
+    final text = Theme.of(context).textTheme;
+    return Material(
+      color: colors.sun,
+      borderRadius: BorderRadius.circular(24),
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  color: colorScheme.primary,
-                  shape: BoxShape.circle,
-                ),
-                padding: const EdgeInsets.all(10),
-                child: Icon(Icons.psychology,
-                    color: colorScheme.onPrimary, size: 22),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      label,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        color: colorScheme.onPrimaryContainer,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      AppLocalizations.of(context).gtdGuideDesc,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onPrimaryContainer.withValues(
-                          alpha: 0.75,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.arrow_forward_ios,
-                  size: 16, color: colorScheme.onPrimaryContainer),
-            ],
-          ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+        textColor: colors.onBlock,
+        iconColor: colors.onBlock,
+        title: Text(
+          l10n.gtdGuide,
+          style: text.titleMedium?.copyWith(color: colors.onBlock),
         ),
+        subtitle: Text(l10n.gtdGuideDesc),
+        trailing: const Icon(Icons.arrow_forward),
       ),
     );
   }

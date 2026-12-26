@@ -912,7 +912,7 @@ abstract class AppLocalizations {
   /// Rótulo da seção expansível no formulário de tarefa
   ///
   /// In pt_BR, this message translates to:
-  /// **'Opções avançadas'**
+  /// **'Mais opções'**
   String get advancedOptions;
 
   /// Rótulo do botão para abrir o fluxo guiado GTD
@@ -1250,18 +1250,6 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Descartar'**
   String get gtdCancelDiscard;
-
-  /// Mensagem GTD quando tarefa é salva como Someday/Maybe
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Salvo como Algum Dia/Talvez.'**
-  String get gtdSomedayMessage;
-
-  /// Mensagem GTD quando tarefa é salva como ideia
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Salvo como ideia.'**
-  String get gtdIdeaSavedMessage;
 
   /// Mensagem GTD quando usuário decide fazer a tarefa agora
   ///
@@ -1752,7 +1740,7 @@ abstract class AppLocalizations {
   /// Rótulo da seção de vinculação financeira no formulário de tarefa
   ///
   /// In pt_BR, this message translates to:
-  /// **'Vincular a...'**
+  /// **'Vincular a finanças'**
   String get linkToFinance;
 
   /// Rótulo do chip de vinculação na tela de detalhe de tarefa
@@ -2990,6 +2978,54 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Todos'**
   String get gtdAllContexts;
+
+  /// No description provided for @formPickDate.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Escolher data'**
+  String get formPickDate;
+
+  /// No description provided for @formPickTime.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Escolher hora'**
+  String get formPickTime;
+
+  /// No description provided for @formMatrixTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Prioridade na matriz'**
+  String get formMatrixTitle;
+
+  /// No description provided for @formMatrixGoesTo.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Vai para: {name}'**
+  String formMatrixGoesTo(String name);
+
+  /// No description provided for @formFewerOptions.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Menos opções'**
+  String get formFewerOptions;
+
+  /// No description provided for @formDetails.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Detalhes'**
+  String get formDetails;
+
+  /// No description provided for @formContextHint.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'@casa, @computador'**
+  String get formContextHint;
+
+  /// No description provided for @gtdSomedayContext.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'@algum dia'**
+  String get gtdSomedayContext;
 }
 
 class _AppLocalizationsDelegate

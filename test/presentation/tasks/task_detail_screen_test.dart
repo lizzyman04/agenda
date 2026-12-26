@@ -244,7 +244,6 @@ void main() {
       // Settle so the loadFinanceLinks future resolves and the chip rebuilds.
       await tester.pumpAndSettle();
 
-      final l10n = await AppLocalizations.delegate.load(const Locale('en'));
       expect(find.text('Empréstimo Joao'), findsOneWidget);
       expect(find.textContaining('#1'), findsNothing);
     });

@@ -122,12 +122,14 @@ void main() {
   });
 
   group('prioritisation', () {
-    test('"someday" ends the flow with a message rather than a task', () {
+    test('"someday" and "idea" go to the review, to be saved', () {
       tap(GtdNode.q2bWhyAdd, 0);
-      expect(snackbars, hasLength(1));
       expect(answers.priority, Priority.low);
-      expect(answers.gtdContext, 'someday');
-      expect(pushed, isEmpty);
+      expect(answers.gtdContext, l10n.gtdSomedayContext);
+      expect(answers.isNextAction, isFalse);
+      tap(GtdNode.q2bWhyAdd, 1);
+      expect(pushed, [GtdNode.review, GtdNode.review]);
+      expect(snackbars, isEmpty);
     });
 
     test('answering "important" sets the flag and moves to the deadline', () {
@@ -161,6 +163,13 @@ void main() {
       expect(answers.dueDate, GtdAnswers.today());
       expect(answers.isUrgent, isTrue);
       expect(pushed, [GtdNode.q7Impact]);
+    });
+
+    test('"this month" stays in this month, without a time', () {
+      tap(GtdNode.q6Deadline, 4);
+      final due = answers.dueDate!;
+      expect(due.month, DateTime.now().month);
+      expect(due, DateTime(due.year, due.month, due.day));
     });
 
     test('no deadline branches to the reason question', () {

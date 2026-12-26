@@ -7,6 +7,8 @@ import 'package:agenda/domain/finance/debt/debt_repository.dart';
 import 'package:agenda/domain/finance/goal/goal_repository.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
 import 'package:agenda/domain/tasks/item.dart';
+import 'package:agenda/domain/tasks/item_type.dart';
+import 'package:agenda/domain/tasks/size_category.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/form/screens/task_form_screen.dart';
 import 'package:bloc_test/bloc_test.dart';
@@ -123,6 +125,121 @@ void main() {
 
       // createItem should have been called once
       verify(() => cubit.createItem(any())).called(1);
+    });
+
+    Future<void> pumpTall(WidgetTester tester, {Item? item}) async {
+      tester.view.physicalSize = const Size(375, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      when(() => cubit.createItem(any())).thenAnswer((_) async => true);
+      when(() => cubit.updateItem(any())).thenAnswer((_) async => true);
+      await tester.pumpWidget(_buildTestWidget(cubit, item: item));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> tap(WidgetTester tester, String text) async {
+      await tester.tap(find.text(text).last);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('saves size, date, matrix, recurrence and context', (
+      tester,
+    ) async {
+      await pumpTall(tester);
+      await tester.enterText(find.byType(TextFormField).first, 'Water');
+      for (final text in [
+        'Big',
+        'Tomorrow',
+        'Urgent',
+        'Important',
+        'More options',
+        'Monthly',
+      ]) {
+        await tap(tester, text);
+      }
+      expect(find.text('Goes to: Do Now'), findsOneWidget);
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'GTD Context'),
+        '@home',
+      );
+      await tap(tester, 'Save');
+
+      final saved =
+          verify(() => cubit.createItem(captureAny())).captured.single as Item;
+      final now = DateTime.now();
+      final tomorrow = DateTime(now.year, now.month, now.day + 1);
+      expect(saved.sizeCategory, SizeCategory.big);
+      expect(saved.dueDate, tomorrow);
+      expect(saved.isUrgent && saved.isImportant, isTrue);
+      expect(saved.recurrenceRule, 'FREQ=MONTHLY;BYMONTHDAY=${tomorrow.day}');
+      expect(saved.gtdContext, '@home');
+    });
+
+    testWidgets('removing the finance link saves without it', (tester) async {
+      await pumpTall(
+        tester,
+        item: Item(
+          id: 6,
+          type: ItemType.task,
+          title: 'Pay',
+          linkedGoalId: 3,
+          createdAt: DateTime(2026),
+          updatedAt: DateTime(2026),
+        ),
+      );
+      await tap(tester, 'More options');
+      await tap(tester, 'Link to finances');
+      await tester.tap(find.byIcon(Icons.link_off));
+      await tester.pumpAndSettle();
+      await tap(tester, 'Save');
+
+      final saved =
+          verify(() => cubit.updateItem(captureAny())).captured.single as Item;
+      expect(saved.linkedGoalId, isNull);
+    });
+
+    testWidgets('an edited subtask stays a subtask', (tester) async {
+      await pumpTall(
+        tester,
+        item: Item(
+          id: 5,
+          type: ItemType.subtask,
+          parentId: 9,
+          title: 'Measure',
+          createdAt: DateTime(2026),
+          updatedAt: DateTime(2026),
+        ),
+      );
+      expect(find.text('Project'), findsNothing);
+      await tap(tester, 'Save');
+
+      final saved =
+          verify(() => cubit.updateItem(captureAny())).captured.single as Item;
+      expect(saved.type, ItemType.subtask);
+      expect(saved.parentId, 9);
+    });
+
+    testWidgets('the guide saves an idea and does not ask to discard it', (
+      tester,
+    ) async {
+      await pumpTall(tester);
+      final l10n = await AppLocalizations.delegate.load(const Locale('en'));
+      await tap(tester, l10n.gtdGuide);
+      await tester.enterText(find.byType(TextField).last, 'A podcast');
+      for (final text in [
+        l10n.gtdNext,
+        l10n.gtdAnswerNo,
+        l10n.gtdQ2bIdea,
+        l10n.gtdReviewSave,
+      ]) {
+        await tap(tester, text);
+      }
+
+      final saved =
+          verify(() => cubit.createItem(captureAny())).captured.single as Item;
+      expect(saved.title, 'A podcast');
+      expect(saved.isNextAction, isFalse);
+      expect(find.text(l10n.gtdCancelTitle), findsNothing);
     });
   });
 }

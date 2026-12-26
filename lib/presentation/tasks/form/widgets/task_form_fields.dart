@@ -1,141 +1,95 @@
+import 'package:agenda/domain/tasks/size_category.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/form/task_form_fields_model.dart';
-import 'package:agenda/presentation/tasks/form/task_form_pickers.dart';
-import 'package:agenda/presentation/tasks/form/widgets/advanced_options_card.dart';
-import 'package:agenda/presentation/tasks/form/widgets/finance_link_card.dart';
-import 'package:agenda/presentation/tasks/form/widgets/flags_size_notes_fields.dart';
+import 'package:agenda/presentation/tasks/form/widgets/due_fields.dart';
 import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
 import 'package:agenda/presentation/tasks/form/widgets/gtd_guide_card.dart';
-import 'package:agenda/presentation/tasks/form/widgets/schedule_fields.dart';
-import 'package:agenda/presentation/tasks/form/widgets/title_type_card.dart';
+import 'package:agenda/presentation/tasks/form/widgets/matrix_fields.dart';
+import 'package:agenda/presentation/tasks/form/widgets/more_fields.dart';
+import 'package:agenda/presentation/tasks/form/widgets/title_type_fields.dart';
 import 'package:flutter/material.dart';
 
-/// The task form's scrollable body: title/type, GTD entry point, advanced
-/// options, and the finance-link summary.
-///
-/// Presentational only. [model] is read-only from here; every change goes
-/// through [onModelChanged], which the screen wraps in `setState` — this
-/// widget never mutates [model] itself, matching the sheet/widget
-/// return-a-value convention documented in this slice's README. Date/time
-/// pickers and the finance-link sheet only ever touch [model], so they are
-/// implemented here rather than delegated back to the screen.
+/// The body of the task form. [model] is read here; every change goes through
+/// [onModelChanged], which the screen wraps in `setState`.
 class TaskFormFields extends StatelessWidget {
   const TaskFormFields({
-    required this.l10n,
-    required this.theme,
-    required this.cs,
     required this.model,
     required this.onModelChanged,
     required this.titleController,
     required this.descriptionController,
+    required this.gtdContextController,
     required this.waitingForController,
     required this.isEditing,
     required this.onOpenGtdGuide,
     super.key,
   });
 
-  final AppLocalizations l10n;
-  final ThemeData theme;
-  final ColorScheme cs;
   final TaskFormFieldsModel model;
   final TaskFormFieldsMutator onModelChanged;
   final TextEditingController titleController;
   final TextEditingController descriptionController;
+  final TextEditingController gtdContextController;
   final TextEditingController waitingForController;
   final bool isEditing;
   final VoidCallback onOpenGtdGuide;
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      children: [
-        TitleTypeCard(
-          l10n: l10n,
-          theme: theme,
-          titleController: titleController,
-          isEditing: isEditing,
-          itemType: model.itemType,
-          onItemTypeChanged: (v) => onModelChanged((m) => m.itemType = v),
-        ),
-        const SizedBox(height: 12),
-        if (!isEditing) ...[
-          GtdGuideCard(
-            onTap: onOpenGtdGuide,
-            colorScheme: cs,
-            theme: theme,
-            label: l10n.gtdGuide,
+    final l10n = AppLocalizations.of(context);
+    final more = model.advancedExpanded;
+    // Not a lazy list: the title must validate even when scrolled away.
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TitleTypeFields(
+            titleController: titleController,
+            isEditing: isEditing,
+            itemType: model.itemType,
+            onItemTypeChanged: (v) => onModelChanged((m) => m.itemType = v),
           ),
-          const SizedBox(height: 12),
-        ],
-        AdvancedOptionsCard(
-          expanded: model.advancedExpanded,
-          onToggle:
-              () => onModelChanged(
-                (m) => m.advancedExpanded = !m.advancedExpanded,
-              ),
-          label: l10n.advancedOptions,
-          theme: theme,
-          cs: cs,
-          children: [
-            ScheduleFields(
-              l10n: l10n,
-              theme: theme,
-              cs: cs,
-              priority: model.priority,
-              dueDate: model.dueDate,
-              dueTime: model.dueTime,
-              recurrenceRule: model.recurrenceRule,
-              onPriorityChanged: (v) => onModelChanged((m) => m.priority = v),
-              onPickDate:
-                  () => pickTaskDueDate(
-                    context: context,
-                    model: model,
-                    mutator: onModelChanged,
-                  ),
-              onClearDate:
-                  () => onModelChanged((m) {
-                    m.dueDate = null;
-                    m.dueTime = null;
-                    m.recurrenceRule = null;
-                  }),
-              onPickTime:
-                  () => pickTaskDueTime(
-                    context: context,
-                    model: model,
-                    mutator: onModelChanged,
-                  ),
-              onRecurrenceChanged:
-                  (v) => onModelChanged((m) => m.recurrenceRule = v),
-            ),
-            const FieldDivider(),
-            FlagsSizeNotesFields(
-              l10n: l10n,
-              theme: theme,
-              cs: cs,
-              isUrgent: model.isUrgent,
-              isImportant: model.isImportant,
-              sizeCategory: model.sizeCategory,
-              descriptionController: descriptionController,
-              waitingForController: waitingForController,
-              onUrgentChanged: (v) => onModelChanged((m) => m.isUrgent = v),
-              onImportantChanged:
-                  (v) => onModelChanged((m) => m.isImportant = v),
-              onSizeCategoryChanged:
-                  (v) => onModelChanged((m) => m.sizeCategory = v),
-            ),
+          if (!isEditing) ...[
+            const SizedBox(height: 10),
+            GtdGuideCard(onTap: onOpenGtdGuide),
           ],
-        ),
-        const SizedBox(height: 12),
-        FinanceLinkCard(
-          l10n: l10n,
-          theme: theme,
-          cs: cs,
-          model: model,
-          onModelChanged: onModelChanged,
-        ),
-        const SizedBox(height: 32),
-      ],
+          FormHeading(l10n.fieldSize),
+          ChoicePills<SizeCategory>(
+            options: [
+              (SizeCategory.big, l10n.sizeBig),
+              (SizeCategory.medium, l10n.sizeMedium),
+              (SizeCategory.small, l10n.sizeSmall),
+              (SizeCategory.none, l10n.sizeNone),
+            ],
+            selected: model.sizeCategory,
+            onSelected: (v) => onModelChanged((m) => m.sizeCategory = v),
+          ),
+          DueFields(model: model, onModelChanged: onModelChanged),
+          MatrixFields(model: model, onModelChanged: onModelChanged),
+          const SizedBox(height: 20),
+          Semantics(
+            expanded: more,
+            child: FilledButton.tonal(
+              style: FilledButton.styleFrom(
+                backgroundColor:
+                    Theme.of(context).colorScheme.surfaceContainerHighest,
+                foregroundColor: Theme.of(context).colorScheme.onSurface,
+              ),
+              onPressed:
+                  () => onModelChanged((m) => m.advancedExpanded = !more),
+              child: Text(more ? l10n.formFewerOptions : l10n.advancedOptions),
+            ),
+          ),
+          if (more)
+            MoreFields(
+              model: model,
+              onModelChanged: onModelChanged,
+              descriptionController: descriptionController,
+              gtdContextController: gtdContextController,
+              waitingForController: waitingForController,
+            ),
+        ],
+      ),
     );
   }
 }

@@ -2,11 +2,16 @@ import 'package:agenda/application/tasks/project/project_cubit.dart';
 import 'package:agenda/application/tasks/project/project_state.dart';
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
 import 'package:agenda/application/tasks/task_list/task_list_state.dart';
+import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/config/theme/agenda_theme.dart';
+import 'package:agenda/core/failures/result.dart';
+import 'package:agenda/domain/finance/debt/debt_repository.dart';
+import 'package:agenda/domain/finance/goal/goal_repository.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/domain/tasks/size_category.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/tasks/form/screens/task_form_screen.dart';
 import 'package:agenda/presentation/tasks/screens/project_screen.dart';
 import 'package:agenda/presentation/tasks/screens/task_detail_screen.dart';
 import 'package:bloc_test/bloc_test.dart';
@@ -53,6 +58,10 @@ final _project = ProjectLoaded(
   totalCount: 2,
 );
 
+class _Goals extends Mock implements GoalRepository {}
+
+class _Debts extends Mock implements DebtRepository {}
+
 void main() {
   setUpAll(() async {
     registerFallbackValue(_open);
@@ -65,6 +74,14 @@ void main() {
   setUp(() {
     tasks = _Tasks();
     project = _Project();
+    final goals = _Goals();
+    final debts = _Debts();
+    when(goals.getActiveGoals).thenAnswer((_) async => const Success([]));
+    when(debts.getDebts).thenAnswer((_) async => const Success([]));
+    getIt
+      ..registerSingleton<GoalRepository>(goals)
+      ..registerSingleton<DebtRepository>(debts);
+    addTearDown(getIt.reset);
     when(() => tasks.state).thenReturn(const TaskListLoaded(items: []));
     when(() => tasks.completeItem(any())).thenAnswer((_) async {});
     when(() => tasks.updateItem(any())).thenAnswer((_) async => true);
@@ -200,6 +217,12 @@ void main() {
     expect(find.text(l10n.undo), findsOneWidget);
   });
 
+  testWidgets('the form can be tapped and read aloud', (tester) async {
+    await pump(tester, const TaskFormScreen());
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+  });
+
   for (final (name, theme) in [
     ('light', AgendaTheme.light),
     ('dark', AgendaTheme.dark),
@@ -211,6 +234,7 @@ void main() {
         for (final page in [
           TaskDetailScreen(item: _open),
           const ProjectScreen(projectId: 10),
+          TaskFormScreen(item: _open),
         ]) {
           await pump(
             tester,
@@ -220,7 +244,20 @@ void main() {
             locale: locale,
             theme: theme,
           );
-          await tester.drag(find.byType(ListView), const Offset(0, -3000));
+          if (page is TaskFormScreen) {
+            final more = find.text(
+              AppLocalizations.of(
+                tester.element(find.byType(TaskFormScreen)),
+              ).advancedOptions,
+            );
+            await tester.ensureVisible(more);
+            await tester.tap(more);
+            await tester.pumpAndSettle();
+          }
+          await tester.drag(
+            find.byType(Scrollable).first,
+            const Offset(0, -3000),
+          );
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
         }

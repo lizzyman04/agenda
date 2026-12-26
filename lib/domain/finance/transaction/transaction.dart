@@ -5,7 +5,7 @@ import 'package:agenda/domain/finance/transaction/transaction_type.dart';
 ///
 /// Pass [clearField] as the named argument to explicitly null out a field:
 /// ```dart
-/// tx.copyWith(note: clearField); // sets note to null
+/// tx.copyWith(note: null); // sets note to null
 /// tx.copyWith(note: 'text');     // sets note to 'text'
 /// tx.copyWith();                 // keeps existing note
 /// ```

@@ -1,11 +1,10 @@
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Top chrome of the GTD guide sheet: drag handle, back/close control, and a
-/// progress bar over the tree's main path.
+/// Top of the GTD guide: back, how far along it is, and close.
 ///
-/// [step] is zero-based; [totalSteps] counts only the main path, so the
-/// follow-up `q*b` branches do not make the bar jump backwards.
+/// [step] counts from zero and only along the main path, so the follow-up
+/// questions do not move the bar backwards.
 class GtdSheetHeader extends StatelessWidget {
   const GtdSheetHeader({
     required this.step,
@@ -26,61 +25,49 @@ class GtdSheetHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 12, bottom: 4),
-          child: Container(
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: cs.outlineVariant,
-              borderRadius: BorderRadius.circular(2),
+    final material = MaterialLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 12, 8, 8),
+      child: Row(
+        children: [
+          if (canGoBack)
+            IconButton(
+              icon: const Icon(Icons.arrow_back),
+              tooltip: material.backButtonTooltip,
+              onPressed: onBack,
+            )
+          else
+            const SizedBox(width: 48),
+          Expanded(
+            child: Column(
+              spacing: 6,
+              children: [
+                Text(
+                  AppLocalizations.of(context).gtdStep(step + 1, totalSteps),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: cs.onSurfaceVariant,
+                  ),
+                ),
+                ExcludeSemantics(
+                  child: LinearProgressIndicator(
+                    value: (step + 1) / totalSteps,
+                    minHeight: 10,
+                    borderRadius: BorderRadius.circular(5),
+                    backgroundColor: cs.surfaceContainerHighest,
+                    color: cs.primary,
+                  ),
+                ),
+              ],
             ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-          child: Row(
-            children: [
-              IconButton(
-                icon: Icon(canGoBack ? Icons.arrow_back : Icons.close),
-                onPressed: canGoBack ? onBack : onClose,
-                visualDensity: VisualDensity.compact,
-              ),
-              Expanded(
-                child: Column(
-                  children: [
-                    Text(
-                      AppLocalizations.of(
-                        context,
-                      ).gtdStep(step + 1, totalSteps),
-                      style: theme.textTheme.labelSmall
-                          ?.copyWith(color: cs.onSurfaceVariant),
-                    ),
-                    const SizedBox(height: 6),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: (step + 1) / totalSteps,
-                        minHeight: 6,
-                        backgroundColor: cs.surfaceContainerHighest,
-                        color: cs.primary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              IconButton(
-                icon: const Icon(Icons.close),
-                onPressed: onClose,
-                visualDensity: VisualDensity.compact,
-              ),
-            ],
+          IconButton(
+            icon: const Icon(Icons.close),
+            tooltip: material.closeButtonTooltip,
+            onPressed: onClose,
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -8,7 +8,6 @@ import 'package:agenda/presentation/tasks/form/task_form_fields_model.dart';
 import 'package:agenda/presentation/tasks/form/task_form_gtd_entry.dart';
 import 'package:agenda/presentation/tasks/form/task_form_logic.dart';
 import 'package:agenda/presentation/tasks/form/task_form_save_feedback.dart';
-import 'package:agenda/presentation/tasks/form/widgets/task_form_app_bar.dart';
 import 'package:agenda/presentation/tasks/form/widgets/task_form_fields.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,8 +25,7 @@ class TaskFormScreen extends StatefulWidget {
   State<TaskFormScreen> createState() => _TaskFormScreenState();
 }
 
-class _TaskFormScreenState extends State<TaskFormScreen>
-    with SingleTickerProviderStateMixin {
+class _TaskFormScreenState extends State<TaskFormScreen> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _titleController;
   late final TextEditingController _descriptionController;
@@ -113,35 +111,35 @@ class _TaskFormScreenState extends State<TaskFormScreen>
       if (v.gtdContext != null) _gtdContextController.text = v.gtdContext!;
       _f.applyGtd(v);
     });
+    // The guide ends in "Save task".
+    await _save();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-
     return Scaffold(
-      backgroundColor: cs.surface,
-      appBar: buildTaskFormAppBar(
-        context: context,
-        isEditing: _isEditing,
-        onSave: _save,
+      appBar: AppBar(
+        title: Text(
+          _isEditing ? l10n.taskFormTitleEdit : l10n.taskFormTitleCreate,
+        ),
       ),
       body: Form(
         key: _formKey,
         child: TaskFormFields(
-          l10n: l10n,
-          theme: theme,
-          cs: cs,
           model: _f,
           onModelChanged: (mutate) => setState(() => mutate(_f)),
           titleController: _titleController,
           descriptionController: _descriptionController,
+          gtdContextController: _gtdContextController,
           waitingForController: _waitingForController,
           isEditing: _isEditing,
           onOpenGtdGuide: _openGtdGuide,
         ),
+      ),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(14, 8, 14, 14),
+        child: FilledButton(onPressed: _save, child: Text(l10n.saveButton)),
       ),
     );
   }

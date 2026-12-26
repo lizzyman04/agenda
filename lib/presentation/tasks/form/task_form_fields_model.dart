@@ -23,7 +23,7 @@ class FinanceLinksSnapshot {
 }
 
 /// Field values a GTD walkthrough maps onto the form. `null` text fields
-/// mean "leave alone"; `isNextAction` isn't here — it always becomes true.
+/// mean "leave alone".
 typedef GtdFormValues =
     ({
       String title,
@@ -31,6 +31,7 @@ typedef GtdFormValues =
       Priority priority,
       bool isUrgent,
       bool isImportant,
+      bool isNextAction,
       DateTime? dueDate,
       String? waitingFor,
       String? gtdContext,
@@ -129,7 +130,7 @@ class TaskFormFieldsModel {
     priority = v.priority;
     isUrgent = v.isUrgent;
     isImportant = v.isImportant;
-    isNextAction = true;
+    isNextAction = v.isNextAction;
     dueDate = v.dueDate;
   }
 }

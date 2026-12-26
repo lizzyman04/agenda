@@ -456,7 +456,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navGtd => 'GTD';
 
   @override
-  String get advancedOptions => 'Opções avançadas';
+  String get advancedOptions => 'Mais opções';
 
   @override
   String get gtdGuide => 'Guia GTD';
@@ -628,12 +628,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get gtdCancelDiscard => 'Descartar';
-
-  @override
-  String get gtdSomedayMessage => 'Salvo como Algum Dia/Talvez.';
-
-  @override
-  String get gtdIdeaSavedMessage => 'Salvo como ideia.';
 
   @override
   String get gtdDoItNowMessage =>
@@ -889,7 +883,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get toReceive => 'A receber';
 
   @override
-  String get linkToFinance => 'Vincular a...';
+  String get linkToFinance => 'Vincular a finanças';
 
   @override
   String get linkedTo => 'Ligado a';
@@ -1648,6 +1642,32 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get gtdAllContexts => 'Todos';
+
+  @override
+  String get formPickDate => 'Escolher data';
+
+  @override
+  String get formPickTime => 'Escolher hora';
+
+  @override
+  String get formMatrixTitle => 'Prioridade na matriz';
+
+  @override
+  String formMatrixGoesTo(String name) {
+    return 'Vai para: $name';
+  }
+
+  @override
+  String get formFewerOptions => 'Menos opções';
+
+  @override
+  String get formDetails => 'Detalhes';
+
+  @override
+  String get formContextHint => '@casa, @computador';
+
+  @override
+  String get gtdSomedayContext => '@algum dia';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -2102,7 +2122,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get navGtd => 'GTD';
 
   @override
-  String get advancedOptions => 'Opções avançadas';
+  String get advancedOptions => 'Mais opções';
 
   @override
   String get gtdGuide => 'Guia GTD';
@@ -2274,12 +2294,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get gtdCancelDiscard => 'Descartar';
-
-  @override
-  String get gtdSomedayMessage => 'Salvo como Algum Dia/Talvez.';
-
-  @override
-  String get gtdIdeaSavedMessage => 'Salvo como ideia.';
 
   @override
   String get gtdDoItNowMessage =>
@@ -2535,7 +2549,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get toReceive => 'A receber';
 
   @override
-  String get linkToFinance => 'Vincular a...';
+  String get linkToFinance => 'Vincular a finanças';
 
   @override
   String get linkedTo => 'Ligado a';
@@ -3294,4 +3308,30 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get gtdAllContexts => 'Todos';
+
+  @override
+  String get formPickDate => 'Escolher data';
+
+  @override
+  String get formPickTime => 'Escolher hora';
+
+  @override
+  String get formMatrixTitle => 'Prioridade na matriz';
+
+  @override
+  String formMatrixGoesTo(String name) {
+    return 'Vai para: $name';
+  }
+
+  @override
+  String get formFewerOptions => 'Menos opções';
+
+  @override
+  String get formDetails => 'Detalhes';
+
+  @override
+  String get formContextHint => '@casa, @computador';
+
+  @override
+  String get gtdSomedayContext => '@algum dia';
 }

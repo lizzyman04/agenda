@@ -46,14 +46,15 @@ GtdNodeSpec? clarifySpec(GtdNode node, GtdTreeContext ctx) {
           (Icons.schedule, l.gtdQ2bSomedayMaybe, () {
             a
               ..priority = Priority.low
-              ..gtdContext = 'someday';
-            ctx.endWithSnackbar(l.gtdSomedayMessage);
+              ..gtdContext = l.gtdSomedayContext
+              ..isNextAction = false;
+            ctx.push(GtdNode.review);
           }),
           (Icons.lightbulb_outline, l.gtdQ2bIdea, () {
             a
-              ..description = ctx.titleCtrl.text.trim()
-              ..priority = Priority.low;
-            ctx.endWithSnackbar(l.gtdIdeaSavedMessage);
+              ..priority = Priority.low
+              ..isNextAction = false;
+            ctx.push(GtdNode.review);
           }),
           (
             Icons.person_add,
@@ -92,7 +93,7 @@ GtdNodeSpec? clarifySpec(GtdNode node, GtdTreeContext ctx) {
         icon: Icons.notification_add,
         options: [
           (Icons.alarm_add, l.gtdAnswerYes, () {
-            a.dueDate = DateTime.now().add(const Duration(days: 7));
+            a.dueDate = GtdAnswers.inDays(7);
             ctx.push(GtdNode.review);
           }),
           (Icons.check, l.gtdAnswerNo, () => ctx.push(GtdNode.review)),

@@ -1,56 +1,113 @@
+import 'package:agenda/config/theme/agenda_colors.dart';
+import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:flutter/material.dart';
 
-/// Shared layout primitives for the task form.
-///
-/// Purely presentational: no state, no cubit, no domain knowledge. Kept
-/// together because they are only meaningful as a set — a card that holds
-/// rows, the rows themselves, and the divider between them.
+/// A small heading above a group of fields.
+class FormHeading extends StatelessWidget {
+  const FormHeading(this.text, {super.key});
 
-/// Rounded surface container that groups related form rows.
-class FormCard extends StatelessWidget {
-  const FormCard({required this.child, super.key});
-  final Widget child;
+  final String text;
 
   @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Card(
-      elevation: 0,
-      color: cs.surfaceContainerLow,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: child,
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(8, 20, 8, 8),
+    child: Semantics(
+      header: true,
+      child: Text(text, style: Theme.of(context).textTheme.titleSmall),
+    ),
+  );
 }
 
-/// A single labelled form row: leading icon plus an expanded field.
-class FieldRow extends StatelessWidget {
-  const FieldRow({required this.icon, required this.child, super.key});
-  final IconData icon;
-  final Widget child;
+/// A filled text field with its label inside.
+class FormInput extends StatelessWidget {
+  const FormInput({
+    required this.controller,
+    required this.label,
+    this.hint,
+    this.style,
+    this.autofocus = false,
+    this.maxLines = 1,
+    this.validator,
+    super.key,
+  });
+
+  final TextEditingController controller;
+  final String label;
+  final String? hint;
+  final TextStyle? style;
+  final bool autofocus;
+  final int maxLines;
+  final FormFieldValidator<String>? validator;
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-      child: Row(
-        children: [
-          Icon(icon, size: 20, color: cs.onSurfaceVariant),
-          const SizedBox(width: 12),
-          Expanded(child: child),
-        ],
+    OutlineInputBorder line(Color color, [double width = 2]) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AgendaRadii.field),
+          borderSide: BorderSide(color: color, width: width),
+        );
+    return TextFormField(
+      controller: controller,
+      autofocus: autofocus,
+      style: style,
+      minLines: 1,
+      maxLines: maxLines,
+      textCapitalization: TextCapitalization.sentences,
+      validator: validator,
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: hint,
+        filled: true,
+        fillColor: cs.surfaceContainerLow,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 14,
+        ),
+        enabledBorder: line(Colors.transparent, 0),
+        focusedBorder: line(cs.primary),
+        errorBorder: line(cs.error),
+        focusedErrorBorder: line(cs.error),
       ),
     );
   }
 }
 
-/// Hairline separator between [FieldRow]s, inset to align with the fields.
-class FieldDivider extends StatelessWidget {
-  const FieldDivider({super.key});
+/// One choice out of a few, as pills that wrap.
+class ChoicePills<T> extends StatelessWidget {
+  const ChoicePills({
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+    super.key,
+  });
+
+  final List<(T, String)> options;
+  final T selected;
+  final ValueChanged<T> onSelected;
 
   @override
   Widget build(BuildContext context) {
-    return const Divider(height: 1, indent: 48, endIndent: 16);
+    final cs = Theme.of(context).colorScheme;
+    final colors = AgendaColors.of(context);
+    return Wrap(
+      spacing: 8,
+      children: [
+        for (final (value, label) in options)
+          ChoiceChip(
+            label: Text(label),
+            selected: value == selected,
+            onSelected: (_) => onSelected(value),
+            showCheckmark: false,
+            side: BorderSide.none,
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+            backgroundColor: cs.surfaceContainerLow,
+            selectedColor: colors.fill,
+            labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: value == selected ? colors.onFill : cs.onSurface,
+            ),
+          ),
+      ],
+    );
   }
 }

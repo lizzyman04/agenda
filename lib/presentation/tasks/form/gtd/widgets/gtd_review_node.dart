@@ -1,15 +1,14 @@
+import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/form/gtd/gtd_answers.dart';
-import 'package:agenda/presentation/tasks/form/gtd/widgets/gtd_atoms.dart';
+import 'package:agenda/presentation/tasks/form/gtd/widgets/gtd_question.dart';
+import 'package:agenda/presentation/tasks/widgets/detail/detail_row.dart';
 import 'package:agenda/presentation/tasks/widgets/priority_name.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-/// Terminal step of the GTD guide: a summary of everything the tree decided,
-/// with the option to go back and edit or to save.
-///
-/// Presentation only — reads [answers] and reports intent through [onEdit] and
-/// [onSave].
+/// Last step of the guide: what the answers say about the task, to save it or
+/// go back.
 class GtdReviewNode extends StatelessWidget {
   const GtdReviewNode({
     required this.title,
@@ -28,115 +27,74 @@ class GtdReviewNode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    final fmt = DateFormat('dd/MM/yyyy');
+    final colors = AgendaColors.of(context);
     final dueDate = answers.dueDate;
-    final waitingFor = answers.waitingFor;
-    final gtdContext = answers.gtdContext;
-
+    String yesNo({required bool value}) =>
+        value ? l10n.gtdAnswerYes : l10n.gtdAnswerNo;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        GtdQuestion(l10n.gtdReviewTitle),
+        Container(
+          padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(
+            color: colors.fill,
+            borderRadius: BorderRadius.circular(28),
+          ),
+          child: Text(
+            title,
+            style: Theme.of(
+              context,
+            ).textTheme.titleLarge?.copyWith(color: colors.onFill),
+          ),
+        ),
+        const SizedBox(height: 10),
+        DetailCard(
           children: [
-            GtdIconBox(
-              icon: Icons.checklist,
-              background: cs.tertiaryContainer,
-              foreground: cs.onTertiaryContainer,
+            DetailRow(
+              icon: Icons.event_outlined,
+              label: l10n.gtdReviewDeadlineLabel,
+              value:
+                  dueDate == null
+                      ? l10n.gtdDeadlineNoDeadline
+                      : DateFormat.yMMMEd(l10n.localeName).format(dueDate),
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                l10n.gtdReviewTitle,
-                style: theme.textTheme.titleLarge,
+            DetailRow(
+              icon: Icons.flag_outlined,
+              label: l10n.gtdReviewPriorityLabel,
+              value: priorityName(l10n, answers.priority),
+            ),
+            DetailRow(
+              icon: Icons.star_outline,
+              label: l10n.gtdReviewImportantLabel,
+              value: yesNo(value: answers.isImportant),
+            ),
+            DetailRow(
+              icon: Icons.bolt,
+              label: l10n.gtdReviewUrgentLabel,
+              value: yesNo(value: answers.isUrgent),
+            ),
+            if (answers.waitingFor case final name?)
+              DetailRow(
+                icon: Icons.person_outline,
+                label: l10n.gtdReviewDelegatedLabel,
+                value: name,
               ),
-            ),
+            if (answers.gtdContext case final tag?)
+              DetailRow(
+                icon: Icons.label_outline,
+                label: l10n.gtdContextLabel,
+                value: tag,
+              ),
           ],
         ),
         const SizedBox(height: 20),
-        Card(
-          elevation: 0,
-          color: cs.surfaceContainerLow,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Column(
-              children: [
-                GtdReviewRow(
-                  icon: Icons.title,
-                  label: l10n.fieldTitle,
-                  value: title,
-                ),
-                const GtdRowDivider(),
-                GtdReviewRow(
-                  icon: Icons.calendar_today,
-                  label: l10n.gtdReviewDeadlineLabel,
-                  value: dueDate != null
-                      ? fmt.format(dueDate)
-                      : l10n.gtdDeadlineNoDeadline,
-                ),
-                const GtdRowDivider(),
-                GtdReviewRow(
-                  icon: Icons.priority_high,
-                  label: l10n.gtdReviewPriorityLabel,
-                  value: priorityName(l10n, answers.priority),
-                ),
-                const GtdRowDivider(),
-                GtdReviewRow(
-                  icon: Icons.star,
-                  label: l10n.gtdReviewImportantLabel,
-                  value: answers.isImportant
-                      ? l10n.gtdAnswerYes
-                      : l10n.gtdAnswerNo,
-                ),
-                const GtdRowDivider(),
-                GtdReviewRow(
-                  icon: Icons.bolt,
-                  label: l10n.gtdReviewUrgentLabel,
-                  value:
-                      answers.isUrgent ? l10n.gtdAnswerYes : l10n.gtdAnswerNo,
-                ),
-                if (waitingFor != null) ...[
-                  const GtdRowDivider(),
-                  GtdReviewRow(
-                    icon: Icons.person,
-                    label: l10n.gtdReviewDelegatedLabel,
-                    value: waitingFor,
-                  ),
-                ],
-                if (gtdContext != null) ...[
-                  const GtdRowDivider(),
-                  GtdReviewRow(
-                    icon: Icons.tag,
-                    label: l10n.gtdContextLabel,
-                    value: gtdContext,
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 20),
-        Row(
-          children: [
-            Expanded(
-              child: OutlinedButton(
-                onPressed: onEdit,
-                child: Text(l10n.gtdReviewEdit),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: FilledButton(
-                onPressed: onSave,
-                child: Text(l10n.gtdReviewSave),
-              ),
-            ),
-          ],
+        FilledButton(onPressed: onSave, child: Text(l10n.gtdReviewSave)),
+        const SizedBox(height: 4),
+        TextButton(
+          style: TextButton.styleFrom(minimumSize: const Size(64, 48)),
+          onPressed: onEdit,
+          child: Text(l10n.gtdReviewEdit),
         ),
       ],
     );

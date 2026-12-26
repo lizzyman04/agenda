@@ -13,7 +13,7 @@ construction logic in `../task_form_logic.dart`.
 
 | File | Lines | Role |
 |------|------:|------|
-| `task_form_screen.dart` | 148 | `TaskFormScreen` — create/edit a task or project; owns the controllers and the field model, wires save, the GTD guide, and the finance link |
+| `task_form_screen.dart` | 146 | `TaskFormScreen` — create/edit a task or project; owns the controllers and the field model, wires save, the GTD guide, and the finance link |
 
 ## Conventions in this slice
 
@@ -26,11 +26,8 @@ construction logic in `../task_form_logic.dart`.
   read-only plus a single `onModelChanged` callback the screen wraps in
   `setState`. That split is what keeps `build()` short despite five field
   groups.
-- **Helpers do the work off-screen.** The app bar
-  (`../widgets/task_form_app_bar.dart`), the GTD entry point
-  (`../task_form_gtd_entry.dart`) and the failure snackbar
-  (`../task_form_save_feedback.dart`) were extracted so this file stays
-  under the 150-line cap; the state itself never left.
+- **The guide saves.** It ends in "Save task", so its answers fill the form
+  and the form saves at once.
 
 ## Upstream dependencies
 

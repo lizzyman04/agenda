@@ -1,9 +1,10 @@
 /// Sentinel value used by `Item.copyWith` to distinguish "not provided"
 /// from "explicitly set to null" for nullable fields.
 ///
-/// Pass [clearField] as the named argument to explicitly null out a field:
+/// It is the default of those arguments and means "keep the value". Pass null
+/// to clear a field:
 /// ```dart
-/// item.copyWith(dueDate: clearField); // sets dueDate to null
+/// item.copyWith(dueDate: null);       // sets dueDate to null
 /// item.copyWith(dueDate: someDate);   // sets dueDate to someDate
 /// item.copyWith();                    // keeps existing dueDate
 /// ```

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/form/gtd/gtd_answers.dart';
 import 'package:agenda/presentation/tasks/form/gtd/gtd_models.dart';
@@ -122,7 +124,10 @@ class _GtdGuideSheetState extends State<GtdGuideSheet> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvokedWithResult: (didPop, _) => _confirmCancel(),
+      onPopInvokedWithResult: (didPop, _) {
+        // A finished guide also lands here, already popped.
+        if (!didPop) unawaited(_confirmCancel());
+      },
       child: GtdSheetScaffold(
         nodeKey: ValueKey(_current),
         nodeBuilder: (_) => _buildNode(),

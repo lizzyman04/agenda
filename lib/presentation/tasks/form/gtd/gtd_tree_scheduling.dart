@@ -27,20 +27,21 @@ GtdOptionSpec deadlineSpec(GtdTreeContext ctx) {
       }),
       (Icons.event, l.gtdDeadlineTomorrow, () {
         a
-          ..dueDate = now.add(const Duration(days: 1))
+          ..dueDate = GtdAnswers.inDays(1)
           ..isUrgent = true;
         ctx.push(GtdNode.q7Impact);
       }),
       (Icons.date_range, l.gtdDeadlineThisWeek, () {
-        a.dueDate = now.add(const Duration(days: 7));
+        // Sunday closes the week.
+        a.dueDate = GtdAnswers.inDays(DateTime.sunday - now.weekday);
         ctx.push(GtdNode.q7Impact);
       }),
       (Icons.calendar_month, l.gtdDeadlineNext20Days, () {
-        a.dueDate = now.add(const Duration(days: 20));
+        a.dueDate = GtdAnswers.inDays(20);
         ctx.push(GtdNode.q7Impact);
       }),
       (Icons.calendar_view_month, l.gtdDeadlineThisMonth, () {
-        a.dueDate = DateTime(now.year, now.month + 1, now.day);
+        a.dueDate = DateTime(now.year, now.month + 1, 0);
         ctx.push(GtdNode.q7Impact);
       }),
       (Icons.block, l.gtdDeadlineNoDeadline, () {

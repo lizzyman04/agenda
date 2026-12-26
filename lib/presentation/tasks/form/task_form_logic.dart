@@ -66,8 +66,8 @@ Item buildFormItem({
       gtdContext: gtdContext, waitingFor: waitingFor,
       dueDate: fields.dueDate, dueTimeMinutes: dueTimeMinutes,
       recurrenceRule: fields.recurrenceRule,
-      linkedGoalId: fields.linkedGoalId ?? clearField,
-      linkedDebtId: fields.linkedDebtId ?? clearField,
+      linkedGoalId: fields.linkedGoalId,
+      linkedDebtId: fields.linkedDebtId,
       updatedAt: now,
     );
   }
@@ -93,7 +93,8 @@ GtdFormValues applyGtdResult(
         ? result.description
         : null,
     priority: result.priority, isUrgent: result.isUrgent,
-    isImportant: result.isImportant, dueDate: result.dueDate,
+    isImportant: result.isImportant,
+    isNextAction: result.isNextAction, dueDate: result.dueDate,
     waitingFor: result.waitingFor, gtdContext: result.gtdContext,
   );
 }

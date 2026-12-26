@@ -11,8 +11,20 @@ import 'package:flutter/material.dart';
 /// mutating [model] directly, preserving the "screens own state, widgets take
 /// data + callbacks" rule documented in `presentation/tasks/form/README.md`.
 
-/// Prompts for the due date. Clearing the date also clears a monthly
-/// recurrence rule, which is only meaningful relative to a chosen day.
+/// Moves the task to [date]. A monthly rule follows the new day; without a
+/// date there is no time and nothing to repeat.
+void setDueDate(TaskFormFieldsModel model, DateTime? date) {
+  model.dueDate = date;
+  if (date == null) {
+    model
+      ..dueTime = null
+      ..recurrenceRule = null;
+  } else if (model.recurrenceRule?.startsWith('FREQ=MONTHLY') ?? false) {
+    model.recurrenceRule = 'FREQ=MONTHLY;BYMONTHDAY=${date.day}';
+  }
+}
+
+/// Prompts for the due date.
 Future<void> pickTaskDueDate({
   required BuildContext context,
   required TaskFormFieldsModel model,
@@ -24,13 +36,7 @@ Future<void> pickTaskDueDate({
     firstDate: DateTime(2020),
     lastDate: DateTime(2100),
   );
-  if (picked == null) return;
-  mutator((m) {
-    m.dueDate = picked;
-    if (m.recurrenceRule?.startsWith('FREQ=MONTHLY') ?? false) {
-      m.recurrenceRule = null;
-    }
-  });
+  if (picked != null) mutator((m) => setDueDate(m, picked));
 }
 
 /// Prompts for the due time. No-op until a due date exists — a time without
@@ -60,9 +66,6 @@ Future<void> pickTaskFinanceLink({
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-    ),
     builder:
         (_) => FinanceLinkSheet(
           l10n: l10n,
