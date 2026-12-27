@@ -2,7 +2,6 @@ import 'package:agenda/data/database/isar_service.dart';
 import 'package:agenda/data/finance/budget/budget_dao.dart';
 import 'package:agenda/data/finance/budget/budget_model.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:isar_community/isar.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../support/isar_test_harness.dart';
