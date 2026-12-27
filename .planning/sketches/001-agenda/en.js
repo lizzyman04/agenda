@@ -106,7 +106,7 @@ Resumo da manhã|Morning briefing
 Alertas de orçamento|Budget alerts
 Lembretes de dívidas|Debt reminders
 Contas e assinaturas|Bills and subscriptions
-Alertas de metas|Goal alerts
+Alertas de objetivos|Goal alerts
 Frases motivacionais|Motivational quotes
 O que precisa ser feito?|What needs to be done?
 Esta tarefa precisa realmente ser feita?|Does this task really need to be done?
@@ -278,7 +278,7 @@ Das|From
 Até|Until
 Os lembretes são agendados somente neste dispositivo.|Reminders are scheduled only on this device.
 Leve tudo num só arquivo|Everything in one file
-Tarefas, transações, orçamentos, metas, dívidas e recorrências.|Tasks, transactions, budgets, goals, debts and recurring payments.
+Tarefas, transações, orçamentos, objetivos, dívidas e recorrências.|Tasks, transactions, budgets, goals, debts and recurring payments.
 Exportar backup completo|Export full backup
 Exportar planilhas (CSV)|Export spreadsheets (CSV)
 Um arquivo por tipo de dado|One file per data type
