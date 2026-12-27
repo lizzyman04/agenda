@@ -578,6 +578,8 @@
   "@saveRecurringPayment": {"description": "Rótulo do FilledButton na AppBar do formulário de pagamento recorrente"},
   "setBudgetLimit": "Definir limite",
   "@setBudgetLimit": {"description": "Botão de salvar no BottomSheet de orçamento"},
+  "removeBudgetLimit": "Remover limite",
+  "@removeBudgetLimit": {"description": "Segundo botão no BottomSheet de orçamento, quando já existe um limite"},
   "emptyTransactions": "Nenhuma transação",
   "@emptyTransactions": {"description": "Título do estado vazio na tela de transações"},
   "emptyTransactionsBody": "Registre sua primeira receita ou despesa.",

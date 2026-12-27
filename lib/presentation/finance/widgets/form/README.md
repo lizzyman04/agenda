@@ -12,7 +12,7 @@ Lay out the fields, check them and save. What is saved is built in the
 | File | Lines | Role |
 |------|------:|------|
 | `finance_form_page.dart` | 101 | `FinanceFormPage`: title, fields, optional number pad and the save button; closes only once saved |
-| `finance_sheet.dart` | 75 | `FinanceSheet`: a bottom sheet with a few fields and one button |
+| `finance_sheet.dart` | 80 | `FinanceSheet`: a bottom sheet with a few fields, one button and an optional second action |
 | `amount_display.dart` | 71 | The amount of a transaction in large figures |
 | `number_pad.dart` | 98 | Digits, decimal mark and erase |
 | `typed_amount.dart` | 38 | What each key does to the amount, and how it reads in each language |

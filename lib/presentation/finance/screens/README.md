@@ -17,7 +17,7 @@ files in `../`.
 | `finance_section_screen.dart` | 62 | `FinanceSection` and `FinanceSectionScreen` — one finance list as a page with a title |
 | `transaction_list_screen.dart` | 132 | Transactions by day, filtered by all, income or expenses; a swipe deletes, with undo |
 | `transaction_form_screen.dart` | 140 | Create or edit a transaction, with the amount on a number pad |
-| `budget_overview_screen.dart` | 145 | This month's total, the categories with a limit and those without one |
+| `budget_overview_screen.dart` | 148 | This month's total, the categories with a limit and those without one |
 | `debt_list_screen.dart` | 130 | Totals and the debts to pay, to receive and paid; the check marks as paid, a swipe deletes, with undo |
 | `debt_form_screen.dart` | 111 | Create/edit a debt |
 | `recurring_payment_screen.dart` | 114 | Recurring payments, paused ones included, each with a switch; a swipe deletes, with undo |

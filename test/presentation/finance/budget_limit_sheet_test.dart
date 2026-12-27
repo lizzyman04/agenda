@@ -130,4 +130,42 @@ void main() {
     // before the test ends (otherwise teardown waits on the pending timer).
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets('a set limit can be removed', (tester) async {
+    when(() => budgetRepo.delete(any(), any(), any()))
+        .thenAnswer((_) async => const Success(null));
+    await tester.pumpWidget(harness(BudgetCubit(txRepo, budgetRepo, catRepo)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tap(find.text('Alimentação'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    when(() => budgetRepo.getForMonth(any(), any()))
+        .thenAnswer((_) async => const Success([]));
+    await tester.tap(find.text('Remover limite'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    verify(() => budgetRepo.delete(1, any(), any())).called(1);
+    verifyNever(() => budgetRepo.setLimit(any(), any(), any(), any()));
+    expect(find.text('Sem limite'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('without a limit there is nothing to remove', (tester) async {
+    when(() => budgetRepo.getForMonth(any(), any()))
+        .thenAnswer((_) async => const Success([]));
+    await tester.pumpWidget(harness(BudgetCubit(txRepo, budgetRepo, catRepo)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tap(find.text('Alimentação'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.byType(TextField), findsOneWidget);
+    expect(find.text('Remover limite'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
 }

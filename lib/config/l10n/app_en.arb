@@ -578,6 +578,8 @@
   "@saveRecurringPayment": {"description": "FilledButton label in recurring payment form AppBar"},
   "setBudgetLimit": "Set limit",
   "@setBudgetLimit": {"description": "Save button in the budget bottom sheet"},
+  "removeBudgetLimit": "Remove limit",
+  "@removeBudgetLimit": {"description": "Second button in the budget bottom sheet, shown when a limit is set"},
   "emptyTransactions": "No transactions",
   "@emptyTransactions": {"description": "Empty state heading on transactions screen"},
   "emptyTransactionsBody": "Log your first income or expense.",

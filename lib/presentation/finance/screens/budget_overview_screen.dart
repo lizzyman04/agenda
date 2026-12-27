@@ -12,7 +12,7 @@ import 'package:agenda/presentation/tasks/widgets/task_list_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// This month's limits by category. A tap sets or changes one.
+/// This month's limits by category. A tap sets, changes or removes one.
 class BudgetOverviewScreen extends StatefulWidget {
   const BudgetOverviewScreen({super.key});
 
@@ -41,8 +41,11 @@ class _BudgetOverviewScreenState extends State<BudgetOverviewScreen> {
       ),
     );
 
-    if (picked != null) {
-      final now = DateTime.now();
+    if (picked == null) return;
+    final now = DateTime.now();
+    if (picked == 0) {
+      await cubit.removeLimit(id, now.month, now.year);
+    } else {
       await cubit.setLimit(id, now.month, now.year, picked);
     }
   }

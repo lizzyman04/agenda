@@ -156,5 +156,34 @@ void main() {
         ).called(1);
       },
     );
+
+    blocTest<BudgetCubit, BudgetState>(
+      'removeLimit() deletes the limit then reloads without it',
+      build: () {
+        when(() => mockTxRepo.getByMonth(any(), any())).thenAnswer(
+          (_) async => Success([_makeExpense()]),
+        );
+        when(() => mockBudgetRepo.delete(any(), any(), any())).thenAnswer(
+          (_) async => const Success(null),
+        );
+        when(() => mockBudgetRepo.getForMonth(any(), any())).thenAnswer(
+          (_) async => const Success(<Budget>[]),
+        );
+        when(() => mockCategoryRepo.getByType(TransactionType.expense))
+            .thenAnswer((_) async => Success([_makeCategory()]));
+        return BudgetCubit(mockTxRepo, mockBudgetRepo, mockCategoryRepo);
+      },
+      act: (cubit) => cubit.removeLimit(1, 1, 2026),
+      expect: () => [
+        isA<BudgetLoaded>().having(
+          (s) => s.budgets[1],
+          'spend kept, limit gone',
+          (limitCents: 0, spentCents: 3000),
+        ),
+      ],
+      verify: (_) {
+        verify(() => mockBudgetRepo.delete(1, 1, 2026)).called(1);
+      },
+    );
   });
 }

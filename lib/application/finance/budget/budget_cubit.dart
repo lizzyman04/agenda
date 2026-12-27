@@ -63,6 +63,16 @@ class BudgetCubit extends Cubit<BudgetState> {
     await _reload();
   }
 
+  /// Removes the limit of [categoryId] in [month]/[year] and reloads.
+  Future<void> removeLimit(int categoryId, int month, int year) async {
+    final result = await _budgetRepository.delete(categoryId, month, year);
+    if (result is Err<void>) {
+      emit(BudgetError(result.failure));
+      return;
+    }
+    await _reload();
+  }
+
   /// Reloads budget data for the current month. Exposed for explicit refresh.
   Future<void> reload() async {
     await _reload();

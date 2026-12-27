@@ -770,6 +770,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get setBudgetLimit => 'Definir limite';
 
   @override
+  String get removeBudgetLimit => 'Remover limite';
+
+  @override
   String get emptyTransactions => 'Nenhuma transação';
 
   @override
@@ -2539,6 +2542,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get setBudgetLimit => 'Definir limite';
+
+  @override
+  String get removeBudgetLimit => 'Remover limite';
 
   @override
   String get emptyTransactions => 'Nenhuma transação';

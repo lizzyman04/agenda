@@ -756,6 +756,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setBudgetLimit => 'Set limit';
 
   @override
+  String get removeBudgetLimit => 'Remove limit';
+
+  @override
   String get emptyTransactions => 'No transactions';
 
   @override

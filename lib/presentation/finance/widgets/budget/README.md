@@ -14,7 +14,7 @@ dashboard.
 
 | File | Lines | Role |
 |------|------:|------|
-| `budget_limit_sheet.dart` | 47 | `BudgetLimitSheet` — bottom-sheet body for setting a category budget limit; owns and disposes its own `TextEditingController` |
+| `budget_limit_sheet.dart` | 57 | `BudgetLimitSheet` — bottom-sheet body for setting or removing a category budget limit; owns and disposes its own `TextEditingController` |
 | `budget_progress_bar.dart` | 85 | What is spent of one limit, with the percentage and the bar |
 | `budget_total.dart` | 60 | This month's expenses against the sum of the limits |
 

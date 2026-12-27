@@ -7,6 +7,7 @@ class FinanceSheet extends StatefulWidget {
     required this.actionLabel,
     required this.onSubmit,
     required this.children,
+    this.footer,
     super.key,
   });
 
@@ -16,6 +17,9 @@ class FinanceSheet extends StatefulWidget {
   /// Called with every field valid.
   final VoidCallback onSubmit;
   final List<Widget> children;
+
+  /// Shown below the button, for a second action.
+  final Widget? footer;
 
   @override
   State<FinanceSheet> createState() => _FinanceSheetState();
@@ -67,6 +71,7 @@ class _FinanceSheetState extends State<FinanceSheet> {
             ),
             ...widget.children,
             FilledButton(onPressed: _submit, child: Text(widget.actionLabel)),
+            if (widget.footer case final footer?) footer,
           ],
         ),
       ),

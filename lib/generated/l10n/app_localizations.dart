@@ -1521,6 +1521,12 @@ abstract class AppLocalizations {
   /// **'Definir limite'**
   String get setBudgetLimit;
 
+  /// Segundo botão no BottomSheet de orçamento, quando já existe um limite
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Remover limite'**
+  String get removeBudgetLimit;
+
   /// Título do estado vazio na tela de transações
   ///
   /// In pt_BR, this message translates to:
