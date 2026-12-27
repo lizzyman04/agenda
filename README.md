@@ -58,7 +58,7 @@ stands**, without an internet connection.
 
 - Income and expenses, in the currency you choose
 - Monthly budgets with alerts
-- Savings goals, debts and recurring payments
+- Savings goals, debts and recurring payments, with a history of what was paid and when
 - One tap hides every amount
 
 </td>

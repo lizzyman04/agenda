@@ -5,11 +5,14 @@ import 'package:agenda/core/failures/result.dart';
 import 'package:agenda/domain/finance/debt/debt.dart';
 import 'package:agenda/domain/finance/debt/debt_direction.dart';
 import 'package:agenda/domain/finance/debt/debt_repository.dart';
+import 'package:agenda/domain/finance/transaction/transaction_repository.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 
 class MockDebtRepository extends Mock implements DebtRepository {}
+
+class MockTransactionRepository extends Mock implements TransactionRepository {}
 
 Debt _makeDebt({
   int id = 1,
@@ -32,9 +35,11 @@ Debt _makeDebt({
 
 void main() {
   late MockDebtRepository mockRepo;
+  late MockTransactionRepository mockTx;
 
   setUp(() {
     mockRepo = MockDebtRepository();
+    mockTx = MockTransactionRepository();
     when(() => mockRepo.watchChanges()).thenAnswer((_) => const Stream.empty());
   });
 
@@ -45,7 +50,7 @@ void main() {
         when(() => mockRepo.getDebts()).thenAnswer(
           (_) async => Success([_makeDebt()]),
         );
-        return DebtCubit(mockRepo);
+        return DebtCubit(mockRepo, mockTx);
       },
       act: (cubit) => cubit.start(),
       expect:
@@ -64,7 +69,7 @@ void main() {
         when(() => mockRepo.getDebts()).thenAnswer(
           (_) async => const Err(DatabaseFailure('db error')),
         );
-        return DebtCubit(mockRepo);
+        return DebtCubit(mockRepo, mockTx);
       },
       act: (cubit) => cubit.start(),
       expect: () => [isA<DebtError>()],
@@ -80,7 +85,7 @@ void main() {
         when(
           () => mockRepo.getDebts(),
         ).thenAnswer((_) async => Success([paidDebt]));
-        return DebtCubit(mockRepo);
+        return DebtCubit(mockRepo, mockTx);
       },
       act: (cubit) => cubit.togglePaid(1),
       verify: (_) {
@@ -102,7 +107,7 @@ void main() {
         when(() => mockRepo.getDebts()).thenAnswer(
           (_) async => Success([paidDebt]),
         );
-        return DebtCubit(mockRepo);
+        return DebtCubit(mockRepo, mockTx);
       },
       act: (cubit) => cubit.togglePaid(1),
       expect:

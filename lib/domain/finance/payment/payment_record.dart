@@ -1,0 +1,30 @@
+/// One payment made towards a debt or a recurring payment.
+///
+/// Value object, stored as a list on `Debt` and `RecurringPayment`. Comparing
+/// [date] with [dueDate] tells how the user keeps to what was agreed.
+class PaymentRecord {
+  const PaymentRecord({
+    required this.amountCents,
+    required this.date,
+    required this.dueDate,
+    this.transactionId,
+  });
+
+  /// Amount in the smallest currency unit (cents). Never a double.
+  final int amountCents;
+
+  /// The day it was paid.
+  final DateTime date;
+
+  /// When it was due, as it stood at the time. Later edits do not change it.
+  final DateTime dueDate;
+
+  /// The transaction created with it, when the user asked for one.
+  final int? transactionId;
+
+  /// Whole days between the due date and the payment; negative when early.
+  int get daysLate =>
+      DateTime.utc(date.year, date.month, date.day)
+          .difference(DateTime.utc(dueDate.year, dueDate.month, dueDate.day))
+          .inDays;
+}

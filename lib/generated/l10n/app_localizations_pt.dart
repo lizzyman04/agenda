@@ -1776,6 +1776,52 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get autoStartLater => 'Agora não';
+
+  @override
+  String get paymentRecord => 'Registrar pagamento';
+
+  @override
+  String get paymentRecordReceived => 'Registrar recebimento';
+
+  @override
+  String get paymentIPaid => 'Paguei';
+
+  @override
+  String get paymentRecorded => 'Pagamento registrado';
+
+  @override
+  String get paymentRemoved => 'Pagamento removido';
+
+  @override
+  String get paymentHistory => 'Pagamentos feitos';
+
+  @override
+  String get paymentOnTime => 'No prazo';
+
+  @override
+  String paymentDaysLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dias depois do prazo',
+      one: '1 dia depois do prazo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentAddExpense => 'Criar também a despesa';
+
+  @override
+  String get paymentAddIncome => 'Criar também a receita';
+
+  @override
+  String get debtLeft => 'Falta';
+
+  @override
+  String debtPaidOf(String paid, String total) {
+    return 'Pago: $paid de $total';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -3550,4 +3596,50 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get autoStartLater => 'Agora não';
+
+  @override
+  String get paymentRecord => 'Registrar pagamento';
+
+  @override
+  String get paymentRecordReceived => 'Registrar recebimento';
+
+  @override
+  String get paymentIPaid => 'Paguei';
+
+  @override
+  String get paymentRecorded => 'Pagamento registrado';
+
+  @override
+  String get paymentRemoved => 'Pagamento removido';
+
+  @override
+  String get paymentHistory => 'Pagamentos feitos';
+
+  @override
+  String get paymentOnTime => 'No prazo';
+
+  @override
+  String paymentDaysLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dias depois do prazo',
+      one: '1 dia depois do prazo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentAddExpense => 'Criar também a despesa';
+
+  @override
+  String get paymentAddIncome => 'Criar também a receita';
+
+  @override
+  String get debtLeft => 'Falta';
+
+  @override
+  String debtPaidOf(String paid, String total) {
+    return 'Pago: $paid de $total';
+  }
 }

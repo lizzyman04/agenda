@@ -3212,6 +3212,78 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Agora não'**
   String get autoStartLater;
+
+  /// No description provided for @paymentRecord.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Registrar pagamento'**
+  String get paymentRecord;
+
+  /// No description provided for @paymentRecordReceived.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Registrar recebimento'**
+  String get paymentRecordReceived;
+
+  /// No description provided for @paymentIPaid.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Paguei'**
+  String get paymentIPaid;
+
+  /// No description provided for @paymentRecorded.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pagamento registrado'**
+  String get paymentRecorded;
+
+  /// No description provided for @paymentRemoved.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pagamento removido'**
+  String get paymentRemoved;
+
+  /// No description provided for @paymentHistory.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pagamentos feitos'**
+  String get paymentHistory;
+
+  /// No description provided for @paymentOnTime.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'No prazo'**
+  String get paymentOnTime;
+
+  /// No description provided for @paymentDaysLate.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{days, plural, =1{1 dia depois do prazo} other{{days} dias depois do prazo}}'**
+  String paymentDaysLate(int days);
+
+  /// No description provided for @paymentAddExpense.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Criar também a despesa'**
+  String get paymentAddExpense;
+
+  /// No description provided for @paymentAddIncome.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Criar também a receita'**
+  String get paymentAddIncome;
+
+  /// No description provided for @debtLeft.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Falta'**
+  String get debtLeft;
+
+  /// No description provided for @debtPaidOf.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pago: {paid} de {total}'**
+  String debtPaidOf(String paid, String total);
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,6 @@
 import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/domain/finance/debt/debt.dart';
+import 'package:agenda/domain/finance/debt/debt_payments.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/widgets/money_row.dart';
 import 'package:agenda/presentation/finance/widgets/swipe_to_delete.dart';
@@ -48,7 +49,11 @@ class DebtCard extends StatelessWidget {
           DateFormat.yMMMd(l10n.localeName).format(debt.dueDate),
         ),
         subtitleColor: late ? colors.bad : null,
-        amount: shownAmount(context, debt.amountCents, locale),
+        amount: shownAmount(
+          context,
+          debt.isPaid ? debt.amountCents : debt.remainingCents,
+          locale,
+        ),
         onTap: onTap,
       ),
     );

@@ -14,7 +14,7 @@ balance, net worth and per-category spend from that one set of reads
 | File | Lines | Role |
 |------|------:|------|
 | `home_dashboard_cubit.dart` | 138 | `HomeDashboardCubit` — fetches the repository data, delegates the maths, handles `selectMonth`; subscribes to `TransactionRepository.watchChanges()` |
-| `dashboard_aggregator.dart` | 85 | Pure functions: `computeBalance`, `computeTaggedByGoal`, `computeGoalsSavedTotal`, `computeDebtTotal`, `computeNetWorth`, `computeCategorySpend` |
+| `dashboard_aggregator.dart` | 87 | Pure functions: `computeBalance`, `computeTaggedByGoal`, `computeGoalsSavedTotal`, `computeDebtTotal`, `computeNetWorth`, `computeCategorySpend` |
 | `home_dashboard_state.dart` | 74 | Sealed state family; `HomeDashboardLoaded` carries the balance, net worth, selected month, category spend map and category list |
 
 ## Conventions in this slice

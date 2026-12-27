@@ -1,5 +1,6 @@
 import 'package:agenda/domain/finance/debt/debt.dart';
 import 'package:agenda/domain/finance/debt/debt_direction.dart';
+import 'package:agenda/domain/finance/debt/debt_payments.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
 import 'package:agenda/domain/finance/transaction/transaction.dart';
 import 'package:agenda/domain/finance/transaction/transaction_type.dart';
@@ -47,12 +48,13 @@ int computeGoalsSavedTotal(
   );
 }
 
-/// D-08: only toPay && !isPaid debts are subtracted from net worth.
+/// D-08: only what is left of toPay && !isPaid debts is subtracted from net
+/// worth.
 /// Debts-to-receive (toReceive) are explicitly excluded (T-03-03-01).
 int computeDebtTotal(List<Debt> debts) {
   return debts
       .where((d) => d.direction == DebtDirection.toPay && !d.isPaid)
-      .fold(0, (sum, d) => sum + d.amountCents);
+      .fold(0, (sum, d) => sum + d.remainingCents);
 }
 
 /// D-08 combination formula: net worth = balance + goalsSaved - debt.

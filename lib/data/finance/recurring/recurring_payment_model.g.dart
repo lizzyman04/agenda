@@ -50,9 +50,16 @@ const RecurringPaymentModelSchema = CollectionSchema(
       name: r'nextDueDate',
       type: IsarType.dateTime,
     ),
-    r'title': PropertySchema(id: 7, name: r'title', type: IsarType.string),
+    r'payments': PropertySchema(
+      id: 7,
+      name: r'payments',
+      type: IsarType.objectList,
+
+      target: r'PaymentRecordModel',
+    ),
+    r'title': PropertySchema(id: 8, name: r'title', type: IsarType.string),
     r'updatedAt': PropertySchema(
-      id: 8,
+      id: 9,
       name: r'updatedAt',
       type: IsarType.dateTime,
     ),
@@ -92,7 +99,7 @@ const RecurringPaymentModelSchema = CollectionSchema(
     ),
   },
   links: {},
-  embeddedSchemas: {},
+  embeddedSchemas: {r'PaymentRecordModel': PaymentRecordModelSchema},
 
   getId: _recurringPaymentModelGetId,
   getLinks: _recurringPaymentModelGetLinks,
@@ -107,6 +114,18 @@ int _recurringPaymentModelEstimateSize(
 ) {
   var bytesCount = offsets.last;
   bytesCount += 3 + object.cycle.name.length * 3;
+  bytesCount += 3 + object.payments.length * 3;
+  {
+    final offsets = allOffsets[PaymentRecordModel]!;
+    for (var i = 0; i < object.payments.length; i++) {
+      final value = object.payments[i];
+      bytesCount += PaymentRecordModelSchema.estimateSize(
+        value,
+        offsets,
+        allOffsets,
+      );
+    }
+  }
   bytesCount += 3 + object.title.length * 3;
   return bytesCount;
 }
@@ -124,8 +143,14 @@ void _recurringPaymentModelSerialize(
   writer.writeDateTime(offsets[4], object.deletedAt);
   writer.writeBool(offsets[5], object.isActive);
   writer.writeDateTime(offsets[6], object.nextDueDate);
-  writer.writeString(offsets[7], object.title);
-  writer.writeDateTime(offsets[8], object.updatedAt);
+  writer.writeObjectList<PaymentRecordModel>(
+    offsets[7],
+    allOffsets,
+    PaymentRecordModelSchema.serialize,
+    object.payments,
+  );
+  writer.writeString(offsets[8], object.title);
+  writer.writeDateTime(offsets[9], object.updatedAt);
 }
 
 RecurringPaymentModel _recurringPaymentModelDeserialize(
@@ -147,8 +172,16 @@ RecurringPaymentModel _recurringPaymentModelDeserialize(
   object.id = id;
   object.isActive = reader.readBool(offsets[5]);
   object.nextDueDate = reader.readDateTime(offsets[6]);
-  object.title = reader.readString(offsets[7]);
-  object.updatedAt = reader.readDateTime(offsets[8]);
+  object.payments =
+      reader.readObjectList<PaymentRecordModel>(
+        offsets[7],
+        PaymentRecordModelSchema.deserialize,
+        allOffsets,
+        PaymentRecordModel(),
+      ) ??
+      [];
+  object.title = reader.readString(offsets[8]);
+  object.updatedAt = reader.readDateTime(offsets[9]);
   return object;
 }
 
@@ -178,8 +211,17 @@ P _recurringPaymentModelDeserializeProp<P>(
     case 6:
       return (reader.readDateTime(offset)) as P;
     case 7:
-      return (reader.readString(offset)) as P;
+      return (reader.readObjectList<PaymentRecordModel>(
+                offset,
+                PaymentRecordModelSchema.deserialize,
+                allOffsets,
+                PaymentRecordModel(),
+              ) ??
+              [])
+          as P;
     case 8:
+      return (reader.readString(offset)) as P;
+    case 9:
       return (reader.readDateTime(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -1208,6 +1250,83 @@ extension RecurringPaymentModelQueryFilter
     RecurringPaymentModel,
     QAfterFilterCondition
   >
+  paymentsLengthEqualTo(int length) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'payments', length, true, length, true);
+    });
+  }
+
+  QueryBuilder<
+    RecurringPaymentModel,
+    RecurringPaymentModel,
+    QAfterFilterCondition
+  >
+  paymentsIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'payments', 0, true, 0, true);
+    });
+  }
+
+  QueryBuilder<
+    RecurringPaymentModel,
+    RecurringPaymentModel,
+    QAfterFilterCondition
+  >
+  paymentsIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'payments', 0, false, 999999, true);
+    });
+  }
+
+  QueryBuilder<
+    RecurringPaymentModel,
+    RecurringPaymentModel,
+    QAfterFilterCondition
+  >
+  paymentsLengthLessThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'payments', 0, true, length, include);
+    });
+  }
+
+  QueryBuilder<
+    RecurringPaymentModel,
+    RecurringPaymentModel,
+    QAfterFilterCondition
+  >
+  paymentsLengthGreaterThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'payments', length, include, 999999, true);
+    });
+  }
+
+  QueryBuilder<
+    RecurringPaymentModel,
+    RecurringPaymentModel,
+    QAfterFilterCondition
+  >
+  paymentsLengthBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'payments',
+        lower,
+        includeLower,
+        upper,
+        includeUpper,
+      );
+    });
+  }
+
+  QueryBuilder<
+    RecurringPaymentModel,
+    RecurringPaymentModel,
+    QAfterFilterCondition
+  >
   titleEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
@@ -1462,7 +1581,18 @@ extension RecurringPaymentModelQueryObject
           RecurringPaymentModel,
           RecurringPaymentModel,
           QFilterCondition
-        > {}
+        > {
+  QueryBuilder<
+    RecurringPaymentModel,
+    RecurringPaymentModel,
+    QAfterFilterCondition
+  >
+  paymentsElement(FilterQuery<PaymentRecordModel> q) {
+    return QueryBuilder.apply(this, (query) {
+      return query.object(q, r'payments');
+    });
+  }
+}
 
 extension RecurringPaymentModelQueryLinks
     on
@@ -1869,6 +1999,17 @@ extension RecurringPaymentModelQueryProperty
   nextDueDateProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'nextDueDate');
+    });
+  }
+
+  QueryBuilder<
+    RecurringPaymentModel,
+    List<PaymentRecordModel>,
+    QQueryOperations
+  >
+  paymentsProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'payments');
     });
   }
 

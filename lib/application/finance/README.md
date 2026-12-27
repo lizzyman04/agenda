@@ -19,6 +19,7 @@ finance/
 ├── goal/         savings goals — one list cubit, one detail cubit
 ├── debt/         debts to pay and to receive
 ├── recurring/    recurring payments
+├── payment/      payments of debts and recurring payments
 └── dashboard/    the cross-entity Resumo figures (balance, net worth)
 ```
 

@@ -1,3 +1,4 @@
+import 'package:agenda/data/finance/payment/payment_record_model.dart';
 import 'package:isar_community/isar.dart';
 
 part 'debt_model.g.dart';
@@ -31,6 +32,9 @@ class DebtModel {
 
   bool isPaid = false;
   DateTime? paidAt;
+
+  /// Payments made, oldest first. Empty in records saved before it existed.
+  List<PaymentRecordModel> payments = List.empty(growable: true);
 
   /// Soft delete — non-null means this record is deleted.
   @Index()

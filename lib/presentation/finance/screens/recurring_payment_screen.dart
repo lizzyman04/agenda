@@ -4,6 +4,7 @@ import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dar
 import 'package:agenda/application/finance/recurring/recurring_payment_state.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/finance/payments/screens/recurring_detail_screen.dart';
 import 'package:agenda/presentation/finance/screens/recurring_payment_form_screen.dart';
 import 'package:agenda/presentation/finance/widgets/finance_empty_state.dart';
 import 'package:agenda/presentation/finance/widgets/finance_list.dart';
@@ -37,14 +38,12 @@ class _RecurringPaymentScreenState
     context.read<RecurringPaymentCubit>().start();
   }
 
-  void _openForm({RecurringPayment? payment}) {
-    // RecurringPaymentCubit is provided above MaterialApp; route inherits it.
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => RecurringPaymentFormScreen(payment: payment),
-      ),
-    );
-  }
+  // RecurringPaymentCubit is provided above MaterialApp; route inherits it.
+  void _open(Widget page) => unawaited(
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)),
+  );
+
+  void _openForm() => _open(const RecurringPaymentFormScreen());
 
   void _delete(BuildContext context, RecurringPayment payment) {
     // Read before the row goes away: the undo outlives its context.
@@ -99,7 +98,10 @@ class _RecurringPaymentScreenState
                     RecurringPaymentCard(
                       payment: payment,
                       locale: locale,
-                      onTap: () => _openForm(payment: payment),
+                      onTap:
+                          () => _open(
+                            RecurringDetailScreen(paymentId: payment.id),
+                          ),
                       onToggleActive: () => unawaited(_toggle(payment)),
                       onDelete: () => _delete(context, payment),
                     ),

@@ -1,7 +1,9 @@
 import 'package:agenda/application/finance/dashboard/dashboard_aggregator.dart';
 import 'package:agenda/domain/finance/debt/debt.dart';
 import 'package:agenda/domain/finance/debt/debt_direction.dart';
+import 'package:agenda/domain/finance/debt/debt_payments.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
+import 'package:agenda/domain/finance/payment/payment_record.dart';
 import 'package:agenda/domain/finance/transaction/transaction.dart';
 import 'package:agenda/domain/finance/transaction/transaction_type.dart';
 import 'package:test/test.dart';
@@ -109,6 +111,17 @@ void main() {
       ]);
       expect(total, 1500);
     });
+  });
+
+  test('a debt paid in part counts only what is left', () {
+    final part = _makeDebt().withPayments([
+      PaymentRecord(
+        amountCents: 500,
+        date: DateTime(2026),
+        dueDate: DateTime(2026),
+      ),
+    ]);
+    expect(computeDebtTotal([part]), 1000);
   });
 
   group('computeNetWorth', () {

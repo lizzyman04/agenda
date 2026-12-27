@@ -1,5 +1,6 @@
 import 'package:agenda/domain/finance/debt/debt.dart';
 import 'package:agenda/domain/finance/debt/debt_direction.dart';
+import 'package:agenda/domain/finance/debt/debt_payments.dart';
 
 /// Pure function that builds the [Debt] to persist from validated form
 /// field values.
@@ -18,7 +19,7 @@ Debt buildDebtToSave({
   required DateTime now,
 }) {
   if (isEditing) {
-    return original!.copyWith(
+    final edited = original!.copyWith(
       title: title,
       amountCents: amountCents,
       direction: direction,
@@ -26,6 +27,10 @@ Debt buildDebtToSave({
       dueDate: dueDate,
       updatedAt: now,
     );
+    // A new amount can settle it or open it again.
+    return edited.payments.isEmpty
+        ? edited
+        : edited.withPayments(edited.payments);
   }
   return Debt(
     id: 0,

@@ -1,3 +1,4 @@
+import 'package:agenda/data/finance/payment/payment_record_model.dart';
 import 'package:agenda/data/finance/recurring/recurring_payment_model.dart' as data;
 import 'package:agenda/domain/finance/recurring/recurring_cycle.dart' as domain;
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
@@ -15,6 +16,7 @@ class RecurringPaymentMapper {
       cycle: _toDomainCycle(model.cycle),
       nextDueDate: model.nextDueDate,
       isActive: model.isActive,
+      payments: [for (final p in model.payments) p.toDomain()],
       deletedAt: model.deletedAt,
       createdAt: model.createdAt,
       updatedAt: model.updatedAt,
@@ -35,6 +37,9 @@ class RecurringPaymentMapper {
       ..cycle = _toModelCycle(payment.cycle)
       ..nextDueDate = payment.nextDueDate
       ..isActive = payment.isActive
+      ..payments = [
+        for (final p in payment.payments) PaymentRecordModel.of(p),
+      ]
       ..deletedAt = payment.deletedAt
       ..createdAt = payment.createdAt
       ..updatedAt = payment.updatedAt;

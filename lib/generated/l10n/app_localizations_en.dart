@@ -1756,4 +1756,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get autoStartLater => 'Not now';
+
+  @override
+  String get paymentRecord => 'Record payment';
+
+  @override
+  String get paymentRecordReceived => 'Record money received';
+
+  @override
+  String get paymentIPaid => 'I paid this';
+
+  @override
+  String get paymentRecorded => 'Payment recorded';
+
+  @override
+  String get paymentRemoved => 'Payment removed';
+
+  @override
+  String get paymentHistory => 'Payments made';
+
+  @override
+  String get paymentOnTime => 'On time';
+
+  @override
+  String paymentDaysLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days after the due date',
+      one: '1 day after the due date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentAddExpense => 'Also add the expense';
+
+  @override
+  String get paymentAddIncome => 'Also add the income';
+
+  @override
+  String get debtLeft => 'Left';
+
+  @override
+  String debtPaidOf(String paid, String total) {
+    return 'Paid: $paid of $total';
+  }
 }

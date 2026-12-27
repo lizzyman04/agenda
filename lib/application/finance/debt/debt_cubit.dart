@@ -4,6 +4,7 @@ import 'package:agenda/application/finance/debt/debt_state.dart';
 import 'package:agenda/core/failures/result.dart';
 import 'package:agenda/domain/finance/debt/debt.dart';
 import 'package:agenda/domain/finance/debt/debt_repository.dart';
+import 'package:agenda/domain/finance/transaction/transaction_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
@@ -15,9 +16,10 @@ import 'package:injectable/injectable.dart';
 /// Factory (not singleton) — a fresh instance per debt screen.
 @injectable
 class DebtCubit extends Cubit<DebtState> {
-  DebtCubit(this._repository) : super(const DebtInitial());
+  DebtCubit(this._repository, this._transactions) : super(const DebtInitial());
 
   final DebtRepository _repository;
+  final TransactionRepository _transactions;
   StreamSubscription<void>? _watchSubscription;
 
   /// Subscribes to collection changes and loads the initial list.
@@ -40,13 +42,21 @@ class DebtCubit extends Cubit<DebtState> {
 
   /// Toggles the paid status for the debt with [id].
   ///
+  /// Opening it again takes back the last payment, and its transaction.
+  ///
   /// After toggling, triggers a reload to reflect the updated state.
   Future<void> togglePaid(int id) async {
+    final paid = switch (state) {
+      DebtLoaded(:final debts) => debts.where((d) => d.id == id && d.isPaid),
+      _ => const <Debt>[],
+    };
+    final linked = paid.firstOrNull?.payments.lastOrNull?.transactionId;
     final result = await _repository.togglePaid(id);
     if (result is Err<Debt>) {
       emit(DebtError(result.failure));
       return;
     }
+    if (linked != null) await _transactions.softDelete(linked);
     // Explicitly reload to get fresh list state
     await _reload();
   }

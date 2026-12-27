@@ -31,6 +31,7 @@
 - [x] **FIN-08**: User can log recurring payments (subscriptions and bills) with amount and cycle
 - [x] **FIN-09**: User can view a dashboard with current balance and net worth overview
 - [x] **FIN-10**: User can view spending summary charts — monthly breakdown by category (pie and bar)
+- [x] **FIN-11**: User can record full or partial payments of a debt and mark a recurring payment as paid, see each payment and whether it was on time, and have the transaction created with it
 
 ### Notifications
 
@@ -77,6 +78,7 @@
 ### Finance
 
 - **FIN-V2-01**: User can toggle budget rollover per category (unused balance carries to next month)
+- **FIN-V2-03**: App learns from recorded payments how the user keeps to due dates, says it in plain sentences and times reminders to match
 - **FIN-V2-02**: App supports multiple currencies with per-account currency selection
 
 ### Tasks
@@ -129,6 +131,7 @@
 | FIN-08 | Phase 3: Finances | Complete |
 | FIN-09 | Phase 3: Finances | Complete |
 | FIN-10 | Phase 3: Finances | Complete |
+| FIN-11 | Phase 3: Finances | Complete |
 | UX-04 | Phase 3: Finances | Complete |
 | NOTF-01 | Phase 4: Notifications and Backup | Built, phone checks pending |
 | NOTF-02 | Phase 4: Notifications and Backup | Built, phone checks pending |

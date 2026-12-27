@@ -19,6 +19,7 @@ import 'package:agenda/data/finance/budget/budget_model.dart';
 import 'package:agenda/data/finance/category/transaction_category_model.dart';
 import 'package:agenda/data/finance/debt/debt_model.dart';
 import 'package:agenda/data/finance/goal/savings_goal_model.dart';
+import 'package:agenda/data/finance/payment/payment_record_model.dart';
 import 'package:agenda/data/finance/recurring/recurring_payment_model.dart';
 import 'package:agenda/data/finance/transaction/transaction_model.dart';
 import 'package:agenda/data/tasks/item_model.dart';
@@ -83,6 +84,13 @@ BackupSnapshot seedSnapshot({int idBase = 100, String tag = 'B'}) {
       ..direction = DebtDirection.toPay
       ..counterparty = 'Someone'
       ..dueDate = at
+      ..payments = [
+        PaymentRecordModel()
+          ..amountCents = 5000
+          ..date = at
+          ..dueDate = at
+          ..transactionId = id(1),
+      ]
       ..createdAt = at
       ..updatedAt = at,
   ];

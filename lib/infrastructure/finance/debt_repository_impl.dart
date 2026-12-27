@@ -3,7 +3,9 @@ import 'package:agenda/core/failures/result.dart';
 import 'package:agenda/data/finance/debt/debt_dao.dart';
 import 'package:agenda/data/finance/debt/debt_mapper.dart';
 import 'package:agenda/domain/finance/debt/debt.dart';
+import 'package:agenda/domain/finance/debt/debt_payments.dart';
 import 'package:agenda/domain/finance/debt/debt_repository.dart';
+import 'package:agenda/domain/finance/payment/payment_record.dart';
 import 'package:injectable/injectable.dart';
 
 /// Concrete implementation of [DebtRepository].
@@ -91,21 +93,21 @@ class DebtRepositoryImpl implements DebtRepository {
         return Err(DatabaseFailure('Debt $id not found'));
       }
 
-      // Toggle isPaid: if false → set true + record paidAt;
-      // if true → clear both
+      final debt = _mapper.toDomain(model);
       final now = DateTime.now();
-      if (!model.isPaid) {
-        model
-          ..isPaid = true
-          ..paidAt = now;
-      } else {
-        model
-          ..isPaid = false
-          ..paidAt = null;
-      }
-      model.updatedAt = now;
+      final toggled =
+          debt.isPaid
+              ? debt.withPayments([...debt.payments.take(_beforeLast(debt))])
+              : debt.withPayments([
+                ...debt.payments,
+                PaymentRecord(
+                  amountCents: debt.remainingCents,
+                  date: now,
+                  dueDate: debt.dueDate,
+                ),
+              ]);
 
-      await _dao.save(model);
+      await _dao.save(_mapper.toModel(toggled.copyWith(updatedAt: now)));
       final saved = await _dao.findById(id);
       return Success(_mapper.toDomain(saved!));
     } on Object catch (e) {
@@ -129,4 +131,8 @@ class DebtRepositoryImpl implements DebtRepository {
 
   @override
   Stream<void> watchChanges() => _dao.watchLazy();
+
+  // Records from before payments were kept are paid without any.
+  int _beforeLast(Debt debt) =>
+      debt.payments.isEmpty ? 0 : debt.payments.length - 1;
 }

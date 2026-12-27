@@ -46,10 +46,10 @@ final class CsvRowReader {
   }
 
   /// Free text with the export guard removed; null when blank or absent.
-  String? optText(String column) {
+  String? optText(String column, {int maxLength = maxJsonStringLength}) {
     final v = _raw(column);
     if (v == null) return null;
-    if (v.length > maxJsonStringLength) fail(column, 'text too long');
+    if (v.length > maxLength) fail(column, 'text too long');
     return unguardCsvText(v);
   }
 

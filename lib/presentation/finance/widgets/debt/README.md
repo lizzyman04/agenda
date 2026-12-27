@@ -10,7 +10,7 @@ Render debts. The form is made of the pieces in `../form/`.
 
 | File | Lines | Role |
 |------|------:|------|
-| `debt_card.dart` | 56 | One debt: a check for paid, the person and the date |
+| `debt_card.dart` | 61 | One debt: a check for paid, the person and the date |
 | `debt_totals.dart` | 74 | What is still to pay and to receive, on two blocks |
 
 ## Conventions in this slice

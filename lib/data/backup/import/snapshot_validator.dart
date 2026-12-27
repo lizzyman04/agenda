@@ -1,4 +1,6 @@
 import 'package:agenda/data/backup/import/backup_snapshot.dart';
+import 'package:agenda/data/finance/debt/debt_model.dart';
+import 'package:agenda/data/finance/recurring/recurring_payment_model.dart';
 import 'package:agenda/data/tasks/item_model.dart';
 import 'package:isar_community/isar.dart';
 
@@ -89,6 +91,12 @@ ValidationReport validateSnapshot(
   );
   negative('debts', s.debts?.map((m) => m.amountCents));
   negative('recurringPayments', s.recurringPayments?.map((m) => m.amountCents));
+  negative('payments', [
+    for (final d in s.debts ?? const <DebtModel>[])
+      for (final p in d.payments) p.amountCents,
+    for (final r in s.recurringPayments ?? const <RecurringPaymentModel>[])
+      for (final p in r.payments) p.amountCents,
+  ]);
 
   return ValidationReport(
     errors: errors,

@@ -4,6 +4,7 @@ import 'package:agenda/data/backup/csv/csv_amount.dart';
 import 'package:agenda/data/backup/csv/csv_format.dart';
 import 'package:agenda/data/backup/csv/csv_row_reader.dart';
 import 'package:agenda/data/backup/csv/csv_text_guard.dart';
+import 'package:agenda/data/backup/csv/payments_cell.dart';
 import 'package:agenda/data/backup/json/json_fields.dart';
 import 'package:agenda/data/finance/goal/savings_goal_model.dart';
 import 'package:isar_community/isar.dart';
@@ -74,7 +75,7 @@ final class GoalCsvMapper {
   List<GoalContribution> _contributions(CsvRowReader r) {
     const column = 'contributions_json';
     final contributions = List<GoalContribution>.empty(growable: true);
-    final text = r.optText(column);
+    final text = r.optText(column, maxLength: maxListCellLength);
     if (text == null) return contributions;
     Object? decoded;
     try {

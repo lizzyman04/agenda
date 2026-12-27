@@ -1,4 +1,5 @@
 import 'package:agenda/data/finance/debt/debt_model.dart' as data;
+import 'package:agenda/data/finance/payment/payment_record_model.dart';
 import 'package:agenda/domain/finance/debt/debt.dart';
 import 'package:agenda/domain/finance/debt/debt_direction.dart' as domain;
 
@@ -16,6 +17,7 @@ class DebtMapper {
       dueDate: model.dueDate,
       isPaid: model.isPaid,
       paidAt: model.paidAt,
+      payments: [for (final p in model.payments) p.toDomain()],
       deletedAt: model.deletedAt,
       createdAt: model.createdAt,
       updatedAt: model.updatedAt,
@@ -37,6 +39,7 @@ class DebtMapper {
       ..dueDate = debt.dueDate
       ..isPaid = debt.isPaid
       ..paidAt = debt.paidAt
+      ..payments = [for (final p in debt.payments) PaymentRecordModel.of(p)]
       ..deletedAt = debt.deletedAt
       ..createdAt = debt.createdAt
       ..updatedAt = debt.updatedAt;

@@ -20,8 +20,8 @@ abstract class DebtRepository {
   AsyncResult<Debt> updateDebt(Debt debt);
 
   /// Toggles [isPaid] for the debt with [id].
-  /// If isPaid was false → sets to true and records paidAt = DateTime.now().
-  /// If isPaid was true → sets to false and clears paidAt.
+  /// If isPaid was false → records a payment today of all that was left.
+  /// If isPaid was true → takes back the last payment and clears paidAt.
   /// Returns the updated debt.
   AsyncResult<Debt> togglePaid(int id);
 

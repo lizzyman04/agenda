@@ -1,3 +1,4 @@
+import 'package:agenda/data/finance/payment/payment_record_model.dart';
 import 'package:isar_community/isar.dart';
 
 part 'recurring_payment_model.g.dart';
@@ -10,7 +11,7 @@ enum RecurringCycle { daily, weekly, biweekly, monthly, quarterly, yearly }
 
 /// Isar @Collection for recurring payments (subscriptions, bills, etc.).
 ///
-/// nextDueDate is stored and retrieved only. The Phase 4 reminder planner
+/// nextDueDate moves only when the user records a payment. The reminder planner
 /// computes the effective due date in memory and never writes it back (D-15).
 @Collection()
 class RecurringPaymentModel {
@@ -30,6 +31,9 @@ class RecurringPaymentModel {
   late DateTime nextDueDate;
 
   bool isActive = true;
+
+  /// Payments made, oldest first. Empty in records saved before it existed.
+  List<PaymentRecordModel> payments = List.empty(growable: true);
 
   /// Soft delete — non-null means this record is deleted.
   @Index()

@@ -50,9 +50,16 @@ const DebtModelSchema = CollectionSchema(
     ),
     r'isPaid': PropertySchema(id: 6, name: r'isPaid', type: IsarType.bool),
     r'paidAt': PropertySchema(id: 7, name: r'paidAt', type: IsarType.dateTime),
-    r'title': PropertySchema(id: 8, name: r'title', type: IsarType.string),
+    r'payments': PropertySchema(
+      id: 8,
+      name: r'payments',
+      type: IsarType.objectList,
+
+      target: r'PaymentRecordModel',
+    ),
+    r'title': PropertySchema(id: 9, name: r'title', type: IsarType.string),
     r'updatedAt': PropertySchema(
-      id: 9,
+      id: 10,
       name: r'updatedAt',
       type: IsarType.dateTime,
     ),
@@ -92,7 +99,7 @@ const DebtModelSchema = CollectionSchema(
     ),
   },
   links: {},
-  embeddedSchemas: {},
+  embeddedSchemas: {r'PaymentRecordModel': PaymentRecordModelSchema},
 
   getId: _debtModelGetId,
   getLinks: _debtModelGetLinks,
@@ -108,6 +115,18 @@ int _debtModelEstimateSize(
   var bytesCount = offsets.last;
   bytesCount += 3 + object.counterparty.length * 3;
   bytesCount += 3 + object.direction.name.length * 3;
+  bytesCount += 3 + object.payments.length * 3;
+  {
+    final offsets = allOffsets[PaymentRecordModel]!;
+    for (var i = 0; i < object.payments.length; i++) {
+      final value = object.payments[i];
+      bytesCount += PaymentRecordModelSchema.estimateSize(
+        value,
+        offsets,
+        allOffsets,
+      );
+    }
+  }
   bytesCount += 3 + object.title.length * 3;
   return bytesCount;
 }
@@ -126,8 +145,14 @@ void _debtModelSerialize(
   writer.writeDateTime(offsets[5], object.dueDate);
   writer.writeBool(offsets[6], object.isPaid);
   writer.writeDateTime(offsets[7], object.paidAt);
-  writer.writeString(offsets[8], object.title);
-  writer.writeDateTime(offsets[9], object.updatedAt);
+  writer.writeObjectList<PaymentRecordModel>(
+    offsets[8],
+    allOffsets,
+    PaymentRecordModelSchema.serialize,
+    object.payments,
+  );
+  writer.writeString(offsets[9], object.title);
+  writer.writeDateTime(offsets[10], object.updatedAt);
 }
 
 DebtModel _debtModelDeserialize(
@@ -148,8 +173,16 @@ DebtModel _debtModelDeserialize(
   object.id = id;
   object.isPaid = reader.readBool(offsets[6]);
   object.paidAt = reader.readDateTimeOrNull(offsets[7]);
-  object.title = reader.readString(offsets[8]);
-  object.updatedAt = reader.readDateTime(offsets[9]);
+  object.payments =
+      reader.readObjectList<PaymentRecordModel>(
+        offsets[8],
+        PaymentRecordModelSchema.deserialize,
+        allOffsets,
+        PaymentRecordModel(),
+      ) ??
+      [];
+  object.title = reader.readString(offsets[9]);
+  object.updatedAt = reader.readDateTime(offsets[10]);
   return object;
 }
 
@@ -181,8 +214,17 @@ P _debtModelDeserializeProp<P>(
     case 7:
       return (reader.readDateTimeOrNull(offset)) as P;
     case 8:
-      return (reader.readString(offset)) as P;
+      return (reader.readObjectList<PaymentRecordModel>(
+                offset,
+                PaymentRecordModelSchema.deserialize,
+                allOffsets,
+                PaymentRecordModel(),
+              ) ??
+              [])
+          as P;
     case 9:
+      return (reader.readString(offset)) as P;
+    case 10:
       return (reader.readDateTime(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -1222,6 +1264,58 @@ extension DebtModelQueryFilter
     });
   }
 
+  QueryBuilder<DebtModel, DebtModel, QAfterFilterCondition>
+  paymentsLengthEqualTo(int length) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'payments', length, true, length, true);
+    });
+  }
+
+  QueryBuilder<DebtModel, DebtModel, QAfterFilterCondition> paymentsIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'payments', 0, true, 0, true);
+    });
+  }
+
+  QueryBuilder<DebtModel, DebtModel, QAfterFilterCondition>
+  paymentsIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'payments', 0, false, 999999, true);
+    });
+  }
+
+  QueryBuilder<DebtModel, DebtModel, QAfterFilterCondition>
+  paymentsLengthLessThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'payments', 0, true, length, include);
+    });
+  }
+
+  QueryBuilder<DebtModel, DebtModel, QAfterFilterCondition>
+  paymentsLengthGreaterThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'payments', length, include, 999999, true);
+    });
+  }
+
+  QueryBuilder<DebtModel, DebtModel, QAfterFilterCondition>
+  paymentsLengthBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'payments',
+        lower,
+        includeLower,
+        upper,
+        includeUpper,
+      );
+    });
+  }
+
   QueryBuilder<DebtModel, DebtModel, QAfterFilterCondition> titleEqualTo(
     String value, {
     bool caseSensitive = true,
@@ -1427,7 +1521,15 @@ extension DebtModelQueryFilter
 }
 
 extension DebtModelQueryObject
-    on QueryBuilder<DebtModel, DebtModel, QFilterCondition> {}
+    on QueryBuilder<DebtModel, DebtModel, QFilterCondition> {
+  QueryBuilder<DebtModel, DebtModel, QAfterFilterCondition> paymentsElement(
+    FilterQuery<PaymentRecordModel> q,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.object(q, r'payments');
+    });
+  }
+}
 
 extension DebtModelQueryLinks
     on QueryBuilder<DebtModel, DebtModel, QFilterCondition> {}
@@ -1811,6 +1913,13 @@ extension DebtModelQueryProperty
   QueryBuilder<DebtModel, DateTime?, QQueryOperations> paidAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'paidAt');
+    });
+  }
+
+  QueryBuilder<DebtModel, List<PaymentRecordModel>, QQueryOperations>
+  paymentsProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'payments');
     });
   }
 

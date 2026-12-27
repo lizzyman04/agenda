@@ -1,4 +1,5 @@
 import 'package:agenda/domain/finance/debt/debt_direction.dart';
+import 'package:agenda/domain/finance/payment/payment_record.dart';
 
 /// Sentinel value used by [Debt.copyWith] to distinguish
 /// "not provided" from "explicitly set to null" for nullable fields.
@@ -26,6 +27,7 @@ class Debt {
     required this.isPaid,
     required this.createdAt,
     required this.updatedAt,
+    this.payments = const [],
     this.paidAt,
     this.deletedAt,
   });
@@ -54,6 +56,9 @@ class Debt {
   /// Timestamp when isPaid was set to true. Null if not yet paid.
   final DateTime? paidAt;
 
+  /// Payments made so far, oldest first. See `DebtPayments`.
+  final List<PaymentRecord> payments;
+
   /// Non-null = soft-deleted. Excluded from active debt queries.
   final DateTime? deletedAt;
 
@@ -69,6 +74,7 @@ class Debt {
     String? counterparty,
     DateTime? dueDate,
     bool? isPaid,
+    List<PaymentRecord>? payments,
     Object? paidAt = clearField,
     Object? deletedAt = clearField,
     DateTime? createdAt,
@@ -82,6 +88,7 @@ class Debt {
       counterparty: counterparty ?? this.counterparty,
       dueDate: dueDate ?? this.dueDate,
       isPaid: isPaid ?? this.isPaid,
+      payments: payments ?? this.payments,
       paidAt: paidAt is _Absent ? this.paidAt : paidAt as DateTime?,
       deletedAt: deletedAt is _Absent ? this.deletedAt : deletedAt as DateTime?,
       createdAt: createdAt ?? this.createdAt,

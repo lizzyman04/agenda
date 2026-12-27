@@ -17,6 +17,9 @@ import 'package:agenda/application/finance/dashboard/home_dashboard_cubit.dart'
 import 'package:agenda/application/finance/debt/debt_cubit.dart' as _i710;
 import 'package:agenda/application/finance/goal/goal_cubit.dart' as _i316;
 import 'package:agenda/application/finance/goal/goal_list_cubit.dart' as _i665;
+import 'package:agenda/application/finance/payment/payment_ledger.dart' as _i89;
+import 'package:agenda/application/finance/payment/payment_recorder.dart'
+    as _i846;
 import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart'
     as _i275;
 import 'package:agenda/application/finance/transaction/transaction_cubit.dart'
@@ -299,9 +302,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i944.DeviceAuthGateway>(),
       ),
     );
-    gh.factory<_i710.DebtCubit>(
-      () => _i710.DebtCubit(gh<_i169.DebtRepository>()),
-    );
     gh.factory<_i794.AutoStartCubit>(
       () => _i794.AutoStartCubit(
         gh<_i147.AutoStartService>(),
@@ -410,6 +410,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i44.RecurrenceEngine>(),
       ),
     );
+    gh.factory<_i710.DebtCubit>(
+      () => _i710.DebtCubit(
+        gh<_i169.DebtRepository>(),
+        gh<_i585.TransactionRepository>(),
+      ),
+    );
     gh.lazySingleton<_i478.PermissionGate>(
       () => _i478.PermissionGate(
         gh<_i300.NotificationPermissionService>(),
@@ -454,6 +460,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i183.AlertStateStore>(),
       ),
     );
+    gh.factory<_i89.PaymentLedger>(
+      () => _i89.PaymentLedger(gh<_i585.TransactionRepository>()),
+    );
     gh.factory<_i759.BudgetCubit>(
       () => _i759.BudgetCubit(
         gh<_i585.TransactionRepository>(),
@@ -496,6 +505,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i183.AlertStateStore>(),
         gh<_i745.ImmediateAlertDispatcher>(),
         gh<_i944.NotificationPrefsRepository>(),
+      ),
+    );
+    gh.factory<_i846.PaymentRecorder>(
+      () => _i846.PaymentRecorder(
+        gh<_i169.DebtRepository>(),
+        gh<_i385.RecurringPaymentRepository>(),
+        gh<_i89.PaymentLedger>(),
       ),
     );
     gh.factory<_i290.NotificationSettingsCubit>(

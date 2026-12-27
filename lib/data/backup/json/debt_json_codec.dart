@@ -1,4 +1,5 @@
 import 'package:agenda/data/backup/json/json_fields.dart';
+import 'package:agenda/data/backup/json/payment_record_codec.dart';
 import 'package:agenda/data/finance/debt/debt_model.dart';
 
 /// Encodes a [DebtModel] with explicit keys.
@@ -11,6 +12,7 @@ Map<String, Object?> debtToJson(DebtModel m) => {
   'dueDate': encodeJsonDate(m.dueDate),
   'isPaid': m.isPaid,
   'paidAt': encodeJsonDateOrNull(m.paidAt),
+  'payments': paymentsToJson(m.payments),
   'deletedAt': encodeJsonDateOrNull(m.deletedAt),
   'createdAt': encodeJsonDate(m.createdAt),
   'updatedAt': encodeJsonDate(m.updatedAt),
@@ -27,6 +29,7 @@ DebtModel debtFromJson(JsonObjectReader r) =>
       ..dueDate = r.requireDate('dueDate')
       ..isPaid = r.requireBool('isPaid')
       ..paidAt = r.optDate('paidAt')
+      ..payments = paymentsFromJson(r)
       ..deletedAt = r.optDate('deletedAt')
       ..createdAt = r.requireDate('createdAt')
       ..updatedAt = r.requireDate('updatedAt');

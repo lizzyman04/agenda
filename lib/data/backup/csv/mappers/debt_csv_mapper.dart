@@ -2,6 +2,7 @@ import 'package:agenda/data/backup/csv/csv_amount.dart';
 import 'package:agenda/data/backup/csv/csv_format.dart';
 import 'package:agenda/data/backup/csv/csv_row_reader.dart';
 import 'package:agenda/data/backup/csv/csv_text_guard.dart';
+import 'package:agenda/data/backup/csv/payments_cell.dart';
 import 'package:agenda/data/finance/debt/debt_model.dart';
 import 'package:isar_community/isar.dart';
 
@@ -24,6 +25,7 @@ final class DebtCsvMapper {
     'due_date',
     'is_paid',
     'paid_at',
+    paymentsColumn,
     'created_at',
     'updated_at',
   ];
@@ -38,6 +40,7 @@ final class DebtCsvMapper {
     formatCsvDate(m.dueDate),
     m.isPaid,
     formatCsvDateOrEmpty(m.paidAt),
+    paymentsToCsv(m.payments),
     formatCsvDate(m.createdAt),
     formatCsvDate(m.updatedAt),
   ];
@@ -54,6 +57,7 @@ final class DebtCsvMapper {
           ..dueDate = r.requireDate('due_date')
           ..isPaid = r.boolOr('is_paid', fallback: false)
           ..paidAt = r.optDate('paid_at')
+          ..payments = paymentsFromCsv(r)
           ..createdAt = r.optDate('created_at') ?? now
           ..updatedAt = r.optDate('updated_at') ?? now;
     return ParsedCsvRow(model: model, rowNumber: r.rowNumber);

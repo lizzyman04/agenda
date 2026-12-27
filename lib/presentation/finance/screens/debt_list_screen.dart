@@ -4,7 +4,9 @@ import 'package:agenda/application/finance/debt/debt_cubit.dart';
 import 'package:agenda/application/finance/debt/debt_state.dart';
 import 'package:agenda/domain/finance/debt/debt.dart';
 import 'package:agenda/domain/finance/debt/debt_direction.dart';
+import 'package:agenda/domain/finance/debt/debt_payments.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/finance/payments/screens/debt_detail_screen.dart';
 import 'package:agenda/presentation/finance/screens/debt_form_screen.dart';
 import 'package:agenda/presentation/finance/widgets/debt/debt_card.dart';
 import 'package:agenda/presentation/finance/widgets/debt/debt_totals.dart';
@@ -32,14 +34,12 @@ class _DebtListScreenState extends State<DebtListScreen> {
     context.read<DebtCubit>().start();
   }
 
-  void _openForm({Debt? debt}) {
-    // DebtCubit is provided above MaterialApp, so the pushed route inherits it.
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => DebtFormScreen(debt: debt),
-      ),
-    );
-  }
+  // DebtCubit is provided above MaterialApp, so the pushed route inherits it.
+  void _open(Widget page) => unawaited(
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)),
+  );
+
+  void _openForm() => _open(const DebtFormScreen());
 
   void _handleDelete(BuildContext context, Debt debt) {
     // Read before the row goes away: the undo outlives its context.
@@ -86,7 +86,8 @@ class _DebtListScreenState extends State<DebtListScreen> {
       for (final debt in debts)
         if (!debt.isPaid && debt.direction == direction) debt,
     ];
-    int total(List<Debt> list) => list.fold(0, (sum, d) => sum + d.amountCents);
+    int total(List<Debt> list) =>
+        list.fold(0, (sum, d) => sum + d.remainingCents);
     final toPay = open(DebtDirection.toPay);
     final toReceive = open(DebtDirection.toReceive);
     return FinanceList(
@@ -113,7 +114,7 @@ class _DebtListScreenState extends State<DebtListScreen> {
                       DebtCard(
                         debt: debt,
                         locale: locale,
-                        onTap: () => _openForm(debt: debt),
+                        onTap: () => _open(DebtDetailScreen(debtId: debt.id)),
                         onTogglePaid:
                             () => unawaited(
                               context.read<DebtCubit>().togglePaid(debt.id),

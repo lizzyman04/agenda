@@ -8,7 +8,8 @@ import 'package:injectable/injectable.dart';
 
 /// Concrete implementation of [RecurringPaymentRepository].
 ///
-/// Stores recurring payments only — nothing here advances nextDueDate. The
+/// Stores recurring payments only — nothing here advances nextDueDate; that
+/// happens in `PaymentRecorder`, when the user says it was paid. The
 /// reminder planner computes the effective due date in
 /// memory, so the stored value is deliberately never written by notification
 /// code (D-15).

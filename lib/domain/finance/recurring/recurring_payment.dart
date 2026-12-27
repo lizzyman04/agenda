@@ -1,3 +1,4 @@
+import 'package:agenda/domain/finance/payment/payment_record.dart';
 import 'package:agenda/domain/finance/recurring/recurring_cycle.dart';
 
 /// Sentinel value used by [RecurringPayment.copyWith] to distinguish
@@ -25,6 +26,7 @@ class RecurringPayment {
     required this.isActive,
     required this.createdAt,
     required this.updatedAt,
+    this.payments = const [],
     this.deletedAt,
   });
 
@@ -49,6 +51,9 @@ class RecurringPayment {
   /// False when the user has paused or cancelled this recurring payment.
   final bool isActive;
 
+  /// Payments made so far, oldest first. See `RecurringPayments`.
+  final List<PaymentRecord> payments;
+
   /// Non-null = soft-deleted. Excluded from active payment queries.
   final DateTime? deletedAt;
 
@@ -64,6 +69,7 @@ class RecurringPayment {
     RecurringCycle? cycle,
     DateTime? nextDueDate,
     bool? isActive,
+    List<PaymentRecord>? payments,
     Object? deletedAt = clearField,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -76,6 +82,7 @@ class RecurringPayment {
       cycle: cycle ?? this.cycle,
       nextDueDate: nextDueDate ?? this.nextDueDate,
       isActive: isActive ?? this.isActive,
+      payments: payments ?? this.payments,
       deletedAt: deletedAt is _Absent ? this.deletedAt : deletedAt as DateTime?,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
