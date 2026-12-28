@@ -13,8 +13,8 @@ import 'package:injectable/injectable.dart';
 /// Orchestrates finance dashboard reloads: fetches repository data, then
 /// delegates D-07/D-08/D-09 aggregation math to `dashboard_aggregator.dart`.
 ///
-/// Subscribes to TransactionRepository.watchChanges() — reloads when
-/// transactions change. No N+1 Isar queries (T-03-03-01).
+/// Reloads when transactions, goals or debts change: net worth reads all
+/// three. No N+1 Isar queries (T-03-03-01).
 ///
 /// Factory (not singleton) — one per home dashboard screen.
 @injectable
@@ -31,21 +31,24 @@ class HomeDashboardCubit extends Cubit<HomeDashboardState> {
   final DebtRepository _debtRepository;
   final TransactionCategoryRepository _categoryRepository;
 
-  StreamSubscription<void>? _txWatchSub;
+  final List<StreamSubscription<void>> _watchSubs = [];
+  int _lastReload = 0;
   DateTime _selectedMonth = DateTime.now();
 
-  /// Subscribes to transaction changes and loads the initial dashboard data.
+  /// Subscribes to changes and loads the initial dashboard data.
   ///
   /// Idempotent — rebuilding the dashboard tab only reloads, it never opens
-  /// a second watch subscription that would leak the first.
+  /// more watch subscriptions that would leak the first ones.
   Future<void> start() async {
-    if (_txWatchSub != null) {
-      await _reload();
-      return;
+    if (_watchSubs.isEmpty) {
+      for (final changes in [
+        _transactionRepository.watchChanges(),
+        _goalRepository.watchChanges(),
+        _debtRepository.watchChanges(),
+      ]) {
+        _watchSubs.add(changes.listen((_) async => _reload()));
+      }
     }
-    _txWatchSub = _transactionRepository
-        .watchChanges()
-        .listen((_) async => _reload());
     await _reload();
   }
 
@@ -59,6 +62,7 @@ class HomeDashboardCubit extends Cubit<HomeDashboardState> {
   /// (D-07/D-08/D-09), then emits [HomeDashboardLoaded].
   Future<void> _reload() async {
     if (isClosed) return;
+    final reload = ++_lastReload;
 
     // Uncapped on purpose. Everything this cubit produces is a
     // TOTAL, never a display list, so it must see every non-deleted row.
@@ -107,6 +111,9 @@ class HomeDashboardCubit extends Cubit<HomeDashboardState> {
     final categories = _unwrap(catResult);
     if (categories == null) return;
 
+    // A newer reload is running and has read fresher data.
+    if (reload != _lastReload) return;
+
     emit(HomeDashboardLoaded(
       balanceCents: balance,
       netWorthCents: netWorth,
@@ -132,7 +139,9 @@ class HomeDashboardCubit extends Cubit<HomeDashboardState> {
 
   @override
   Future<void> close() async {
-    await _txWatchSub?.cancel();
+    for (final sub in _watchSubs) {
+      await sub.cancel();
+    }
     return super.close();
   }
 }

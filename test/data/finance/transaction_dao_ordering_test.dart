@@ -163,6 +163,8 @@ void main() {
       ];
 
       when(txRepo.watchChanges).thenAnswer((_) => const Stream.empty());
+      when(goalRepo.watchChanges).thenAnswer((_) => const Stream.empty());
+      when(debtRepo.watchChanges).thenAnswer((_) => const Stream.empty());
       when(txRepo.getAllTransactionsForAggregates)
           .thenAnswer((_) async => Success(complete));
       // What the capped read returned before the fix: the OLDEST 500 rows,

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:agenda/application/finance/dashboard/home_dashboard_cubit.dart';
 import 'package:agenda/application/finance/dashboard/home_dashboard_state.dart';
 import 'package:agenda/core/failures/result.dart';
@@ -138,9 +140,56 @@ void main() {
     when(
       () => mockTxRepo.watchChanges(),
     ).thenAnswer((_) => const Stream.empty());
+    when(
+      () => mockGoalRepo.watchChanges(),
+    ).thenAnswer((_) => const Stream.empty());
+    when(
+      () => mockDebtRepo.watchChanges(),
+    ).thenAnswer((_) => const Stream.empty());
   });
 
   group('HomeDashboardCubit', () {
+    test('a debt or goal change alone refreshes the net worth', () async {
+      final debtChanges = StreamController<void>();
+      final goalChanges = StreamController<void>();
+      when(
+        () => mockDebtRepo.watchChanges(),
+      ).thenAnswer((_) => debtChanges.stream);
+      when(
+        () => mockGoalRepo.watchChanges(),
+      ).thenAnswer((_) => goalChanges.stream);
+      final cubit = _buildCubit(
+        txRepo: mockTxRepo,
+        goalRepo: mockGoalRepo,
+        debtRepo: mockDebtRepo,
+        catRepo: mockCatRepo,
+        debts: [_makeDebt()],
+      );
+      addTearDown(() async {
+        await cubit.close();
+        await debtChanges.close();
+        await goalChanges.close();
+      });
+      int netWorth() => (cubit.state as HomeDashboardLoaded).netWorthCents;
+
+      await cubit.start();
+      expect(netWorth(), -1500);
+
+      when(
+        () => mockDebtRepo.getDebts(),
+      ).thenAnswer((_) async => Success([_makeDebt(amountCents: 900)]));
+      debtChanges.add(null);
+      await pumpEventQueue();
+      expect(netWorth(), -900);
+
+      when(
+        () => mockDebtRepo.getDebts(),
+      ).thenAnswer((_) async => const Success([]));
+      goalChanges.add(null);
+      await pumpEventQueue();
+      expect(netWorth(), 0);
+    });
+
     blocTest<HomeDashboardCubit, HomeDashboardState>(
       '_reload() emits HomeDashboardLoaded with correct balanceCents '
       '(income - expense)',
