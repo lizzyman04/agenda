@@ -6,7 +6,7 @@ AGENDA: Tarefas e Finanças
 
 ## Descrição curta
 
-Organize o dia e o dinheiro num só app. Sem internet, sem conta, sem anúncios.
+Uma tarefa espera por você! Organize o dia e o dinheiro, sem internet nem conta.
 
 ## Descrição completa
 
