@@ -164,13 +164,26 @@ void main() {
     expect(report.failures, 0);
   });
 
+  test('app start schedules again what the plugin still lists', () async {
+    // A force stop drops the OS alarms and leaves the plugin's list as it was.
+    await reconcile();
+    gateway.scheduleCalls = 0;
+
+    final report = await reconcile();
+
+    expect(gateway.scheduleCalls, 1);
+    expect(report.scheduled, 1);
+    expect(gateway.scheduled.keys, [_taskNotificationId(7)]);
+    expect(gateway.cancelledIds, isEmpty);
+  });
+
   test('changing a title reschedules only that id', () async {
     input = inputOf([_task(7), _task(8, title: 'Pay rent', day: 15)]);
     await reconcile();
     gateway.scheduleCalls = 0;
     input = inputOf([_task(7), _task(8, title: 'Pay the rent', day: 15)]);
 
-    final report = await reconcile();
+    final report = await reconcile(ReconcileReason.appResume);
 
     expect(gateway.scheduleCalls, 1);
     expect(report.scheduled, 1);

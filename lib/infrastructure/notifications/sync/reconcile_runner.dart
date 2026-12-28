@@ -24,7 +24,9 @@ import 'package:injectable/injectable.dart';
 /// One reconcile pass: load, plan, localise, diff, apply.
 ///
 /// The pass is idempotent: when the desired set already equals what is
-/// pending it makes no schedule or cancel call. A load or pending failure
+/// pending it makes no schedule or cancel call. The one exception is app
+/// start, which schedules everything again: Android drops the alarms of a
+/// force-stopped app, but the plugin still lists them as pending. A load or pending failure
 /// aborts without changing anything, so a transient read error can never
 /// wipe the schedule (T-04-12-01).
 @lazySingleton
@@ -83,7 +85,8 @@ class ReconcileRunner {
       _alerts,
       ScheduleDiff(
         cancelIds: [...diff.cancelIds, ...disabledAlerts],
-        toSchedule: diff.toSchedule,
+        toSchedule:
+            reason == ReconcileReason.appStart ? desired : diff.toSchedule,
       ),
       truncated: plan.truncated,
     );
