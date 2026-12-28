@@ -38,7 +38,7 @@ result: [pending] — seen on 2026-12-26: a 23:00 reminder is scheduled for 07:0
 
 ### 6. Permission flows including Open settings
 expected: A fresh install with an off-track goal shows no permission prompt at launch. Denying in the settings screen flips the banner button to Open settings; tapping it opens the app notification page (Android) or the app page in Settings (iOS); granting there and returning removes the banner. Exact-alarm banner upgrades scheduling mode on return
-result: [pending]
+result: [pending] — seen on 2026-12-28 (Android 13, upload-key build): no prompt at launch, deny leads to Open settings, granting there removes the banner. Left: exact-alarm banner on Android 14 or later, iOS
 
 ### 7. File picker, scoped storage and picker cache
 expected: JSON export and the six CSV exports save through the system dialog; picking a JSON or CSV files shows the confirmation screen with record counts and date range; more than 6 files or more than 50 MiB is rejected; a truncated file is rejected with data unchanged; the picker cache holds no copy afterwards
