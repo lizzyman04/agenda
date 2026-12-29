@@ -6,7 +6,7 @@ AGENDA: Tasks and Finance
 
 ## Short description
 
-Plan your day and your money in one app. No internet, no account, no ads.
+Your tasks and your money, together. Private, offline, no account and no ads.
 
 ## Full description
 

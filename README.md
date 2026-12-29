@@ -4,7 +4,7 @@
 
 ### Your tasks and your money, together.
 
-Private, offline and always on your phone.
+A private, offline planner for Android and iOS.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/lizzyman04/agenda/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/lizzyman04/agenda/actions/workflows/ci.yml)
 [![Flutter](https://img.shields.io/badge/Flutter-3.41.4-0366ff?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)

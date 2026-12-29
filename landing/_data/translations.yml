@@ -1,5 +1,5 @@
 en:
-  site-description: "Private mobile app for task management and personal finances. 100% offline."
+  site-description: "Your tasks and your money, together. A private, offline planner for Android and iOS."
 
   nav-home: "Home"
   nav-demo: "Demo"
@@ -139,7 +139,7 @@ en:
   terms-sub: "Last updated: December 2026"
 
 pt:
-  site-description: "App mobile privado para gestão de tarefas e finanças pessoais. 100% offline."
+  site-description: "As suas tarefas e o seu dinheiro, juntos. Um organizador privado e sem internet para Android e iOS."
 
   nav-home: "Início"
   nav-demo: "Demo"
