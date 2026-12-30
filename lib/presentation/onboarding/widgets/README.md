@@ -11,7 +11,7 @@ statement's bullets and language switch.
 
 | File | Lines | Role |
 |------|------:|------|
-| `onboarding_gate.dart` | 62 | `OnboardingGate` — reads `privacyStatementShown` synchronously in `initState` (null or a throw means not shown); builds `child` when shown, else `PrivacyStatementScreen(onGetStarted: _accept)`. `_accept` awaits `setBool` and transitions only when it returned true and the gate is still mounted |
+| `onboarding_gate.dart` | 73 | `OnboardingGate` — reads `privacyStatementShown` and `tourShown` synchronously in `initState` (null or a throw means not shown); builds the statement, then the tour, then `child`. The statement moves on only when its flag was written; the tour always ends |
 | `privacy_bullet.dart` | 28 | `PrivacyBullet` — `RowIcon` and wrapping text, a row on the card |
 | `privacy_language_switch.dart` | 33 | `PrivacyLanguageSwitch` — `ViewSwitcher` "Português" / "English" that calls `LocaleCubit.setLocale` |
 | `method_shape.dart` | 39 | `MethodShape` — the 1-3-5 day as coloured blocks; decoration, hidden from screen readers |

@@ -1897,6 +1897,148 @@ class AppLocalizationsPt extends AppLocalizations {
   String calendarMore(int count) {
     return '+$count';
   }
+
+  @override
+  String get introEyebrow => 'Você sabia?';
+
+  @override
+  String get introTry => 'Experimentar';
+
+  @override
+  String get introNever => 'Não mostrar mais';
+
+  @override
+  String get introTile => 'Conhecer as funções';
+
+  @override
+  String get introTileDesc =>
+      'Uma função que você ainda não usou, uma vez por semana';
+
+  @override
+  String get introCalendarTitle => 'Veja seu tempo no calendário';
+
+  @override
+  String get introCalendarBody =>
+      'Suas tarefas por hora, por semana, por mês e por ano. Toque em uma hora vazia para criar uma tarefa ali mesmo.';
+
+  @override
+  String get introRecurringTaskTitle => 'Tarefas que voltam sozinhas';
+
+  @override
+  String get introRecurringTaskBody =>
+      'Crie uma tarefa e escolha com que frequência ela se repete. Ao concluir, a próxima já fica marcada.';
+
+  @override
+  String get introPlannerTitle => 'Um dia que cabe: 1-3-5';
+
+  @override
+  String get introPlannerBody =>
+      'Escolha uma tarefa grande, três médias e cinco pequenas. O dia termina com o essencial feito.';
+
+  @override
+  String get introBudgetTitle => 'Um limite para cada categoria';
+
+  @override
+  String get introBudgetBody =>
+      'Defina quanto quer gastar com comida, transporte ou o que quiser. O AGENDA avisa ao chegar a 80% e a 100%.';
+
+  @override
+  String get introMatrixTitle => 'O que fazer primeiro?';
+
+  @override
+  String get introMatrixBody =>
+      'A matriz separa o urgente do importante. Segure uma tarefa e arraste para o lugar certo.';
+
+  @override
+  String get introRecurringPaymentTitle => 'Contas sem surpresas';
+
+  @override
+  String get introRecurringPaymentBody =>
+      'Cadastre aluguel, internet e assinaturas uma vez só. O lembrete chega um dia antes de cada vencimento.';
+
+  @override
+  String get introGoalTitle => 'Guarde dinheiro com um objetivo';
+
+  @override
+  String get introGoalBody =>
+      'Dê ao objetivo um nome, um valor e uma data. Cada contribuição mostra quanto falta.';
+
+  @override
+  String get introBackupTitle => 'Guarde uma cópia de tudo';
+
+  @override
+  String get introBackupBody =>
+      'Seus dados ficam só neste aparelho. Exporte um arquivo de vez em quando para não perder tudo junto com o celular.';
+
+  @override
+  String get introProjectTitle => 'Coisas grandes, em passos pequenos';
+
+  @override
+  String get introProjectBody =>
+      'Ao criar uma tarefa, escolha o tipo projeto e divida em passos. O progresso é contado sozinho.';
+
+  @override
+  String get introDebtTitle => 'Quem deve a quem';
+
+  @override
+  String get introDebtBody =>
+      'Anote o que você deve e o que devem a você. Registre cada pagamento e veja quanto falta.';
+
+  @override
+  String get introGtdTitle => 'A tarefa certa para onde você está';
+
+  @override
+  String get introGtdBody =>
+      'Dê um contexto às tarefas, como @casa ou @trabalho, e veja só o que dá para fazer agora.';
+
+  @override
+  String get introPinTitle => 'Só para os seus olhos';
+
+  @override
+  String get introPinBody =>
+      'Proteja o app com um PIN ou com sua digital, em Configurações > Segurança.';
+
+  @override
+  String get tourTodayTitle => 'Comece por hoje';
+
+  @override
+  String get tourTodayBody =>
+      'A tela Hoje mostra o que precisa ser feito e quanto dinheiro você tem. Toque em + para criar uma tarefa.';
+
+  @override
+  String get tourTasksTitle => 'As mesmas tarefas, do seu jeito';
+
+  @override
+  String get tourTasksBody =>
+      'Lista, matriz, 1-3-5, GTD ou calendário. Comece pela lista e experimente as outras quando quiser.';
+
+  @override
+  String get tourFinanceTitle => 'Seu dinheiro em um só lugar';
+
+  @override
+  String get tourFinanceBody =>
+      'Registre receitas e despesas e acompanhe orçamentos, objetivos, dívidas e contas. Tudo fica neste aparelho.';
+
+  @override
+  String get tourRemindersTitle => 'Um aviso na hora certa';
+
+  @override
+  String get tourRemindersBody =>
+      'O AGENDA lembra você das tarefas e das contas mesmo fechado. Para isso, precisa da sua permissão.';
+
+  @override
+  String get tourNext => 'Avançar';
+
+  @override
+  String get tourSkip => 'Pular';
+
+  @override
+  String get tourAllow => 'Permitir notificações';
+
+  @override
+  String tourStep(int step, int total) {
+    return 'Passo $step de $total';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -3791,5 +3933,147 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String calendarMore(int count) {
     return '+$count';
+  }
+
+  @override
+  String get introEyebrow => 'Você sabia?';
+
+  @override
+  String get introTry => 'Experimentar';
+
+  @override
+  String get introNever => 'Não mostrar mais';
+
+  @override
+  String get introTile => 'Conhecer as funções';
+
+  @override
+  String get introTileDesc =>
+      'Uma função que você ainda não usou, uma vez por semana';
+
+  @override
+  String get introCalendarTitle => 'Veja seu tempo no calendário';
+
+  @override
+  String get introCalendarBody =>
+      'Suas tarefas por hora, por semana, por mês e por ano. Toque em uma hora vazia para criar uma tarefa ali mesmo.';
+
+  @override
+  String get introRecurringTaskTitle => 'Tarefas que voltam sozinhas';
+
+  @override
+  String get introRecurringTaskBody =>
+      'Crie uma tarefa e escolha com que frequência ela se repete. Ao concluir, a próxima já fica marcada.';
+
+  @override
+  String get introPlannerTitle => 'Um dia que cabe: 1-3-5';
+
+  @override
+  String get introPlannerBody =>
+      'Escolha uma tarefa grande, três médias e cinco pequenas. O dia termina com o essencial feito.';
+
+  @override
+  String get introBudgetTitle => 'Um limite para cada categoria';
+
+  @override
+  String get introBudgetBody =>
+      'Defina quanto quer gastar com comida, transporte ou o que quiser. O AGENDA avisa ao chegar a 80% e a 100%.';
+
+  @override
+  String get introMatrixTitle => 'O que fazer primeiro?';
+
+  @override
+  String get introMatrixBody =>
+      'A matriz separa o urgente do importante. Segure uma tarefa e arraste para o lugar certo.';
+
+  @override
+  String get introRecurringPaymentTitle => 'Contas sem surpresas';
+
+  @override
+  String get introRecurringPaymentBody =>
+      'Cadastre aluguel, internet e assinaturas uma vez só. O lembrete chega um dia antes de cada vencimento.';
+
+  @override
+  String get introGoalTitle => 'Guarde dinheiro com um objetivo';
+
+  @override
+  String get introGoalBody =>
+      'Dê ao objetivo um nome, um valor e uma data. Cada contribuição mostra quanto falta.';
+
+  @override
+  String get introBackupTitle => 'Guarde uma cópia de tudo';
+
+  @override
+  String get introBackupBody =>
+      'Seus dados ficam só neste aparelho. Exporte um arquivo de vez em quando para não perder tudo junto com o celular.';
+
+  @override
+  String get introProjectTitle => 'Coisas grandes, em passos pequenos';
+
+  @override
+  String get introProjectBody =>
+      'Ao criar uma tarefa, escolha o tipo projeto e divida em passos. O progresso é contado sozinho.';
+
+  @override
+  String get introDebtTitle => 'Quem deve a quem';
+
+  @override
+  String get introDebtBody =>
+      'Anote o que você deve e o que devem a você. Registre cada pagamento e veja quanto falta.';
+
+  @override
+  String get introGtdTitle => 'A tarefa certa para onde você está';
+
+  @override
+  String get introGtdBody =>
+      'Dê um contexto às tarefas, como @casa ou @trabalho, e veja só o que dá para fazer agora.';
+
+  @override
+  String get introPinTitle => 'Só para os seus olhos';
+
+  @override
+  String get introPinBody =>
+      'Proteja o app com um PIN ou com sua digital, em Configurações > Segurança.';
+
+  @override
+  String get tourTodayTitle => 'Comece por hoje';
+
+  @override
+  String get tourTodayBody =>
+      'A tela Hoje mostra o que precisa ser feito e quanto dinheiro você tem. Toque em + para criar uma tarefa.';
+
+  @override
+  String get tourTasksTitle => 'As mesmas tarefas, do seu jeito';
+
+  @override
+  String get tourTasksBody =>
+      'Lista, matriz, 1-3-5, GTD ou calendário. Comece pela lista e experimente as outras quando quiser.';
+
+  @override
+  String get tourFinanceTitle => 'Seu dinheiro em um só lugar';
+
+  @override
+  String get tourFinanceBody =>
+      'Registre receitas e despesas e acompanhe orçamentos, objetivos, dívidas e contas. Tudo fica neste aparelho.';
+
+  @override
+  String get tourRemindersTitle => 'Um aviso na hora certa';
+
+  @override
+  String get tourRemindersBody =>
+      'O AGENDA lembra você das tarefas e das contas mesmo fechado. Para isso, precisa da sua permissão.';
+
+  @override
+  String get tourNext => 'Avançar';
+
+  @override
+  String get tourSkip => 'Pular';
+
+  @override
+  String get tourAllow => 'Permitir notificações';
+
+  @override
+  String tourStep(int step, int total) {
+    return 'Passo $step de $total';
   }
 }

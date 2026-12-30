@@ -1,6 +1,6 @@
 # presentation/onboarding/screens
 
-The privacy statement page.
+The privacy statement and the first tour.
 
 ## Responsibility
 
@@ -13,6 +13,7 @@ modes. The page holds no persistence logic: the first-launch caller passes
 | File | Lines | Role |
 |------|------:|------|
 | `privacy_statement_screen.dart` | 143 | `PrivacyStatementScreen` — first launch (`readOnly` false): language switch on top of the scroll view and a pinned "Começar" button that calls `onGetStarted` and is disabled while it runs (no double write). Read-only (D-14): `AppBar` titled `settingsPrivacyLabel` with the default back arrow, no switch, no button. The private `_StatementContent` is shared by both modes |
+| `tour_screen.dart` | 150 | `TourScreen` — four pages: Hoje, Tarefas, Finanças and the reminders; the last one asks for the notification permission |
 
 ## Conventions in this slice
 

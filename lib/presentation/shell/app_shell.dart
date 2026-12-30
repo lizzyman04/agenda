@@ -5,6 +5,7 @@ import 'package:agenda/presentation/finance/screens/finance_overview_screen.dart
 import 'package:agenda/presentation/finance/screens/transaction_form_screen.dart';
 import 'package:agenda/presentation/notifications/routing/notification_tap_listener.dart';
 import 'package:agenda/presentation/notifications/widgets/auto_start_gate.dart';
+import 'package:agenda/presentation/onboarding/intro/feature_intro_gate.dart';
 import 'package:agenda/presentation/shell/shell_nav_bar.dart';
 import 'package:agenda/presentation/shell/shell_navigation.dart';
 import 'package:agenda/presentation/tasks/screens/tasks_screen.dart';
@@ -50,27 +51,29 @@ class AppShell extends StatelessWidget {
     return NotificationTapListener(
       child: AutoStartGate(
         child: DailyQuoteGate(
-          child: ValueListenableBuilder<AppTab>(
-            valueListenable: appTab,
-            builder:
-                (context, tab, _) => PopScope(
-                  canPop: tab == AppTab.today,
-                  onPopInvokedWithResult: (didPop, _) {
-                    if (!didPop) appTab.value = AppTab.today;
-                  },
-                  child: Scaffold(
-                    body: IndexedStack(index: tab.index, children: _screens),
-                    bottomNavigationBar: Semantics(
-                      container: true,
-                      label: AppLocalizations.of(context).navLabel,
-                      child: ShellNavBar(
-                        selected: tab,
-                        onSelected: (next) => appTab.value = next,
-                        onAdd: () => _add(context, tab),
+          child: FeatureIntroGate(
+            child: ValueListenableBuilder<AppTab>(
+              valueListenable: appTab,
+              builder:
+                  (context, tab, _) => PopScope(
+                    canPop: tab == AppTab.today,
+                    onPopInvokedWithResult: (didPop, _) {
+                      if (!didPop) appTab.value = AppTab.today;
+                    },
+                    child: Scaffold(
+                      body: IndexedStack(index: tab.index, children: _screens),
+                      bottomNavigationBar: Semantics(
+                        container: true,
+                        label: AppLocalizations.of(context).navLabel,
+                        child: ShellNavBar(
+                          selected: tab,
+                          onSelected: (next) => appTab.value = next,
+                          onAdd: () => _add(context, tab),
+                        ),
                       ),
                     ),
                   ),
-                ),
+            ),
           ),
         ),
       ),

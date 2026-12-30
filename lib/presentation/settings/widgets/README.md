@@ -16,6 +16,7 @@ Open Settings from Hoje, and let the user switch the app language and appearance
 | `appearance_dialog.dart` | 77 | `AppearanceTile` (`appearanceLabel`, current choice watched from `AppearanceCubit`, chevron) and `showAppearanceDialog` — system, light or dark, applied at once like the language |
 | `currency_tile.dart` | 31 | `CurrencyTile` — the current currency; opens `CurrencyScreen` |
 | `daily_quote_tile.dart` | 25 | `DailyQuoteTile` — the switch of the quote of the day |
+| `feature_intro_tile.dart` | 25 | `FeatureIntroTile` — switches the feature introductions on or off |
 
 ## Conventions in this slice
 

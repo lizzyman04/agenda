@@ -1,8 +1,10 @@
+import 'package:agenda/application/onboarding/feature_intro_cubit.dart';
 import 'package:agenda/application/shared/locale/locale_cubit.dart';
 import 'package:agenda/application/shared/locale/locale_state.dart';
 import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/onboarding/screens/privacy_statement_screen.dart';
+import 'package:agenda/presentation/onboarding/screens/tour_screen.dart';
 import 'package:agenda/presentation/onboarding/widgets/onboarding_gate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,12 +13,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../support/feature_intro_fake.dart';
+
 class MockSharedPreferences extends Mock implements SharedPreferences {}
 
 /// Localized app frame whose locale follows [cubit], like `AgendaApp`.
 Widget _localizedApp(LocaleCubit cubit, Widget home) {
-  return BlocProvider<LocaleCubit>.value(
-    value: cubit,
+  return MultiBlocProvider(
+    providers: [
+      BlocProvider<LocaleCubit>.value(value: cubit),
+      BlocProvider<FeatureIntroCubit>(create: (_) => quietFeatureIntro()),
+    ],
     child: BlocBuilder<LocaleCubit, LocaleState>(
       builder: (context, state) => MaterialApp(
         locale: state.locale,
@@ -79,7 +86,7 @@ void main() {
       expect(find.text('HOME'), findsNothing);
     });
 
-    testWidgets('Começar persists the flag, then shows the child', (
+    testWidgets('Começar persists the flag, then shows the tour', (
       tester,
     ) async {
       await pumpGate(tester);
@@ -87,15 +94,28 @@ void main() {
       await tester.tap(find.text(ptBr.privacyGetStarted));
       await tester.pumpAndSettle();
 
-      expect(find.text('HOME'), findsOneWidget);
+      expect(find.byType(TourScreen), findsOneWidget);
+      expect(find.text('HOME'), findsNothing);
       expect(find.text(ptBr.privacyStatement), findsNothing);
       expect(prefs.getBool('privacy_statement_shown'), isTrue);
     });
 
-    testWidgets('a stored flag shows the child on the first frame', (
+    testWidgets('skipping the tour shows the child, for good', (tester) async {
+      await prefs.setBool('privacy_statement_shown', true);
+      await pumpGate(tester);
+
+      await tester.tap(find.text(ptBr.tourSkip));
+      await tester.pumpAndSettle();
+
+      expect(find.text('HOME'), findsOneWidget);
+      expect(prefs.getBool('tour_shown'), isTrue);
+    });
+
+    testWidgets('the stored flags show the child on the first frame', (
       tester,
     ) async {
       await prefs.setBool('privacy_statement_shown', true);
+      await prefs.setBool('tour_shown', true);
       await pumpGate(tester);
 
       expect(find.text('HOME'), findsOneWidget);

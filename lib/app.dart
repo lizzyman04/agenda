@@ -7,6 +7,7 @@ import 'package:agenda/application/finance/transaction/transaction_cubit.dart';
 import 'package:agenda/application/lock/app_lock_cubit.dart';
 import 'package:agenda/application/notifications/auto_start_cubit.dart';
 import 'package:agenda/application/notifications/reminder_access_cubit.dart';
+import 'package:agenda/application/onboarding/feature_intro_cubit.dart';
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart';
 import 'package:agenda/application/shared/currency/currency_cubit.dart';
 import 'package:agenda/application/shared/daily_quote/daily_quote_cubit.dart';
@@ -50,6 +51,9 @@ class AgendaApp extends StatelessWidget {
           create: (_) => getIt<HideAmountsCubit>(),
         ),
         BlocProvider<DailyQuoteCubit>(create: (_) => getIt<DailyQuoteCubit>()),
+        BlocProvider<FeatureIntroCubit>(
+          create: (_) => getIt<FeatureIntroCubit>(),
+        ),
         BlocProvider<AutoStartCubit>(
           create: (_) => getIt<AutoStartCubit>()..start().ignore(),
         ),

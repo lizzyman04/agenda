@@ -1,4 +1,5 @@
 import 'package:agenda/application/lock/app_lock_cubit.dart';
+import 'package:agenda/application/onboarding/feature_intro_cubit.dart';
 import 'package:agenda/application/settings/security_settings_cubit.dart';
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart';
 import 'package:agenda/application/shared/currency/currency_cubit.dart';
@@ -28,6 +29,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../support/feature_intro_fake.dart';
 import '../../support/lock_fakes.dart';
 
 class MockTaskListCubit extends MockCubit<TaskListState>
@@ -60,6 +62,7 @@ Widget _app(
       BlocProvider<AppearanceCubit>.value(value: appearanceCubit),
       BlocProvider<DailyQuoteCubit>.value(value: quoteCubit),
       BlocProvider<CurrencyCubit>.value(value: currencyCubit),
+      BlocProvider<FeatureIntroCubit>(create: (_) => quietFeatureIntro()),
     ],
     child: BlocBuilder<LocaleCubit, LocaleState>(
       builder:

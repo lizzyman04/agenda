@@ -77,6 +77,22 @@ abstract final class StorageKeys {
   /// Whether the user was told that the device may block closed apps.
   static const String autoStartTold = 'auto_start_told';
 
+  /// Whether the first tour was seen or skipped.
+  static const String tourShown = 'tour_shown';
+
+  /// Whether unused features are introduced; on until switched off.
+  static const String featureIntroEnabled = 'feature_intro_enabled';
+
+  /// When the last feature was introduced, epoch milliseconds.
+  static const String featureIntroLast = 'feature_intro_last';
+
+  /// Names of the features already introduced, oldest first (string list).
+  static const String featuresIntroduced = 'features_introduced';
+
+  /// Names of the features opened at least once, for those that leave no data
+  /// behind (string list).
+  static const String featuresOpened = 'features_opened';
+
   /// Until when the reminder card of Hoje stays hidden, epoch milliseconds.
   static const String reminderCardHiddenUntil = 'reminder_card_hidden_until';
 

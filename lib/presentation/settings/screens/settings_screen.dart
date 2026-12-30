@@ -11,6 +11,7 @@ import 'package:agenda/presentation/settings/security/security_section.dart';
 import 'package:agenda/presentation/settings/widgets/appearance_dialog.dart';
 import 'package:agenda/presentation/settings/widgets/currency_tile.dart';
 import 'package:agenda/presentation/settings/widgets/daily_quote_tile.dart';
+import 'package:agenda/presentation/settings/widgets/feature_intro_tile.dart';
 import 'package:agenda/presentation/settings/widgets/language_dialog.dart';
 import 'package:agenda/presentation/settings/widgets/settings_link_tile.dart';
 import 'package:agenda/presentation/shared/widgets/card_section.dart';
@@ -70,6 +71,7 @@ class _SettingsScreenState extends State<SettingsScreen>
               CurrencyTile(),
               AppearanceTile(),
               DailyQuoteTile(),
+              FeatureIntroTile(),
             ],
           ),
           BlocProvider<SecuritySettingsCubit>.value(

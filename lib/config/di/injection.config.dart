@@ -40,6 +40,8 @@ import 'package:agenda/application/notifications/notification_settings_cubit.dar
     as _i290;
 import 'package:agenda/application/notifications/reminder_access_cubit.dart'
     as _i940;
+import 'package:agenda/application/onboarding/feature_intro_cubit.dart'
+    as _i793;
 import 'package:agenda/application/settings/security_settings_cubit.dart'
     as _i459;
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart'
@@ -401,6 +403,16 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i275.RecurringPaymentCubit>(
       () => _i275.RecurringPaymentCubit(gh<_i385.RecurringPaymentRepository>()),
+    );
+    gh.factory<_i793.FeatureIntroCubit>(
+      () => _i793.FeatureIntroCubit(
+        gh<_i460.SharedPreferences>(),
+        gh<_i565.ItemRepository>(),
+        gh<_i877.BudgetRepository>(),
+        gh<_i858.GoalRepository>(),
+        gh<_i169.DebtRepository>(),
+        gh<_i385.RecurringPaymentRepository>(),
+      ),
     );
     gh.factory<_i428.HomeDashboardCubit>(
       () => _i428.HomeDashboardCubit(

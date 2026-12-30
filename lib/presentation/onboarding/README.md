@@ -1,6 +1,7 @@
 # presentation/onboarding
 
-Presentation slice for the **first-launch privacy statement** (UX-03).
+Presentation slice for the **first launch**: the privacy statement (UX-03) and the tour
+(UX-12), and for the **feature introductions** that follow (UX-13).
 
 ## Responsibility
 
@@ -14,7 +15,8 @@ encrypted at rest; the optional PIN is a privacy gate).
 
 ```
 onboarding/
-├── screens/   PrivacyStatementScreen (first-launch and read-only modes)
+├── screens/   PrivacyStatementScreen (first-launch and read-only modes), TourScreen (UX-12)
+├── intro/     one unused feature a week (UX-13)
 └── widgets/   OnboardingGate (root gate), PrivacyBullet, PrivacyLanguageSwitch
 ```
 

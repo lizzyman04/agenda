@@ -1877,4 +1877,145 @@ class AppLocalizationsEn extends AppLocalizations {
   String calendarMore(int count) {
     return '+$count';
   }
+
+  @override
+  String get introEyebrow => 'Did you know?';
+
+  @override
+  String get introTry => 'Try it';
+
+  @override
+  String get introNever => 'Stop showing these';
+
+  @override
+  String get introTile => 'Feature introductions';
+
+  @override
+  String get introTileDesc => 'One feature you have not used yet, once a week';
+
+  @override
+  String get introCalendarTitle => 'See your time on a calendar';
+
+  @override
+  String get introCalendarBody =>
+      'Your tasks by hour, by week, by month and by year. Tap an empty hour to add a task right there.';
+
+  @override
+  String get introRecurringTaskTitle => 'Tasks that come back on their own';
+
+  @override
+  String get introRecurringTaskBody =>
+      'Create a task and choose how often it repeats. When you complete it, the next one is already waiting.';
+
+  @override
+  String get introPlannerTitle => 'A day that fits: 1-3-5';
+
+  @override
+  String get introPlannerBody =>
+      'Choose one big task, three medium and five small ones. You finish the day knowing the essential is done.';
+
+  @override
+  String get introBudgetTitle => 'A limit for each category';
+
+  @override
+  String get introBudgetBody =>
+      'Set how much you want to spend on food, transport or anything else. AGENDA tells you at 80% and at 100%.';
+
+  @override
+  String get introMatrixTitle => 'What to do first?';
+
+  @override
+  String get introMatrixBody =>
+      'The matrix separates the urgent from the important. Hold a task and drag it to where it belongs.';
+
+  @override
+  String get introRecurringPaymentTitle => 'Bills without surprises';
+
+  @override
+  String get introRecurringPaymentBody =>
+      'Add rent, internet and subscriptions once. The reminder comes the day before each one is due.';
+
+  @override
+  String get introGoalTitle => 'Save with a goal';
+
+  @override
+  String get introGoalBody =>
+      'Give your goal a name, an amount and a date. Each contribution shows how much is left.';
+
+  @override
+  String get introBackupTitle => 'Keep a copy of everything';
+
+  @override
+  String get introBackupBody =>
+      'Your data lives only on this device. Export a file now and then, so that a lost phone does not take it all.';
+
+  @override
+  String get introProjectTitle => 'Big things, in small steps';
+
+  @override
+  String get introProjectBody =>
+      'Choose the project type when you create a task and split it into steps. The progress counts itself.';
+
+  @override
+  String get introDebtTitle => 'Who owes whom';
+
+  @override
+  String get introDebtBody =>
+      'Write down what you owe and what you are owed. Record each payment and see what is left.';
+
+  @override
+  String get introGtdTitle => 'The right task for where you are';
+
+  @override
+  String get introGtdBody =>
+      'Give tasks a context, such as @home or @work, and see only what you can do now.';
+
+  @override
+  String get introPinTitle => 'For your eyes only';
+
+  @override
+  String get introPinBody =>
+      'Lock the app with a PIN or your fingerprint, under Settings > Security.';
+
+  @override
+  String get tourTodayTitle => 'Start with today';
+
+  @override
+  String get tourTodayBody =>
+      'The Today tab shows what needs doing and how much money you have. Tap + to add a task.';
+
+  @override
+  String get tourTasksTitle => 'The same tasks, seen your way';
+
+  @override
+  String get tourTasksBody =>
+      'List, matrix, 1-3-5, GTD or calendar. Start with the list and try the others when you feel like it.';
+
+  @override
+  String get tourFinanceTitle => 'Your money in one place';
+
+  @override
+  String get tourFinanceBody =>
+      'Record income and expenses, and follow budgets, goals, debts and bills. Everything stays on this device.';
+
+  @override
+  String get tourRemindersTitle => 'A nudge at the right time';
+
+  @override
+  String get tourRemindersBody =>
+      'AGENDA reminds you of tasks and bills even when it is closed. For that, it needs your permission.';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourSkip => 'Skip';
+
+  @override
+  String get tourAllow => 'Allow notifications';
+
+  @override
+  String tourStep(int step, int total) {
+    return 'Step $step of $total';
+  }
 }

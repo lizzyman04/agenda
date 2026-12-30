@@ -21,6 +21,7 @@ application/
 ├── lock/     app-lock state, the lock-screen keypad, PIN verification and
 │   │         biometric unlock
 │   └── setup/  PIN create, change, disable and reset (the PIN lifecycle)
+├── onboarding/  which unused feature to introduce, and when
 ├── settings/ the Settings sections that own preferences (Security)
 └── shared/   cubits that belong to no single feature (locale)
 ```

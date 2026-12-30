@@ -1,4 +1,3 @@
-import 'package:agenda/application/notifications/auto_start_cubit.dart';
 import 'package:agenda/application/backup/backup_cubit.dart';
 import 'package:agenda/application/backup/backup_state.dart';
 import 'package:agenda/application/backup/safety_backups_cubit.dart';
@@ -7,8 +6,10 @@ import 'package:agenda/application/lock/app_lock_cubit.dart';
 import 'package:agenda/application/lock/lock_screen_cubit.dart';
 import 'package:agenda/application/lock/setup/pin_setup_cubit.dart';
 import 'package:agenda/application/lock/setup/pin_setup_state.dart';
+import 'package:agenda/application/notifications/auto_start_cubit.dart';
 import 'package:agenda/application/notifications/notification_settings_cubit.dart';
 import 'package:agenda/application/notifications/notification_settings_state.dart';
+import 'package:agenda/application/onboarding/feature_intro_cubit.dart';
 import 'package:agenda/application/settings/security_settings_cubit.dart';
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart';
 import 'package:agenda/application/shared/currency/currency_cubit.dart';
@@ -27,6 +28,7 @@ import 'package:agenda/domain/lock/lock_attempts.dart';
 import 'package:agenda/domain/notifications/model/notification_kind.dart';
 import 'package:agenda/domain/notifications/model/notification_prefs.dart';
 import 'package:agenda/domain/notifications/notification_permission_service.dart';
+import 'package:agenda/domain/onboarding/app_feature.dart';
 import 'package:agenda/domain/tasks/eisenhower_quadrant.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
@@ -41,7 +43,9 @@ import 'package:agenda/presentation/lock/screens/forgot_pin_dialog.dart';
 import 'package:agenda/presentation/lock/screens/lock_screen.dart';
 import 'package:agenda/presentation/lock/screens/pin_setup_screen.dart';
 import 'package:agenda/presentation/notifications/screens/notification_settings_screen.dart';
+import 'package:agenda/presentation/onboarding/intro/feature_intro_sheet.dart';
 import 'package:agenda/presentation/onboarding/screens/privacy_statement_screen.dart';
+import 'package:agenda/presentation/onboarding/screens/tour_screen.dart';
 import 'package:agenda/presentation/settings/screens/currency_screen.dart';
 import 'package:agenda/presentation/settings/screens/settings_screen.dart';
 import 'package:agenda/presentation/settings/security/no_device_lock_dialog.dart';
@@ -62,8 +66,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../support/auto_start_fake.dart';
 import '../support/app_fonts.dart';
+import '../support/auto_start_fake.dart';
+import '../support/feature_intro_fake.dart';
 import '../support/lock_fakes.dart';
 import '../support/screen_check.dart';
 
@@ -136,6 +141,10 @@ final _pages = <String, Widget>{
   'backup': const BackupScreen(),
   'import': ImportConfirmScreen(preview: _preview),
   'welcome': PrivacyStatementScreen(onGetStarted: () async {}),
+  'tour': TourScreen(onDone: () async {}),
+  'introduction': _Opens(
+    (c, _) => showFeatureIntro(c, AppFeature.recurringPayment).ignore(),
+  ),
   'privacy': const PrivacyStatementScreen(readOnly: true),
   'lock': const LockScreen(),
   'create PIN': const PinSetupScreen(mode: PinSetupMode.create),
@@ -266,6 +275,9 @@ void main() {
           BlocProvider(
             create:
                 (_) => AutoStartCubit(FakeAutoStartService(), prefs)..start().ignore(),
+          ),
+          BlocProvider<FeatureIntroCubit>(
+            create: (_) => quietFeatureIntro(),
           ),
           BlocProvider<AppLockCubit>.value(value: lock),
           BlocProvider<BackupCubit>.value(value: backup),

@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:agenda/application/backup/backup_cubit.dart';
 import 'package:agenda/application/backup/backup_state.dart';
+import 'package:agenda/application/onboarding/feature_intro_cubit.dart';
 import 'package:agenda/config/di/injection.dart';
+import 'package:agenda/domain/onboarding/app_feature.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/backup/screens/import_confirm_screen.dart';
 import 'package:agenda/presentation/backup/widgets/backup_action_card.dart';
@@ -34,6 +36,11 @@ class _BackupView extends StatelessWidget {
 
   void _onState(BuildContext context, BackupState state) {
     final cubit = context.read<BackupCubit>();
+    if (state is BackupExportDone) {
+      unawaited(
+        context.read<FeatureIntroCubit>().markOpened(AppFeature.backup),
+      );
+    }
     if (state is BackupImportPreviewReady) {
       unawaited(
         Navigator.of(context).push(

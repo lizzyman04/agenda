@@ -68,6 +68,8 @@
 - [x] **UX-08**: User can hide balances
 - [x] **UX-09**: User can move a task between Eisenhower quadrants, with undo
 - [x] **UX-11**: The user sees tasks on a calendar: by hour, by part of the day and weekday, by month and by year
+- [x] **UX-12**: A first tour shows the three tabs and asks for the notification permission
+- [x] **UX-13**: A feature the user has not tried is introduced, at most one every seven days, and this can be switched off
 - [x] **UX-10**: The app opens with a motivational quote, at most once a day, and it can be switched off
 
 ## v2 Requirements
@@ -159,5 +161,7 @@
 | UX-09 | Phase 6: Interface | Complete |
 | UX-10 | Phase 6: Interface | Complete |
 | UX-11 | Phase 7: Calendar | Built, phone checks pending |
+| UX-12 | Phase 9: Feature introductions | Built, phone checks pending |
+| UX-13 | Phase 9: Feature introductions | Built, phone checks pending |
 
 **Coverage:** 48 v1 requirements, all mapped to a phase.

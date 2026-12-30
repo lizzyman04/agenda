@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:agenda/application/onboarding/feature_intro_cubit.dart';
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
+import 'package:agenda/domain/onboarding/app_feature.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/shared/widgets/view_switcher.dart';
 import 'package:agenda/presentation/tasks/calendar/calendar_screen.dart';
@@ -8,11 +10,9 @@ import 'package:agenda/presentation/tasks/screens/day_planner_screen.dart';
 import 'package:agenda/presentation/tasks/screens/eisenhower_screen.dart';
 import 'package:agenda/presentation/tasks/screens/gtd_screen.dart';
 import 'package:agenda/presentation/tasks/screens/task_list_screen.dart';
+import 'package:agenda/presentation/tasks/tasks_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-/// The ways to look at the same tasks.
-enum TasksView { list, matrix, planner, gtd, calendar }
 
 /// The Tarefas tab: one title and five views of the tasks (UX-06).
 class TasksScreen extends StatefulWidget {
@@ -23,24 +23,35 @@ class TasksScreen extends StatefulWidget {
 }
 
 class _TasksScreenState extends State<TasksScreen> {
-  TasksView _view = TasksView.list;
-
   final TextEditingController _search = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    tasksView.addListener(_changed);
+  }
+
+  @override
   void dispose() {
+    tasksView.removeListener(_changed);
     _search.dispose();
     super.dispose();
   }
 
-  /// Every view reads the same list, so a search must not follow into one
-  /// that does not show it.
-  void _show(TasksView view) {
+  void _changed() {
+    final view = tasksView.value;
+    // Every view reads the same list, so a search must not follow into one
+    // that does not show it.
     if (view != TasksView.list && _search.text.isNotEmpty) {
       _search.clear();
       unawaited(context.read<TaskListCubit>().search(''));
     }
-    setState(() => _view = view);
+    if (view == TasksView.calendar) {
+      unawaited(
+        context.read<FeatureIntroCubit>().markOpened(AppFeature.calendar),
+      );
+    }
+    setState(() {});
   }
 
   @override
@@ -72,13 +83,13 @@ class _TasksScreenState extends State<TasksScreen> {
                   TasksView.gtd: l10n.navGtd,
                   TasksView.calendar: l10n.tasksViewCalendar,
                 },
-                selected: _view,
-                onSelected: _show,
+                selected: tasksView.value,
+                onSelected: (view) => tasksView.value = view,
               ),
             ),
             Expanded(
               child: IndexedStack(
-                index: _view.index,
+                index: tasksView.value.index,
                 children: [
                   TaskListScreen(search: _search),
                   const EisenhowerScreen(),

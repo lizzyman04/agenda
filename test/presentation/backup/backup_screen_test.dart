@@ -2,6 +2,7 @@ import 'package:agenda/application/backup/backup_cubit.dart';
 import 'package:agenda/application/backup/backup_state.dart';
 import 'package:agenda/application/backup/safety_backups_cubit.dart';
 import 'package:agenda/application/backup/safety_backups_state.dart';
+import 'package:agenda/application/onboarding/feature_intro_cubit.dart';
 import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/core/failures/failure.dart';
 import 'package:agenda/domain/backup/backup_entity.dart';
@@ -13,9 +14,12 @@ import 'package:agenda/presentation/backup/widgets/backup_action_card.dart';
 import 'package:agenda/presentation/backup/widgets/full_backup_block.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+
+import '../../support/feature_intro_fake.dart';
 
 class MockBackupCubit extends MockCubit<BackupState> implements BackupCubit {}
 
@@ -51,7 +55,10 @@ void main() {
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const BackupScreen(),
+        home: BlocProvider<FeatureIntroCubit>(
+          create: (_) => quietFeatureIntro(),
+          child: const BackupScreen(),
+        ),
       ),
     );
     await tester.pump();

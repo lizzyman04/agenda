@@ -1,3 +1,4 @@
+import 'package:agenda/application/onboarding/feature_intro_cubit.dart';
 import 'package:agenda/application/tasks/calendar/calendar_cubit.dart';
 import 'package:agenda/application/tasks/calendar/calendar_state.dart';
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
@@ -12,6 +13,7 @@ import 'package:agenda/domain/tasks/size_category.dart';
 import 'package:agenda/domain/tasks/today_plan.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/screens/tasks_screen.dart';
+import 'package:agenda/presentation/tasks/tasks_view.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../support/app_fonts.dart';
+import '../../support/feature_intro_fake.dart';
 import '../../support/screen_check.dart';
 
 class _Tasks extends MockCubit<TaskListState> implements TaskListCubit {}
@@ -71,11 +74,14 @@ void main() {
   late _Tasks tasks;
   late _Today today;
   late _Calendar calendar;
+  late MockFeatureIntroCubit intros;
 
   setUp(() {
     tasks = _Tasks();
     today = _Today();
     calendar = _Calendar();
+    intros = quietFeatureIntro();
+    tasksView.value = TasksView.list;
     when(() => calendar.start()).thenAnswer((_) async {});
     when(() => calendar.state).thenReturn(
       CalendarState(view: CalendarView.week, day: _day, now: _now),
@@ -107,6 +113,7 @@ void main() {
           BlocProvider<TaskListCubit>.value(value: tasks),
           BlocProvider<TodayCubit>.value(value: today),
           BlocProvider<CalendarCubit>.value(value: calendar),
+          BlocProvider<FeatureIntroCubit>.value(value: intros),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,

@@ -30,7 +30,7 @@ import 'package:agenda/presentation/tasks/widgets/task_list_view.dart';
 import 'package:agenda/presentation/shared/widgets/view_switcher.dart';
 import 'package:agenda/presentation/shell/shell_navigation.dart';
 import 'package:agenda/presentation/tasks/form/screens/task_form_screen.dart';
-import 'package:agenda/presentation/tasks/screens/tasks_screen.dart';
+import 'package:agenda/presentation/tasks/tasks_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -289,9 +289,14 @@ class _StubTransactionCategoryRepository
 void main() {
   setUp(() async {
     appTab.value = AppTab.today;
+    tasksView.value = TasksView.list;
     // The privacy statement was already accepted, so the shell is the
     // first frame (Pitfall 1). First-launch tests clear this flag.
-    SharedPreferences.setMockInitialValues({'privacy_statement_shown': true});
+    SharedPreferences.setMockInitialValues({
+      'privacy_statement_shown': true,
+      'tour_shown': true,
+      'feature_intro_enabled': false,
+    });
     await configureDependencies();
     // The home shell mounts every tab eagerly (IndexedStack), including the
     // finance overview, so each cubit resolves its repo on
@@ -459,6 +464,9 @@ void main() {
 
       await tester.tap(find.text(l10n.privacyGetStarted));
       await tester.pumpAndSettle();
+      expect(find.byType(NavigationBar), findsNothing, reason: 'the tour');
+      await tester.tap(find.text(l10n.tourSkip));
+      await tester.pumpAndSettle();
 
       expect(find.byType(NavigationBar), findsOneWidget);
       expect(find.text(l10n.privacyStatement), findsNothing);
@@ -508,6 +516,9 @@ void main() {
       expect(find.byType(NavigationBar), findsNothing);
 
       await tester.tap(find.text(l10n.privacyGetStarted));
+      await tester.pumpAndSettle();
+      expect(find.byType(NavigationBar), findsNothing, reason: 'the tour');
+      await tester.tap(find.text(l10n.tourSkip));
       await tester.pumpAndSettle();
       expect(find.byType(NavigationBar), findsOneWidget);
 

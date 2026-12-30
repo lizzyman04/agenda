@@ -3392,6 +3392,252 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'+{count}'**
   String calendarMore(int count);
+
+  /// No description provided for @introEyebrow.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Você sabia?'**
+  String get introEyebrow;
+
+  /// No description provided for @introTry.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Experimentar'**
+  String get introTry;
+
+  /// No description provided for @introNever.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Não mostrar mais'**
+  String get introNever;
+
+  /// No description provided for @introTile.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Conhecer as funções'**
+  String get introTile;
+
+  /// No description provided for @introTileDesc.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Uma função que você ainda não usou, uma vez por semana'**
+  String get introTileDesc;
+
+  /// No description provided for @introCalendarTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Veja seu tempo no calendário'**
+  String get introCalendarTitle;
+
+  /// No description provided for @introCalendarBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Suas tarefas por hora, por semana, por mês e por ano. Toque em uma hora vazia para criar uma tarefa ali mesmo.'**
+  String get introCalendarBody;
+
+  /// No description provided for @introRecurringTaskTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Tarefas que voltam sozinhas'**
+  String get introRecurringTaskTitle;
+
+  /// No description provided for @introRecurringTaskBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Crie uma tarefa e escolha com que frequência ela se repete. Ao concluir, a próxima já fica marcada.'**
+  String get introRecurringTaskBody;
+
+  /// No description provided for @introPlannerTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Um dia que cabe: 1-3-5'**
+  String get introPlannerTitle;
+
+  /// No description provided for @introPlannerBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Escolha uma tarefa grande, três médias e cinco pequenas. O dia termina com o essencial feito.'**
+  String get introPlannerBody;
+
+  /// No description provided for @introBudgetTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Um limite para cada categoria'**
+  String get introBudgetTitle;
+
+  /// No description provided for @introBudgetBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Defina quanto quer gastar com comida, transporte ou o que quiser. O AGENDA avisa ao chegar a 80% e a 100%.'**
+  String get introBudgetBody;
+
+  /// No description provided for @introMatrixTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'O que fazer primeiro?'**
+  String get introMatrixTitle;
+
+  /// No description provided for @introMatrixBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'A matriz separa o urgente do importante. Segure uma tarefa e arraste para o lugar certo.'**
+  String get introMatrixBody;
+
+  /// No description provided for @introRecurringPaymentTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Contas sem surpresas'**
+  String get introRecurringPaymentTitle;
+
+  /// No description provided for @introRecurringPaymentBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Cadastre aluguel, internet e assinaturas uma vez só. O lembrete chega um dia antes de cada vencimento.'**
+  String get introRecurringPaymentBody;
+
+  /// No description provided for @introGoalTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Guarde dinheiro com um objetivo'**
+  String get introGoalTitle;
+
+  /// No description provided for @introGoalBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Dê ao objetivo um nome, um valor e uma data. Cada contribuição mostra quanto falta.'**
+  String get introGoalBody;
+
+  /// No description provided for @introBackupTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Guarde uma cópia de tudo'**
+  String get introBackupTitle;
+
+  /// No description provided for @introBackupBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Seus dados ficam só neste aparelho. Exporte um arquivo de vez em quando para não perder tudo junto com o celular.'**
+  String get introBackupBody;
+
+  /// No description provided for @introProjectTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Coisas grandes, em passos pequenos'**
+  String get introProjectTitle;
+
+  /// No description provided for @introProjectBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Ao criar uma tarefa, escolha o tipo projeto e divida em passos. O progresso é contado sozinho.'**
+  String get introProjectBody;
+
+  /// No description provided for @introDebtTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Quem deve a quem'**
+  String get introDebtTitle;
+
+  /// No description provided for @introDebtBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Anote o que você deve e o que devem a você. Registre cada pagamento e veja quanto falta.'**
+  String get introDebtBody;
+
+  /// No description provided for @introGtdTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'A tarefa certa para onde você está'**
+  String get introGtdTitle;
+
+  /// No description provided for @introGtdBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Dê um contexto às tarefas, como @casa ou @trabalho, e veja só o que dá para fazer agora.'**
+  String get introGtdBody;
+
+  /// No description provided for @introPinTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Só para os seus olhos'**
+  String get introPinTitle;
+
+  /// No description provided for @introPinBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Proteja o app com um PIN ou com sua digital, em Configurações > Segurança.'**
+  String get introPinBody;
+
+  /// No description provided for @tourTodayTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Comece por hoje'**
+  String get tourTodayTitle;
+
+  /// No description provided for @tourTodayBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'A tela Hoje mostra o que precisa ser feito e quanto dinheiro você tem. Toque em + para criar uma tarefa.'**
+  String get tourTodayBody;
+
+  /// No description provided for @tourTasksTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'As mesmas tarefas, do seu jeito'**
+  String get tourTasksTitle;
+
+  /// No description provided for @tourTasksBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Lista, matriz, 1-3-5, GTD ou calendário. Comece pela lista e experimente as outras quando quiser.'**
+  String get tourTasksBody;
+
+  /// No description provided for @tourFinanceTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Seu dinheiro em um só lugar'**
+  String get tourFinanceTitle;
+
+  /// No description provided for @tourFinanceBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Registre receitas e despesas e acompanhe orçamentos, objetivos, dívidas e contas. Tudo fica neste aparelho.'**
+  String get tourFinanceBody;
+
+  /// No description provided for @tourRemindersTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Um aviso na hora certa'**
+  String get tourRemindersTitle;
+
+  /// No description provided for @tourRemindersBody.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'O AGENDA lembra você das tarefas e das contas mesmo fechado. Para isso, precisa da sua permissão.'**
+  String get tourRemindersBody;
+
+  /// No description provided for @tourNext.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Avançar'**
+  String get tourNext;
+
+  /// No description provided for @tourSkip.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pular'**
+  String get tourSkip;
+
+  /// No description provided for @tourAllow.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Permitir notificações'**
+  String get tourAllow;
+
+  /// No description provided for @tourStep.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Passo {step} de {total}'**
+  String tourStep(int step, int total);
 }
 
 class _AppLocalizationsDelegate

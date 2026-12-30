@@ -14,7 +14,7 @@ Six phases, executed in order. The foundation comes first, then the two halves o
 - [x] **Phase 6: Interface** - The AGENDA design system, three tabs, light and dark
 - [x] **Phase 7: Calendar** - Tasks by hour, by part of the day and weekday, by month and by year
 - [ ] **Phase 8: Guides** - Practical tutorials with pictures at /guide/ on the site
-- [ ] **Phase 9: Feature introductions** - A first tour, then one unused feature a week
+- [x] **Phase 9: Feature introductions** - A first tour, then one unused feature a week
 
 ## Phase Details
 
@@ -207,4 +207,4 @@ Known points to settle before the public release, in no fixed phase:
 | 6. Interface | 8/8 | Complete |
 | 7. Calendar | - | Phone checks pending |
 | 8. Guides | 0/0 | Not started |
-| 9. Feature introductions | 0/0 | Not started |
+| 9. Feature introductions | - | Phone checks pending |

@@ -11,7 +11,7 @@ selected tab, which code outside the shell can change.
 
 | File | Lines | Role |
 |------|------:|------|
-| `app_shell.dart` | 79 | `AppShell` — `NotificationTapListener` around the `IndexedStack` of tabs; opens the right form for the add button; back returns to Hoje |
+| `app_shell.dart` | 82 | `AppShell` — `NotificationTapListener` around the `IndexedStack` of tabs; opens the right form for the add button; back returns to Hoje |
 | `shell_nav_bar.dart` | 72 | `ShellNavBar` — the `NavigationBar` with the add button beside it |
 | `shell_navigation.dart` | 10 | `AppTab` and the `appTab` notifier |
 
