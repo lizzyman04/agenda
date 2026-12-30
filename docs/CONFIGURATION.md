@@ -51,7 +51,7 @@ The PIN hash and the failed attempts are in secure storage, under the names in
 | Undo window | 5 seconds |
 | 1-3-5 slots | 1, 3 and 5 |
 | Budget alerts | 80% and 100% |
-| Quiet hours | 22:00 to 07:00 |
+| Quiet hours | 22:00 to 07:00; a task with a time rings anyway |
 | Task reminder | 30 minutes before |
 | Daily briefing | 08:00 |
 | Quote | 09:00; random quotes pick a time from 08:00 to 21:00, once every 3 days. The app also opens with one, once a day |

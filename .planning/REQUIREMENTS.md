@@ -44,7 +44,7 @@
 - [x] **NOTF-07**: App sends recurring payment reminders before a bill is due
 - [x] **NOTF-08**: App sends motivational quote notifications (default OFF; user-configurable frequency and time, or random; each quote suits the hour, weekday, part of the month and season)
 - [x] **NOTF-09**: User can toggle each notification type independently in Settings
-- [x] **NOTF-10**: Notifications respect quiet hours (default 10pm–7am; user-configurable)
+- [x] **NOTF-10**: Notifications respect quiet hours (default 10pm–7am; user-configurable); a task with a time still rings at that time
 - [x] **NOTF-11**: All scheduled notifications are rescheduled automatically after device reboot
 
 ### Data & Privacy

@@ -1111,7 +1111,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get notifSettingsQuietDesc =>
-      'Tudo que cair dentro deste período é entregue quando ele terminar.';
+      'Tarefas com hora marcada tocam sempre na hora. O resto é entregue quando este período terminar.';
 
   @override
   String get notifSettingsQuietStart => 'Das';
@@ -2934,7 +2934,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get notifSettingsQuietDesc =>
-      'Tudo que cair dentro deste período é entregue quando ele terminar.';
+      'Tarefas com hora marcada tocam sempre na hora. O resto é entregue quando este período terminar.';
 
   @override
   String get notifSettingsQuietStart => 'Das';

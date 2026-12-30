@@ -26,14 +26,14 @@ result: pass — release build installed and opened on Infinix X6831, Android 13
 
 ### 3. Android and iOS: each reminder kind fires at the expected time
 expected: Task due reminder (30 min lead), recurring task reminder, morning briefing, debt due, goal off-track, recurring payment and a budget alert at 80% and 100% each arrive; a quote notification arrives only after being enabled
-result: [pending] — seen on 2026-12-26: task reminder on time, budget alerts at 80% and 100%. Seen on 2026-12-28: recurring task and briefing on time; debt, recurring payment and quote alarms set for 09:00. Left: those three arriving, goal. Reported by a tester on 2026-12-30: a task at 08:00 raised nothing. Causes found: no reminder when a task is added less than 30 minutes ahead, none at the time itself, and a missing permission shown only in Settings. Fixed in 1.0.1; to confirm on the phone: the reminder at the due time and the card on Hoje
+result: [pending] — seen on 2026-12-26: task reminder on time, budget alerts at 80% and 100%. Seen on 2026-12-28: recurring task and briefing on time; debt, recurring payment and quote alarms set for 09:00. Left: those three arriving, goal. Reported by a tester on 2026-12-30: a task at 08:00 raised nothing. Causes found: no reminder when a task is added less than 30 minutes ahead, none at the time itself, and a missing permission shown only in Settings. Fixed in 0.9.2; to confirm on the phone: the reminder at the due time and the card on Hoje
 
 ### 4. Reboot survival and swipe-kill
 expected: Pending reminders still fire after a reboot and after the app is swiped away
 result: pass — 2026-12-26 and 2026-12-28. A force stop drops the alarms; the app now sets them again when it opens. After a reboot the reminder came on time. After a swipe-kill it came only once auto-start was allowed: XOS forbids it by default, so the app now tells the user and opens that page
 
 ### 5. Quiet hours and time zone
-expected: A reminder due at 23:00 is shown at 07:00; a budget alert raised at 23:00 is deferred to 07:00; changing the device time zone and reopening re-times reminders
+expected: A task at 23:00 rings at 23:00; a budget alert raised at 23:00 is deferred to 07:00; changing the device time zone and reopening re-times reminders
 result: [pending] — seen on 2026-12-26: a 23:00 reminder is scheduled for 07:00. Seen on 2026-12-28: after a time zone change, opening the app moves reminders back to their local hour. Left: deferred budget alert
 
 ### 6. Permission flows including Open settings

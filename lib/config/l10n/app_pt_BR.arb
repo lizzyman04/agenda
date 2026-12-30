@@ -830,7 +830,7 @@
   "@notifSettingsQuietHeader": {"description": "Cabeçalho da seção de horário de silêncio"},
   "notifSettingsQuietEnabled": "Reter notificações no horário de silêncio",
   "@notifSettingsQuietEnabled": {"description": "Rótulo do interruptor: ativar horário de silêncio"},
-  "notifSettingsQuietDesc": "Tudo que cair dentro deste período é entregue quando ele terminar.",
+  "notifSettingsQuietDesc": "Tarefas com hora marcada tocam sempre na hora. O resto é entregue quando este período terminar.",
   "@notifSettingsQuietDesc": {"description": "Explica o que o horário de silêncio faz"},
   "notifSettingsQuietStart": "Das",
   "@notifSettingsQuietStart": {"description": "Rótulo do início do horário de silêncio"},

@@ -15,6 +15,7 @@ final class PlannedNotification extends Equatable {
     this.count = 0,
     this.variant = 0,
     this.extras = const [],
+    this.ignoresQuietHours = false,
   });
 
   final NotificationKind kind;
@@ -41,6 +42,9 @@ final class PlannedNotification extends Equatable {
   /// Briefing top titles or the task due time text.
   final List<String> extras;
 
+  /// True when the user chose this very time, so quiet hours do not hold it.
+  final bool ignoresQuietHours;
+
   PlannedNotification copyWith({DateTime? fireAt}) => PlannedNotification(
     kind: kind,
     id: id,
@@ -50,6 +54,7 @@ final class PlannedNotification extends Equatable {
     count: count,
     variant: variant,
     extras: extras,
+    ignoresQuietHours: ignoresQuietHours,
   );
 
   @override
@@ -62,5 +67,6 @@ final class PlannedNotification extends Equatable {
     count,
     variant,
     extras,
+    ignoresQuietHours,
   ];
 }

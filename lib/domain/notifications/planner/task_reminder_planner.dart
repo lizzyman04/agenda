@@ -13,7 +13,9 @@ import 'package:agenda/domain/tasks/item_type.dart';
 /// NOTF-04).
 ///
 /// A date-only task gets one. A timed task gets one shortly before and one at
-/// its time, so a task added at the last minute is still announced.
+/// its time, so a task added at the last minute is still announced. The second
+/// one ignores quiet hours; the first is left out when they would hold it until
+/// the task is due.
 ///
 /// D-04 is satisfied structurally: the repository materialises only the next
 /// occurrence of a recurring item, so exactly one open row per series
@@ -40,7 +42,8 @@ final class TaskReminderPlanner implements KindPlanner {
         briefingMinutes: input.prefs.briefingMinutes,
         now: input.now,
       );
-      if (before != null) {
+      final onTime = taskOnTimeAt(item, now: input.now);
+      if (before != null && !_heldTooLong(before, onTime, input.prefs)) {
         planned.add(
           _reminder(
             item,
@@ -51,11 +54,6 @@ final class TaskReminderPlanner implements KindPlanner {
           ),
         );
       }
-      final onTime = taskOnTimeAt(
-        item,
-        now: input.now,
-        isQuiet: (at) => _isQuiet(at, input.prefs),
-      );
       if (onTime != null) {
         planned.add(
           _reminder(
@@ -64,6 +62,7 @@ final class TaskReminderPlanner implements KindPlanner {
             onTime,
             idType: NotificationIdTypes.taskOnTime,
             variant: 2,
+            ignoresQuietHours: true,
           ),
         );
       }
@@ -77,6 +76,7 @@ final class TaskReminderPlanner implements KindPlanner {
     DateTime fireAt, {
     required int idType,
     required int variant,
+    bool ignoresQuietHours = false,
   }) {
     final dueMinutes = item.dueTimeMinutes;
     return PlannedNotification(
@@ -87,17 +87,22 @@ final class TaskReminderPlanner implements KindPlanner {
       subject: item.title,
       variant: variant,
       extras: dueMinutes == null ? const [] : [formatHhmm(dueMinutes)],
+      ignoresQuietHours: ignoresQuietHours,
     );
   }
 
-  static bool _isQuiet(DateTime at, NotificationPrefs prefs) =>
+  static bool _heldTooLong(
+    DateTime before,
+    DateTime? dueAt,
+    NotificationPrefs prefs,
+  ) =>
+      dueAt != null &&
       prefs.quietHoursEnabled &&
-      deferOutOfQuietHours(
-            at,
-            startMinutes: prefs.quietStartMinutes,
-            endMinutes: prefs.quietEndMinutes,
-          ) !=
-          at;
+      !deferOutOfQuietHours(
+        before,
+        startMinutes: prefs.quietStartMinutes,
+        endMinutes: prefs.quietEndMinutes,
+      ).isBefore(dueAt);
 
   static bool _isEligible(Item item) =>
       item.type != ItemType.project &&

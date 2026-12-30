@@ -830,7 +830,7 @@
   "@notifSettingsQuietHeader": {"description": "Section header for quiet hours"},
   "notifSettingsQuietEnabled": "Hold notifications during quiet hours",
   "@notifSettingsQuietEnabled": {"description": "Switch label: enable quiet hours"},
-  "notifSettingsQuietDesc": "Anything scheduled inside this window is delivered when it ends.",
+  "notifSettingsQuietDesc": "Tasks with a time always ring at that time. Everything else in this window is delivered when it ends.",
   "@notifSettingsQuietDesc": {"description": "Explains what quiet hours do"},
   "notifSettingsQuietStart": "From",
   "@notifSettingsQuietStart": {"description": "Label of the quiet hours start time"},

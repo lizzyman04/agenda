@@ -19,7 +19,7 @@ final class PlanResult {
 /// 2. drop kinds that are not enabled in the prefs;
 /// 3. drop entries not strictly after `now`;
 /// 4. when quiet hours are on, defer every entry out of the window (D-08,
-///    all kinds, briefing included);
+///    briefing included) unless the user chose that very time;
 /// 5. de-duplicate by id, keeping the earliest fire time;
 /// 6. fit the result into the slot budget.
 ///
@@ -36,7 +36,8 @@ final class ReminderPlanner {
       for (final entry in planner.plan(input)) {
         if (!prefs.isEnabled(entry.kind)) continue;
         if (!entry.fireAt.isAfter(input.now)) continue;
-        final fireAt = prefs.quietHoursEnabled
+        final held = prefs.quietHoursEnabled && !entry.ignoresQuietHours;
+        final fireAt = held
             ? deferOutOfQuietHours(
                 entry.fireAt,
                 startMinutes: prefs.quietStartMinutes,

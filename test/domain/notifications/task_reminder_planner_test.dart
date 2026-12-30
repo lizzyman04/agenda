@@ -88,17 +88,35 @@ void main() {
       expect(n.variant, 2);
     });
 
-    test('a due time in quiet hours fires at that time only when they are '
-        'off', () {
+    test('a task inside quiet hours rings at its time, and only then', () {
       final item = _item(
         dueDate: DateTime(2026, 10, 14),
         dueTimeMinutes: 23 * 60,
       );
-      expect(_plan([item]).map((n) => n.variant), [0]);
+      final result = const ReminderPlanner([
+        TaskReminderPlanner(),
+      ]).plan(_input([item]));
+      expect(result.planned.map((n) => n.variant), [2]);
+      _expectAt(result.planned.single.fireAt, 2026, 10, 14, 23, 0);
+
       final off = NotificationPrefs.defaults().copyWith(
         quietHoursEnabled: false,
       );
       expect(_plan([item], prefs: off).map((n) => n.variant), [0, 2]);
+    });
+
+    test('an early reminder held by quiet hours still comes before the '
+        'task', () {
+      final result = const ReminderPlanner([TaskReminderPlanner()]).plan(
+        _input([
+          _item(dueDate: DateTime(2026, 10, 14), dueTimeMinutes: 7 * 60 + 20),
+        ]),
+      );
+      final times = [for (final n in result.planned) n.fireAt]..sort();
+      expect(times, [
+        DateTime(2026, 10, 14, 7),
+        DateTime(2026, 10, 14, 7, 20),
+      ]);
     });
 
     test('a date-only task fires at the briefing time of its due day', () {
@@ -114,18 +132,13 @@ void main() {
       _expectAt(result.single.fireAt, 2026, 10, 14, 8, 0);
     });
 
-    test('a due time of 00:20 fires the previous evening at 23:50', () {
+    test('without quiet hours a due time of 00:20 is announced the evening '
+        'before, at 23:50', () {
       final item = _item(dueDate: DateTime(2026, 10, 14), dueTimeMinutes: 20);
-      _expectAt(_plan([item]).single.fireAt, 2026, 10, 13, 23, 50);
-    });
-
-    test('quiet hours defer that reminder to 07:00 of the due day', () {
-      final item = _item(dueDate: DateTime(2026, 10, 14), dueTimeMinutes: 20);
-      final result = const ReminderPlanner([
-        TaskReminderPlanner(),
-      ]).plan(_input([item]));
-      expect(result.planned, hasLength(1));
-      _expectAt(result.planned.single.fireAt, 2026, 10, 14, 7, 0);
+      final off = NotificationPrefs.defaults().copyWith(
+        quietHoursEnabled: false,
+      );
+      _expectAt(_plan([item], prefs: off).first.fireAt, 2026, 10, 13, 23, 50);
     });
 
     test('a fire time at or before now produces no entry', () {

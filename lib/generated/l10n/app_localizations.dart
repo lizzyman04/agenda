@@ -2124,7 +2124,7 @@ abstract class AppLocalizations {
   /// Explica o que o horário de silêncio faz
   ///
   /// In pt_BR, this message translates to:
-  /// **'Tudo que cair dentro deste período é entregue quando ele terminar.'**
+  /// **'Tarefas com hora marcada tocam sempre na hora. O resto é entregue quando este período terminar.'**
   String get notifSettingsQuietDesc;
 
   /// Rótulo do início do horário de silêncio

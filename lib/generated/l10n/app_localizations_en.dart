@@ -1092,7 +1092,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifSettingsQuietDesc =>
-      'Anything scheduled inside this window is delivered when it ends.';
+      'Tasks with a time always ring at that time. Everything else in this window is delivered when it ends.';
 
   @override
   String get notifSettingsQuietStart => 'From';
