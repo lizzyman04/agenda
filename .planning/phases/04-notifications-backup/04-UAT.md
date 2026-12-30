@@ -26,7 +26,7 @@ result: pass — release build installed and opened on Infinix X6831, Android 13
 
 ### 3. Android and iOS: each reminder kind fires at the expected time
 expected: Task due reminder (30 min lead), recurring task reminder, morning briefing, debt due, goal off-track, recurring payment and a budget alert at 80% and 100% each arrive; a quote notification arrives only after being enabled
-result: [pending] — seen on 2026-12-26: task reminder on time, budget alerts at 80% and 100%. Seen on 2026-12-28: recurring task and briefing on time; debt, recurring payment and quote alarms set for 09:00. Left: those three arriving, goal. Reported by a tester on 2026-12-30: a task at 08:00 raised nothing. Causes found: no reminder when a task is added less than 30 minutes ahead, none at the time itself, and a missing permission shown only in Settings. Fixed in 0.9.2; to confirm on the phone: the reminder at the due time and the card on Hoje
+result: [pending] — seen on 2026-12-26: task reminder on time, budget alerts at 80% and 100%. Seen on 2026-12-28: recurring task and briefing on time; debt, recurring payment and quote alarms set for 09:00. Left: those three arriving, goal. Reported by a tester on 2026-12-30: a task at 08:00 raised nothing. Causes found: no reminder when a task is added less than 30 minutes ahead, none at the time itself, and a missing permission shown only in Settings. Fixed in 1.0.0 (code 2); to confirm on the phone: the reminder at the due time and the card on Hoje
 
 ### 4. Reboot survival and swipe-kill
 expected: Pending reminders still fire after a reboot and after the app is swiped away
