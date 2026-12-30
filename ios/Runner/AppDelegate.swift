@@ -35,6 +35,7 @@ import UserNotifications
   private var systemSettingsChannel: FlutterMethodChannel?
   private var appPrivacyChannel: FlutterMethodChannel?
   private var deviceCredentialChannel: FlutterMethodChannel?
+  private var helpChannel: FlutterMethodChannel?
 
   // The running passcode check. Kept until its reply: releasing the context
   // would dismiss the sheet.
@@ -107,6 +108,25 @@ import UserNotifications
       }
     }
     deviceCredentialChannel = credential
+
+    // Opens the guides in the browser. Dart only picks the language.
+    let help = FlutterMethodChannel(
+      name: "agenda/help",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    help.setMethodCallHandler { call, result in
+      switch call.method {
+      case "openGuides":
+        let page = call.arguments as? Bool == true ? "pt/guide/" : "guide/"
+        guard let url = URL(string: "https://lizzyman04.com/agenda/" + page) else {
+          result(false)
+          return
+        }
+        UIApplication.shared.open(url, options: [:]) { opened in result(opened) }
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+    helpChannel = help
   }
 
   // Asks for the device passcode through an access control that allows the

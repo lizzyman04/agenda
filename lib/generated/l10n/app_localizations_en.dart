@@ -2119,4 +2119,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkGoalOrDebt => 'Goal or debt';
+
+  @override
+  String get guidesTitle => 'Guides';
+
+  @override
+  String get guidesDesc => 'Step by step, in your browser';
+
+  @override
+  String get guidesFailed => 'Could not open the browser';
 }

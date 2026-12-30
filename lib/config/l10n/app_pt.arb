@@ -1458,5 +1458,11 @@
   "projectPick": "Escolher projeto",
   "@projectPick": {},
   "linkGoalOrDebt": "Objetivo ou dívida",
-  "@linkGoalOrDebt": {}
+  "@linkGoalOrDebt": {},
+  "guidesTitle": "Guias",
+  "@guidesTitle": {},
+  "guidesDesc": "Passo a passo, no navegador",
+  "@guidesDesc": {},
+  "guidesFailed": "Não foi possível abrir o navegador",
+  "@guidesFailed": {}
 }

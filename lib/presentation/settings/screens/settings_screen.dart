@@ -12,6 +12,7 @@ import 'package:agenda/presentation/settings/widgets/appearance_dialog.dart';
 import 'package:agenda/presentation/settings/widgets/currency_tile.dart';
 import 'package:agenda/presentation/settings/widgets/daily_quote_tile.dart';
 import 'package:agenda/presentation/settings/widgets/feature_intro_tile.dart';
+import 'package:agenda/presentation/settings/widgets/guides_tile.dart';
 import 'package:agenda/presentation/settings/widgets/language_dialog.dart';
 import 'package:agenda/presentation/settings/widgets/settings_link_tile.dart';
 import 'package:agenda/presentation/shared/widgets/card_section.dart';
@@ -107,7 +108,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   }
 }
 
-/// About: the read-only privacy statement (D-14) and the app version.
+/// About: the guides, the read-only privacy statement (D-14) and the app version.
 class _About extends StatelessWidget {
   const _About();
 
@@ -117,6 +118,7 @@ class _About extends StatelessWidget {
     return CardSection(
       title: l10n.settingsSectionAbout,
       children: [
+        const GuidesTile(),
         SettingsLinkTile(
           icon: Icons.privacy_tip_outlined,
           title: l10n.settingsPrivacyLabel,

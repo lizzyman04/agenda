@@ -61,6 +61,26 @@ class MainActivity : FlutterFragmentActivity() {
         // Credential-only check for forgot PIN (D-06).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "agenda/device_credential")
             .setMethodCallHandler(deviceCredential::handle)
+        // Opens the guides in the browser. Dart only picks the language.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "agenda/help")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "openGuides" -> result.success(openGuides(call.arguments == true))
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    private fun openGuides(portuguese: Boolean): Boolean {
+        val page = if (portuguese) "pt/guide/" else "guide/"
+        return try {
+            startActivity(
+                Intent(Intent.ACTION_VIEW, Uri.parse("https://lizzyman04.com/agenda/$page")),
+            )
+            true
+        } catch (e: ActivityNotFoundException) {
+            false
+        }
     }
 
     // Opens this app's notification settings (Android 8+) or, failing that, its

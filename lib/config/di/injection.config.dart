@@ -96,6 +96,7 @@ import 'package:agenda/domain/finance/recurring/recurring_payment_repository.dar
     as _i385;
 import 'package:agenda/domain/finance/transaction/transaction_repository.dart'
     as _i585;
+import 'package:agenda/domain/help/guide_opener.dart' as _i30;
 import 'package:agenda/domain/lock/device_auth_gateway.dart' as _i944;
 import 'package:agenda/domain/lock/excursion_guard.dart' as _i152;
 import 'package:agenda/domain/lock/pin_hasher.dart' as _i275;
@@ -131,6 +132,7 @@ import 'package:agenda/infrastructure/finance/transaction_category_repository_im
     as _i986;
 import 'package:agenda/infrastructure/finance/transaction_repository_impl.dart'
     as _i47;
+import 'package:agenda/infrastructure/help/guide_channel.dart' as _i735;
 import 'package:agenda/infrastructure/lock/excursion_guard_impl.dart' as _i548;
 import 'package:agenda/infrastructure/lock/local_auth_gateway.dart' as _i673;
 import 'package:agenda/infrastructure/lock/pbkdf2_pin_hasher.dart' as _i680;
@@ -259,6 +261,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i22.SecureWindowGateway>(
       () => _i586.SecureWindowChannel(),
     );
+    gh.lazySingleton<_i30.GuideOpener>(() => _i735.GuideChannel());
     gh.lazySingleton<_i368.AppLockCubit>(
       () => _i368.AppLockCubit(
         gh<_i460.SharedPreferences>(),

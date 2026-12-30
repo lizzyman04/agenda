@@ -3800,6 +3800,24 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Objetivo ou dívida'**
   String get linkGoalOrDebt;
+
+  /// No description provided for @guidesTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Guias'**
+  String get guidesTitle;
+
+  /// No description provided for @guidesDesc.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Passo a passo, no navegador'**
+  String get guidesDesc;
+
+  /// No description provided for @guidesFailed.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Não foi possível abrir o navegador'**
+  String get guidesFailed;
 }
 
 class _AppLocalizationsDelegate

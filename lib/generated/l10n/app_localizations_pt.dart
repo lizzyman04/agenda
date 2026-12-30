@@ -2140,6 +2140,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get linkGoalOrDebt => 'Objetivo ou dívida';
+
+  @override
+  String get guidesTitle => 'Guias';
+
+  @override
+  String get guidesDesc => 'Passo a passo, no navegador';
+
+  @override
+  String get guidesFailed => 'Não foi possível abrir o navegador';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -4278,4 +4287,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get linkGoalOrDebt => 'Objetivo ou dívida';
+
+  @override
+  String get guidesTitle => 'Guias';
+
+  @override
+  String get guidesDesc => 'Passo a passo, no navegador';
+
+  @override
+  String get guidesFailed => 'Não foi possível abrir o navegador';
 }
