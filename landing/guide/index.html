@@ -1,0 +1,22 @@
+---
+layout: default
+title: "Guides"
+title_pt: "Guias"
+description: "Step-by-step guides to get the most out of AGENDA."
+description_pt: "Guias passo a passo para aproveitar o AGENDA ao máximo."
+permalink: /guide/
+---
+{% assign t = site.data.translations[site.active_lang] %}
+<div class="terms-hero">
+  <h1>{{ t["guide-title"] }}</h1>
+  <p>{{ t["guide-sub"] }}</p>
+</div>
+<div class="guide-list">
+  {% for entry in site.data.guides %}
+  {% assign guide = entry[site.active_lang] %}
+  <a class="guide-card" href="{{ '/guide/' | append: entry.slug | append: '/' | relative_url }}">
+    <h2>{{ guide.title }}</h2>
+    <p>{{ guide.lead }}</p>
+  </a>
+  {% endfor %}
+</div>

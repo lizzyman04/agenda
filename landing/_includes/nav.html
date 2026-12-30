@@ -9,6 +9,8 @@
         t["nav-home"] }}</a></li>
     <li><a href="{{ '/demo/' | relative_url }}" {% if page.url contains '/demo' %}class="active" {% endif %}>{{
         t["nav-demo"] }}</a></li>
+    <li><a href="{{ '/guide/' | relative_url }}" {% if page.url contains '/guide' %}class="active" {% endif %}>{{
+        t["nav-guide"] }}</a></li>
     <li><a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog' %}class="active" {% endif %}>{{
         t["nav-blog"] }}</a></li>
     <li><a href="{{ '/terms/' | relative_url }}" {% if page.url contains '/terms' %}class="active" {% endif %}>{{

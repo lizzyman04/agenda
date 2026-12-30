@@ -3,6 +3,11 @@ en:
 
   nav-home: "Home"
   nav-demo: "Demo"
+  nav-guide: "Guides"
+  guide-title: "How to use AGENDA"
+  guide-sub: "Step by step, one question at a time."
+  guide-all: "All guides"
+  guide-tip: "Tip"
   nav-blog: "Blog"
   nav-terms: "Terms"
   nav-dev: "Developers"
@@ -143,6 +148,11 @@ pt:
 
   nav-home: "Início"
   nav-demo: "Demo"
+  nav-guide: "Guias"
+  guide-title: "Como usar o AGENDA"
+  guide-sub: "Passo a passo, uma pergunta de cada vez."
+  guide-all: "Todos os guias"
+  guide-tip: "Dica"
   nav-blog: "Blog"
   nav-terms: "Termos"
   nav-dev: "Desenvolvedores"
