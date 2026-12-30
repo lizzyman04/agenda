@@ -11,11 +11,15 @@ class AmountVisibility extends InheritedWidget {
     required this.currencySymbol,
     required this.onToggle,
     required super.child,
+    this.currencyAfter = false,
     super.key,
   });
 
   final bool hidden;
   final String currencySymbol;
+
+  /// Whether the currency comes after the amount.
+  final bool currencyAfter;
   final VoidCallback onToggle;
 
   static AmountVisibility? _of(BuildContext context) =>
@@ -24,7 +28,8 @@ class AmountVisibility extends InheritedWidget {
   @override
   bool updateShouldNotify(AmountVisibility oldWidget) =>
       hidden != oldWidget.hidden ||
-      currencySymbol != oldWidget.currencySymbol;
+      currencySymbol != oldWidget.currencySymbol ||
+      currencyAfter != oldWidget.currencyAfter;
 }
 
 /// [amountCents] as text for the screen, or dots while amounts are hidden.
@@ -34,15 +39,24 @@ class AmountVisibility extends InheritedWidget {
 String shownAmount(BuildContext context, int amountCents, Locale locale) {
   final display = AmountVisibility._of(context);
   final symbol = display?.currencySymbol ?? Currencies.fallback.symbol;
+  final after = display?.currencyAfter ?? false;
   return display?.hidden ?? false
-      ? '$symbol •••••'
-      : formatAmount(amountCents, symbol, locale);
+      ? joinCurrency('•••••', symbol, after: after)
+      : formatAmount(amountCents, symbol, locale, symbolAfter: after);
 }
+
+/// An amount that is nobody's, to show what a setting does.
+String exampleAmount(Locale locale, String symbol, {required bool after}) =>
+    formatAmount(135000, symbol, locale, symbolAfter: after);
 
 /// The symbol of the chosen currency.
 String currencySymbolOf(BuildContext context) =>
     AmountVisibility._of(context)?.currencySymbol ??
     Currencies.fallback.symbol;
+
+/// Whether the currency comes after the amount.
+bool currencyIsAfter(BuildContext context) =>
+    AmountVisibility._of(context)?.currencyAfter ?? false;
 
 /// The eye that hides or shows every amount in the app.
 class HideAmountsButton extends StatelessWidget {

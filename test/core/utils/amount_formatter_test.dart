@@ -44,4 +44,16 @@ void main() {
       },
     );
   });
+
+  test('the symbol can come after the amount', () {
+    expect(
+      formatAmount(
+        -135000,
+        'MZN',
+        const Locale('pt', 'BR'),
+        symbolAfter: true,
+      ),
+      '-1.350,00 MZN',
+    );
+  });
 }

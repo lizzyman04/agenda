@@ -13,7 +13,7 @@ page. The only state it owns is the Security section's
 | File | Lines | Role |
 |------|------:|------|
 | `settings_screen.dart` | 134 | `SettingsScreen` — owns `SecuritySettingsCubit` and refreshes the biometrics on `resumed`. One `CardSection` each for General (language, currency, appearance, quote of the day), Security, Notifications, Data and About. `SettingsLinkTile` rows push the feature pages |
-| `currency_screen.dart` | 69 | `CurrencyScreen` — searchable list of currencies; a tap applies one and goes back |
+| `currency_screen.dart` | 76 | `CurrencyScreen` — searchable list of currencies; a tap applies one and goes back |
 
 ## Conventions in this slice
 

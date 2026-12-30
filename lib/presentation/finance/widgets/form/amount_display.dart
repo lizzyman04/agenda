@@ -17,6 +17,11 @@ class AmountDisplay extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
+    final after = currencyIsAfter(context);
+    final symbol = Text(
+      currencySymbolOf(context),
+      style: theme.textTheme.titleMedium,
+    );
     final missing = parseAmountCentsOrNull(text) == null;
     return FormField<String>(
       validator: (_) => missing ? l10n.errorAmountRequired : null,
@@ -35,10 +40,7 @@ class AmountDisplay extends StatelessWidget {
                       textBaseline: TextBaseline.alphabetic,
                       spacing: 8,
                       children: [
-                        Text(
-                          currencySymbolOf(context),
-                          style: theme.textTheme.titleMedium,
-                        ),
+                        if (!after) symbol,
                         Text(
                           readTypedAmount(text, l10n.localeName),
                           style: agendaNumbers(
@@ -52,6 +54,7 @@ class AmountDisplay extends StatelessWidget {
                             ),
                           ).copyWith(fontWeight: FontWeight.w600),
                         ),
+                        if (after) symbol,
                       ],
                     ),
                   ),

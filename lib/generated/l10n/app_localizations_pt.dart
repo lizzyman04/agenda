@@ -2039,6 +2039,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String tourStep(int step, int total) {
     return 'Passo $step de $total';
   }
+
+  @override
+  String get currencyWritten => 'Escrita';
+
+  @override
+  String get currencyPosition => 'Posição';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -4076,4 +4082,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String tourStep(int step, int total) {
     return 'Passo $step de $total';
   }
+
+  @override
+  String get currencyWritten => 'Escrita';
+
+  @override
+  String get currencyPosition => 'Posição';
 }

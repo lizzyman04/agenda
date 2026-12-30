@@ -3638,6 +3638,18 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Passo {step} de {total}'**
   String tourStep(int step, int total);
+
+  /// No description provided for @currencyWritten.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Escrita'**
+  String get currencyWritten;
+
+  /// No description provided for @currencyPosition.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Posição'**
+  String get currencyPosition;
 }
 
 class _AppLocalizationsDelegate

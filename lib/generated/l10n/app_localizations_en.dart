@@ -2018,4 +2018,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String tourStep(int step, int total) {
     return 'Step $step of $total';
   }
+
+  @override
+  String get currencyWritten => 'Written as';
+
+  @override
+  String get currencyPosition => 'Position';
 }

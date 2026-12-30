@@ -28,6 +28,16 @@ void main() {
     expect(next.state.symbol, 'Kz');
   });
 
+  test('how it is written and its side survive a restart', () async {
+    final cubit = await _cubit({});
+    expect((cubit.state.symbol, cubit.state.after), ('MT', false));
+    await cubit.showCode(asCode: true);
+    await cubit.placeAfter(after: true);
+    await cubit.choose(Currencies.byCode('MZN'));
+    final next = CurrencyCubit(await SharedPreferences.getInstance());
+    expect((next.state.symbol, next.state.after), ('MZN', true));
+  });
+
   test('codes are unique ISO codes and nothing is empty', () {
     final codes = Currencies.all.map((c) => c.code).toList();
     expect(codes.toSet(), hasLength(codes.length));

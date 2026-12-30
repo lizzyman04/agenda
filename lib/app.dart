@@ -106,6 +106,7 @@ class AgendaApp extends StatelessWidget {
                   (context, child) => AmountVisibility(
                     hidden: context.watch<HideAmountsCubit>().state,
                     currencySymbol: context.watch<CurrencyCubit>().state.symbol,
+                    currencyAfter: context.watch<CurrencyCubit>().state.after,
                     onToggle: context.read<HideAmountsCubit>().toggle,
                     child: LockGate(child: child!),
                   ),

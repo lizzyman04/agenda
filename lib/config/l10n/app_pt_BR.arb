@@ -1406,5 +1406,9 @@
   "tourAllow": "Permitir notificações",
   "@tourAllow": {},
   "tourStep": "Passo {step} de {total}",
-  "@tourStep": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}}
+  "@tourStep": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}},
+  "currencyWritten": "Escrita",
+  "@currencyWritten": {},
+  "currencyPosition": "Posição",
+  "@currencyPosition": {}
 }

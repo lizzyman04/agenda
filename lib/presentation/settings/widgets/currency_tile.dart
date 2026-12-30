@@ -18,7 +18,7 @@ class CurrencyTile extends StatelessWidget {
     return ListTile(
       leading: const RowIcon(Icons.payments_outlined),
       title: Text(AppLocalizations.of(context).currencyLabel),
-      subtitle: Text('${currency.nameIn(code)} (${currency.symbol})'),
+      subtitle: Text('${currency.currency.nameIn(code)} (${currency.symbol})'),
       trailing: const Icon(Icons.chevron_right),
       onTap:
           () => unawaited(

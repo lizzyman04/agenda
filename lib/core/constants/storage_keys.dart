@@ -18,6 +18,12 @@ abstract final class StorageKeys {
   /// ISO 4217 code of the app-wide currency. Absent means MZN.
   static const String currency = 'currency';
 
+  /// Whether amounts show the ISO code (MZN) instead of the symbol (MT).
+  static const String currencyAsCode = 'currency_as_code';
+
+  /// Whether the currency comes after the amount.
+  static const String currencyAfter = 'currency_after';
+
   /// Whether the app opens with a quote once a day (UX-10). Absent means yes.
   static const String dailyQuoteEnabled = 'daily_quote_enabled';
 

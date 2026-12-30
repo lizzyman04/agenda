@@ -3,12 +3,13 @@ import 'dart:async';
 import 'package:agenda/application/shared/currency/currency_cubit.dart';
 import 'package:agenda/core/constants/currencies.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/settings/widgets/currency_style.dart';
 import 'package:agenda/presentation/shared/widgets/search_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Picks the currency of the app from a searchable list. A tap applies it and
-/// goes back.
+/// Picks how amounts show the currency, and the currency from a searchable
+/// list. A tap on one applies it and goes back.
 class CurrencyScreen extends StatefulWidget {
   const CurrencyScreen({super.key});
 
@@ -32,35 +33,41 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
     final found = Currencies.all.where((c) => c.matches(_query)).toList();
     return Scaffold(
       appBar: AppBar(title: Text(l10n.currencyLabel)),
-      body: Column(
-        children: [
-          Padding(
+      body: CustomScrollView(
+        slivers: [
+          SliverPadding(
             padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
-            child: SearchField(
-              hint: l10n.currencySearchHint,
-              onChanged: (value) => setState(() => _query = value),
+            sliver: SliverList.list(
+              children: [
+                const CurrencyStyle(),
+                const SizedBox(height: 16),
+                SearchField(
+                  hint: l10n.currencySearchHint,
+                  onChanged: (value) => setState(() => _query = value),
+                ),
+              ],
             ),
           ),
-          Expanded(
-            child:
-                found.isEmpty
-                    ? Center(child: Text(l10n.currencyNotFound))
-                    : ListView.builder(
-                      itemCount: found.length,
-                      itemBuilder: (_, i) {
-                        final currency = found[i];
-                        final selected = currency.code == current;
-                        return ListTile(
-                          title: Text(currency.nameIn(code)),
-                          subtitle: Text(
-                            '${currency.code} · ${currency.symbol}',
-                          ),
-                          selected: selected,
-                          trailing: selected ? const Icon(Icons.check) : null,
-                          onTap: () => _choose(currency),
-                        );
-                      },
-                    ),
+          if (found.isEmpty)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Center(child: Text(l10n.currencyNotFound)),
+              ),
+            ),
+          SliverList.builder(
+            itemCount: found.length,
+            itemBuilder: (_, i) {
+              final currency = found[i];
+              final selected = currency.code == current;
+              return ListTile(
+                title: Text(currency.nameIn(code)),
+                subtitle: Text('${currency.code} · ${currency.symbol}'),
+                selected: selected,
+                trailing: selected ? const Icon(Icons.check) : null,
+                onTap: () => _choose(currency),
+              );
+            },
           ),
         ],
       ),

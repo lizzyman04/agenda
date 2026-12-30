@@ -4,7 +4,7 @@ class Currency {
 
   final String code;
 
-  /// Shown before every amount. Always left to right, so it never reorders
+  /// Shown next to every amount. Always left to right, so it never reorders
   /// the digits next to it.
   final String symbol;
 

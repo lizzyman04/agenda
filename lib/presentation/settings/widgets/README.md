@@ -17,6 +17,7 @@ Open Settings from Hoje, and let the user switch the app language and appearance
 | `currency_tile.dart` | 31 | `CurrencyTile` — the current currency; opens `CurrencyScreen` |
 | `daily_quote_tile.dart` | 25 | `DailyQuoteTile` — the switch of the quote of the day |
 | `feature_intro_tile.dart` | 25 | `FeatureIntroTile` — switches the feature introductions on or off |
+| `currency_style.dart` | 48 | `CurrencyStyle` — MT or MZN, on the left or on the right of the amount |
 
 ## Conventions in this slice
 
