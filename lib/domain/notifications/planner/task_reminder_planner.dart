@@ -1,14 +1,19 @@
 import 'package:agenda/domain/notifications/model/notification_kind.dart';
+import 'package:agenda/domain/notifications/model/notification_prefs.dart';
 import 'package:agenda/domain/notifications/model/planned_notification.dart';
 import 'package:agenda/domain/notifications/model/planner_input.dart';
 import 'package:agenda/domain/notifications/planner/kind_planner.dart';
 import 'package:agenda/domain/notifications/planning/task_fire_time.dart';
 import 'package:agenda/domain/notifications/rules/notification_id.dart';
+import 'package:agenda/domain/notifications/rules/quiet_hours.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 
-/// Plans one reminder per due task and per recurring task (NOTF-01,
-/// NOTF-02, NOTF-04).
+/// Plans the reminders of due tasks and recurring tasks (NOTF-01, NOTF-02,
+/// NOTF-04).
+///
+/// A date-only task gets one. A timed task gets one shortly before and one at
+/// its time, so a task added at the last minute is still announced.
 ///
 /// D-04 is satisfied structurally: the repository materialises only the next
 /// occurrence of a recurring item, so exactly one open row per series
@@ -25,35 +30,74 @@ final class TaskReminderPlanner implements KindPlanner {
     final planned = <PlannedNotification>[];
     for (final item in input.items) {
       if (!_isEligible(item)) continue;
-      final fireAt = taskFireAt(
-        item,
-        briefingMinutes: input.prefs.briefingMinutes,
-        now: input.now,
-      );
-      if (fireAt == null) continue;
       final kind =
           _isRecurring(item)
               ? NotificationKind.recurringTaskReminder
               : NotificationKind.taskReminder;
       final dueMinutes = item.dueTimeMinutes;
-      planned.add(
-        PlannedNotification(
-          kind: kind,
-          id: notificationId(
-            base: kind.idBase,
-            entityId: item.id,
-            type: kind.idType,
-          ),
-          fireAt: fireAt,
-          entityId: item.id,
-          subject: item.title,
-          variant: dueMinutes == null ? 1 : 0,
-          extras: dueMinutes == null ? const [] : [formatHhmm(dueMinutes)],
-        ),
+      final before = taskFireAt(
+        item,
+        briefingMinutes: input.prefs.briefingMinutes,
+        now: input.now,
       );
+      if (before != null) {
+        planned.add(
+          _reminder(
+            item,
+            kind,
+            before,
+            idType: kind.idType,
+            variant: dueMinutes == null ? 1 : 0,
+          ),
+        );
+      }
+      final onTime = taskOnTimeAt(
+        item,
+        now: input.now,
+        isQuiet: (at) => _isQuiet(at, input.prefs),
+      );
+      if (onTime != null) {
+        planned.add(
+          _reminder(
+            item,
+            kind,
+            onTime,
+            idType: NotificationIdTypes.taskOnTime,
+            variant: 2,
+          ),
+        );
+      }
     }
     return planned;
   }
+
+  static PlannedNotification _reminder(
+    Item item,
+    NotificationKind kind,
+    DateTime fireAt, {
+    required int idType,
+    required int variant,
+  }) {
+    final dueMinutes = item.dueTimeMinutes;
+    return PlannedNotification(
+      kind: kind,
+      id: notificationId(base: kind.idBase, entityId: item.id, type: idType),
+      fireAt: fireAt,
+      entityId: item.id,
+      subject: item.title,
+      variant: variant,
+      extras: dueMinutes == null ? const [] : [formatHhmm(dueMinutes)],
+    );
+  }
+
+  static bool _isQuiet(DateTime at, NotificationPrefs prefs) =>
+      prefs.quietHoursEnabled &&
+      deferOutOfQuietHours(
+            at,
+            startMinutes: prefs.quietStartMinutes,
+            endMinutes: prefs.quietEndMinutes,
+          ) !=
+          at;
 
   static bool _isEligible(Item item) =>
       item.type != ItemType.project &&

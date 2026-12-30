@@ -714,6 +714,8 @@
   "@notifChannelQuotesDesc": {"description": "Descrição do canal de notificação Android: frases motivacionais"},
   "notifTaskReminderTitle": "Tarefa prestes a vencer",
   "@notifTaskReminderTitle": {"description": "Título da notificação: tarefa prestes a vencer"},
+  "notifTaskNowTitle": "Está na hora",
+  "@notifTaskNowTitle": {"description": "Notification title: the time of a task has come; the body is the task title"},
   "notifTaskReminderBody": "{title} vence às {time}",
   "@notifTaskReminderBody": {
     "description": "Corpo da notificação: título da tarefa e horário de vencimento",

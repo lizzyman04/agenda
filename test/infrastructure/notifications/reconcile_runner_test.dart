@@ -82,6 +82,13 @@ int _taskNotificationId(int itemId) => notificationId(
   type: NotificationKind.taskReminder.idType,
 );
 
+/// The second reminder of a timed task, at its due time.
+int _onTimeId(int itemId) => notificationId(
+  base: NotificationKind.taskReminder.idBase,
+  entityId: itemId,
+  type: NotificationIdTypes.taskOnTime,
+);
+
 void main() {
   late _MockLoader loader;
   late _CountingGateway gateway;
@@ -136,7 +143,9 @@ void main() {
     final report = await reconcile();
 
     final request = gateway.scheduled[_taskNotificationId(7)]!;
-    expect(report.scheduled, 1);
+    expect(report.scheduled, 2);
+    expect(gateway.scheduled[_onTimeId(7)]!.title, 'It is time');
+    expect(gateway.scheduled[_onTimeId(7)]!.body, 'Write report');
     expect(request.title, 'Task due soon');
     expect(request.body, 'Write report is due at 10:00');
     expect(request.exact, isTrue);
@@ -171,13 +180,13 @@ void main() {
 
     final report = await reconcile();
 
-    expect(gateway.scheduleCalls, 1);
-    expect(report.scheduled, 1);
-    expect(gateway.scheduled.keys, [_taskNotificationId(7)]);
+    expect(gateway.scheduleCalls, 2);
+    expect(report.scheduled, 2);
+    expect(gateway.scheduled.keys, [_taskNotificationId(7), _onTimeId(7)]);
     expect(gateway.cancelledIds, isEmpty);
   });
 
-  test('changing a title reschedules only that id', () async {
+  test('changing a title reschedules only that task', () async {
     input = inputOf([_task(7), _task(8, title: 'Pay rent', day: 15)]);
     await reconcile();
     gateway.scheduleCalls = 0;
@@ -185,8 +194,8 @@ void main() {
 
     final report = await reconcile(ReconcileReason.appResume);
 
-    expect(gateway.scheduleCalls, 1);
-    expect(report.scheduled, 1);
+    expect(gateway.scheduleCalls, 2);
+    expect(report.scheduled, 2);
     expect(
       gateway.scheduled[_taskNotificationId(8)]!.body,
       contains('the rent'),
@@ -200,8 +209,8 @@ void main() {
 
     final report = await reconcile(ReconcileReason.dataChange);
 
-    expect(gateway.cancelledIds, [_taskNotificationId(7)]);
-    expect(report.cancelled, 1);
+    expect(gateway.cancelledIds, [_taskNotificationId(7), _onTimeId(7)]);
+    expect(report.cancelled, 2);
     expect(gateway.scheduled, isEmpty);
   });
 
@@ -218,7 +227,7 @@ void main() {
     await reconcile(ReconcileReason.prefsChange);
 
     expect(gateway.scheduled, isEmpty);
-    expect(gateway.cancelledIds, [_taskNotificationId(7)]);
+    expect(gateway.cancelledIds, [_taskNotificationId(7), _onTimeId(7)]);
   });
 
   test('an aborted load cancels nothing', () async {
@@ -234,7 +243,7 @@ void main() {
 
     expect(report.aborted, isTrue);
     expect(gateway.cancelledIds, isEmpty);
-    expect(gateway.scheduled, hasLength(1));
+    expect(gateway.scheduled, hasLength(2));
   });
 
   test('a failed pending read aborts without touching the schedule', () async {
@@ -373,7 +382,7 @@ void main() {
         permissions.exact = true;
         final report = await reconcile(ReconcileReason.appResume);
 
-        expect(report.scheduled, 1);
+        expect(report.scheduled, 2);
         expect(gateway.scheduled[id]!.exact, isTrue);
         expect(gateway.scheduled[id]!.payload, endsWith('|e'));
       },
@@ -395,7 +404,7 @@ void main() {
     final report = await reconcile();
 
     expect(report.failures, 1);
-    expect(report.scheduled, 1);
+    expect(report.scheduled, 3);
     expect(gateway.scheduled, contains(_taskNotificationId(8)));
     expect(gateway.scheduled, isNot(contains(_taskNotificationId(7))));
   });

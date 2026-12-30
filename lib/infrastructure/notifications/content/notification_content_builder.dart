@@ -28,11 +28,17 @@ class NotificationContentBuilder {
     final extras = [for (final e in p.extras) _clip(e)];
     return switch (p.kind) {
       NotificationKind.taskReminder => (
-        title: l10n.notifTaskReminderTitle,
+        title:
+            p.variant == 2
+                ? l10n.notifTaskNowTitle
+                : l10n.notifTaskReminderTitle,
         body: _taskBody(p, subject, extras, l10n),
       ),
       NotificationKind.recurringTaskReminder => (
-        title: l10n.notifRecurringTaskTitle,
+        title:
+            p.variant == 2
+                ? l10n.notifTaskNowTitle
+                : l10n.notifRecurringTaskTitle,
         body: _taskBody(p, subject, extras, l10n),
       ),
       NotificationKind.morningBriefing => (
@@ -68,10 +74,12 @@ class NotificationContentBuilder {
     String subject,
     List<String> extras,
     AppLocalizations l10n,
-  ) =>
-      p.variant == 1 || extras.isEmpty
-          ? l10n.notifTaskDueTodayBody(subject)
-          : l10n.notifTaskReminderBody(subject, extras.first);
+  ) => switch (p.variant) {
+    2 => subject,
+    1 => l10n.notifTaskDueTodayBody(subject),
+    _ when extras.isEmpty => l10n.notifTaskDueTodayBody(subject),
+    _ => l10n.notifTaskReminderBody(subject, extras.first),
+  };
 
   static String _briefingBody(
     PlannedNotification p,

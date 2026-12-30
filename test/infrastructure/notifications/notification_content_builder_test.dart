@@ -43,6 +43,20 @@ void main() {
         expect(dateOnly.body, l10n.notifTaskDueTodayBody('Write report'));
       });
 
+      test('at the time of a task both kinds say so and name it', () {
+        for (final kind in [
+          NotificationKind.taskReminder,
+          NotificationKind.recurringTaskReminder,
+        ]) {
+          final text = _builder.build(
+            _p(kind, variant: 2, extras: ['10:00']),
+            l10n,
+          );
+          expect(text.title, l10n.notifTaskNowTitle);
+          expect(text.body, 'Write report');
+        }
+      });
+
       test('recurring task reminder uses its own title', () {
         final text = _builder.build(
           _p(NotificationKind.recurringTaskReminder, extras: ['10:00']),

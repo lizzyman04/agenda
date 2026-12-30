@@ -1929,6 +1929,12 @@ abstract class AppLocalizations {
   /// **'Tarefa prestes a vencer'**
   String get notifTaskReminderTitle;
 
+  /// Notification title: the time of a task has come; the body is the task title
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Está na hora'**
+  String get notifTaskNowTitle;
+
   /// Corpo da notificação: título da tarefa e horário de vencimento
   ///
   /// In pt_BR, this message translates to:

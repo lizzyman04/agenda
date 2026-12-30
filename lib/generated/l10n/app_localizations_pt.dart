@@ -985,6 +985,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get notifTaskReminderTitle => 'Tarefa prestes a vencer';
 
   @override
+  String get notifTaskNowTitle => 'Está na hora';
+
+  @override
   String notifTaskReminderBody(String title, String time) {
     return '$title vence às $time';
   }
@@ -2803,6 +2806,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get notifTaskReminderTitle => 'Tarefa prestes a vencer';
+
+  @override
+  String get notifTaskNowTitle => 'Está na hora';
 
   @override
   String notifTaskReminderBody(String title, String time) {

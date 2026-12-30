@@ -57,8 +57,8 @@ void main() {
       final result = _plan([
         _item(dueDate: DateTime(2026, 10, 14), dueTimeMinutes: 14 * 60),
       ]);
-      expect(result, hasLength(1));
-      final n = result.single;
+      expect(result, hasLength(2));
+      final n = result.first;
       _expectAt(n.fireAt, 2026, 10, 14, 13, 30);
       expect(n.variant, 0);
       expect(n.extras, ['14:00']);
@@ -66,6 +66,39 @@ void main() {
       expect(n.id, notificationId(base: 10, entityId: 1, type: 0));
       expect(n.entityId, 1);
       expect(n.subject, 'Write report');
+    });
+
+    test('a timed task fires again at its due time, under its own id', () {
+      final n =
+          _plan([
+            _item(dueDate: DateTime(2026, 10, 14), dueTimeMinutes: 14 * 60),
+          ]).last;
+      _expectAt(n.fireAt, 2026, 10, 14, 14, 0);
+      expect(n.variant, 2);
+      expect(n.kind, NotificationKind.taskReminder);
+      expect(n.id, notificationId(base: 10, entityId: 1, type: 2));
+    });
+
+    test('a task added minutes before its time is still announced', () {
+      final n =
+          _plan([
+            _item(dueDate: DateTime(2026, 10, 12), dueTimeMinutes: 8 * 60 + 10),
+          ]).single;
+      _expectAt(n.fireAt, 2026, 10, 12, 8, 10);
+      expect(n.variant, 2);
+    });
+
+    test('a due time in quiet hours fires at that time only when they are '
+        'off', () {
+      final item = _item(
+        dueDate: DateTime(2026, 10, 14),
+        dueTimeMinutes: 23 * 60,
+      );
+      expect(_plan([item]).map((n) => n.variant), [0]);
+      final off = NotificationPrefs.defaults().copyWith(
+        quietHoursEnabled: false,
+      );
+      expect(_plan([item], prefs: off).map((n) => n.variant), [0, 2]);
     });
 
     test('a date-only task fires at the briefing time of its due day', () {
@@ -113,9 +146,14 @@ void main() {
     test('a fire time equal to now is not planned', () {
       final item = _item(
         dueDate: DateTime(2026, 10, 12),
+        dueTimeMinutes: 8 * 60,
+      );
+      final soon = _item(
+        dueDate: DateTime(2026, 10, 12),
         dueTimeMinutes: 8 * 60 + 30,
       );
       expect(_plan([item]), isEmpty);
+      expect(_plan([soon]).map((n) => n.variant), [2]);
     });
 
     test('completed, deleted, project and undated items are skipped', () {

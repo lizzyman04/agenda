@@ -714,6 +714,8 @@
   "@notifChannelQuotesDesc": {"description": "Android notification channel description: motivational quotes"},
   "notifTaskReminderTitle": "Task due soon",
   "@notifTaskReminderTitle": {"description": "Notification title: a task is due soon"},
+  "notifTaskNowTitle": "It is time",
+  "@notifTaskNowTitle": {"description": "Notification title: the time of a task has come; the body is the task title"},
   "notifTaskReminderBody": "{title} is due at {time}",
   "@notifTaskReminderBody": {
     "description": "Notification body: task title and its due time",

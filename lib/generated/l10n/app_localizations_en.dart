@@ -966,6 +966,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifTaskReminderTitle => 'Task due soon';
 
   @override
+  String get notifTaskNowTitle => 'It is time';
+
+  @override
   String notifTaskReminderBody(String title, String time) {
     return '$title is due at $time';
   }

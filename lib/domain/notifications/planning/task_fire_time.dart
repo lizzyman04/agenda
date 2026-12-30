@@ -28,6 +28,23 @@ DateTime? taskFireAt(
   return fireAt.isAfter(now) ? fireAt : null;
 }
 
+/// When the "it is time" reminder of a timed task fires: at the due time.
+///
+/// Null for a date-only task, for a time not strictly after [now] and for a
+/// time [isQuiet] rejects: held until the quiet hours end it would only say
+/// that the moment has passed.
+DateTime? taskOnTimeAt(
+  Item item, {
+  required DateTime now,
+  required bool Function(DateTime at) isQuiet,
+}) {
+  final due = item.dueDate;
+  final dueMinutes = item.dueTimeMinutes;
+  if (due == null || dueMinutes == null) return null;
+  final at = atMinutes(startOfDay(due), dueMinutes);
+  return at.isAfter(now) && !isQuiet(at) ? at : null;
+}
+
 /// Zero-padded `HH:mm` for [minutesOfDay], with no intl dependency.
 String formatHhmm(int minutesOfDay) {
   final hours = (minutesOfDay ~/ 60).toString().padLeft(2, '0');

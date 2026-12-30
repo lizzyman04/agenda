@@ -5,6 +5,7 @@ const int maxNotificationEntityId = 999999;
 abstract final class NotificationIdTypes {
   static const int taskDue = 0;
   static const int taskRecurring = 1;
+  static const int taskOnTime = 2;
   static const int debt = 0;
   static const int payment = 1;
   static const int goalWeekly = 2;
