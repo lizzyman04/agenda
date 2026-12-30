@@ -9,8 +9,8 @@ import 'package:agenda/application/tasks/today/today_cubit.dart';
 import 'package:agenda/application/tasks/today/today_state.dart';
 import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:agenda/core/failures/failure.dart';
-import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
 import 'package:agenda/domain/finance/recurring/recurring_cycle.dart';
+import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/domain/tasks/size_category.dart';
@@ -19,8 +19,9 @@ import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/shell/shell_nav_bar.dart';
 import 'package:agenda/presentation/shell/shell_navigation.dart';
 import 'package:agenda/presentation/tasks/screens/task_detail_screen.dart';
-import 'package:agenda/presentation/today/screens/today_screen.dart';
 import 'package:agenda/presentation/tasks/widgets/task_check.dart';
+import 'package:agenda/presentation/today/screens/today_screen.dart';
+import 'package:agenda/presentation/today/widgets/due_card.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -78,8 +79,16 @@ final _full = [
   _item(9, 'Regar plantas', SizeCategory.small, done: true),
 ];
 
-RecurringPayment _payment(int id, String title, DateTime due) =>
+RecurringPayment _payment(
+  int id,
+  String title,
+  DateTime due, {
+  bool income = false,
+  DateTime? askAgainAt,
+}) =>
     RecurringPayment(
+      isIncome: income,
+      askAgainAt: askAgainAt,
       id: id,
       title: title,
       categoryId: 1,
@@ -133,6 +142,7 @@ void main() {
       RecurringPaymentLoaded(payments: [
         _payment(1, 'Internet', DateTime(2026, 3, 10)),
         _payment(2, 'Renda', DateTime(2026, 3, 20)),
+        _payment(3, 'Aluguel', DateTime(2026, 3, 8), income: true),
       ]),
     );
   });
@@ -189,6 +199,17 @@ void main() {
   }
 
   testWidgets('a full day fits 375 x 780 without scrolling', (tester) async {
+    // Put off until later, the payment is only a reminder on the strip.
+    when(() => payments.state).thenReturn(
+      RecurringPaymentLoaded(payments: [
+        _payment(
+          1,
+          'Internet',
+          DateTime(2026, 3, 10),
+          askAgainAt: DateTime(2026, 3, 10, 13),
+        ),
+      ]),
+    );
     show(_full);
     final l10n = await pump(tester);
 
@@ -239,6 +260,28 @@ void main() {
     }
   }
 
+  testWidgets('what is due is asked about: yes, another amount, not yet', (
+    tester,
+  ) async {
+    when(() => payments.state).thenReturn(
+      RecurringPaymentLoaded(payments: [
+        _payment(1, 'Internet', DateTime(2026, 3, 10)),
+        _payment(2, 'Aluguel', DateTime(2026, 3, 8), income: true),
+        _payment(3, 'Renda', DateTime(2026, 3, 20)),
+      ]),
+    );
+    show(const []);
+    final l10n = await pump(tester, size: const Size(400, 1600));
+
+    expect(find.byType(DueCard), findsNWidgets(2));
+    expect(find.text('Internet · ${l10n.dueBillToday}'), findsOneWidget);
+    expect(find.text('Aluguel · ${l10n.paymentDaysLate(2)}'), findsOneWidget);
+    expect(find.text(l10n.paymentIPaid), findsOneWidget);
+    expect(find.text(l10n.paymentIReceived), findsOneWidget);
+    expect(find.text(l10n.dueNotYet), findsNWidgets(2));
+    expect(find.text(l10n.dueOtherAmount), findsNWidgets(2));
+  });
+
   testWidgets('an empty day offers the three sizes', (tester) async {
     show([]);
     final l10n = await pump(tester);
@@ -260,7 +303,7 @@ void main() {
     tester,
   ) async {
     show(_full);
-    final l10n = await pump(tester);
+    final l10n = await pump(tester, size: const Size(400, 1600));
 
     await tester.tap(
       find.bySemanticsLabel(l10n.todayComplete('Comprar pão')),
@@ -287,7 +330,7 @@ void main() {
     tester,
   ) async {
     show(_full);
-    final l10n = await pump(tester);
+    final l10n = await pump(tester, size: const Size(400, 1600));
 
     await tester.tap(find.text(l10n.currentBalance));
     expect(appTab.value, AppTab.finance);
@@ -301,10 +344,11 @@ void main() {
     tester,
   ) async {
     show([]);
+    final later = DateTime(2026, 3, 10, 13);
     when(() => payments.state).thenReturn(
       RecurringPaymentLoaded(payments: [
-        _payment(1, 'Internet', DateTime(2026, 3, 10)),
-        _payment(2, 'Renda', DateTime(2026, 3, 5)),
+        _payment(1, 'Internet', DateTime(2026, 3, 10), askAgainAt: later),
+        _payment(2, 'Renda', DateTime(2026, 3, 5), askAgainAt: later),
       ]),
     );
     final l10n = await pump(tester);

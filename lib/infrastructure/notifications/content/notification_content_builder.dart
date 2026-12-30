@@ -58,7 +58,12 @@ class NotificationContentBuilder {
         body: l10n.notifGoalOffTrackBody(subject),
       ),
       NotificationKind.recurringPayment => (
-        title: l10n.notifPaymentDueTitle,
+        title: switch (p.variant) {
+          1 => l10n.notifIncomeDueTitle,
+          2 => l10n.notifPaymentAskTitle,
+          3 => l10n.notifIncomeAskTitle,
+          _ => l10n.notifPaymentDueTitle,
+        },
         body: l10n.notifPaymentBody(subject),
       ),
       NotificationKind.motivationalQuote => (

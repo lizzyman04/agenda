@@ -6,12 +6,14 @@ import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dar
 import 'package:agenda/application/finance/recurring/recurring_payment_state.dart';
 import 'package:agenda/application/tasks/today/today_cubit.dart';
 import 'package:agenda/application/tasks/today/today_state.dart';
+import 'package:agenda/domain/finance/recurring/recurring_payments.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/screens/finance_section_screen.dart';
 import 'package:agenda/presentation/notifications/widgets/reminder_access_card.dart';
 import 'package:agenda/presentation/shell/shell_navigation.dart';
 import 'package:agenda/presentation/tasks/task_actions.dart';
 import 'package:agenda/presentation/tasks/task_routes.dart';
+import 'package:agenda/presentation/today/widgets/due_card.dart';
 import 'package:agenda/presentation/today/widgets/money_strip.dart';
 import 'package:agenda/presentation/today/widgets/today_board.dart';
 import 'package:agenda/presentation/today/widgets/today_header.dart';
@@ -54,6 +56,14 @@ class _TodayScreenState extends State<TodayScreen> {
     final money = context.watch<HomeDashboardCubit>().state;
     final payments = context.watch<RecurringPaymentCubit>().state;
     final day = state is TodayLoaded ? state.day : DateTime.now();
+    final due = MoneyStrip.dueBy(
+      day,
+      payments is RecurringPaymentLoaded ? payments.payments : const [],
+    );
+    final asks = [
+      for (final p in due)
+        if (p.asksAt(day)) p,
+    ];
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -69,12 +79,10 @@ class _TodayScreenState extends State<TodayScreen> {
             MoneyStrip(
               balanceCents:
                   money is HomeDashboardLoaded ? money.balanceCents : null,
-              due: MoneyStrip.dueBy(
-                day,
-                payments is RecurringPaymentLoaded
-                    ? payments.payments
-                    : const [],
-              ),
+              due: [
+                for (final p in due)
+                  if (!asks.contains(p)) p,
+              ],
               today: day,
               onBalance: () => appTab.value = AppTab.finance,
               onDue:
@@ -83,6 +91,8 @@ class _TodayScreenState extends State<TodayScreen> {
                     FinanceSection.recurring,
                   ),
             ),
+            for (final p in asks)
+              DueCard(key: ValueKey(p.id), payment: p, today: day),
             const SizedBox(height: 8),
             switch (state) {
               TodayLoading() => const Padding(

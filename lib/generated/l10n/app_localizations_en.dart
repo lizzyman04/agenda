@@ -345,7 +345,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recurringDeleted => 'Payment deleted';
+  String get recurringDeleted => 'Recurring entry deleted';
 
   @override
   String get gtdTitleHint => 'e.g. Send the proposal to the client';
@@ -735,7 +735,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addDebt => 'Add debt';
 
   @override
-  String get addRecurring => 'Add payment';
+  String get addRecurring => 'Add recurring entry';
 
   @override
   String get addContribution => 'Add contribution';
@@ -750,7 +750,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveDebt => 'Save debt';
 
   @override
-  String get saveRecurringPayment => 'Save payment';
+  String get saveRecurringPayment => 'Save';
 
   @override
   String get setBudgetLimit => 'Set limit';
@@ -783,10 +783,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyDebtsBody => 'Log amounts to pay or receive.';
 
   @override
-  String get emptyRecurring => 'No recurring payments';
+  String get emptyRecurring => 'Nothing recurring yet';
 
   @override
-  String get emptyRecurringBody => 'Add subscriptions and fixed bills.';
+  String get emptyRecurringBody =>
+      'Add your salary, subscriptions and regular bills.';
 
   @override
   String get emptyDashboard => 'No financial data';
@@ -1708,7 +1709,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newDebt => 'New debt';
 
   @override
-  String get newRecurring => 'New payment';
+  String get newRecurring => 'New recurring entry';
 
   @override
   String get editDebt => 'Edit debt';
@@ -1717,7 +1718,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editGoal => 'Edit goal';
 
   @override
-  String get editRecurring => 'Edit payment';
+  String get editRecurring => 'Edit recurring entry';
 
   @override
   String get fieldDate => 'Date';
@@ -1776,7 +1777,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentRemoved => 'Payment removed';
 
   @override
-  String get paymentHistory => 'Payments made';
+  String get paymentHistory => 'History';
 
   @override
   String get paymentOnTime => 'On time';
@@ -1929,11 +1930,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'The matrix separates the urgent from the important. Hold a task and drag it to where it belongs.';
 
   @override
-  String get introRecurringPaymentTitle => 'Bills without surprises';
+  String get introRecurringPaymentTitle =>
+      'Money that comes and goes every month';
 
   @override
   String get introRecurringPaymentBody =>
-      'Add rent, internet and subscriptions once. The reminder comes the day before each one is due.';
+      'Add your salary, rent and subscriptions once. AGENDA asks on the day and estimates what you will have at the end of the month.';
 
   @override
   String get introGoalTitle => 'Save with a goal';
@@ -2024,4 +2026,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get currencyPosition => 'Position';
+
+  @override
+  String get paymentIReceived => 'Received';
+
+  @override
+  String get dueOtherAmount => 'Another amount';
+
+  @override
+  String get dueNotYet => 'Not yet';
+
+  @override
+  String get dueIncomeToday => 'To receive today';
+
+  @override
+  String get dueBillToday => 'Due today';
+
+  @override
+  String get dueAskTomorrow => 'AGENDA will ask again tomorrow';
+
+  @override
+  String get restHeading => 'What about the rest?';
+
+  @override
+  String get restPending => 'Pending';
+
+  @override
+  String get restForgiven => 'Forgiven';
+
+  @override
+  String get nextIncome => 'Next income';
+
+  @override
+  String get estimateIncoming => 'Still to receive this month';
+
+  @override
+  String get estimateOutgoing => 'Still to pay this month';
+
+  @override
+  String get estimateMonthEnd => 'Estimated net worth at the end of the month';
+
+  @override
+  String get notifIncomeDueTitle => 'Money to receive tomorrow';
+
+  @override
+  String get notifPaymentAskTitle => 'Have you paid it?';
+
+  @override
+  String get notifIncomeAskTitle => 'Have you received it?';
+
+  @override
+  String dueAskAgainAt(String time) {
+    return 'AGENDA will ask again at $time';
+  }
+
+  @override
+  String restLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String restForgivenAmount(String amount) {
+    return '$amount forgiven';
+  }
+
+  @override
+  String changeUp(String amount) {
+    return '$amount more than last time';
+  }
+
+  @override
+  String changeDown(String amount) {
+    return '$amount less than last time';
+  }
+
+  @override
+  String paymentDaysEarly(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days early',
+      one: '1 day early',
+    );
+    return '$_temp0';
+  }
 }

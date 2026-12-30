@@ -50,6 +50,7 @@ class _HostState extends State<_Host> {
           const DashboardSummaryCard(
             balanceCents: 4825050,
             netWorthCents: 6000000,
+            estimate: (incomingCents: 400000, outgoingCents: 135000),
             locale: _pt,
           ),
           BudgetProgressBar(
@@ -102,6 +103,9 @@ void main() {
     const amounts = [
       '48.250,50',
       '60.000,00',
+      '4.000,00',
+      '1.350,00',
+      '62.650,00',
       '1.234,00',
       '5.678,00',
       '987,00',

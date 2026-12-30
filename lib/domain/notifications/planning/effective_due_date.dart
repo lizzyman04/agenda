@@ -47,6 +47,25 @@ DateTime paymentOccurrence(DateTime anchor, RecurringCycle cycle, int k) {
 DateTime dayBeforeAt9(DateTime due) =>
     DateTime(due.year, due.month, due.day - 1, AppConstants.dueReminderHour);
 
+/// When to ask whether [payment] was paid: when the user asked to be reminded,
+/// or else on the next due day, at the due reminder hour. Null when neither is
+/// after [now].
+DateTime? nextPaymentAskAt(RecurringPayment payment, DateTime now) {
+  final again = payment.askAgainAt;
+  if (again != null && again.isAfter(now)) return again;
+  for (var k = 0; k < maxPaymentSteps; k++) {
+    final due = paymentOccurrence(payment.nextDueDate, payment.cycle, k);
+    final ask = DateTime(
+      due.year,
+      due.month,
+      due.day,
+      AppConstants.dueReminderHour,
+    );
+    if (ask.isAfter(now)) return ask;
+  }
+  return null;
+}
+
 /// The next due date of [payment] whose reminder can still fire, or null.
 ///
 /// Computed in memory from the stored `nextDueDate` (D-15). The database is

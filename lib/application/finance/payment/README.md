@@ -6,7 +6,7 @@ Records payments of debts and recurring payments.
 
 | File | Lines | Role |
 |------|------:|------|
-| `payment_recorder.dart` | 83 | `PaymentRecorder`: adds or takes back a payment of a debt or a recurring payment |
+| `payment_recorder.dart` | 111 | `PaymentRecorder`: adds or takes back a payment of a debt or a recurring entry, and puts off asking about one |
 | `payment_ledger.dart` | 92 | `PaymentLedger`: keeps the payment and its transaction in step |
 
 ## Conventions in this slice

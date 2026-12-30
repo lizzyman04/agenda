@@ -97,37 +97,30 @@ class HomeDashboardCubit extends Cubit<HomeDashboardState> {
     final debts = _unwrap(debtsResult);
     if (debts == null) return;
 
-    final debtTotal = computeDebtTotal(debts);
-    final netWorth = computeNetWorth(
-      balanceCents: balance,
-      goalsSavedTotalCents: goalsSavedTotal,
-      debtTotalCents: debtTotal,
-    );
-
-    final categorySpend = computeCategorySpend(
-      allTx,
-      year: _selectedMonth.year,
-      month: _selectedMonth.month,
-    );
-
     final recurring = _unwrap(await _recurringRepository.getPayments());
     if (isClosed || recurring == null) return;
 
     // Category labels for chart display
-    final catResult = await _categoryRepository.getAll();
-    if (isClosed) return;
-    final categories = _unwrap(catResult);
-    if (categories == null) return;
+    final categories = _unwrap(await _categoryRepository.getAll());
+    if (isClosed || categories == null) return;
 
     // A newer reload is running and has read fresher data.
     if (reload != _lastReload) return;
 
     emit(HomeDashboardLoaded(
       balanceCents: balance,
-      netWorthCents: netWorth,
+      netWorthCents: computeNetWorth(
+        balanceCents: balance,
+        goalsSavedTotalCents: goalsSavedTotal,
+        debtTotalCents: computeDebtTotal(debts),
+      ),
       estimate: estimateMonth(recurring, DateTime.now()),
       selectedMonth: _selectedMonth,
-      categorySpend: categorySpend,
+      categorySpend: computeCategorySpend(
+        allTx,
+        year: _selectedMonth.year,
+        month: _selectedMonth.month,
+      ),
       categories: categories,
     ));
   }

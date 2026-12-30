@@ -57,6 +57,8 @@ class RecurringPaymentCard extends StatelessWidget {
                           ).format(payment.nextDueDate),
                         ),
                 subtitleColor: late ? AgendaColors.of(context).bad : null,
+                amountColor:
+                    payment.isIncome ? AgendaColors.of(context).ok : null,
                 amount: shownAmount(context, payment.amountCents, locale),
                 onTap: onTap,
               ),

@@ -1,12 +1,14 @@
 # presentation/finance/payments
 
-The pages of one debt and one recurring payment, and the payments made on them.
+The pages of one debt and one recurring bill or income, and the payments made on them.
 
 ## Files
 
 | File | Lines | Role |
 |------|------:|------|
-| `payment_actions.dart` | 131 | `payDebt`, `payRecurring` and taking a payment back: ask, record through `PaymentRecorder`, offer undo |
+| `payment_actions.dart` | 105 | `payDebt`, `payRecurring` and taking a payment back: ask, record through `PaymentRecorder`, offer undo |
+| `payment_apply.dart` | 52 | Runs a change with a message and undo, and finds its category |
+| `due_actions.dart` | 48 | `confirmDue` and `putOffDue`, the one-tap answers of the card on Hoje |
 
 `screens/` holds the two pages and `widgets/` their pieces; each has its README.
 

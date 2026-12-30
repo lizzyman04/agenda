@@ -30,6 +30,7 @@ class DashboardFigures extends StatelessWidget {
         DashboardSummaryCard(
           balanceCents: state.balanceCents,
           netWorthCents: state.netWorthCents,
+          estimate: state.estimate,
           locale: locale,
         ),
         const SizedBox(height: 24),

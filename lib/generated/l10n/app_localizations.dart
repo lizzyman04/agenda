@@ -738,7 +738,7 @@ abstract class AppLocalizations {
   /// Etiqueta: Pagamento excluído
   ///
   /// In pt_BR, this message translates to:
-  /// **'Pagamento excluído'**
+  /// **'Recorrência excluída'**
   String get recurringDeleted;
 
   /// Etiqueta: ex.: Enviar a proposta para o cliente
@@ -1482,7 +1482,7 @@ abstract class AppLocalizations {
   /// Tooltip do FAB na tela de pagamentos recorrentes
   ///
   /// In pt_BR, this message translates to:
-  /// **'Adicionar pagamento'**
+  /// **'Adicionar recorrência'**
   String get addRecurring;
 
   /// Botão de adicionar contribuição na tela de detalhe do objetivo
@@ -1512,7 +1512,7 @@ abstract class AppLocalizations {
   /// Rótulo do FilledButton na AppBar do formulário de pagamento recorrente
   ///
   /// In pt_BR, this message translates to:
-  /// **'Salvar pagamento'**
+  /// **'Salvar'**
   String get saveRecurringPayment;
 
   /// Botão de salvar no BottomSheet de orçamento
@@ -1578,13 +1578,13 @@ abstract class AppLocalizations {
   /// Título do estado vazio na tela de pagamentos recorrentes
   ///
   /// In pt_BR, this message translates to:
-  /// **'Sem pagamentos recorrentes'**
+  /// **'Nada recorrente ainda'**
   String get emptyRecurring;
 
   /// Corpo do estado vazio na tela de pagamentos recorrentes
   ///
   /// In pt_BR, this message translates to:
-  /// **'Adicione assinaturas e contas fixas.'**
+  /// **'Adicione salário, assinaturas e contas fixas.'**
   String get emptyRecurringBody;
 
   /// Título do estado vazio no painel de finanças
@@ -3126,7 +3126,7 @@ abstract class AppLocalizations {
   /// No description provided for @newRecurring.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Novo pagamento'**
+  /// **'Nova recorrência'**
   String get newRecurring;
 
   /// No description provided for @editDebt.
@@ -3144,7 +3144,7 @@ abstract class AppLocalizations {
   /// No description provided for @editRecurring.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Editar pagamento'**
+  /// **'Editar recorrência'**
   String get editRecurring;
 
   /// No description provided for @fieldDate.
@@ -3252,7 +3252,7 @@ abstract class AppLocalizations {
   /// No description provided for @paymentHistory.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Pagamentos feitos'**
+  /// **'Histórico'**
   String get paymentHistory;
 
   /// No description provided for @paymentOnTime.
@@ -3486,13 +3486,13 @@ abstract class AppLocalizations {
   /// No description provided for @introRecurringPaymentTitle.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Contas sem surpresas'**
+  /// **'O dinheiro que entra e sai todo mês'**
   String get introRecurringPaymentTitle;
 
   /// No description provided for @introRecurringPaymentBody.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Cadastre aluguel, internet e assinaturas uma vez só. O lembrete chega um dia antes de cada vencimento.'**
+  /// **'Cadastre salário, aluguel e assinaturas uma vez só. O AGENDA pergunta no dia e estima quanto você terá no fim do mês.'**
   String get introRecurringPaymentBody;
 
   /// No description provided for @introGoalTitle.
@@ -3650,6 +3650,138 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Posição'**
   String get currencyPosition;
+
+  /// No description provided for @paymentIReceived.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Recebi'**
+  String get paymentIReceived;
+
+  /// No description provided for @dueOtherAmount.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Outro valor'**
+  String get dueOtherAmount;
+
+  /// No description provided for @dueNotYet.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Ainda não'**
+  String get dueNotYet;
+
+  /// No description provided for @dueIncomeToday.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'A receber hoje'**
+  String get dueIncomeToday;
+
+  /// No description provided for @dueBillToday.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Vence hoje'**
+  String get dueBillToday;
+
+  /// No description provided for @dueAskTomorrow.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'O AGENDA pergunta de novo amanhã'**
+  String get dueAskTomorrow;
+
+  /// No description provided for @restHeading.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'E o resto?'**
+  String get restHeading;
+
+  /// No description provided for @restPending.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Pendente'**
+  String get restPending;
+
+  /// No description provided for @restForgiven.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Perdoado'**
+  String get restForgiven;
+
+  /// No description provided for @nextIncome.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Próximo recebimento'**
+  String get nextIncome;
+
+  /// No description provided for @estimateIncoming.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Ainda a receber este mês'**
+  String get estimateIncoming;
+
+  /// No description provided for @estimateOutgoing.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Ainda a pagar este mês'**
+  String get estimateOutgoing;
+
+  /// No description provided for @estimateMonthEnd.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Patrimônio estimado no fim do mês'**
+  String get estimateMonthEnd;
+
+  /// No description provided for @notifIncomeDueTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Dinheiro a receber amanhã'**
+  String get notifIncomeDueTitle;
+
+  /// No description provided for @notifPaymentAskTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Você já pagou?'**
+  String get notifPaymentAskTitle;
+
+  /// No description provided for @notifIncomeAskTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Você já recebeu?'**
+  String get notifIncomeAskTitle;
+
+  /// No description provided for @dueAskAgainAt.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'O AGENDA pergunta de novo às {time}'**
+  String dueAskAgainAt(String time);
+
+  /// No description provided for @restLeft.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Faltam {amount}'**
+  String restLeft(String amount);
+
+  /// No description provided for @restForgivenAmount.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{amount} perdoados'**
+  String restForgivenAmount(String amount);
+
+  /// No description provided for @changeUp.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{amount} a mais que na última vez'**
+  String changeUp(String amount);
+
+  /// No description provided for @changeDown.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{amount} a menos que na última vez'**
+  String changeDown(String amount);
+
+  /// No description provided for @paymentDaysEarly.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{days, plural, =1{1 dia antes do prazo} other{{days} dias antes do prazo}}'**
+  String paymentDaysEarly(int days);
 }
 
 class _AppLocalizationsDelegate

@@ -7,6 +7,7 @@ import 'package:agenda/domain/finance/category/transaction_category.dart';
 import 'package:agenda/domain/finance/category/transaction_category_repository.dart';
 import 'package:agenda/domain/finance/recurring/recurring_cycle.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
+import 'package:agenda/domain/finance/transaction/transaction_type.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/recurring_payment_form_logic.dart';
 import 'package:agenda/presentation/finance/widgets/form/amount_field.dart';
@@ -14,11 +15,12 @@ import 'package:agenda/presentation/finance/widgets/form/category_strip.dart';
 import 'package:agenda/presentation/finance/widgets/form/date_pills.dart';
 import 'package:agenda/presentation/finance/widgets/form/finance_form_page.dart';
 import 'package:agenda/presentation/finance/widgets/recurring/cycle_name.dart';
+import 'package:agenda/presentation/shared/widgets/view_switcher.dart';
 import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Creates or edits a recurring payment.
+/// Creates or edits a recurring bill or income.
 class RecurringPaymentFormScreen extends StatefulWidget {
   const RecurringPaymentFormScreen({super.key, this.payment});
 
@@ -35,6 +37,7 @@ class _RecurringPaymentFormScreenState
   late final TextEditingController _amount;
   late RecurringCycle _cycle;
   late DateTime _nextDueDate;
+  late bool _isIncome;
   int? _categoryId;
   List<TransactionCategory> _categories = [];
 
@@ -48,6 +51,7 @@ class _RecurringPaymentFormScreenState
     );
     _cycle = payment?.cycle ?? RecurringCycle.monthly;
     _nextDueDate = payment?.nextDueDate ?? dayFromToday(days: 30);
+    _isIncome = payment?.isIncome ?? false;
     _categoryId = payment?.categoryId;
     unawaited(_loadCategories());
   }
@@ -60,10 +64,21 @@ class _RecurringPaymentFormScreenState
   }
 
   Future<void> _loadCategories() async {
-    final categories = await loadExpenseCategories(
+    final income = _isIncome;
+    final categories = await loadCategories(
       getIt<TransactionCategoryRepository>(),
+      income ? TransactionType.income : TransactionType.expense,
     );
-    if (mounted) setState(() => _categories = categories);
+    if (!mounted || income != _isIncome) return;
+    setState(() => _categories = categories);
+  }
+
+  void _setIncome(bool income) {
+    setState(() {
+      _isIncome = income;
+      _categoryId = null;
+    });
+    unawaited(_loadCategories());
   }
 
   Future<bool> _save() {
@@ -74,6 +89,7 @@ class _RecurringPaymentFormScreenState
       original: original,
       title: _title.text.trim(),
       amountCents: parseAmountCentsOrNull(_amount.text)!,
+      isIncome: _isIncome,
       categoryId: _categoryId!,
       cycle: _cycle,
       nextDueDate: _nextDueDate,
@@ -92,6 +108,12 @@ class _RecurringPaymentFormScreenState
       saveLabel: l10n.saveRecurringPayment,
       onSave: _save,
       children: [
+        ViewSwitcher<bool>(
+          options: {false: l10n.expense, true: l10n.income},
+          selected: _isIncome,
+          onSelected: _setIncome,
+        ),
+        const SizedBox(height: 12),
         FormInput(
           controller: _title,
           label: l10n.fieldTitle,
@@ -115,7 +137,7 @@ class _RecurringPaymentFormScreenState
           onSelected: (value) => setState(() => _cycle = value),
         ),
         DatePills(
-          heading: l10n.nextDue,
+          heading: _isIncome ? l10n.nextIncome : l10n.nextDue,
           presets: comingDays(l10n),
           date: _nextDueDate,
           first: dayFromToday(),

@@ -9,15 +9,14 @@ import 'package:agenda/domain/finance/transaction/transaction_type.dart';
 /// and `_save` methods, so the screen widget can stay under the
 /// architecture line-count limit.
 
-/// Loads the expense-only categories used by the recurring payment form.
+/// Loads the categories of [type] used by the form.
 ///
-/// Returns an empty list on failure, matching the previous inline
-/// behavior where `_expenseCategories` was left untouched (and therefore
-/// still `[]`) if the repository call did not return [Success].
-Future<List<TransactionCategory>> loadExpenseCategories(
+/// Returns an empty list on failure.
+Future<List<TransactionCategory>> loadCategories(
   TransactionCategoryRepository repo,
+  TransactionType type,
 ) async {
-  final result = await repo.getByType(TransactionType.expense);
+  final result = await repo.getByType(type);
   if (result is Success<List<TransactionCategory>>) {
     return result.value;
   }
@@ -32,6 +31,7 @@ RecurringPayment buildRecurringPaymentToSave({
   required RecurringPayment? original,
   required String title,
   required int amountCents,
+  required bool isIncome,
   required int categoryId,
   required RecurringCycle cycle,
   required DateTime nextDueDate,
@@ -41,6 +41,7 @@ RecurringPayment buildRecurringPaymentToSave({
     return original.copyWith(
       title: title,
       amountCents: amountCents,
+      isIncome: isIncome,
       categoryId: categoryId,
       cycle: cycle,
       nextDueDate: nextDueDate,
@@ -51,6 +52,7 @@ RecurringPayment buildRecurringPaymentToSave({
     id: 0,
     title: title,
     amountCents: amountCents,
+    isIncome: isIncome,
     categoryId: categoryId,
     cycle: cycle,
     nextDueDate: nextDueDate,

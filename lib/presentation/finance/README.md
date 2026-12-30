@@ -35,7 +35,7 @@ Every subdirectory has its own README with a file/role table.
 |------|------:|------|
 | `transaction_form_logic.dart` | 90 | Loads the categories and open goals, builds the `Transaction` to save and resolves a category name |
 | `transaction_form_model.dart` | 42 | `TransactionFormModel`: what is filled in on the transaction form, apart from the note |
-| `recurring_payment_form_logic.dart` | 61 | Loads the expense categories and builds the `RecurringPayment` to save |
+| `recurring_payment_form_logic.dart` | 63 | Loads the categories of a type and builds the `RecurringPayment` to save |
 | `debt_form_logic.dart` | 46 | Builds the `Debt` to persist from validated field values, including the `isPaid: false` create-default |
 | `goal_form_logic.dart` | 36 | Builds the `SavingsGoal` to persist — a brand-new goal on create, a `copyWith` of the original on edit |
 

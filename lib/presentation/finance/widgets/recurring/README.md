@@ -10,7 +10,7 @@ Render recurring payments. The form is made of the pieces in `../form/`.
 
 | File | Lines | Role |
 |------|------:|------|
-| `recurring_payment_card.dart` | 77 | One recurring payment with the switch that pauses it; a paused one is dimmed, its switch is not |
+| `recurring_payment_card.dart` | 79 | One recurring payment with the switch that pauses it; a paused one is dimmed, its switch is not |
 | `cycle_name.dart` | 15 | The name of a cycle, for the row and the form |
 
 ## Conventions in this slice

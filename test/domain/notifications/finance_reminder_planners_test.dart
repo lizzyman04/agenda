@@ -36,7 +36,11 @@ RecurringPayment _payment({
   bool isActive = true,
   DateTime? deletedAt,
   DateTime? due,
+  bool isIncome = false,
+  DateTime? askAgainAt,
 }) => RecurringPayment(
+  isIncome: isIncome,
+  askAgainAt: askAgainAt,
   id: id,
   title: 'Netflix',
   amountCents: 100,
@@ -124,23 +128,45 @@ void main() {
   group('PaymentReminderPlanner', () {
     const planner = PaymentReminderPlanner();
 
-    test('active payment gets exactly one entry', () {
+    test('reminds the day before and asks on the day', () {
       final out = planner.plan(_input(payments: [_payment()]));
-      expect(out, hasLength(1));
-      final e = out.single;
-      expect(e.kind, NotificationKind.recurringPayment);
-      expect(e.subject, 'Netflix');
-      expect(e.id, notificationId(base: 20, entityId: 5, type: 1));
-      expect(
-        [e.fireAt.month, e.fireAt.day, e.fireAt.hour],
-        [10, 19, 9],
+      expect(out.map((e) => e.kind).toSet(), {
+        NotificationKind.recurringPayment,
+      });
+      expect(out.map((e) => e.subject).toSet(), {'Netflix'});
+      expect(out.map((e) => e.id), [
+        notificationId(base: 20, entityId: 5, type: 1),
+        notificationId(base: 20, entityId: 5, type: 6),
+      ]);
+      expect(out.map((e) => e.fireAt), [
+        DateTime(2026, 10, 19, 9),
+        DateTime(2026, 10, 20, 9),
+      ]);
+      expect(out.map((e) => e.variant), [0, 2]);
+    });
+
+    test('an income has its own words', () {
+      final out = planner.plan(_input(payments: [_payment(isIncome: true)]));
+      expect(out.map((e) => e.variant), [1, 3]);
+    });
+
+    test('"not yet" asks again at that time', () {
+      final again = DateTime(2026, 10, 12, 23);
+      final out = planner.plan(
+        _input(
+          payments: [
+            _payment(due: DateTime(2026, 10, 12), askAgainAt: again),
+          ],
+        ),
       );
+      expect(out.last.fireAt, again);
     });
 
     test('a past stored due date advances in memory only', () {
       final payment = _payment(due: DateTime(2026, 8, 20));
       final out = planner.plan(_input(payments: [payment]));
-      expect(out.single.fireAt, DateTime(2026, 10, 19, 9));
+      expect(out.first.fireAt, DateTime(2026, 10, 19, 9));
+      expect(out.last.fireAt, DateTime(2026, 10, 20, 9));
       expect(payment.nextDueDate, DateTime(2026, 8, 20));
     });
 

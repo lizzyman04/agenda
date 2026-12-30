@@ -166,8 +166,12 @@ void main() {
       MultiBlocProvider(
         key: UniqueKey(),
         providers: [
-          BlocProvider(create: (_) => DebtCubit(debts, transactions)..start().ignore()),
-          BlocProvider(create: (_) => RecurringPaymentCubit(bills)..start().ignore()),
+          BlocProvider(
+            create: (_) => DebtCubit(debts, transactions)..start().ignore(),
+          ),
+          BlocProvider(
+            create: (_) => RecurringPaymentCubit(bills)..start().ignore(),
+          ),
         ],
         child: MaterialApp(
           theme: theme ?? AgendaTheme.light,
@@ -240,6 +244,33 @@ void main() {
     expect(transactions.rows, isEmpty);
     expect(find.text(l10n.paymentHistory), findsOneWidget);
     expect(find.textContaining('10 de fev. de 2027'), findsOneWidget);
+  });
+
+  testWidgets('a part of an income leaves the rest pending or lets it go', (
+    tester,
+  ) async {
+    bills.bill = bills.bill.copyWith(isIncome: true, amountCents: 200000);
+    final l10n = await pump(tester, const RecurringDetailScreen(paymentId: 1));
+    Future<void> receive(String amount, String rest) async {
+      await tester.tap(find.text('Recebi'));
+      await tester.pumpAndSettle();
+      expect(find.text(rest), findsNothing);
+      await tester.enterText(find.byType(TextField), amount);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(rest));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.paymentRecordReceived));
+      await tester.pumpAndSettle();
+    }
+
+    await receive('1500', l10n.restPending);
+    expect(bills.bill.nextDueDate, DateTime(2027, 1, 10));
+    expect(transactions.rows.single.type, TransactionType.income);
+    expect(find.textContaining('Faltam MT 500,00'), findsWidgets);
+
+    await receive('300', l10n.restForgiven);
+    expect(bills.bill.nextDueDate, DateTime(2027, 2, 10));
+    expect(find.textContaining('MT 200,00 perdoados'), findsOneWidget);
   });
 
   testWidgets('a swipe takes a payment back', (tester) async {

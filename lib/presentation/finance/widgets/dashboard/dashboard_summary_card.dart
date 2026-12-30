@@ -1,6 +1,7 @@
 import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:agenda/config/theme/agenda_type.dart';
+import 'package:agenda/domain/finance/recurring/month_estimate.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +18,7 @@ class DashboardSummaryCard extends StatelessWidget {
     required this.balanceCents,
     required this.netWorthCents,
     required this.locale,
+    this.estimate = (incomingCents: 0, outgoingCents: 0),
     super.key,
   });
 
@@ -26,6 +28,9 @@ class DashboardSummaryCard extends StatelessWidget {
   /// Net worth (D-08) shown below the balance.
   final int netWorthCents;
 
+  /// What recurring entries still bring and cost this month. Shown when
+  /// there is any.
+  final MonthEstimate estimate;
 
   /// Locale used by [shownAmount] for separators.
   final Locale locale;
@@ -36,6 +41,19 @@ class DashboardSummaryCard extends StatelessWidget {
     final colors = AgendaColors.of(context);
     final l10n = AppLocalizations.of(context);
     final ink = colors.onFill;
+
+    String money(int cents) => shownAmount(context, cents, locale);
+    Widget line(String label, int cents) => Wrap(
+      spacing: 8,
+      children: [
+        Text(label, style: text.bodyMedium?.copyWith(color: ink)),
+        Text(
+          money(cents),
+          style: agendaNumbers(text.bodyMedium!.copyWith(color: ink)),
+        ),
+      ],
+    );
+    final (:incomingCents, :outgoingCents) = estimate;
 
     return Container(
       width: double.infinity,
@@ -61,19 +79,21 @@ class DashboardSummaryCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            children: [
-              Text(
-                l10n.netWorth,
-                style: text.bodyMedium?.copyWith(color: ink),
-              ),
-              Text(
-                shownAmount(context, netWorthCents, locale),
-                style: agendaNumbers(text.bodyMedium!.copyWith(color: ink)),
-              ),
-            ],
-          ),
+          line(l10n.netWorth, netWorthCents),
+          if (incomingCents + outgoingCents > 0) ...[
+            Divider(height: 24, color: ink.withValues(alpha: 0.25)),
+            if (incomingCents > 0) line(l10n.estimateIncoming, incomingCents),
+            if (outgoingCents > 0) line(l10n.estimateOutgoing, outgoingCents),
+            const SizedBox(height: 4),
+            Text(
+              l10n.estimateMonthEnd,
+              style: text.bodyMedium?.copyWith(color: ink),
+            ),
+            Text(
+              money(netWorthCents + incomingCents - outgoingCents),
+              style: agendaNumbers(text.titleLarge!.copyWith(color: ink)),
+            ),
+          ],
         ],
       ),
     );

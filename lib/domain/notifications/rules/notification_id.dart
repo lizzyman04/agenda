@@ -12,6 +12,7 @@ abstract final class NotificationIdTypes {
   static const int budget80 = 3;
   static const int budget100 = 4;
   static const int goalImmediate = 5;
+  static const int paymentAsk = 6;
   static const int briefing = 0;
   static const int quote = 1;
 }

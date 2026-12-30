@@ -35,7 +35,8 @@ final class PlannedNotification extends Equatable {
   /// Briefing task count or budget percentage.
   final int count;
 
-  /// Debt direction (0 toPay, 1 toReceive) or task kind (0 before a
+  /// Debt direction (0 toPay, 1 toReceive), recurring entry (0 bill and 1
+  /// income the day before, 2 and 3 to ask about them) or task kind (0 before a
   /// timed task, 1 date only, 2 at the time of a timed task).
   final int variant;
 

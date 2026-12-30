@@ -7,9 +7,14 @@ import 'package:agenda/presentation/finance/widgets/form/amount_field.dart';
 import 'package:agenda/presentation/finance/widgets/form/category_strip.dart';
 import 'package:agenda/presentation/finance/widgets/form/date_pills.dart';
 import 'package:agenda/presentation/finance/widgets/form/finance_sheet.dart';
+import 'package:agenda/presentation/shared/widgets/view_switcher.dart';
+import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
 import 'package:flutter/material.dart';
 
-/// Pops with a [PaymentEntry]; the caller saves it once the sheet has closed.
+/// The payment typed, and whether what is missing is still to come.
+typedef PayAnswer = ({PaymentEntry entry, bool restPending});
+
+/// Pops with a [PayAnswer]; the caller saves it once the sheet has closed.
 class PaySheet extends StatefulWidget {
   const PaySheet({
     required this.title,
@@ -18,6 +23,7 @@ class PaySheet extends StatefulWidget {
     required this.type,
     required this.categories,
     this.categoryId,
+    this.asksForRest = false,
     super.key,
   });
 
@@ -34,6 +40,9 @@ class PaySheet extends StatefulWidget {
   final List<TransactionCategory> categories;
   final int? categoryId;
 
+  /// Asks what happens to the rest when less than [amountCents] is typed.
+  final bool asksForRest;
+
   @override
   State<PaySheet> createState() => _PaySheetState();
 }
@@ -45,6 +54,18 @@ class _PaySheetState extends State<PaySheet> {
   late int? _categoryId = widget.categoryId;
   late bool _book = widget.categories.isNotEmpty;
   DateTime _date = dayFromToday();
+  bool _restPending = true;
+
+  bool get _hasRest =>
+      widget.asksForRest &&
+      (parseAmountCentsOrNull(_amount.text) ?? widget.amountCents) <
+          widget.amountCents;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.asksForRest) _amount.addListener(() => setState(() {}));
+  }
 
   @override
   void dispose() {
@@ -52,10 +73,13 @@ class _PaySheetState extends State<PaySheet> {
     super.dispose();
   }
 
-  void _submit() => Navigator.of(context).pop<PaymentEntry>((
-    amountCents: parseAmountCentsOrNull(_amount.text)!,
-    date: _date,
-    categoryId: _book ? _categoryId : null,
+  void _submit() => Navigator.of(context).pop<PayAnswer>((
+    entry: (
+      amountCents: parseAmountCentsOrNull(_amount.text)!,
+      date: _date,
+      categoryId: _book ? _categoryId : null,
+    ),
+    restPending: _hasRest && _restPending,
   ));
 
   @override
@@ -67,6 +91,14 @@ class _PaySheetState extends State<PaySheet> {
       onSubmit: _submit,
       children: [
         AmountField(controller: _amount),
+        if (_hasRest) ...[
+          FormHeading(l10n.restHeading),
+          ViewSwitcher<bool>(
+            options: {true: l10n.restPending, false: l10n.restForgiven},
+            selected: _restPending,
+            onSelected: (pending) => setState(() => _restPending = pending),
+          ),
+        ],
         DatePills(
           heading: l10n.fieldDate,
           presets: [
