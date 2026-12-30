@@ -7,6 +7,7 @@ import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/presentation/tasks/form/gtd/gtd_models.dart';
 import 'package:agenda/presentation/tasks/form/task_form_fields_model.dart';
+import 'package:agenda/presentation/tasks/form/task_form_values.dart';
 
 /// Loads active goals/debts and resolves titles for any already-linked ids.
 Future<FinanceLinksSnapshot> loadFinanceLinks(
@@ -54,12 +55,10 @@ Item buildFormItem({
     return item.copyWith(
       title: title,
       description: description,
-      type: item.type == ItemType.subtask ? item.type : fields.itemType,
-      // Invariant: only subtasks may carry a parentId. A non-subtask item
-      // must have parentId == null, otherwise updateItem's guard rejects the
-      // save. Clearing it here lets the form recover any legacy item whose
-      // type is not subtask but still holds a stale parentId.
-      parentId: item.type == ItemType.subtask ? item.parentId : null,
+      type: fields.savedType,
+      // Only subtasks may carry a parentId; the repository refuses others.
+      parentId:
+          fields.savedType == ItemType.subtask ? fields.parentId : null,
       priority: fields.priority, sizeCategory: fields.sizeCategory,
       isUrgent: fields.isUrgent, isImportant: fields.isImportant,
       isNextAction: fields.isNextAction,
@@ -72,7 +71,8 @@ Item buildFormItem({
     );
   }
   return Item(
-    id: 0, type: fields.itemType, title: title, description: description,
+    id: 0, type: fields.savedType, title: title, description: description,
+    parentId: fields.savedType == ItemType.subtask ? fields.parentId : null,
     priority: fields.priority, sizeCategory: fields.sizeCategory,
     isUrgent: fields.isUrgent, isImportant: fields.isImportant,
     isNextAction: fields.isNextAction,

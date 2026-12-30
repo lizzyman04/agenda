@@ -8,6 +8,7 @@ import 'package:agenda/core/failures/result.dart';
 import 'package:agenda/domain/finance/debt/debt_repository.dart';
 import 'package:agenda/domain/finance/goal/goal_repository.dart';
 import 'package:agenda/domain/tasks/item.dart';
+import 'package:agenda/domain/tasks/item_repository.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/domain/tasks/size_category.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
@@ -21,6 +22,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../support/app_fonts.dart';
+import '../../support/fake_projects.dart';
 import '../../support/screen_check.dart';
 
 class _Tasks extends MockCubit<TaskListState> implements TaskListCubit {}
@@ -81,6 +83,7 @@ void main() {
     when(debts.getDebts).thenAnswer((_) async => const Success([]));
     getIt
       ..registerSingleton<GoalRepository>(goals)
+      ..registerSingleton<ItemRepository>(fakeProjects())
       ..registerSingleton<DebtRepository>(debts);
     addTearDown(getIt.reset);
     when(() => tasks.state).thenReturn(const TaskListLoaded(items: []));
@@ -89,7 +92,6 @@ void main() {
     when(() => tasks.softDelete(any())).thenAnswer((_) async {});
     when(() => project.state).thenReturn(_project);
     when(() => project.loadProject(any())).thenAnswer((_) async {});
-    when(() => project.toggleSubtask(any())).thenAnswer((_) async {});
     when(() => project.deleteSubtask(any())).thenAnswer((_) async {});
     when(() => project.restoreSubtask(any())).thenAnswer((_) async {});
   });
@@ -169,9 +171,44 @@ void main() {
       lessThan(tester.getTopLeft(find.text(_done.title)).dy),
     );
     await tester.tap(find.bySemanticsLabel(l10n.todayReopen(_done.title)));
-    verify(() => project.toggleSubtask(_done)).called(1);
+    final back =
+        verify(() => tasks.updateItem(captureAny())).captured.single as Item;
+    expect(back.isCompleted, isFalse);
+    await tester.tap(find.bySemanticsLabel(l10n.todayComplete(_open.title)));
+    // Through the task list, which creates the next date of a recurring one.
+    verify(() => tasks.completeItem(_open)).called(1);
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+  });
+
+  testWidgets('a new subtask gets the whole form, in its project', (
+    tester,
+  ) async {
+    await getIt.unregister<ItemRepository>();
+    getIt.registerSingleton<ItemRepository>(
+      fakeProjects([_project.project]),
+    );
+    when(() => tasks.createItem(any())).thenAnswer((_) async => true);
+    final l10n = await pump(
+      tester,
+      const ProjectScreen(projectId: 10),
+      size: const Size(375, 2400),
+    );
+    await tester.tap(find.text(l10n.addSubtask));
+    await tester.pumpAndSettle();
+    expect(find.text('Renovar a cozinha'), findsOneWidget);
+    expect(find.text(l10n.typeTask), findsNothing);
+
+    await tester.enterText(find.byType(TextFormField).first, 'Pintar');
+    await tester.tap(find.text(l10n.gtdDeadlineTomorrow));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.saveButton));
+    await tester.pumpAndSettle();
+    final saved =
+        verify(() => tasks.createItem(captureAny())).captured.single as Item;
+    expect(saved.type, ItemType.subtask);
+    expect(saved.parentId, 10);
+    expect(saved.dueDate, isNotNull);
   });
 
   testWidgets('a subtask opens, and a deleted one comes back', (tester) async {

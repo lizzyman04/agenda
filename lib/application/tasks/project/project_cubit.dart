@@ -4,7 +4,6 @@ import 'package:agenda/application/tasks/project/project_state.dart';
 import 'package:agenda/core/failures/result.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_repository.dart';
-import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
@@ -40,49 +39,6 @@ class ProjectCubit extends Cubit<ProjectState> {
         project = value;
     }
     await _refreshSubtasks(project);
-  }
-
-  /// Creates a new subtask under [projectId] (TASK-02).
-  Future<void> addSubtask({
-    required int projectId,
-    required String title,
-    String? description,
-  }) async {
-    final now = DateTime.now();
-    final subtask = Item(
-      id: 0,
-      type: ItemType.subtask,
-      title: title,
-      description: description,
-      parentId: projectId,
-      createdAt: now,
-      updatedAt: now,
-    );
-    final result = await _repository.createItem(subtask);
-    if (result is Err<Item>) {
-      emit(ProjectError(result.failure));
-      return;
-    }
-    if (state case ProjectLoaded(:final project)) {
-      await _refreshSubtasks(project);
-    }
-  }
-
-  /// Completes a subtask, or opens it again (TASK-06).
-  Future<void> toggleSubtask(Item subtask) async {
-    final updated = subtask.copyWith(
-      isCompleted: !subtask.isCompleted,
-      completedAt: subtask.isCompleted ? null : DateTime.now(),
-      updatedAt: DateTime.now(),
-    );
-    final result = await _repository.updateItem(updated);
-    if (result is Err<Item>) {
-      emit(ProjectError(result.failure));
-      return;
-    }
-    if (state case ProjectLoaded(:final project)) {
-      await _refreshSubtasks(project);
-    }
   }
 
   /// Soft-deletes a subtask and refreshes the rollup (TASK-05).

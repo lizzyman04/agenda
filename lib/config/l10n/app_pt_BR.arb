@@ -160,10 +160,6 @@
   "@addSubtask": {
     "description": "Rótulo para o FAB/botão de adicionar subtarefa"
   },
-  "subtaskTitleHint": "Título da subtarefa",
-  "@subtaskTitleHint": {
-    "description": "Texto de dica no campo de texto da folha de adicionar subtarefa"
-  },
   "priorityLow": "Baixa",
   "@priorityLow": {"description": "Prioridade: baixa"},
   "priorityMedium": "Média",
@@ -1454,5 +1450,13 @@
   "changeDown": "{amount} a menos que na última vez",
   "@changeDown": {"placeholders": {"amount": {"type": "String"}}},
   "paymentDaysEarly": "{days, plural, =1{1 dia antes do prazo} other{{days} dias antes do prazo}}",
-  "@paymentDaysEarly": {"placeholders": {"days": {"type": "int"}}}
+  "@paymentDaysEarly": {"placeholders": {"days": {"type": "int"}}},
+  "formLinks": "Faz parte de",
+  "@formLinks": {},
+  "projectNone": "Sem projeto",
+  "@projectNone": {},
+  "projectPick": "Escolher projeto",
+  "@projectPick": {},
+  "linkGoalOrDebt": "Objetivo ou dívida",
+  "@linkGoalOrDebt": {}
 }

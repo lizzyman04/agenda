@@ -7,7 +7,6 @@ import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/task_actions.dart';
 import 'package:agenda/presentation/tasks/task_delete.dart';
 import 'package:agenda/presentation/tasks/task_routes.dart';
-import 'package:agenda/presentation/tasks/widgets/add_subtask_sheet.dart';
 import 'package:agenda/presentation/tasks/widgets/project_header.dart';
 import 'package:agenda/presentation/tasks/widgets/task_card.dart';
 import 'package:agenda/presentation/today/widgets/empty_slot.dart';
@@ -31,17 +30,13 @@ class _ProjectScreenState extends State<ProjectScreen> {
     unawaited(context.read<ProjectCubit>().loadProject(widget.projectId));
   }
 
-  void _add() {
-    final cubit = context.read<ProjectCubit>();
-    unawaited(
-      showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        builder:
-            (_) => AddSubtaskSheet(projectId: widget.projectId, cubit: cubit),
-      ),
-    );
+  void _add() =>
+      openTaskForm(context, draft: subtaskDraft(widget.projectId));
+
+  /// A finished recurring task stays finished: its next date exists.
+  void _toggle(Item subtask) {
+    if (subtask.isCompleted && subtask.recurrenceRule != null) return;
+    toggleTask(context, subtask);
   }
 
   Future<void> _delete(Item subtask) async {
@@ -61,8 +56,7 @@ class _ProjectScreenState extends State<ProjectScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final cubit = context.watch<ProjectCubit>();
-    final state = cubit.state;
+    final state = context.watch<ProjectCubit>().state;
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.projectScreenTitle),
@@ -100,7 +94,7 @@ class _ProjectScreenState extends State<ProjectScreen> {
                 padding: const EdgeInsets.only(bottom: 8),
                 child: TaskCard(
                   item: subtask,
-                  onComplete: () => unawaited(cubit.toggleSubtask(subtask)),
+                  onComplete: () => _toggle(subtask),
                   onDelete: () => unawaited(_delete(subtask)),
                   onTap: () => openItem(context, subtask),
                 ),

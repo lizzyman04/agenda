@@ -17,7 +17,7 @@ recurrence date maths lives in `domain/tasks/recurrence_engine.dart`.
 | `task_list_state.dart` | 70 | Sealed state family: `TaskListInitial`, `TaskListLoading`, `TaskListLoaded`, `TaskListWithPendingUndo` (carries the deleted id plus the list minus that item), `TaskListError` |
 | `task_list_filter.dart` | 45 | `TaskListFilter` — multi-criteria filter; every field optional, `null` meaning "no filter on this axis" |
 | `task_list_reload.dart` | 47 | `reloadTaskListState` (picks search-vs-filter query and maps the result to a state) and `currentItemsFromState` |
-| `recurring_completion.dart` | 31 | `buildNextOccurrence` — pure; builds the follow-up `Item` with `id: 0` so Isar assigns a fresh auto-increment id (TASK-10) |
+| `recurring_completion.dart` | 33 | `buildNextOccurrence` — pure; builds the follow-up `Item` with `id: 0` so Isar assigns a fresh auto-increment id (TASK-10) |
 
 ## Conventions in this slice
 

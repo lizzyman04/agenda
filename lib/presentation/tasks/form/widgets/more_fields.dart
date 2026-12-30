@@ -1,16 +1,12 @@
-import 'dart:async';
-
 import 'package:agenda/domain/tasks/priority.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/form/task_form_fields_model.dart';
-import 'package:agenda/presentation/tasks/form/task_form_pickers.dart';
 import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
-import 'package:agenda/presentation/tasks/widgets/detail/detail_row.dart';
 import 'package:agenda/presentation/tasks/widgets/priority_name.dart';
 import 'package:flutter/material.dart';
 
-/// The fields behind "More options": priority, recurrence, description, GTD
-/// and the link to a goal or debt.
+/// The fields behind "More options": priority, recurrence, description
+/// and GTD.
 class MoreFields extends StatelessWidget {
   const MoreFields({
     required this.model,
@@ -31,7 +27,6 @@ class MoreFields extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final date = model.dueDate;
-    final linked = model.linkedGoalTitle ?? model.linkedDebtTitle;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -74,26 +69,6 @@ class MoreFields extends StatelessWidget {
         FormInput(
           controller: waitingForController,
           label: l10n.fieldWaitingFor,
-        ),
-        const SizedBox(height: 8),
-        DetailCard(
-          children: [
-            ListTile(
-              leading: const Icon(Icons.link),
-              title: Text(l10n.linkToFinance),
-              subtitle: Text(linked ?? l10n.noLink),
-              trailing: const Icon(Icons.chevron_right),
-              onTap:
-                  () => unawaited(
-                    pickTaskFinanceLink(
-                      context: context,
-                      l10n: l10n,
-                      model: model,
-                      mutator: onModelChanged,
-                    ),
-                  ),
-            ),
-          ],
         ),
       ],
     );

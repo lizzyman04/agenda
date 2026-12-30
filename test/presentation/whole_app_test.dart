@@ -15,8 +15,6 @@ import 'package:agenda/application/shared/appearance/appearance_cubit.dart';
 import 'package:agenda/application/shared/currency/currency_cubit.dart';
 import 'package:agenda/application/shared/daily_quote/daily_quote_cubit.dart';
 import 'package:agenda/application/shared/locale/locale_cubit.dart';
-import 'package:agenda/application/tasks/project/project_cubit.dart';
-import 'package:agenda/application/tasks/project/project_state.dart';
 import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:agenda/core/constants/storage_keys.dart';
@@ -56,7 +54,7 @@ import 'package:agenda/presentation/settings/widgets/language_dialog.dart';
 import 'package:agenda/presentation/tasks/form/gtd/screens/gtd_guide_sheet.dart';
 import 'package:agenda/presentation/tasks/form/gtd/widgets/gtd_cancel_dialog.dart';
 import 'package:agenda/presentation/tasks/form/widgets/finance_link_sheet.dart';
-import 'package:agenda/presentation/tasks/widgets/add_subtask_sheet.dart';
+import 'package:agenda/presentation/tasks/form/widgets/project_sheet.dart';
 import 'package:agenda/presentation/tasks/widgets/matrix/move_task_sheet.dart';
 import 'package:agenda/presentation/tasks/widgets/pick_task_sheet.dart';
 import 'package:bloc_test/bloc_test.dart';
@@ -79,8 +77,6 @@ class _Safety extends MockCubit<SafetyBackupsState>
 
 class _Notifications extends MockCubit<NotificationSettingsState>
     implements NotificationSettingsCubit {}
-
-class _Project extends MockCubit<ProjectState> implements ProjectCubit {}
 
 final _task = Item(
   id: 1,
@@ -170,8 +166,14 @@ final _pages = <String, Widget>{
   'pick task': _Opens(
     (c, _) => showPickTaskSheet(c, SizeCategory.medium, [_task]).ignore(),
   ),
-  'subtask': _Opens(
-    (c, _) => _sheet(c, AddSubtaskSheet(projectId: 1, cubit: _Project())),
+  'project': _Opens(
+    (c, _) => _sheet(
+      c,
+      ProjectSheet(
+        projects: [(project: _task, done: 1, total: 3)],
+        selectedId: null,
+      ),
+    ),
   ),
   'link': _Opens(
     (c, l10n) => _sheet(

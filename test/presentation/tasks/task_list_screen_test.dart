@@ -7,6 +7,7 @@ import 'package:agenda/domain/finance/debt/debt_repository.dart';
 import 'package:agenda/domain/finance/goal/goal_repository.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
 import 'package:agenda/domain/tasks/item.dart';
+import 'package:agenda/domain/tasks/item_repository.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/screens/task_list_screen.dart';
@@ -16,6 +17,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+
+import '../../support/fake_projects.dart';
 
 class MockTaskListCubit extends MockCubit<TaskListState>
     implements TaskListCubit {}
@@ -139,6 +142,7 @@ void main() {
       when(debtRepo.getDebts).thenAnswer((_) async => const Success(<Debt>[]));
       getIt
         ..registerSingleton<GoalRepository>(goalRepo)
+        ..registerSingleton<ItemRepository>(fakeProjects())
         ..registerSingleton<DebtRepository>(debtRepo);
       addTearDown(getIt.reset);
 

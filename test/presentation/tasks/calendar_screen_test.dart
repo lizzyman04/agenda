@@ -21,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../support/app_fonts.dart';
+import '../../support/fake_projects.dart';
 import '../../support/screen_check.dart';
 
 class _Items extends Mock implements ItemRepository {}
@@ -77,6 +78,7 @@ void main() {
     when(debts.getDebts).thenAnswer((_) async => const Success([]));
     getIt
       ..registerSingleton<GoalRepository>(goals)
+      ..registerSingleton<ItemRepository>(fakeProjects())
       ..registerSingleton<DebtRepository>(debts);
     addTearDown(getIt.reset);
     items = _Items();

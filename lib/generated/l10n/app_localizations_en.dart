@@ -128,9 +128,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addSubtask => 'Add subtask';
 
   @override
-  String get subtaskTitleHint => 'Subtask title';
-
-  @override
   String get priorityLow => 'Low';
 
   @override
@@ -2110,4 +2107,16 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get formLinks => 'Part of';
+
+  @override
+  String get projectNone => 'No project';
+
+  @override
+  String get projectPick => 'Choose a project';
+
+  @override
+  String get linkGoalOrDebt => 'Goal or debt';
 }

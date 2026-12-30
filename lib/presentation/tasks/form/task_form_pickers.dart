@@ -1,6 +1,7 @@
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/form/task_form_fields_model.dart';
 import 'package:agenda/presentation/tasks/form/widgets/finance_link_sheet.dart';
+import 'package:agenda/presentation/tasks/form/widgets/project_sheet.dart';
 import 'package:flutter/material.dart';
 
 /// BuildContext-driven picker helpers for the task form, extracted from
@@ -80,4 +81,25 @@ Future<void> pickTaskFinanceLink({
         ),
   );
   if (selection != null) mutator((m) => m.applyFinanceLink(selection));
+}
+
+/// Shows the open projects and moves the task to the one picked.
+Future<void> pickTaskProject({
+  required BuildContext context,
+  required TaskFormFieldsModel model,
+  required TaskFormFieldsMutator mutator,
+}) async {
+  // Otherwise the keyboard comes back over the save button.
+  FocusManager.instance.primaryFocus?.unfocus();
+  final choice = await showModalBottomSheet<ProjectChoice>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder:
+        (_) => ProjectSheet(
+          projects: model.projects,
+          selectedId: model.parentId,
+        ),
+  );
+  if (choice != null) mutator((m) => m.parentId = choice.id);
 }

@@ -48,6 +48,13 @@ Item todayDraft({SizeCategory size = SizeCategory.medium}) {
   );
 }
 
+/// An unsaved task of the project [projectId].
+Item subtaskDraft(int projectId) => todayDraft().copyWith(
+  type: ItemType.subtask,
+  parentId: projectId,
+  dueDate: null,
+);
+
 /// An unsaved task due on [day], at [minutes] since midnight if given, for a
 /// form opened from the calendar.
 Item draftOn(DateTime day, {int? minutes}) => todayDraft().copyWith(

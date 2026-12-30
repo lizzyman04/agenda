@@ -160,10 +160,6 @@
   "@addSubtask": {
     "description": "Label for add subtask FAB/button"
   },
-  "subtaskTitleHint": "Subtask title",
-  "@subtaskTitleHint": {
-    "description": "Hint text in the add subtask bottom sheet text field"
-  },
   "priorityLow": "Low",
   "@priorityLow": {"description": "Priority: low"},
   "priorityMedium": "Medium",
@@ -1454,5 +1450,13 @@
   "changeDown": "{amount} less than last time",
   "@changeDown": {"placeholders": {"amount": {"type": "String"}}},
   "paymentDaysEarly": "{days, plural, =1{1 day early} other{{days} days early}}",
-  "@paymentDaysEarly": {"placeholders": {"days": {"type": "int"}}}
+  "@paymentDaysEarly": {"placeholders": {"days": {"type": "int"}}},
+  "formLinks": "Part of",
+  "@formLinks": {},
+  "projectNone": "No project",
+  "@projectNone": {},
+  "projectPick": "Choose a project",
+  "@projectPick": {},
+  "linkGoalOrDebt": "Goal or debt",
+  "@linkGoalOrDebt": {}
 }

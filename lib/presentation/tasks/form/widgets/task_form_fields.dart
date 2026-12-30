@@ -4,6 +4,7 @@ import 'package:agenda/presentation/tasks/form/task_form_fields_model.dart';
 import 'package:agenda/presentation/tasks/form/widgets/due_fields.dart';
 import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
 import 'package:agenda/presentation/tasks/form/widgets/gtd_guide_card.dart';
+import 'package:agenda/presentation/tasks/form/widgets/link_fields.dart';
 import 'package:agenda/presentation/tasks/form/widgets/matrix_fields.dart';
 import 'package:agenda/presentation/tasks/form/widgets/more_fields.dart';
 import 'package:agenda/presentation/tasks/form/widgets/title_type_fields.dart';
@@ -46,7 +47,7 @@ class TaskFormFields extends StatelessWidget {
           TitleTypeFields(
             titleController: titleController,
             isEditing: isEditing,
-            itemType: model.itemType,
+            itemType: model.savedType,
             onItemTypeChanged: (v) => onModelChanged((m) => m.itemType = v),
           ),
           if (!isEditing) ...[
@@ -65,6 +66,7 @@ class TaskFormFields extends StatelessWidget {
             onSelected: (v) => onModelChanged((m) => m.sizeCategory = v),
           ),
           DueFields(model: model, onModelChanged: onModelChanged),
+          LinkFields(model: model, onModelChanged: onModelChanged),
           MatrixFields(model: model, onModelChanged: onModelChanged),
           const SizedBox(height: 20),
           Semantics(

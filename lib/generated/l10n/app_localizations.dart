@@ -333,12 +333,6 @@ abstract class AppLocalizations {
   /// **'Adicionar subtarefa'**
   String get addSubtask;
 
-  /// Texto de dica no campo de texto da folha de adicionar subtarefa
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Título da subtarefa'**
-  String get subtaskTitleHint;
-
   /// Prioridade: baixa
   ///
   /// In pt_BR, this message translates to:
@@ -3782,6 +3776,30 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'{days, plural, =1{1 dia antes do prazo} other{{days} dias antes do prazo}}'**
   String paymentDaysEarly(int days);
+
+  /// No description provided for @formLinks.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Faz parte de'**
+  String get formLinks;
+
+  /// No description provided for @projectNone.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Sem projeto'**
+  String get projectNone;
+
+  /// No description provided for @projectPick.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Escolher projeto'**
+  String get projectPick;
+
+  /// No description provided for @linkGoalOrDebt.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Objetivo ou dívida'**
+  String get linkGoalOrDebt;
 }
 
 class _AppLocalizationsDelegate

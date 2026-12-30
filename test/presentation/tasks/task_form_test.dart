@@ -7,6 +7,7 @@ import 'package:agenda/domain/finance/debt/debt_repository.dart';
 import 'package:agenda/domain/finance/goal/goal_repository.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
 import 'package:agenda/domain/tasks/item.dart';
+import 'package:agenda/domain/tasks/item_repository.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/domain/tasks/size_category.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
@@ -17,6 +18,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+
+import '../../support/fake_projects.dart';
 
 class MockTaskListCubit extends MockCubit<TaskListState>
     implements TaskListCubit {}
@@ -80,6 +83,7 @@ void main() {
           .thenAnswer((_) async => const Success(<Debt>[]));
       getIt
         ..registerSingleton<GoalRepository>(goalRepo)
+        ..registerSingleton<ItemRepository>(fakeProjects())
         ..registerSingleton<DebtRepository>(debtRepo);
     });
 
@@ -187,8 +191,7 @@ void main() {
           updatedAt: DateTime(2026),
         ),
       );
-      await tap(tester, 'More options');
-      await tap(tester, 'Link to finances');
+      await tap(tester, 'Goal or debt');
       await tester.tap(find.byIcon(Icons.link_off));
       await tester.pumpAndSettle();
       await tap(tester, 'Save');
@@ -196,6 +199,43 @@ void main() {
       final saved =
           verify(() => cubit.updateItem(captureAny())).captured.single as Item;
       expect(saved.linkedGoalId, isNull);
+    });
+
+    testWidgets('a task moves into an open project and out of it', (
+      tester,
+    ) async {
+      await getIt.unregister<ItemRepository>();
+      getIt.registerSingleton<ItemRepository>(
+        fakeProjects([
+          fakeProject(1, 'Archive', done: true),
+          fakeProject(2, 'Kitchen'),
+          fakeProject(3, 'Trip', due: DateTime(2027, 2)),
+        ]),
+      );
+      await pumpTall(tester);
+      await tester.enterText(find.byType(TextFormField).first, 'Paint');
+      await tap(tester, 'No project');
+      expect(find.text('Archive'), findsNothing);
+      expect(find.textContaining('1/3'), findsNWidgets(2));
+      expect(
+        tester.getTopLeft(find.text('Trip')).dy,
+        lessThan(tester.getTopLeft(find.text('Kitchen')).dy),
+        reason: 'the one with a deadline comes first',
+      );
+      await tap(tester, 'Kitchen');
+      await tap(tester, 'Save');
+      var saved =
+          verify(() => cubit.createItem(captureAny())).captured.single as Item;
+      expect((saved.type, saved.parentId), (ItemType.subtask, 2));
+
+      await tester.pumpWidget(const SizedBox());
+      await pumpTall(tester, item: saved);
+      await tap(tester, 'Kitchen');
+      await tap(tester, 'No project');
+      await tap(tester, 'Save');
+      saved =
+          verify(() => cubit.updateItem(captureAny())).captured.single as Item;
+      expect((saved.type, saved.parentId), (ItemType.task, null));
     });
 
     testWidgets('an edited subtask stays a subtask', (tester) async {
@@ -210,7 +250,7 @@ void main() {
           updatedAt: DateTime(2026),
         ),
       );
-      expect(find.text('Project'), findsNothing);
+      expect(find.text('Task'), findsNothing);
       await tap(tester, 'Save');
 
       final saved =

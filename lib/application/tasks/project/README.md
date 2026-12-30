@@ -13,7 +13,7 @@ parent/child relationship itself is modelled in `domain/tasks/item.dart`.
 
 | File | Lines | Role |
 |------|------:|------|
-| `project_cubit.dart` | 148 | `ProjectCubit` — `loadProject` (then follows changes), `addSubtask`, `toggleSubtask`, `deleteSubtask`, `restoreSubtask`; every mutation re-runs `_refreshSubtasks` so counts never drift |
+| `project_cubit.dart` | 104 | `ProjectCubit` — `loadProject` (then follows changes), `deleteSubtask`, `restoreSubtask`; every mutation re-runs `_refreshSubtasks` so counts never drift |
 | `project_state.dart` | 48 | Sealed state family: `ProjectInitial`, `ProjectLoading`, `ProjectLoaded` (project + subtasks + rollup counts), `ProjectError` |
 
 ## Conventions in this slice

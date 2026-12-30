@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
 import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/domain/finance/debt/debt_repository.dart';
 import 'package:agenda/domain/finance/goal/goal_repository.dart';
 import 'package:agenda/domain/tasks/item.dart';
+import 'package:agenda/domain/tasks/item_repository.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/tasks/form/open_projects.dart';
 import 'package:agenda/presentation/tasks/form/task_form_fields_model.dart';
 import 'package:agenda/presentation/tasks/form/task_form_gtd_entry.dart';
 import 'package:agenda/presentation/tasks/form/task_form_logic.dart';
@@ -46,14 +50,22 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
     _gtdContextController = TextEditingController(text: item?.gtdContext ?? '');
     _waitingForController = TextEditingController(text: item?.waitingFor ?? '');
     _f = TaskFormFieldsModel.fromItem(item ?? widget.draft);
-    loadFinanceLinks(
-      getIt<GoalRepository>(),
-      getIt<DebtRepository>(),
-      linkedGoalId: _f.linkedGoalId,
-      linkedDebtId: _f.linkedDebtId,
-    ).then((s) {
-      if (mounted) setState(() => _f.applySnapshot(s));
-    });
+    unawaited(_loadLinks());
+  }
+
+  Future<void> _loadLinks() async {
+    final (finance, projects) =
+        await (
+          loadFinanceLinks(
+            getIt<GoalRepository>(),
+            getIt<DebtRepository>(),
+            linkedGoalId: _f.linkedGoalId,
+            linkedDebtId: _f.linkedDebtId,
+          ),
+          loadOpenProjects(getIt<ItemRepository>(), selectedId: _f.parentId),
+        ).wait;
+    if (!mounted) return;
+    setState(() => _f..applySnapshot(finance)..projects = projects);
   }
 
   @override
@@ -65,36 +77,27 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
     super.dispose();
   }
 
+  static String? _textOf(TextEditingController field) {
+    final text = field.text.trim();
+    return text.isEmpty ? null : text;
+  }
+
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
-    final description = _descriptionController.text.trim();
-    final gtdContext = _gtdContextController.text.trim();
-    final waitingFor = _waitingForController.text.trim();
     final item = buildFormItem(
       isEditing: _isEditing,
       original: widget.item,
       fields: _f,
       title: _titleController.text.trim(),
-      description: description.isEmpty ? null : description,
-      gtdContext: gtdContext.isEmpty ? null : gtdContext,
-      waitingFor: waitingFor.isEmpty ? null : waitingFor,
+      description: _textOf(_descriptionController),
+      gtdContext: _textOf(_gtdContextController),
+      waitingFor: _textOf(_waitingForController),
       now: DateTime.now(),
     );
     final cubit = context.read<TaskListCubit>();
-    final ok =
-        _isEditing
-            ? await cubit.updateItem(item)
-            : await cubit.createItem(item);
+    final ok = await (_isEditing ? cubit.updateItem : cubit.createItem)(item);
     if (!mounted) return;
-    _handleSaveResult(ok);
-  }
-
-  void _handleSaveResult(bool ok) {
-    if (!ok) {
-      showTaskSaveFailure(context);
-      return;
-    }
-    Navigator.of(context).pop();
+    ok ? Navigator.of(context).pop() : showTaskSaveFailure(context);
   }
 
   Future<void> _openGtdGuide() async {

@@ -29,8 +29,10 @@ covers the top level and the slice-wide rules.
 | File | Lines | Role |
 |------|------:|------|
 | `task_form_logic.dart` | 100 | Pure functions: `loadFinanceLinks`, `buildFormItem`, `applyGtdResult` |
-| `task_form_fields_model.dart` | 142 | `TaskFormFieldsModel` — mutable holder for every non-controller field, plus `FinanceLinksSnapshot`/`GtdFormValues`/`TaskFormFieldsMutator` and the `apply*` batch-update methods |
-| `task_form_pickers.dart` | 83 | `BuildContext`-driven due-date/due-time/finance-link helpers; each applies its result through the caller's mutator rather than touching the model directly |
+| `task_form_fields_model.dart` | 130 | `TaskFormFieldsModel` — mutable holder for every non-controller field, `savedType` (a task with a project is a subtask), `TaskFormFieldsMutator` and the `apply*` batch-update methods |
+| `task_form_values.dart` | 33 | `FinanceLinksSnapshot` and `GtdFormValues` |
+| `open_projects.dart` | 33 | `loadOpenProjects` — the projects a task can join, with their progress |
+| `task_form_pickers.dart` | 105 | `BuildContext`-driven due-date/due-time/project/finance-link helpers; each applies its result through the caller's mutator rather than touching the model directly |
 | `task_form_gtd_entry.dart` | 24 | Presents the GTD guide sheet and returns the raw `GtdResult` (or `null` if dismissed) — it does not apply it |
 | `task_form_save_feedback.dart` | 9 | Says that the task was not saved |
 

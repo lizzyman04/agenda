@@ -128,9 +128,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get addSubtask => 'Adicionar subtarefa';
 
   @override
-  String get subtaskTitleHint => 'Título da subtarefa';
-
-  @override
   String get priorityLow => 'Baixa';
 
   @override
@@ -2131,6 +2128,18 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get formLinks => 'Faz parte de';
+
+  @override
+  String get projectNone => 'Sem projeto';
+
+  @override
+  String get projectPick => 'Escolher projeto';
+
+  @override
+  String get linkGoalOrDebt => 'Objetivo ou dívida';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -2257,9 +2266,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get addSubtask => 'Adicionar subtarefa';
 
   @override
-  String get subtaskTitleHint => 'Título da subtarefa';
-
-  @override
   String get priorityLow => 'Baixa';
 
   @override
@@ -4260,4 +4266,16 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
     );
     return '$_temp0';
   }
+
+  @override
+  String get formLinks => 'Faz parte de';
+
+  @override
+  String get projectNone => 'Sem projeto';
+
+  @override
+  String get projectPick => 'Escolher projeto';
+
+  @override
+  String get linkGoalOrDebt => 'Objetivo ou dívida';
 }

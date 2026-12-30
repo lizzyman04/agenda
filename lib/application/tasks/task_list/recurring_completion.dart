@@ -23,6 +23,8 @@ Item buildNextOccurrence(Item completed, DateTime nextDate) {
     dueDate: nextDate,
     dueTimeMinutes: completed.dueTimeMinutes,
     recurrenceRule: completed.recurrenceRule,
+    linkedGoalId: completed.linkedGoalId,
+    linkedDebtId: completed.linkedDebtId,
     amount: completed.amount,
     currencyCode: completed.currencyCode,
     createdAt: now,

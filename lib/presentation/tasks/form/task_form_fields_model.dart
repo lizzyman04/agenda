@@ -4,38 +4,10 @@ import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/domain/tasks/priority.dart';
 import 'package:agenda/domain/tasks/size_category.dart';
+import 'package:agenda/presentation/tasks/form/open_projects.dart';
+import 'package:agenda/presentation/tasks/form/task_form_values.dart';
 import 'package:agenda/presentation/tasks/form/widgets/finance_link_sheet.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
-
-/// Active goals/debts to choose from, plus titles for whatever is linked.
-class FinanceLinksSnapshot {
-  const FinanceLinksSnapshot({
-    this.activeGoals = const [],
-    this.activeDebts = const [],
-    this.linkedGoalTitle,
-    this.linkedDebtTitle,
-  });
-
-  final List<SavingsGoal> activeGoals;
-  final List<Debt> activeDebts;
-  final String? linkedGoalTitle;
-  final String? linkedDebtTitle;
-}
-
-/// Field values a GTD walkthrough maps onto the form. `null` text fields
-/// mean "leave alone".
-typedef GtdFormValues =
-    ({
-      String title,
-      String? description,
-      Priority priority,
-      bool isUrgent,
-      bool isImportant,
-      bool isNextAction,
-      DateTime? dueDate,
-      String? waitingFor,
-      String? gtdContext,
-    });
 
 /// Mutable holder for every task-form field the screen doesn't keep in a
 /// `TextEditingController`.
@@ -65,6 +37,8 @@ class TaskFormFieldsModel {
     this.activeDebts = const [],
     this.linkedGoalTitle,
     this.linkedDebtTitle,
+    this.parentId,
+    this.projects = const [],
     this.advancedExpanded = false,
   });
 
@@ -76,7 +50,10 @@ class TaskFormFieldsModel {
       dueTime = TimeOfDay(hour: m ~/ 60, minute: m % 60);
     }
     return TaskFormFieldsModel(
-      itemType: item?.type ?? ItemType.task,
+      // A subtask is a task with a project.
+      itemType:
+          item?.type == ItemType.project ? ItemType.project : ItemType.task,
+      parentId: item?.parentId,
       priority: item?.priority ?? Priority.medium,
       sizeCategory: item?.sizeCategory ?? SizeCategory.medium,
       isUrgent: item?.isUrgent ?? false,
@@ -105,7 +82,18 @@ class TaskFormFieldsModel {
   List<Debt> activeDebts;
   String? linkedGoalTitle;
   String? linkedDebtTitle;
+  /// The project the task belongs to.
+  int? parentId;
+
+  /// Projects to choose from.
+  List<OpenProject> projects;
   bool advancedExpanded;
+
+  /// What is saved: a task with a project is a subtask of it.
+  ItemType get savedType =>
+      itemType == ItemType.task && parentId != null
+          ? ItemType.subtask
+          : itemType;
 
   /// Applies a freshly-loaded [FinanceLinksSnapshot] (goals/debts + titles).
   void applySnapshot(FinanceLinksSnapshot s) {

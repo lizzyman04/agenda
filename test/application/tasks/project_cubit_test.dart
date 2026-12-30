@@ -86,69 +86,7 @@ void main() {
       ],
     );
 
-    blocTest<ProjectCubit, ProjectState>(
-      'addSubtask() creates item with ItemType.subtask and correct parentId',
-      build: () {
-        final project = makeProject();
-        when(() => repository.getItem(10))
-            .thenAnswer((_) async => Success<Item>(project));
-        when(() => repository.getSubtaskCounts(10))
-            .thenAnswer((_) async => const Success<(int, int)>((0, 0)));
-        when(() => repository.getSubtasks(10))
-            .thenAnswer((_) async => const Success<List<Item>>([]));
-        when(() => repository.createItem(any()))
-            .thenAnswer((_) async => Success<Item>(makeSubtask()));
-        return ProjectCubit(repository);
-      },
-      act: (cubit) async {
-        await cubit.loadProject(10);
-        await cubit.addSubtask(projectId: 10, title: 'New subtask');
-      },
-      verify: (_) {
-        final captured =
-            verify(() => repository.createItem(captureAny())).captured;
-        final created = captured.last as Item;
-        expect(created.type, ItemType.subtask);
-        expect(created.parentId, 10);
-      },
-    );
 
-    blocTest<ProjectCubit, ProjectState>(
-      'toggleSubtask() emits ProjectLoaded with updated completedCount',
-      build: () {
-        final project = makeProject();
-        final subtask = makeSubtask();
-        when(() => repository.getItem(10))
-            .thenAnswer((_) async => Success<Item>(project));
-        when(() => repository.getSubtaskCounts(10))
-            .thenAnswerMany([
-          (_) async => const Success<(int, int)>((0, 1)),
-          (_) async => const Success<(int, int)>((1, 1)),
-        ]);
-        when(() => repository.getSubtasks(10))
-            .thenAnswer((_) async => Success<List<Item>>([subtask]));
-        when(() => repository.updateItem(any()))
-            .thenAnswer((_) async => Success<Item>(subtask));
-        return ProjectCubit(repository);
-      },
-      act: (cubit) async {
-        await cubit.loadProject(10);
-        await cubit.toggleSubtask(makeSubtask());
-      },
-      expect: () => [
-        const ProjectLoading(),
-        isA<ProjectLoaded>().having(
-          (s) => s.completedCount,
-          'completedCount',
-          0,
-        ),
-        isA<ProjectLoaded>().having(
-          (s) => s.completedCount,
-          'completedCount',
-          1,
-        ),
-      ],
-    );
 
     test('follows changes and keeps the page while it reads', () async {
       final changes = StreamController<void>.broadcast();
@@ -179,20 +117,6 @@ void main() {
       expect((states.single as ProjectLoaded).project.title, 'Renamed');
     });
 
-    test('toggleSubtask() opens a completed subtask again', () async {
-      when(
-        () => repository.updateItem(any()),
-      ).thenAnswer((_) async => Success<Item>(makeSubtask()));
-      final cubit = ProjectCubit(repository);
-      addTearDown(cubit.close);
-      await cubit.toggleSubtask(makeSubtask(completed: true));
-
-      final saved =
-          verify(() => repository.updateItem(captureAny())).captured.single
-              as Item;
-      expect(saved.isCompleted, isFalse);
-      expect(saved.completedAt, isNull);
-    });
 
     blocTest<ProjectCubit, ProjectState>(
       'deleteSubtask() calls repository.softDelete and refreshes rollup',
@@ -218,15 +142,4 @@ void main() {
       },
     );
   });
-}
-
-// Extension to allow multiple sequential answers in a single when().thenAnswer
-extension _WhenMultiple<T> on When<T> {
-  void thenAnswerMany(List<Answer<T>> answers) {
-    var index = 0;
-    thenAnswer((invocation) {
-      final answer = answers[index < answers.length ? index++ : index - 1];
-      return answer(invocation);
-    });
-  }
 }

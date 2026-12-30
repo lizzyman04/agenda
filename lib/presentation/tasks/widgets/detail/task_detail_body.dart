@@ -3,6 +3,7 @@ import 'package:agenda/domain/tasks/size_category.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/widgets/detail/detail_row.dart';
 import 'package:agenda/presentation/tasks/widgets/detail/finance_link_row.dart';
+import 'package:agenda/presentation/tasks/widgets/detail/project_row.dart';
 import 'package:agenda/presentation/tasks/widgets/due_text.dart';
 import 'package:agenda/presentation/tasks/widgets/matrix/quadrant_look.dart';
 import 'package:agenda/presentation/tasks/widgets/priority_name.dart';
@@ -75,6 +76,7 @@ class TaskDetailBody extends StatelessWidget {
               label: l10n.recurrence,
               value: _recurrenceName(item.recurrenceRule, l10n),
             ),
+            if (item.parentId case final id?) ProjectRow(projectId: id),
             if (gtdContext != null)
               DetailRow(
                 icon: Icons.label_outline,

@@ -15,7 +15,7 @@ no business rules live here.
 | `tasks_screen.dart` | 107 | The Tarefas tab: title, `ViewSwitcher`, and the list, matrix, 1-3-5 and GTD views; leaving the list clears its search |
 | `task_list_screen.dart` | 84 | The Lista view: search field, the list, and the 5-second undo `SnackBar` for `TaskListWithPendingUndo`. |
 | `task_detail_screen.dart` | 81 | One task, from `../widgets/detail/`: complete, edit or delete it |
-| `project_screen.dart` | 119 | One project: progress, subtasks (open ones first), edit and delete |
+| `project_screen.dart` | 113 | One project: progress, subtasks (open ones first), edit and delete; a new subtask uses the whole task form |
 | `day_planner_screen.dart` | 36 | The 1-3-5 view: the same `TodayBoard` as Hoje |
 | `eisenhower_screen.dart` | 96 | The Matriz view: which quadrant is open, moving a task and undoing it |
 | `gtd_screen.dart` | 94 | The GTD view: tasks by context, then what waits on someone; chips narrow it to one context (TASK-09) |
