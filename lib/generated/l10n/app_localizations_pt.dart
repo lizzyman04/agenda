@@ -1825,6 +1825,78 @@ class AppLocalizationsPt extends AppLocalizations {
   String debtPaidOf(String paid, String total) {
     return 'Pago: $paid de $total';
   }
+
+  @override
+  String get tasksViewCalendar => 'Calendário';
+
+  @override
+  String get calendarDay => 'Dia';
+
+  @override
+  String get calendarWeek => 'Semana';
+
+  @override
+  String get calendarMonth => 'Mês';
+
+  @override
+  String get calendarYear => 'Ano';
+
+  @override
+  String get calendarPrevious => 'Anterior';
+
+  @override
+  String get calendarNext => 'Próximo';
+
+  @override
+  String get calendarMorning => 'Manhã';
+
+  @override
+  String get calendarAfternoon => 'Tarde';
+
+  @override
+  String get calendarEvening => 'Noite';
+
+  @override
+  String get calendarUntimed => 'Sem hora';
+
+  @override
+  String get calendarEarly => 'Antes das 06:00';
+
+  @override
+  String get calendarRepeats => 'Repete';
+
+  @override
+  String calendarAdd(String when) {
+    return 'Adicionar tarefa: $when';
+  }
+
+  @override
+  String calendarCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tarefas',
+      one: '$count tarefa',
+      zero: 'Nenhuma tarefa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count concluídas',
+      one: '$count concluída',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarMore(int count) {
+    return '+$count';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -3647,5 +3719,77 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String debtPaidOf(String paid, String total) {
     return 'Pago: $paid de $total';
+  }
+
+  @override
+  String get tasksViewCalendar => 'Calendário';
+
+  @override
+  String get calendarDay => 'Dia';
+
+  @override
+  String get calendarWeek => 'Semana';
+
+  @override
+  String get calendarMonth => 'Mês';
+
+  @override
+  String get calendarYear => 'Ano';
+
+  @override
+  String get calendarPrevious => 'Anterior';
+
+  @override
+  String get calendarNext => 'Próximo';
+
+  @override
+  String get calendarMorning => 'Manhã';
+
+  @override
+  String get calendarAfternoon => 'Tarde';
+
+  @override
+  String get calendarEvening => 'Noite';
+
+  @override
+  String get calendarUntimed => 'Sem hora';
+
+  @override
+  String get calendarEarly => 'Antes das 06:00';
+
+  @override
+  String get calendarRepeats => 'Repete';
+
+  @override
+  String calendarAdd(String when) {
+    return 'Adicionar tarefa: $when';
+  }
+
+  @override
+  String calendarCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tarefas',
+      one: '$count tarefa',
+      zero: 'Nenhuma tarefa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count concluídas',
+      one: '$count concluída',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarMore(int count) {
+    return '+$count';
   }
 }

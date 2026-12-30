@@ -51,6 +51,7 @@ import 'package:agenda/application/shared/daily_quote/daily_quote_cubit.dart'
 import 'package:agenda/application/shared/hide_amounts/hide_amounts_cubit.dart'
     as _i537;
 import 'package:agenda/application/shared/locale/locale_cubit.dart' as _i101;
+import 'package:agenda/application/tasks/calendar/calendar_cubit.dart' as _i433;
 import 'package:agenda/application/tasks/project/project_cubit.dart' as _i646;
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart'
     as _i726;
@@ -476,6 +477,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i585.TransactionRepository>(),
         gh<_i877.BudgetRepository>(),
         gh<_i200.TransactionCategoryRepository>(),
+      ),
+    );
+    gh.factory<_i433.CalendarCubit>(
+      () => _i433.CalendarCubit(
+        gh<_i565.ItemRepository>(),
+        gh<_i44.RecurrenceEngine>(),
       ),
     );
     gh.lazySingleton<_i745.ImmediateAlertDispatcher>(

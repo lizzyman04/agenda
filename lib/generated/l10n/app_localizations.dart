@@ -3290,6 +3290,108 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Pago: {paid} de {total}'**
   String debtPaidOf(String paid, String total);
+
+  /// No description provided for @tasksViewCalendar.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Calendário'**
+  String get tasksViewCalendar;
+
+  /// No description provided for @calendarDay.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Dia'**
+  String get calendarDay;
+
+  /// No description provided for @calendarWeek.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Semana'**
+  String get calendarWeek;
+
+  /// No description provided for @calendarMonth.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Mês'**
+  String get calendarMonth;
+
+  /// No description provided for @calendarYear.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Ano'**
+  String get calendarYear;
+
+  /// No description provided for @calendarPrevious.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Anterior'**
+  String get calendarPrevious;
+
+  /// No description provided for @calendarNext.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Próximo'**
+  String get calendarNext;
+
+  /// No description provided for @calendarMorning.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Manhã'**
+  String get calendarMorning;
+
+  /// No description provided for @calendarAfternoon.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Tarde'**
+  String get calendarAfternoon;
+
+  /// No description provided for @calendarEvening.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Noite'**
+  String get calendarEvening;
+
+  /// No description provided for @calendarUntimed.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Sem hora'**
+  String get calendarUntimed;
+
+  /// No description provided for @calendarEarly.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Antes das 06:00'**
+  String get calendarEarly;
+
+  /// No description provided for @calendarRepeats.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Repete'**
+  String get calendarRepeats;
+
+  /// No description provided for @calendarAdd.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Adicionar tarefa: {when}'**
+  String calendarAdd(String when);
+
+  /// No description provided for @calendarCount.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{count, plural, =0{Nenhuma tarefa} one{{count} tarefa} other{{count} tarefas}}'**
+  String calendarCount(int count);
+
+  /// No description provided for @calendarDone.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{count, plural, one{{count} concluída} other{{count} concluídas}}'**
+  String calendarDone(int count);
+
+  /// No description provided for @calendarMore.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'+{count}'**
+  String calendarMore(int count);
 }
 
 class _AppLocalizationsDelegate

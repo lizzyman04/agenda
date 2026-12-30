@@ -97,6 +97,12 @@ class _StubItemRepository implements ItemRepository {
   }) async => const Success(<Item>[]);
 
   @override
+  AsyncResult<List<Item>> getCalendarItems({
+    required DateTime from,
+    required DateTime toExclusive,
+  }) async => const Success(<Item>[]);
+
+  @override
   AsyncResult<(int, int)> getSubtaskCounts(int projectId) async =>
       const Success((0, 0));
 

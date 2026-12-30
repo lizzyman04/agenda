@@ -74,6 +74,14 @@ abstract class ItemRepository {
     required DateTime toExclusive,
   });
 
+  /// Returns every item due in `[from, toExclusive)`, open or completed, and
+  /// the open recurring items due before [from], which may come back in it.
+  /// No cap.
+  AsyncResult<List<Item>> getCalendarItems({
+    required DateTime from,
+    required DateTime toExclusive,
+  });
+
   /// Stream that fires when the ItemModel collection changes.
   /// Cubits subscribe via start() and call _reload() on each event.
   Stream<void> watchChanges();

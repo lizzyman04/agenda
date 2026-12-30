@@ -12,7 +12,7 @@ Six phases, executed in order. The foundation comes first, then the two halves o
 - [ ] **Phase 4: Notifications and Backup** - Every reminder and alert, JSON and CSV export and import
 - [ ] **Phase 5: App Lock and Settings** - PIN and biometric lock, Settings, privacy statement
 - [x] **Phase 6: Interface** - The AGENDA design system, three tabs, light and dark
-- [ ] **Phase 7: Calendar** - Tasks by hour, by part of the day and weekday, by month and by year
+- [x] **Phase 7: Calendar** - Tasks by hour, by part of the day and weekday, by month and by year
 - [ ] **Phase 8: Guides** - Practical tutorials with pictures at /guide/ on the site
 - [ ] **Phase 9: Feature introductions** - A first tour, then one unused feature a week
 
@@ -205,6 +205,6 @@ Known points to settle before the public release, in no fixed phase:
 | 4. Notifications and Backup | 1/1 | Phone checks pending |
 | 5. App Lock and Settings | 4/4 | Phone checks pending |
 | 6. Interface | 8/8 | Complete |
-| 7. Calendar | 0/0 | Not started |
+| 7. Calendar | - | Phone checks pending |
 | 8. Guides | 0/0 | Not started |
 | 9. Feature introductions | 0/0 | Not started |

@@ -16,6 +16,7 @@ tasks/
 ├── screens/   route-level widgets; each owns (or reads) a cubit
 ├── widgets/   presentation-only pieces shared across those screens
 │   └── detail/  the task detail screen's cards and chips
+├── calendar/  the calendar: day, week, month and year
 ├── task_routes.dart  opens the form, a task or a project from any tab
 ├── task_actions.dart  completes, undoes, and fills a 1-3-5 slot from any tab
 ├── task_delete.dart  asks, deletes a task or project, and offers undo

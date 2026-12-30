@@ -16,7 +16,8 @@ tasks/
 ├── task_list/    the filtered/searched task list, its filter, and the
 │                 recurrence roll-forward on completion
 ├── project/      one project and its subtask rollup
-└── today/        the tasks of the current day, for Hoje and the 1-3-5 view
+├── today/        the tasks of the current day, for Hoje and the 1-3-5 view
+└── calendar/     the tasks of a day, week, month or year
 ```
 
 Each leaf directory has its own README with the file/role table.

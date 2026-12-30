@@ -10,6 +10,7 @@ import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/domain/tasks/recurrence_engine.dart';
 import 'package:injectable/injectable.dart';
 
+part 'item_repository_impl_calendar.dart';
 part 'item_repository_impl_queries.dart';
 
 /// Concrete implementation of [ItemRepository].
@@ -27,7 +28,7 @@ part 'item_repository_impl_queries.dart';
 /// a single class with a single DI registration.
 @LazySingleton(as: ItemRepository)
 class ItemRepositoryImpl extends Object
-    with _ItemRepositoryImplQueries
+    with _ItemRepositoryImplQueries, _ItemRepositoryImplCalendar
     implements ItemRepository {
   const ItemRepositoryImpl(this._dao, this._mapper, this._recurrenceEngine);
 

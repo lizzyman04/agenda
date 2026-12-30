@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/shared/widgets/view_switcher.dart';
+import 'package:agenda/presentation/tasks/calendar/calendar_screen.dart';
 import 'package:agenda/presentation/tasks/screens/day_planner_screen.dart';
 import 'package:agenda/presentation/tasks/screens/eisenhower_screen.dart';
 import 'package:agenda/presentation/tasks/screens/gtd_screen.dart';
@@ -11,9 +12,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// The ways to look at the same tasks.
-enum TasksView { list, matrix, planner, gtd }
+enum TasksView { list, matrix, planner, gtd, calendar }
 
-/// The Tarefas tab: one title and four views of the tasks (UX-06).
+/// The Tarefas tab: one title and five views of the tasks (UX-06).
 class TasksScreen extends StatefulWidget {
   const TasksScreen({super.key});
 
@@ -69,6 +70,7 @@ class _TasksScreenState extends State<TasksScreen> {
                   TasksView.matrix: l10n.navEisenhower,
                   TasksView.planner: l10n.tasksViewPlanner,
                   TasksView.gtd: l10n.navGtd,
+                  TasksView.calendar: l10n.tasksViewCalendar,
                 },
                 selected: _view,
                 onSelected: _show,
@@ -82,6 +84,7 @@ class _TasksScreenState extends State<TasksScreen> {
                   const EisenhowerScreen(),
                   const DayPlannerScreen(),
                   const GtdScreen(),
+                  const CalendarScreen(),
                 ],
               ),
             ),

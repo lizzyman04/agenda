@@ -1,8 +1,11 @@
+import 'package:agenda/application/tasks/calendar/calendar_cubit.dart';
+import 'package:agenda/application/tasks/calendar/calendar_state.dart';
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
 import 'package:agenda/application/tasks/task_list/task_list_state.dart';
 import 'package:agenda/application/tasks/today/today_cubit.dart';
 import 'package:agenda/application/tasks/today/today_state.dart';
 import 'package:agenda/config/theme/agenda_theme.dart';
+import 'package:agenda/domain/tasks/calendar/calendar_view.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/domain/tasks/size_category.dart';
@@ -57,6 +60,8 @@ final _items = [
   _item(5, 'Orçamento da cozinha', waiting: 'Marta', context: '@casa'),
 ];
 
+class _Calendar extends MockCubit<CalendarState> implements CalendarCubit {}
+
 void main() {
   setUpAll(() async {
     registerFallbackValue(_items.first);
@@ -65,10 +70,16 @@ void main() {
 
   late _Tasks tasks;
   late _Today today;
+  late _Calendar calendar;
 
   setUp(() {
     tasks = _Tasks();
     today = _Today();
+    calendar = _Calendar();
+    when(() => calendar.start()).thenAnswer((_) async {});
+    when(() => calendar.state).thenReturn(
+      CalendarState(view: CalendarView.week, day: _day, now: _now),
+    );
     when(() => tasks.start()).thenAnswer((_) async {});
     when(() => tasks.search(any())).thenAnswer((_) async {});
     when(() => tasks.completeItem(any())).thenAnswer((_) async {});
@@ -95,6 +106,7 @@ void main() {
         providers: [
           BlocProvider<TaskListCubit>.value(value: tasks),
           BlocProvider<TodayCubit>.value(value: today),
+          BlocProvider<CalendarCubit>.value(value: calendar),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
@@ -256,7 +268,12 @@ void main() {
         theme: theme,
       );
       final problems = await screenProblems(tester, 'list');
-      for (final view in [l10n.navEisenhower, l10n.tasksViewPlanner, l10n.navGtd]) {
+      for (final view in [
+        l10n.navEisenhower,
+        l10n.tasksViewPlanner,
+        l10n.navGtd,
+        l10n.tasksViewCalendar,
+      ]) {
         await open(tester, view);
         problems.addAll(await screenProblems(tester, view));
       }
@@ -274,7 +291,11 @@ void main() {
           locale: locale,
           theme: theme,
         );
-        for (final view in [l10n.tasksViewPlanner, l10n.navGtd]) {
+        for (final view in [
+          l10n.tasksViewPlanner,
+          l10n.navGtd,
+          l10n.tasksViewCalendar,
+        ]) {
           await open(tester, view);
           expect(tester.takeException(), isNull, reason: view);
         }

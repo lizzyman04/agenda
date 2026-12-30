@@ -1805,4 +1805,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String debtPaidOf(String paid, String total) {
     return 'Paid: $paid of $total';
   }
+
+  @override
+  String get tasksViewCalendar => 'Calendar';
+
+  @override
+  String get calendarDay => 'Day';
+
+  @override
+  String get calendarWeek => 'Week';
+
+  @override
+  String get calendarMonth => 'Month';
+
+  @override
+  String get calendarYear => 'Year';
+
+  @override
+  String get calendarPrevious => 'Previous';
+
+  @override
+  String get calendarNext => 'Next';
+
+  @override
+  String get calendarMorning => 'Morning';
+
+  @override
+  String get calendarAfternoon => 'Afternoon';
+
+  @override
+  String get calendarEvening => 'Evening';
+
+  @override
+  String get calendarUntimed => 'No time';
+
+  @override
+  String get calendarEarly => 'Before 06:00';
+
+  @override
+  String get calendarRepeats => 'Repeats';
+
+  @override
+  String calendarAdd(String when) {
+    return 'Add a task: $when';
+  }
+
+  @override
+  String calendarCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '$count task',
+      zero: 'No tasks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count done',
+      one: '$count done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarMore(int count) {
+    return '+$count';
+  }
 }

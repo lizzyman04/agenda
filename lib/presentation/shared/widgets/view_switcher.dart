@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 /// A row of views to switch between; the chosen one is raised.
 ///
-/// With large text the options wrap to two per row instead of shrinking.
+/// With large text the options wrap to two per row instead of shrinking. More
+/// than four share the row by the length of their labels.
 class ViewSwitcher<T> extends StatelessWidget {
   const ViewSwitcher({
     required this.options,
@@ -29,12 +32,18 @@ class ViewSwitcher<T> extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, box) {
           final perRow = large ? 2 : options.length;
-          final width = (box.maxWidth / perRow).floorToDouble();
+          final even = (box.maxWidth / perRow).floorToDouble();
+          int weight(String label) => math.max(label.length, 5);
+          final total = options.values.map(weight).fold(0, (a, b) => a + b);
+          double width(String label) =>
+              large || options.length <= 4
+                  ? even
+                  : (box.maxWidth * weight(label) / total).floorToDouble();
           return Wrap(
             children: [
               for (final MapEntry(key: value, value: label) in options.entries)
                 SizedBox(
-                  width: width,
+                  width: width(label),
                   child: _Option(
                     label: label,
                     selected: value == selected,

@@ -1,6 +1,6 @@
 # presentation/tasks/screens
 
-The Tarefas tab with its four views, and the task and project pages.
+The Tarefas tab with its five views, and the task and project pages.
 
 ## Responsibility
 
@@ -12,7 +12,7 @@ no business rules live here.
 
 | File | Lines | Role |
 |------|------:|------|
-| `tasks_screen.dart` | 93 | The Tarefas tab: title, `ViewSwitcher`, and the list, matrix, 1-3-5 and GTD views; leaving the list clears its search |
+| `tasks_screen.dart` | 96 | The Tarefas tab: title, `ViewSwitcher`, and the list, matrix, 1-3-5 and GTD views; leaving the list clears its search |
 | `task_list_screen.dart` | 84 | The Lista view: search field, the list, and the 5-second undo `SnackBar` for `TaskListWithPendingUndo`. |
 | `task_detail_screen.dart` | 81 | One task, from `../widgets/detail/`: complete, edit or delete it |
 | `project_screen.dart` | 119 | One project: progress, subtasks (open ones first), edit and delete |

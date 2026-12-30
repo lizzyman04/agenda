@@ -1,4 +1,5 @@
 import 'package:agenda/data/database/isar_service.dart';
+import 'package:agenda/data/tasks/item_calendar_query.dart';
 import 'package:agenda/data/tasks/item_model.dart';
 import 'package:agenda/data/tasks/item_query_builder.dart';
 import 'package:agenda/data/tasks/item_reminder_queries.dart';
@@ -24,8 +25,6 @@ class ItemDao {
   Future<List<ItemModel>> _newest(
     QueryBuilder<ItemModel, ItemModel, QAfterFilterCondition> query,
   ) async => (await query.limit(500).findAll()).reversed.toList();
-
-  // --- Reads ---
 
   Future<ItemModel?> findById(int id) async => _collection.get(id);
 
@@ -86,7 +85,7 @@ class ItemDao {
           .isCompletedEqualTo(true)
           .count();
 
-  /// Reminder reads (see item_reminder_queries.dart); never display lists.
+  // Reminder reads (item_reminder_queries.dart); never display lists.
   Future<List<ItemModel>> findRemindable({
     required DateTime from,
     required int limit,
@@ -96,6 +95,9 @@ class ItemDao {
     required DateTime from,
     required DateTime toExclusive,
   }) => findItemsDueInWindow(_collection, from: from, toExclusive: toExclusive);
+
+  Future<List<ItemModel>> findForCalendar(DateTime from, DateTime to) =>
+      findCalendarItems(_collection, from: from, toExclusive: to);
 
   // --- Writes ---
 

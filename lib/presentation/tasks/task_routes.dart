@@ -48,6 +48,13 @@ Item todayDraft({SizeCategory size = SizeCategory.medium}) {
   );
 }
 
+/// An unsaved task due on [day], at [minutes] since midnight if given, for a
+/// form opened from the calendar.
+Item draftOn(DateTime day, {int? minutes}) => todayDraft().copyWith(
+  dueDate: day,
+  dueTimeMinutes: minutes,
+);
+
 /// Pushes [screen] with the caller's [TaskListCubit].
 void _push(BuildContext context, Widget screen) {
   final cubit = context.read<TaskListCubit>();
