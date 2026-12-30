@@ -77,6 +77,9 @@ abstract final class StorageKeys {
   /// Whether the user was told that the device may block closed apps.
   static const String autoStartTold = 'auto_start_told';
 
+  /// Until when the reminder card of Hoje stays hidden, epoch milliseconds.
+  static const String reminderCardHiddenUntil = 'reminder_card_hidden_until';
+
   /// De-duplicated list of fired alert keys, such as goal-week markers
   /// (string list).
   static const String notifAlertState = 'notif_alert_state';

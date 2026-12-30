@@ -2,6 +2,7 @@ import 'package:agenda/application/finance/dashboard/home_dashboard_cubit.dart';
 import 'package:agenda/application/finance/dashboard/home_dashboard_state.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_state.dart';
+import 'package:agenda/application/notifications/reminder_access_cubit.dart';
 import 'package:agenda/application/tasks/task_list/task_list_cubit.dart';
 import 'package:agenda/application/tasks/task_list/task_list_state.dart';
 import 'package:agenda/application/tasks/today/today_cubit.dart';
@@ -38,6 +39,9 @@ class _Money extends MockCubit<HomeDashboardState>
 
 class _Payments extends MockCubit<RecurringPaymentState>
     implements RecurringPaymentCubit {}
+
+class _Access extends MockCubit<ReminderAccess>
+    implements ReminderAccessCubit {}
 
 final _day = DateTime(2026, 3, 10, 9);
 
@@ -97,6 +101,7 @@ void main() {
   late _Tasks tasks;
   late _Money money;
   late _Payments payments;
+  late _Access access;
 
   setUp(() {
     appTab.value = AppTab.today;
@@ -104,6 +109,9 @@ void main() {
     tasks = _Tasks();
     money = _Money();
     payments = _Payments();
+    access = _Access();
+    when(() => access.state).thenReturn(ReminderAccess.ok);
+    when(() => access.refresh()).thenAnswer((_) async {});
     when(() => today.start()).thenAnswer((_) async {});
     when(() => today.reload()).thenAnswer((_) async {});
     when(() => today.candidates()).thenAnswer((_) async => const []);
@@ -147,6 +155,7 @@ void main() {
       MultiBlocProvider(
         providers: [
           BlocProvider<TodayCubit>.value(value: today),
+          BlocProvider<ReminderAccessCubit>.value(value: access),
           BlocProvider<TaskListCubit>.value(value: tasks),
           BlocProvider<HomeDashboardCubit>.value(value: money),
           BlocProvider<RecurringPaymentCubit>.value(value: payments),

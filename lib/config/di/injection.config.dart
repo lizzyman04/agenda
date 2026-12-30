@@ -38,6 +38,8 @@ import 'package:agenda/application/notifications/goal_alert_evaluator.dart'
     as _i708;
 import 'package:agenda/application/notifications/notification_settings_cubit.dart'
     as _i290;
+import 'package:agenda/application/notifications/reminder_access_cubit.dart'
+    as _i940;
 import 'package:agenda/application/settings/security_settings_cubit.dart'
     as _i459;
 import 'package:agenda/application/shared/appearance/appearance_cubit.dart'
@@ -369,6 +371,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i309.SafetyBackupsCubit(
         gh<_i357.BackupRepository>(),
         gh<_i1027.BackupFileGateway>(),
+      ),
+    );
+    gh.factory<_i940.ReminderAccessCubit>(
+      () => _i940.ReminderAccessCubit(
+        gh<_i300.NotificationPermissionService>(),
+        gh<_i460.SharedPreferences>(),
       ),
     );
     gh.lazySingleton<_i565.ItemRepository>(

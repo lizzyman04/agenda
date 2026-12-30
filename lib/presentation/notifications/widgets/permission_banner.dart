@@ -1,5 +1,6 @@
 import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/config/theme/agenda_theme.dart';
+import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// A non-blocking card that explains a missing permission and offers one
@@ -10,6 +11,7 @@ class PermissionBanner extends StatelessWidget {
     required this.body,
     required this.actionLabel,
     required this.onAction,
+    this.onLater,
     super.key,
   });
 
@@ -17,6 +19,9 @@ class PermissionBanner extends StatelessWidget {
   final String body;
   final String actionLabel;
   final VoidCallback onAction;
+
+  /// Puts the card away; without it there is no such button.
+  final VoidCallback? onLater;
 
   @override
   Widget build(BuildContext context) {
@@ -48,14 +53,28 @@ class PermissionBanner extends StatelessWidget {
           const SizedBox(height: 8),
           Text(body, style: text.bodyMedium?.copyWith(color: ink)),
           const SizedBox(height: 14),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: ink,
-              foregroundColor: Colors.white,
-              minimumSize: const Size(64, 48),
-            ),
-            onPressed: onAction,
-            child: Text(actionLabel, textAlign: TextAlign.center),
+          Wrap(
+            spacing: 8,
+            children: [
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: ink,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(64, 48),
+                ),
+                onPressed: onAction,
+                child: Text(actionLabel, textAlign: TextAlign.center),
+              ),
+              if (onLater != null)
+                TextButton(
+                  style: TextButton.styleFrom(
+                    foregroundColor: ink,
+                    minimumSize: const Size(64, 48),
+                  ),
+                  onPressed: onLater,
+                  child: Text(AppLocalizations.of(context).autoStartLater),
+                ),
+            ],
           ),
         ],
       ),

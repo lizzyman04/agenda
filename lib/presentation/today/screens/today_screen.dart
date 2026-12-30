@@ -8,6 +8,7 @@ import 'package:agenda/application/tasks/today/today_cubit.dart';
 import 'package:agenda/application/tasks/today/today_state.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/screens/finance_section_screen.dart';
+import 'package:agenda/presentation/notifications/widgets/reminder_access_card.dart';
 import 'package:agenda/presentation/shell/shell_navigation.dart';
 import 'package:agenda/presentation/tasks/task_actions.dart';
 import 'package:agenda/presentation/tasks/task_routes.dart';
@@ -63,6 +64,7 @@ class _TodayScreenState extends State<TodayScreen> {
               day: day,
               plan: state is TodayLoaded ? state.plan : null,
             ),
+            const ReminderAccessCard(),
             const SizedBox(height: 12),
             MoneyStrip(
               balanceCents:
