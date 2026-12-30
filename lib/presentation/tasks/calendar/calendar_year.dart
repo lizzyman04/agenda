@@ -1,5 +1,6 @@
 import 'package:agenda/application/tasks/calendar/calendar_state.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/tasks/calendar/show_now.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -52,7 +53,7 @@ class CalendarYear extends StatelessWidget {
     final quiet = theme.textTheme.bodySmall?.copyWith(
       color: cs.onSurfaceVariant,
     );
-    return Material(
+    final card = Material(
       color: cs.surfaceContainer,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
@@ -89,5 +90,6 @@ class CalendarYear extends StatelessWidget {
         ),
       ),
     );
+    return isNow ? ShowNow(child: card) : card;
   }
 }

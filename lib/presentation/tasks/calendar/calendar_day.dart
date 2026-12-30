@@ -3,6 +3,7 @@ import 'package:agenda/domain/tasks/calendar/calendar_entries.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/tasks/calendar/calendar_tile.dart';
+import 'package:agenda/presentation/tasks/calendar/show_now.dart';
 import 'package:agenda/presentation/today/widgets/task_block.dart';
 import 'package:flutter/material.dart';
 
@@ -132,11 +133,14 @@ class _HourRow extends StatelessWidget {
         ],
       ),
     );
-    if (!free) return row;
-    return Semantics(
-      button: true,
-      label: add,
-      child: InkWell(onTap: onAdd, child: row),
-    );
+    final tile =
+        free
+            ? Semantics(
+              button: true,
+              label: add,
+              child: InkWell(onTap: onAdd, child: row),
+            )
+            : row;
+    return isNow ? ShowNow(child: tile) : tile;
   }
 }

@@ -95,6 +95,7 @@ void main() {
     double text = 1,
     Locale locale = const Locale('pt', 'BR'),
     ThemeData? theme,
+    DateTime? now,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -110,7 +111,7 @@ void main() {
                 (_) => CalendarCubit(
                   items,
                   const RecurrenceEngineImpl(),
-                  clock: () => _now,
+                  clock: () => now ?? _now,
                 ),
           ),
         ],
@@ -151,6 +152,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(form(tester).draft!.dueDate, DateTime(2026, 12, 30));
     expect(form(tester).draft!.dueTimeMinutes, 900);
+  });
+
+  testWidgets('the day opens at this hour and the year at this month', (
+    tester,
+  ) async {
+    const size = Size(400, 700);
+    final l10n = await pump(
+      tester,
+      size: size,
+      now: DateTime(2026, 12, 30, 21, 30),
+    );
+    final screen = Offset.zero & size;
+
+    await tester.tap(find.text(l10n.calendarDay));
+    await tester.pumpAndSettle();
+    expect(screen.contains(tester.getCenter(find.text('21:00'))), isTrue);
+
+    await tester.drag(find.text('21:00'), const Offset(0, 3000));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.calendarYear));
+    await tester.pumpAndSettle();
+    expect(screen.contains(tester.getCenter(find.text('Dezembro'))), isTrue);
   });
 
   testWidgets('a task on the day opens', (tester) async {
