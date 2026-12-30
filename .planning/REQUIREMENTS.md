@@ -172,4 +172,4 @@
 | UX-12 | Phase 9: Feature introductions | Built, phone checks pending |
 | UX-13 | Phase 9: Feature introductions | Built, phone checks pending |
 
-**Coverage:** 52 v1 requirements, all mapped to a phase.
+**Coverage:** 57 v1 requirements, all mapped to a phase.
