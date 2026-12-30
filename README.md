@@ -58,7 +58,8 @@ stands**, without an internet connection.
 
 - Income and expenses, in the currency you choose
 - Monthly budgets with alerts
-- Savings goals, debts and recurring payments, with a history of what was paid and when
+- Savings goals, debts, and recurring income and bills, with a history of what was paid and when
+- Net worth now and its estimate for the end of the month
 - One tap hides every amount
 
 </td>

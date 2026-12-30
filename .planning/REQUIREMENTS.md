@@ -32,6 +32,10 @@
 - [x] **FIN-09**: User can view a dashboard with current balance and net worth overview
 - [x] **FIN-10**: User can view spending summary charts — monthly breakdown by category (pie and bar)
 - [x] **FIN-11**: User can record full or partial payments of a debt and mark a recurring payment as paid, see each payment and whether it was on time, and have the transaction created with it
+- [x] **FIN-12**: A recurring entry is an income or a bill and keeps its history: expected and actual amount, date, and the change from the time before
+- [x] **FIN-13**: On the day, Hoje asks about each entry: settled, another amount with the rest pending or forgiven, or not yet
+- [x] **FIN-14**: Finanças shows the net worth estimated for the end of the month
+- [x] **FIN-15**: The currency can be a symbol or a code, before or after the amount
 
 ### Notifications
 
@@ -135,6 +139,10 @@
 | FIN-09 | Phase 3: Finances | Complete |
 | FIN-10 | Phase 3: Finances | Complete |
 | FIN-11 | Phase 3: Finances | Complete |
+| FIN-12 | Phase 10: Recurring income and estimate | Built, phone checks pending |
+| FIN-13 | Phase 10: Recurring income and estimate | Built, phone checks pending |
+| FIN-14 | Phase 10: Recurring income and estimate | Built, phone checks pending |
+| FIN-15 | Phase 10: Recurring income and estimate | Built, phone checks pending |
 | UX-04 | Phase 3: Finances | Complete |
 | NOTF-01 | Phase 4: Notifications and Backup | Built, phone checks pending |
 | NOTF-02 | Phase 4: Notifications and Backup | Built, phone checks pending |
@@ -164,4 +172,4 @@
 | UX-12 | Phase 9: Feature introductions | Built, phone checks pending |
 | UX-13 | Phase 9: Feature introductions | Built, phone checks pending |
 
-**Coverage:** 48 v1 requirements, all mapped to a phase.
+**Coverage:** 52 v1 requirements, all mapped to a phase.

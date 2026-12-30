@@ -22,7 +22,8 @@ YOUR MONEY, CLEAR
 • Income and expenses by category, with charts
 • A monthly budget for each category
 • Savings goals that grow with every contribution
-• Debts you owe or are owed, and recurring payments
+• Debts you owe or are owed
+• Recurring income and bills, and your estimated net worth for the month
 • More than 140 currencies to choose from
 
 ONLY YOURS

@@ -200,6 +200,10 @@ Plans:
   2. Each entry keeps its own history: expected and actual amount, date, and the change from the time before
   3. Finanças shows the current net worth and the estimate for the month, from what is still to come in and go out
   4. What is due shows from the first minute of the day
+  5. What is due can be confirmed, put off, or settled in part with the rest pending or forgiven
+  6. The currency can be written as a symbol or a code, before or after the amount
+
+**Status**: Built, phone checks pending
 
 ## Before Release
 

@@ -103,7 +103,7 @@ Isar holds seven collections:
 | `BudgetModel` | Monthly limit per category |
 | `SavingsGoalModel` | Goals and their contributions |
 | `DebtModel` | Money to pay and to receive, with the payments made |
-| `RecurringPaymentModel` | Bills on a cycle, with the payments made |
+| `RecurringPaymentModel` | Bills and income on a cycle, with the payments made |
 
 - Money is stored as integer cents
 - Enums are stored by name

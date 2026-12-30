@@ -22,7 +22,8 @@ SEU DINHEIRO, CLARO
 • Receitas e despesas por categoria, com gráficos
 • Orçamento mensal para cada categoria
 • Objetivos de economia que crescem com cada contribuição
-• Dívidas a pagar e a receber, e pagamentos recorrentes
+• Dívidas a pagar e a receber
+• Receitas e contas recorrentes, e o patrimônio estimado do mês
 • Mais de 140 moedas à escolha
 
 SÓ SEU
