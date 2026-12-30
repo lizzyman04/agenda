@@ -27,6 +27,18 @@ sass:
   sass_dir: _sass
   style: compressed
 
+# One Markdown file per guide and language. See _guides/README.md.
+collections:
+  guides:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+      type: guides
+    values:
+      layout: guide
+
 feed:
   path: feed.xml
   title: AGENDA Blog

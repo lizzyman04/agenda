@@ -600,22 +600,28 @@ code {
 }
 .guide-back { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
 .guide-lead { font-size: 1.15rem; color: var(--text-2); }
-.guide-steps { list-style: none; counter-reset: step; margin: 2.5rem 0 0; padding: 0; }
-.guide-step {
-  counter-increment: step; position: relative; padding: 0 0 2.25rem 3.75rem;
-  &::before {
-    content: counter(step); position: absolute; left: 0; top: -.2rem; width: 2.5rem; height: 2.5rem;
-    display: grid; place-items: center; border-radius: 50%; background: #04183d; color: #fff; font-weight: 700;
+// Each "##" of a guide is a numbered step; a picture sits beside its text.
+.guide-body {
+  counter-reset: step; margin-top: 2.5rem; padding-left: 3.75rem;
+  h2 {
+    counter-increment: step; position: relative; clear: both;
+    font-size: 1.25rem; font-weight: 700; margin: 0 0 .35rem;
+    &::before {
+      content: counter(step); position: absolute; left: -3.75rem; top: -.35rem; width: 2.5rem; height: 2.5rem;
+      display: grid; place-items: center; border-radius: 50%; background: #04183d; color: #fff;
+      font-size: 1rem;
+    }
   }
-  h2  { font-size: 1.25rem; font-weight: 700; margin-bottom: .35rem; }
-  p   { line-height: 1.65; }
-  img { width: 204px; max-width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--border); }
-  &.has-image { display: grid; gap: 1.25rem; }
+  p { line-height: 1.65; margin-bottom: 2.25rem; }
+  ul, ol { line-height: 1.65; margin: -1.5rem 0 2.25rem 1.25rem; }
+  img { display: block; width: 204px; max-width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--border); }
+  blockquote {
+    clear: both; margin: 0 0 0 -3.75rem; padding: 1.25rem 1.5rem;
+    background: #a5ecce; color: #04183d; border-radius: 26px;
+    p { margin: 0; }
+  }
 }
+.guide-next { display: inline-block; margin-top: 2rem; color: var(--primary-dark); font-weight: 600; text-decoration: none; }
 @media (min-width: 700px) {
-  .guide-step.has-image { grid-template-columns: 1fr 204px; align-items: start; }
-}
-.guide-tip {
-  background: #a5ecce; color: #04183d; border-radius: 26px; padding: 1.25rem 1.5rem; line-height: 1.6;
-  p { margin: .15rem 0 0; }
+  .guide-body img { float: right; margin: 0 0 1.5rem 1.5rem; }
 }

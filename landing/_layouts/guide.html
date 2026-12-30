@@ -2,24 +2,18 @@
 layout: default
 ---
 {% assign t = site.data.translations[site.active_lang] %}
-{% assign entry = site.data.guides | where: "slug", page.guide | first %}
-{% assign guide = entry[site.active_lang] %}
+{% assign guides = site.guides | where: "lang", site.active_lang | sort: "order" %}
+{% for g in guides %}
+{% if g.order > page.order %}{% assign next = g %}{% break %}{% endif %}
+{% endfor %}
 <article class="guide">
   <a class="guide-back" href="{{ '/guide/' | relative_url }}">← {{ t["guide-all"] }}</a>
-  <h1>{{ guide.title }}</h1>
-  <p class="guide-lead">{{ guide.lead }}</p>
-  <ol class="guide-steps">
-    {% for step in guide.steps %}
-    <li class="guide-step{% if step.image %} has-image{% endif %}">
-      <div>
-        <h2>{{ step.heading }}</h2>
-        {{ step.text | markdownify }}
-      </div>
-      {% if step.image %}
-      <img src="{{ '/assets/img/guide/' | append: site.active_lang | append: '/' | append: step.image | relative_url }}" alt="{{ step.heading }}" loading="lazy" />
-      {% endif %}
-    </li>
-    {% endfor %}
-  </ol>
-  <aside class="guide-tip"><strong>{{ t["guide-tip"] }}</strong> {{ guide.tip | markdownify }}</aside>
+  <h1>{{ page.title }}</h1>
+  <p class="guide-lead">{{ page.description }}</p>
+  <div class="guide-body">
+    {{ content }}
+  </div>
+  {% if next %}
+  <a class="guide-next" href="{{ next.url | relative_url }}">{{ t["guide-next"] }}: {{ next.title }} →</a>
+  {% endif %}
 </article>

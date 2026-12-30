@@ -12,11 +12,11 @@ permalink: /guide/
   <p>{{ t["guide-sub"] }}</p>
 </div>
 <div class="guide-list">
-  {% for entry in site.data.guides %}
-  {% assign guide = entry[site.active_lang] %}
-  <a class="guide-card" href="{{ '/guide/' | append: entry.slug | append: '/' | relative_url }}">
+  {% assign guides = site.guides | where: "lang", site.active_lang | sort: "order" %}
+  {% for guide in guides %}
+  <a class="guide-card" href="{{ guide.url | relative_url }}">
     <h2>{{ guide.title }}</h2>
-    <p>{{ guide.lead }}</p>
+    <p>{{ guide.description }}</p>
   </a>
   {% endfor %}
 </div>
