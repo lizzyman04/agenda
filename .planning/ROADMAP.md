@@ -12,6 +12,9 @@ Six phases, executed in order. The foundation comes first, then the two halves o
 - [ ] **Phase 4: Notifications and Backup** - Every reminder and alert, JSON and CSV export and import
 - [ ] **Phase 5: App Lock and Settings** - PIN and biometric lock, Settings, privacy statement
 - [x] **Phase 6: Interface** - The AGENDA design system, three tabs, light and dark
+- [ ] **Phase 7: Calendar** - Tasks by hour, by part of the day and weekday, by month and by year
+- [ ] **Phase 8: Guides** - Practical tutorials with pictures at /guide/ on the site
+- [ ] **Phase 9: Feature introductions** - A first tour, then one unused feature a week
 
 ## Phase Details
 
@@ -155,11 +158,42 @@ Plans:
 - [x] 06-07-PLAN.md — Settings, lock, welcome, notifications and backup
 - [x] 06-08-PLAN.md — Whole-app check: small screens, large text, touch targets, both languages
 
+### Phase 7: Calendar
+
+**Goal**: The user sees when things happen, from one day to the whole year
+**Source**: closed-test feedback, 2026-12-30
+**Success Criteria**:
+
+  1. Day: the hours of the day with timed tasks in their place and date-only tasks above
+  2. Week: morning, afternoon and evening against the seven weekdays
+  3. Month: every day with a mark of what is due; tapping a day opens it
+  4. Year: a summary of the twelve months; tapping a month opens it
+  5. A task can be added from an empty hour or day, with date and time filled in
+
+### Phase 8: Guides
+
+**Goal**: A new user learns to use AGENDA well without asking anyone
+**Source**: closed-test feedback, 2026-12-30
+**Success Criteria**:
+
+  1. `/guide/` lists the guides in both languages, and the app links to it from Settings
+  2. Each guide is a complete walkthrough of one question with real screenshots: neither a short answer nor a long manual
+
+### Phase 9: Feature introductions
+
+**Goal**: The user discovers the whole app little by little
+**Source**: closed-test feedback, 2026-12-30
+**Success Criteria**:
+
+  1. A short tour on the first launch, including the notification permission
+  2. A feature that has not been used is introduced, at most one every 7 days, until all have been used
+  3. What was used is counted on the device only and never leaves it
+
 ## Before Release
 
-Known points to settle before the first release, in no fixed phase:
+Known points to settle before the public release, in no fixed phase:
 
-- The upload key does not exist yet, so release builds use the debug key (`docs/DEVELOPMENT.md`)
+- Closed test: 12 testers opted in for 14 days in a row, then the production request
 
 ## Progress
 
@@ -171,3 +205,6 @@ Known points to settle before the first release, in no fixed phase:
 | 4. Notifications and Backup | 1/1 | Phone checks pending |
 | 5. App Lock and Settings | 4/4 | Phone checks pending |
 | 6. Interface | 8/8 | Complete |
+| 7. Calendar | 0/0 | Not started |
+| 8. Guides | 0/0 | Not started |
+| 9. Feature introductions | 0/0 | Not started |

@@ -6,7 +6,7 @@ current_phase: 06
 current_phase_name: Interface
 status: executing
 progress:
-  total_phases: 6
+  total_phases: 9
   completed_phases: 4
   total_plans: 16
   completed_plans: 16

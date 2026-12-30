@@ -35,7 +35,7 @@
 
 ### Notifications
 
-- [x] **NOTF-01**: App sends task reminders when due date/time is approaching
+- [x] **NOTF-01**: App sends task reminders 30 minutes before the due time and again at that time; a date-only task gets one at the briefing time
 - [x] **NOTF-02**: App sends a daily morning briefing with tasks due that day
 - [x] **NOTF-03**: App sends budget alerts when spending reaches 80% and 100% of a category limit
 - [x] **NOTF-04**: App sends reminders for recurring tasks before they are due
