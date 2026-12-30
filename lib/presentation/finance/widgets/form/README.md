@@ -18,7 +18,7 @@ Lay out the fields, check them and save. What is saved is built in the
 | `typed_amount.dart` | 38 | What each key does to the amount, and how it reads in each language |
 | `amount_field.dart` | 35 | An amount as a text field, in the other forms |
 | `category_strip.dart` | 96 | The categories as pills; one is required |
-| `date_pills.dart` | 101 | A date from a few common ones or from the calendar |
+| `date_pills.dart` | 103 | A date from a few common ones or from the calendar |
 
 ## Conventions
 

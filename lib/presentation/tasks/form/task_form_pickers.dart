@@ -30,6 +30,8 @@ Future<void> pickTaskDueDate({
   required TaskFormFieldsModel model,
   required TaskFormFieldsMutator mutator,
 }) async {
+  // Otherwise the keyboard comes back over the save button.
+  FocusManager.instance.primaryFocus?.unfocus();
   final picked = await showDatePicker(
     context: context,
     initialDate: model.dueDate ?? DateTime.now(),
@@ -47,6 +49,8 @@ Future<void> pickTaskDueTime({
   required TaskFormFieldsMutator mutator,
 }) async {
   if (model.dueDate == null) return;
+  // Otherwise the keyboard comes back over the save button.
+  FocusManager.instance.primaryFocus?.unfocus();
   final picked = await showTimePicker(
     context: context,
     initialTime: model.dueTime ?? TimeOfDay.now(),

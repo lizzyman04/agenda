@@ -30,7 +30,7 @@ covers the top level and the slice-wide rules.
 |------|------:|------|
 | `task_form_logic.dart` | 100 | Pure functions: `loadFinanceLinks`, `buildFormItem`, `applyGtdResult` |
 | `task_form_fields_model.dart` | 142 | `TaskFormFieldsModel` — mutable holder for every non-controller field, plus `FinanceLinksSnapshot`/`GtdFormValues`/`TaskFormFieldsMutator` and the `apply*` batch-update methods |
-| `task_form_pickers.dart` | 79 | `BuildContext`-driven due-date/due-time/finance-link helpers; each applies its result through the caller's mutator rather than touching the model directly |
+| `task_form_pickers.dart` | 83 | `BuildContext`-driven due-date/due-time/finance-link helpers; each applies its result through the caller's mutator rather than touching the model directly |
 | `task_form_gtd_entry.dart` | 24 | Presents the GTD guide sheet and returns the raw `GtdResult` (or `null` if dismissed) — it does not apply it |
 | `task_form_save_feedback.dart` | 9 | Says that the task was not saved |
 

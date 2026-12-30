@@ -34,6 +34,8 @@ class DatePills extends StatelessWidget {
 
   Future<void> _pick(BuildContext context) async {
     final initial = date ?? first;
+    // Otherwise the keyboard comes back over the save button.
+    FocusManager.instance.primaryFocus?.unfocus();
     final picked = await showDatePicker(
       context: context,
       initialDate: initial,
