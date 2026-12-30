@@ -9,7 +9,7 @@ abstract final class AppConfig {
   static const String packageName = 'com.lizzyman04.agenda';
 
   /// Human-readable version string shown in Settings.
-  static const String version = '1.0.0';
+  static const String version = '1.0.1';
 
   /// Build number for platform stores.
   static const int buildNumber = 1;
