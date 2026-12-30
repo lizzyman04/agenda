@@ -15,6 +15,7 @@ Six phases, executed in order. The foundation comes first, then the two halves o
 - [x] **Phase 7: Calendar** - Tasks by hour, by part of the day and weekday, by month and by year
 - [ ] **Phase 8: Guides** - Practical tutorials with pictures at /guide/ on the site
 - [x] **Phase 9: Feature introductions** - A first tour, then one unused feature a week
+- [ ] **Phase 10: Recurring income and estimate** - Income that comes back, its history, and the month's estimated net worth
 
 ## Phase Details
 
@@ -189,6 +190,17 @@ Plans:
   2. A feature that has not been used is introduced, at most one every 7 days, until all have been used
   3. What was used is counted on the device only and never leaves it
 
+### Phase 10: Recurring income and estimate
+
+**Goal**: The user knows what they have now and what they should have at the end of the month
+**Source**: the owner, 2026-12-30
+**Success Criteria**:
+
+  1. A recurring entry is an income or an expense, and existing ones stay expenses
+  2. Each entry keeps its own history: expected and actual amount, date, and the change from the time before
+  3. Finanças shows the current net worth and the estimate for the month, from what is still to come in and go out
+  4. What is due shows from the first minute of the day
+
 ## Before Release
 
 Known points to settle before the public release, in no fixed phase:
@@ -208,3 +220,4 @@ Known points to settle before the public release, in no fixed phase:
 | 7. Calendar | - | Phone checks pending |
 | 8. Guides | 0/0 | Not started |
 | 9. Feature introductions | - | Phone checks pending |
+| 10. Recurring income and estimate | 0/0 | Not started |
