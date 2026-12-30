@@ -6,6 +6,8 @@ import 'package:agenda/core/failures/result.dart';
 import 'package:agenda/domain/finance/category/transaction_category_repository.dart';
 import 'package:agenda/domain/finance/debt/debt_repository.dart';
 import 'package:agenda/domain/finance/goal/goal_repository.dart';
+import 'package:agenda/domain/finance/recurring/month_estimate.dart';
+import 'package:agenda/domain/finance/recurring/recurring_payment_repository.dart';
 import 'package:agenda/domain/finance/transaction/transaction_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
@@ -24,12 +26,14 @@ class HomeDashboardCubit extends Cubit<HomeDashboardState> {
     this._goalRepository,
     this._debtRepository,
     this._categoryRepository,
+    this._recurringRepository,
   ) : super(const HomeDashboardInitial());
 
   final TransactionRepository _transactionRepository;
   final GoalRepository _goalRepository;
   final DebtRepository _debtRepository;
   final TransactionCategoryRepository _categoryRepository;
+  final RecurringPaymentRepository _recurringRepository;
 
   final List<StreamSubscription<void>> _watchSubs = [];
   int _lastReload = 0;
@@ -45,6 +49,7 @@ class HomeDashboardCubit extends Cubit<HomeDashboardState> {
         _transactionRepository.watchChanges(),
         _goalRepository.watchChanges(),
         _debtRepository.watchChanges(),
+        _recurringRepository.watchChanges(),
       ]) {
         _watchSubs.add(changes.listen((_) async => _reload()));
       }
@@ -105,6 +110,9 @@ class HomeDashboardCubit extends Cubit<HomeDashboardState> {
       month: _selectedMonth.month,
     );
 
+    final recurring = _unwrap(await _recurringRepository.getPayments());
+    if (isClosed || recurring == null) return;
+
     // Category labels for chart display
     final catResult = await _categoryRepository.getAll();
     if (isClosed) return;
@@ -117,6 +125,7 @@ class HomeDashboardCubit extends Cubit<HomeDashboardState> {
     emit(HomeDashboardLoaded(
       balanceCents: balance,
       netWorthCents: netWorth,
+      estimate: estimateMonth(recurring, DateTime.now()),
       selectedMonth: _selectedMonth,
       categorySpend: categorySpend,
       categories: categories,

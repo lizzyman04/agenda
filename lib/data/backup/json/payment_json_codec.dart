@@ -7,6 +7,7 @@ Map<String, Object?> paymentToJson(RecurringPaymentModel m) => {
   'id': m.id,
   'title': m.title,
   'amountCents': m.amountCents,
+  'isIncome': m.isIncome,
   'categoryId': m.categoryId,
   'cycle': m.cycle.name,
   'nextDueDate': encodeJsonDate(m.nextDueDate),
@@ -23,6 +24,7 @@ RecurringPaymentModel paymentFromJson(JsonObjectReader r) =>
       ..id = r.requireInt('id')
       ..title = r.requireString('title')
       ..amountCents = r.requireInt('amountCents')
+      ..isIncome = r.keys.contains('isIncome') && r.requireBool('isIncome')
       ..categoryId = r.requireInt('categoryId')
       ..cycle = r.requireEnum('cycle', RecurringCycle.values)
       ..nextDueDate = r.requireDate('nextDueDate')

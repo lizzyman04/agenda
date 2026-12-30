@@ -15,17 +15,23 @@ class PaymentRecordModel {
         ..amountCents = p.amountCents
         ..date = p.date
         ..dueDate = p.dueDate
-        ..transactionId = p.transactionId;
+        ..transactionId = p.transactionId
+        ..expectedCents = p.expectedCents
+        ..isPartial = p.isPartial;
 
   int amountCents = 0;
   late DateTime date;
   late DateTime dueDate;
   int? transactionId;
+  int? expectedCents;
+  bool isPartial = false;
 
   PaymentRecord toDomain() => PaymentRecord(
     amountCents: amountCents,
     date: date,
     dueDate: dueDate,
     transactionId: transactionId,
+    expectedCents: expectedCents,
+    isPartial: isPartial,
   );
 }

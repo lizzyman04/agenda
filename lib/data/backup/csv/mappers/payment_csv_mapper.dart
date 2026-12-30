@@ -26,6 +26,7 @@ final class PaymentCsvMapper {
     'cycle',
     'next_due_date',
     'is_active',
+    'is_income',
     paymentsColumn,
     'created_at',
     'updated_at',
@@ -41,6 +42,7 @@ final class PaymentCsvMapper {
     m.cycle.name,
     formatCsvDate(m.nextDueDate),
     m.isActive,
+    m.isIncome,
     paymentsToCsv(m.payments),
     formatCsvDate(m.createdAt),
     formatCsvDate(m.updatedAt),
@@ -67,6 +69,7 @@ final class PaymentCsvMapper {
           ..cycle = r.enumByName('cycle', RecurringCycle.values)
           ..nextDueDate = r.requireDate('next_due_date')
           ..isActive = r.boolOr('is_active', fallback: true)
+          ..isIncome = r.boolOr('is_income', fallback: false)
           ..payments = paymentsFromCsv(r)
           ..createdAt = r.optDate('created_at') ?? now
           ..updatedAt = r.optDate('updated_at') ?? now;

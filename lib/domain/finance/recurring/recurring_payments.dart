@@ -8,10 +8,30 @@ const int _anchorLookback = 4;
 
 /// Moving a recurring payment from one due date to the next.
 extension RecurringPayments on RecurringPayment {
+  /// What is still open this time, after the parts already paid.
+  int get remainingCents {
+    var left = amountCents;
+    for (final part in payments.reversed.takeWhile((p) => p.isPartial)) {
+      left -= part.amountCents;
+    }
+    return left < 0 ? 0 : left;
+  }
+
+  /// Whether to ask now if it was paid: due by the day of [now], from its
+  /// first minute, and not put off.
+  bool asksAt(DateTime now) =>
+      isDueBy(now) && !(askAgainAt?.isAfter(now) ?? false);
+
+  /// Whether it is active and due by the end of the day of [now].
+  bool isDueBy(DateTime now) =>
+      isActive &&
+      nextDueDate.isBefore(DateTime(now.year, now.month, now.day + 1));
+
   /// This one with [record] added and the next due date one cycle ahead.
   RecurringPayment withPayment(PaymentRecord record) => copyWith(
     payments: [...payments, record],
-    nextDueDate: _dateAfter(nextDueDate),
+    nextDueDate: record.isPartial ? nextDueDate : _dateAfter(nextDueDate),
+    askAgainAt: null,
   );
 
   /// Without the payment at [index]. Taking back the latest one makes its due
@@ -19,7 +39,9 @@ extension RecurringPayments on RecurringPayment {
   RecurringPayment withoutPayment(int index) => copyWith(
     payments: [...payments]..removeAt(index),
     nextDueDate:
-        index == payments.length - 1 ? payments[index].dueDate : nextDueDate,
+        index == payments.length - 1 && !payments[index].isPartial
+            ? payments[index].dueDate
+            : nextDueDate,
   );
 
   // A payment due on the 31st falls on the 28th in February. The day comes

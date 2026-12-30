@@ -26,6 +26,8 @@ class RecurringPayment {
     required this.isActive,
     required this.createdAt,
     required this.updatedAt,
+    this.isIncome = false,
+    this.askAgainAt,
     this.payments = const [],
     this.deletedAt,
   });
@@ -38,6 +40,12 @@ class RecurringPayment {
 
   /// Payment amount in smallest currency unit (cents). Never double.
   final int amountCents;
+
+  /// Money that comes in, not a bill.
+  final bool isIncome;
+
+  /// When to ask again, after the user said "not yet". Null means ask.
+  final DateTime? askAgainAt;
 
   /// FK to TransactionCategory.id.
   final int categoryId;
@@ -65,6 +73,8 @@ class RecurringPayment {
     int? id,
     String? title,
     int? amountCents,
+    bool? isIncome,
+    Object? askAgainAt = clearField,
     int? categoryId,
     RecurringCycle? cycle,
     DateTime? nextDueDate,
@@ -78,6 +88,9 @@ class RecurringPayment {
       id: id ?? this.id,
       title: title ?? this.title,
       amountCents: amountCents ?? this.amountCents,
+      isIncome: isIncome ?? this.isIncome,
+      askAgainAt:
+          askAgainAt is _Absent ? this.askAgainAt : askAgainAt as DateTime?,
       categoryId: categoryId ?? this.categoryId,
       cycle: cycle ?? this.cycle,
       nextDueDate: nextDueDate ?? this.nextDueDate,

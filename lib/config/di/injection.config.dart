@@ -420,6 +420,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i858.GoalRepository>(),
         gh<_i169.DebtRepository>(),
         gh<_i200.TransactionCategoryRepository>(),
+        gh<_i385.RecurringPaymentRepository>(),
       ),
     );
     gh.factory<_i646.ProjectCubit>(

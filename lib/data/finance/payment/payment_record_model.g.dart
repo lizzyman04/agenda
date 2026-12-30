@@ -24,8 +24,18 @@ const PaymentRecordModelSchema = Schema(
       name: r'dueDate',
       type: IsarType.dateTime,
     ),
-    r'transactionId': PropertySchema(
+    r'expectedCents': PropertySchema(
       id: 3,
+      name: r'expectedCents',
+      type: IsarType.long,
+    ),
+    r'isPartial': PropertySchema(
+      id: 4,
+      name: r'isPartial',
+      type: IsarType.bool,
+    ),
+    r'transactionId': PropertySchema(
+      id: 5,
       name: r'transactionId',
       type: IsarType.long,
     ),
@@ -55,7 +65,9 @@ void _paymentRecordModelSerialize(
   writer.writeLong(offsets[0], object.amountCents);
   writer.writeDateTime(offsets[1], object.date);
   writer.writeDateTime(offsets[2], object.dueDate);
-  writer.writeLong(offsets[3], object.transactionId);
+  writer.writeLong(offsets[3], object.expectedCents);
+  writer.writeBool(offsets[4], object.isPartial);
+  writer.writeLong(offsets[5], object.transactionId);
 }
 
 PaymentRecordModel _paymentRecordModelDeserialize(
@@ -68,7 +80,9 @@ PaymentRecordModel _paymentRecordModelDeserialize(
   object.amountCents = reader.readLong(offsets[0]);
   object.date = reader.readDateTime(offsets[1]);
   object.dueDate = reader.readDateTime(offsets[2]);
-  object.transactionId = reader.readLongOrNull(offsets[3]);
+  object.expectedCents = reader.readLongOrNull(offsets[3]);
+  object.isPartial = reader.readBool(offsets[4]);
+  object.transactionId = reader.readLongOrNull(offsets[5]);
   return object;
 }
 
@@ -86,6 +100,10 @@ P _paymentRecordModelDeserializeProp<P>(
     case 2:
       return (reader.readDateTime(offset)) as P;
     case 3:
+      return (reader.readLongOrNull(offset)) as P;
+    case 4:
+      return (reader.readBool(offset)) as P;
+    case 5:
       return (reader.readLongOrNull(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -255,6 +273,88 @@ extension PaymentRecordModelQueryFilter
           upper: upper,
           includeUpper: includeUpper,
         ),
+      );
+    });
+  }
+
+  QueryBuilder<PaymentRecordModel, PaymentRecordModel, QAfterFilterCondition>
+  expectedCentsIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'expectedCents'),
+      );
+    });
+  }
+
+  QueryBuilder<PaymentRecordModel, PaymentRecordModel, QAfterFilterCondition>
+  expectedCentsIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'expectedCents'),
+      );
+    });
+  }
+
+  QueryBuilder<PaymentRecordModel, PaymentRecordModel, QAfterFilterCondition>
+  expectedCentsEqualTo(int? value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'expectedCents', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<PaymentRecordModel, PaymentRecordModel, QAfterFilterCondition>
+  expectedCentsGreaterThan(int? value, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'expectedCents',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<PaymentRecordModel, PaymentRecordModel, QAfterFilterCondition>
+  expectedCentsLessThan(int? value, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'expectedCents',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<PaymentRecordModel, PaymentRecordModel, QAfterFilterCondition>
+  expectedCentsBetween(
+    int? lower,
+    int? upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'expectedCents',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<PaymentRecordModel, PaymentRecordModel, QAfterFilterCondition>
+  isPartialEqualTo(bool value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'isPartial', value: value),
       );
     });
   }

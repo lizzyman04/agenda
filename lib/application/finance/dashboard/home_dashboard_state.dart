@@ -1,5 +1,6 @@
 import 'package:agenda/core/failures/failure.dart';
 import 'package:agenda/domain/finance/category/transaction_category.dart';
+import 'package:agenda/domain/finance/recurring/month_estimate.dart';
 import 'package:equatable/equatable.dart';
 
 /// Base sealed class for all HomeDashboard states.
@@ -35,6 +36,7 @@ final class HomeDashboardLoaded extends HomeDashboardState {
     required this.selectedMonth,
     required this.categorySpend,
     required this.categories,
+    this.estimate = (incomingCents: 0, outgoingCents: 0),
   });
 
   /// Lifetime balance = Σ income − Σ expenses (D-07). No monthly reset.
@@ -55,6 +57,13 @@ final class HomeDashboardLoaded extends HomeDashboardState {
   /// All expense categories for chart label resolution.
   final List<TransactionCategory> categories;
 
+  /// What recurring entries still bring and cost this month.
+  final MonthEstimate estimate;
+
+  /// The net worth at the end of this month, if all goes as expected.
+  int get estimatedNetWorthCents =>
+      netWorthCents + estimate.incomingCents - estimate.outgoingCents;
+
   @override
   List<Object?> get props => [
         balanceCents,
@@ -62,6 +71,7 @@ final class HomeDashboardLoaded extends HomeDashboardState {
         selectedMonth,
         categorySpend,
         categories,
+        estimate,
       ];
 }
 

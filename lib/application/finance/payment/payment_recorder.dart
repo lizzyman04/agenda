@@ -4,6 +4,8 @@ import 'package:agenda/domain/finance/debt/debt.dart';
 import 'package:agenda/domain/finance/debt/debt_direction.dart';
 import 'package:agenda/domain/finance/debt/debt_payments.dart';
 import 'package:agenda/domain/finance/debt/debt_repository.dart';
+import 'package:agenda/domain/finance/payment/payment_record.dart';
+import 'package:agenda/domain/finance/recurring/ask_later.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment_repository.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payments.dart';
@@ -39,18 +41,44 @@ class PaymentRecorder {
     );
   }
 
-  Future<PaymentUndo?> payRecurring(int id, PaymentEntry entry) async {
+  /// Records [entry] for the open due date. With [restPending] that date
+  /// stays open for the rest; without it, what is missing is let go.
+  Future<PaymentUndo?> payRecurring(
+    int id,
+    PaymentEntry entry, {
+    bool restPending = false,
+  }) async {
     final found = await _recurring.getPayment(id);
     if (found is! Success<RecurringPayment>) return null;
     final bill = found.value;
     return _ledger.record(
       entry,
-      TransactionType.expense,
+      bill.isIncome ? TransactionType.income : TransactionType.expense,
       bill.title,
       bill.nextDueDate,
-      (payment) => _saveRecurring(bill.withPayment(payment)),
+      (payment) => _saveRecurring(
+        bill.withPayment(
+          PaymentRecord(
+            amountCents: payment.amountCents,
+            date: payment.date,
+            dueDate: payment.dueDate,
+            transactionId: payment.transactionId,
+            expectedCents: bill.amountCents,
+            isPartial: restPending && payment.amountCents < bill.remainingCents,
+          ),
+        ),
+      ),
       () => _saveRecurring(bill),
     );
+  }
+
+  /// Puts off the question of whether it was paid until later today.
+  Future<PaymentUndo?> notYet(int id, DateTime now) async {
+    final found = await _recurring.getPayment(id);
+    if (found is! Success<RecurringPayment>) return null;
+    final bill = found.value;
+    final saved = await _saveRecurring(bill.copyWith(askAgainAt: askLater(now)));
+    return saved ? () async => _saveRecurring(bill) : null;
   }
 
   Future<PaymentUndo?> removeFromDebt(int id, int index) async {

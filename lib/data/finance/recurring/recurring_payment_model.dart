@@ -20,6 +20,11 @@ class RecurringPaymentModel {
   late String title;
   late int amountCents;
 
+  /// A plain flag: rows written before it read as false, so they stay bills.
+  bool isIncome = false;
+
+  DateTime? askAgainAt;
+
   /// FK to TransactionCategoryModel.id.
   late int categoryId;
 

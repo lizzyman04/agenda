@@ -12,6 +12,8 @@ class RecurringPaymentMapper {
       id: model.id,
       title: model.title,
       amountCents: model.amountCents,
+      isIncome: model.isIncome,
+      askAgainAt: model.askAgainAt,
       categoryId: model.categoryId,
       cycle: _toDomainCycle(model.cycle),
       nextDueDate: model.nextDueDate,
@@ -33,6 +35,8 @@ class RecurringPaymentMapper {
     model
       ..title = payment.title
       ..amountCents = payment.amountCents
+      ..isIncome = payment.isIncome
+      ..askAgainAt = payment.askAgainAt
       ..categoryId = payment.categoryId
       ..cycle = _toModelCycle(payment.cycle)
       ..nextDueDate = payment.nextDueDate

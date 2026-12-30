@@ -10,6 +10,9 @@ import 'package:agenda/domain/finance/debt/debt_direction.dart';
 import 'package:agenda/domain/finance/debt/debt_repository.dart';
 import 'package:agenda/domain/finance/goal/goal_repository.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
+import 'package:agenda/domain/finance/recurring/recurring_cycle.dart';
+import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
+import 'package:agenda/domain/finance/recurring/recurring_payment_repository.dart';
 import 'package:agenda/domain/finance/transaction/transaction.dart';
 import 'package:agenda/domain/finance/transaction/transaction_repository.dart';
 import 'package:agenda/domain/finance/transaction/transaction_type.dart';
@@ -18,6 +21,9 @@ import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 
 class MockTransactionRepository extends Mock implements TransactionRepository {}
+
+class MockRecurringRepository extends Mock
+    implements RecurringPaymentRepository {}
 
 class MockGoalRepository extends Mock implements GoalRepository {}
 
@@ -102,6 +108,7 @@ HomeDashboardCubit _buildCubit({
   List<SavingsGoal>? goals,
   List<Debt>? debts,
   List<TransactionCategory>? categories,
+  List<RecurringPayment> recurring = const [],
 }) {
   // The dashboard must aggregate from the UNCAPPED read, so the
   // transactions under test are served only by that method.
@@ -123,7 +130,18 @@ HomeDashboardCubit _buildCubit({
   when(() => catRepo.getAll()).thenAnswer(
     (_) async => Success(categories ?? []),
   );
-  return HomeDashboardCubit(txRepo, goalRepo, debtRepo, catRepo);
+  final recurringRepo = MockRecurringRepository();
+  when(recurringRepo.watchChanges).thenAnswer((_) => const Stream.empty());
+  when(
+    recurringRepo.getPayments,
+  ).thenAnswer((_) async => Success(recurring));
+  return HomeDashboardCubit(
+    txRepo,
+    goalRepo,
+    debtRepo,
+    catRepo,
+    recurringRepo,
+  );
 }
 
 void main() {
@@ -149,6 +167,35 @@ void main() {
   });
 
   group('HomeDashboardCubit', () {
+    test('the estimate adds what is still to come this month', () async {
+      final now = DateTime.now();
+      RecurringPayment entry(int cents, {required bool income}) =>
+          RecurringPayment(
+            id: 1,
+            title: 'x',
+            amountCents: cents,
+            isIncome: income,
+            categoryId: 1,
+            cycle: RecurringCycle.yearly,
+            nextDueDate: DateTime(now.year, now.month, now.day),
+            isActive: true,
+            createdAt: now,
+            updatedAt: now,
+          );
+      final cubit = _buildCubit(
+        txRepo: mockTxRepo,
+        goalRepo: mockGoalRepo,
+        debtRepo: mockDebtRepo,
+        catRepo: mockCatRepo,
+        transactions: [_makeTx()],
+        recurring: [entry(4000, income: true), entry(1350, income: false)],
+      );
+      addTearDown(cubit.close);
+      await cubit.start();
+      final state = cubit.state as HomeDashboardLoaded;
+      expect((state.netWorthCents, state.estimatedNetWorthCents), (5000, 7650));
+    });
+
     test('a debt or goal change alone refreshes the net worth', () async {
       final debtChanges = StreamController<void>();
       final goalChanges = StreamController<void>();

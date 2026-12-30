@@ -1,3 +1,4 @@
+import 'package:agenda/domain/finance/recurring/recurring_payments.dart';
 import 'package:agenda/application/finance/payment/payment_ledger.dart';
 import 'package:agenda/application/finance/payment/payment_recorder.dart';
 import 'package:agenda/core/failures/failure.dart';
@@ -201,5 +202,62 @@ void main() {
     ).payDebt(id, (amountCents: 100, date: day, categoryId: 7));
     expect(undo, isNull);
     expect(await booked(), isEmpty);
+  });
+
+  group('recurring income', () {
+    Future<int> income() async => _ok(
+      await bills.createPayment(
+        RecurringPayment(
+          id: 0,
+          title: 'Subscription',
+          amountCents: 200000,
+          isIncome: true,
+          categoryId: 3,
+          cycle: RecurringCycle.monthly,
+          nextDueDate: DateTime(2026, 3, 23),
+          isActive: true,
+          createdAt: day,
+          updatedAt: day,
+        ),
+      ),
+    ).id;
+    Future<RecurringPayment> bill(int id) async =>
+        _ok(await bills.getPayment(id));
+
+    test('a part is booked as income and the rest stays open', () async {
+      final id = await income();
+      await recorder.payRecurring(id, (
+        amountCents: 150000,
+        date: day,
+        categoryId: 3,
+      ), restPending: true);
+      final open = await bill(id);
+      expect(open.isIncome, isTrue);
+      expect(open.nextDueDate, DateTime(2026, 3, 23));
+      expect(open.remainingCents, 50000);
+      expect(open.payments.single.expectedCents, 200000);
+
+      final undo = await recorder.payRecurring(id, (
+        amountCents: 50000,
+        date: day,
+        categoryId: 3,
+      ), restPending: true);
+      expect((await bill(id)).nextDueDate, DateTime(2026, 4, 23));
+      final found = await booked();
+      expect(found.map((t) => t.type).toSet(), {TransactionType.income});
+      expect(found.fold(0, (sum, t) => sum + t.amountCents), 200000);
+
+      await undo!();
+      expect((await bill(id)).remainingCents, 50000);
+    });
+
+    test('"not yet" is kept, can be undone and books nothing', () async {
+      final id = await income();
+      final undo = await recorder.notYet(id, DateTime(2026, 3, 23, 9));
+      expect((await bill(id)).askAgainAt, DateTime(2026, 3, 23, 13));
+      expect(await booked(), isEmpty);
+      await undo!();
+      expect((await bill(id)).askAgainAt, isNull);
+    });
   });
 }

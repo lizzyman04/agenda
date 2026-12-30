@@ -36,6 +36,7 @@ import 'package:agenda/domain/finance/debt/debt.dart';
 import 'package:agenda/domain/finance/debt/debt_repository.dart';
 import 'package:agenda/domain/finance/goal/goal_repository.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
+import 'package:agenda/domain/finance/recurring/recurring_payment_repository.dart';
 import 'package:agenda/domain/finance/transaction/transaction.dart';
 import 'package:agenda/domain/finance/transaction/transaction_repository.dart';
 import 'package:agenda/domain/finance/transaction/transaction_type.dart'
@@ -52,6 +53,9 @@ class _MockTransactionDao extends Mock implements TransactionDao {}
 
 class _MockTransactionRepository extends Mock
     implements TransactionRepository {}
+
+class _MockRecurringRepository extends Mock
+    implements RecurringPaymentRepository {}
 
 class _MockGoalRepository extends Mock implements GoalRepository {}
 
@@ -155,6 +159,11 @@ void main() {
       final goalRepo = _MockGoalRepository();
       final debtRepo = _MockDebtRepository();
       final catRepo = _MockCategoryRepository();
+      final recurringRepo = _MockRecurringRepository();
+      when(recurringRepo.watchChanges).thenAnswer((_) => const Stream.empty());
+      when(
+        recurringRepo.getPayments,
+      ).thenAnswer((_) async => const Success([]));
 
       // 500 old rows of 100 cents, plus one recent row of 999_999 cents.
       final complete = <Transaction>[
@@ -178,7 +187,13 @@ void main() {
       when(catRepo.getAll)
           .thenAnswer((_) async => const Success(<TransactionCategory>[]));
 
-      final cubit = HomeDashboardCubit(txRepo, goalRepo, debtRepo, catRepo);
+      final cubit = HomeDashboardCubit(
+        txRepo,
+        goalRepo,
+        debtRepo,
+        catRepo,
+        recurringRepo,
+      );
       addTearDown(cubit.close);
 
       await cubit.start();

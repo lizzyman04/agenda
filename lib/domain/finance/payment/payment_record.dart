@@ -8,6 +8,8 @@ class PaymentRecord {
     required this.date,
     required this.dueDate,
     this.transactionId,
+    this.expectedCents,
+    this.isPartial = false,
   });
 
   /// Amount in the smallest currency unit (cents). Never a double.
@@ -21,6 +23,14 @@ class PaymentRecord {
 
   /// The transaction created with it, when the user asked for one.
   final int? transactionId;
+
+  /// What a recurring entry was expected to bring or cost at the time. Null
+  /// for a debt and for payments older than this field.
+  final int? expectedCents;
+
+  /// Whether the rest is still to come. When false, what is missing was let
+  /// go.
+  final bool isPartial;
 
   /// Whole days between the due date and the payment; negative when early.
   int get daysLate =>

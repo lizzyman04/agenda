@@ -14,6 +14,8 @@ List<Map<String, Object?>> paymentsToJson(
       'date': encodeJsonDate(p.date),
       'dueDate': encodeJsonDate(p.dueDate),
       if (withTransactions) 'transactionId': p.transactionId,
+      if (p.expectedCents != null) 'expectedCents': p.expectedCents,
+      if (p.isPartial) 'isPartial': true,
     },
 ];
 
@@ -29,4 +31,6 @@ PaymentRecordModel paymentRecordFromJson(JsonObjectReader r) =>
       ..amountCents = r.requireInt('amountCents')
       ..date = r.requireDate('date')
       ..dueDate = r.requireDate('dueDate')
-      ..transactionId = r.optInt('transactionId');
+      ..transactionId = r.optInt('transactionId')
+      ..expectedCents = r.optInt('expectedCents')
+      ..isPartial = r.keys.contains('isPartial') && r.requireBool('isPartial');
