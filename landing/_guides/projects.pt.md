@@ -12,9 +12,13 @@ Toque no **+**, escreva o nome e escolha **Projeto**. Se houver um prazo, marque
 
 ## Adicione as subtarefas
 
+![Projeto com subtarefas](/agenda/assets/img/guide/pt/project.webp)
+
 Abra o projeto e toque em **Adicionar subtarefa**. Cada uma tem tudo o que uma tarefa tem: prazo, hora, lembrete, tamanho e recorrência.
 
 ## Junte uma tarefa que já existe
+
+![Escolha do projeto em Faz parte de](/agenda/assets/img/guide/pt/subtask-form.webp)
 
 Edite a tarefa e, em **Faz parte de**, toque em **Projeto**. Aparecem os projetos abertos, com o progresso e o prazo de cada um.
 

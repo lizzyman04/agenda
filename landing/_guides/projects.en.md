@@ -12,9 +12,13 @@ Tap **+**, write the name and choose **Project**. If there is a deadline, set th
 
 ## Add the subtasks
 
+![Project with subtasks](/agenda/assets/img/guide/en/project.webp)
+
 Open the project and tap **Add subtask**. Each one has everything a task has: due date, time, reminder, size and recurrence.
 
 ## Bring in a task you already have
+
+![Choosing the project under Part of](/agenda/assets/img/guide/en/subtask-form.webp)
 
 Edit the task and, under **Part of**, tap **Project**. The open projects show up, each with its progress and deadline.
 

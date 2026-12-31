@@ -16,6 +16,8 @@ O AGENDA avisa 30 minutos antes e de novo na hora marcada. Se faltarem menos de 
 
 ## Permita alarmes exatos
 
+![Tipos de notificação](/agenda/assets/img/guide/pt/notifications.webp)
+
 Em **Configurações > Notificações**, toque em **Permitir alarmes exatos**, se o botão aparecer. Sem isso, o Android pode atrasar os avisos.
 
 ## Deixe o app iniciar sozinho

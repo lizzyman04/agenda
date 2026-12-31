@@ -8,6 +8,8 @@ permalink: /guide/gtd/
 
 ## Open the GTD Guide
 
+![First question of the GTD Guide](/agenda/assets/img/guide/en/gtd-guide.webp)
+
 In **Tasks > GTD**, open the **GTD Guide**. It asks up to 8 short questions, one at a time.
 
 ## Answer honestly

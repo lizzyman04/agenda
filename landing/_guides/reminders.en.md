@@ -16,6 +16,8 @@ AGENDA reminds you 30 minutes before and again at the time you set. With less th
 
 ## Allow exact alarms
 
+![Notification types](/agenda/assets/img/guide/en/notifications.webp)
+
 In **Settings > Notifications**, tap **Allow exact alarms** if you see it. Without it, Android may delay your reminders.
 
 ## Let the app start on its own

@@ -16,9 +16,13 @@ Tap **+**, write what needs to be done and pick the date. Give it a time and AGE
 
 ## Record your first amount
 
+![New transaction with amount and category](/agenda/assets/img/guide/en/new-expense.webp)
+
 In **Finance**, add a transaction: **Income** for what came in, **Expense** for what went out. The balance changes right away.
 
 ## Make it yours
+
+![Choosing the currency and its side](/agenda/assets/img/guide/en/currency.webp)
 
 Tap the gear on **Today**. There you choose the language, the appearance and the currency, including how it is written and on which side.
 

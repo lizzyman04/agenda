@@ -8,6 +8,8 @@ permalink: /guide/gtd/
 
 ## Abra o Guia GTD
 
+![Primeira pergunta do Guia GTD](/agenda/assets/img/guide/pt/gtd-guide.webp)
+
 Em **Tarefas > GTD**, abra o **Guia GTD**. São até 8 perguntas curtas, uma de cada vez.
 
 ## Responda com sinceridade

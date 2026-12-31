@@ -16,9 +16,13 @@ Toque no **+**, escreva o que precisa ser feito e escolha a data. Com uma hora m
 
 ## Registre o primeiro valor
 
+![Nova transação com valor e categoria](/agenda/assets/img/guide/pt/new-expense.webp)
+
 Em **Finanças**, adicione uma transação: **Receita** para o que entrou, **Despesa** para o que saiu. O saldo muda na hora.
 
 ## Deixe do seu jeito
+
+![Escolha da moeda e do lado](/agenda/assets/img/guide/pt/currency.webp)
 
 Toque na engrenagem em **Hoje**. Lá você escolhe o idioma, a aparência e a moeda, incluindo **MT** ou **MZN** e o lado em que aparece.
 

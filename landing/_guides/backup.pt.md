@@ -8,6 +8,8 @@ permalink: /guide/backup/
 
 ## Exporte um backup
 
+![Tela de backup](/agenda/assets/img/guide/pt/backup.webp)
+
 Em **Configurações > Backup e restauração**, toque em **Exportar backup completo (JSON)** e escolha onde salvar.
 
 ## Guarde fora do aparelho

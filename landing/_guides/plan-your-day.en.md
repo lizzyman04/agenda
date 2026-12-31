@@ -8,6 +8,8 @@ permalink: /guide/plan-your-day/
 
 ## Tell important from urgent
 
+![The Matrix](/agenda/assets/img/screens/matrix-en.webp)
+
 In **Tasks**, open the **Matrix**. Each task sits in one of four quadrants: urgent, important, both or neither.
 
 ## Move what is in the wrong place
@@ -15,6 +17,8 @@ In **Tasks**, open the **Matrix**. Each task sits in one of four quadrants: urge
 Use **Move task** to change its quadrant. Always start with what is both urgent and important.
 
 ## Build your 1-3-5
+
+![The 1-3-5 on Today](/agenda/assets/img/screens/today-en.webp)
 
 On **Today**, pick one big task, three medium ones and five small ones. The big one comes first: it makes the day worth it.
 

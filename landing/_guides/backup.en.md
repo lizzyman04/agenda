@@ -8,6 +8,8 @@ permalink: /guide/backup/
 
 ## Export a backup
 
+![Backup screen](/agenda/assets/img/guide/en/backup.webp)
+
 In **Settings > Backup and restore**, tap **Export full backup (JSON)** and choose where to save it.
 
 ## Keep it off the phone
