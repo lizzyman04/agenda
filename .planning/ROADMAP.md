@@ -13,9 +13,9 @@ Six phases, executed in order. The foundation comes first, then the two halves o
 - [ ] **Phase 5: App Lock and Settings** - PIN and biometric lock, Settings, privacy statement
 - [x] **Phase 6: Interface** - The AGENDA design system, three tabs, light and dark
 - [x] **Phase 7: Calendar** - Tasks by hour, by part of the day and weekday, by month and by year
-- [ ] **Phase 8: Guides** - Practical tutorials with pictures at /guide/ on the site
+- [x] **Phase 8: Guides** - Practical tutorials with pictures at /guide/ on the site
 - [x] **Phase 9: Feature introductions** - A first tour, then one unused feature a week
-- [ ] **Phase 10: Recurring income and estimate** - Income that comes back, its history, and the month's estimated net worth
+- [x] **Phase 10: Recurring income and estimate** - Income that comes back, its history, and the month's estimated net worth
 
 ## Phase Details
 
@@ -180,6 +180,8 @@ Plans:
   1. `/guide/` lists the guides in both languages, and the app links to it from Settings
   2. Each guide is a complete walkthrough of one question with real screenshots: neither a short answer nor a long manual
 
+**Status**: Complete, ten guides in both languages
+
 ### Phase 9: Feature introductions
 
 **Goal**: The user discovers the whole app little by little
@@ -203,7 +205,7 @@ Plans:
   5. What is due can be confirmed, put off, or settled in part with the rest pending or forgiven
   6. The currency can be written as a symbol or a code, before or after the amount
 
-**Status**: Built, phone checks pending
+**Status**: Complete, checked on the phone on 2026-12-31
 
 ## Before Release
 
