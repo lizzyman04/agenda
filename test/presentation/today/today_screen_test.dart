@@ -403,7 +403,8 @@ void main() {
       );
       show(const []);
       await pump(tester, size: const Size(320, 2400), text: scale);
-      expect(find.text('Reserva · Faltam 10 dias'), findsOneWidget);
+      expect(find.text('Reserva'), findsOneWidget);
+      expect(find.text('Faltam 10 dias'), findsOneWidget);
       // 2.500 in, two bills of 2.500 out: nothing is left for the goal.
       expect(find.textContaining('1.000,00'), findsOneWidget);
       expect(tester.takeException(), isNull);

@@ -36,6 +36,6 @@ Tap **Not yet** and AGENDA asks again later. If it runs late, the card stays the
 
 ## See what a month brings and costs
 
-At the top of **Finance > Recurring** are your **monthly recurring income (MRR)**, your **recurring expenses** and what is left. Weekly, quarterly and yearly amounts are converted to one month; paused ones do not count.
+At the top of **Finance > Recurring** is your **net profit per month**: your **income (MRR)** minus your **expenses**. Weekly, quarterly and yearly amounts are converted to one month; paused ones do not count.
 
 > Open an entry to see its history: dates, delays and how much the amount went up or down.

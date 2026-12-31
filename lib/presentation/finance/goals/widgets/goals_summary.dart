@@ -36,14 +36,10 @@ class GoalsSummary extends StatelessWidget {
       label: l10n.goalsSaved,
       amount: money(all.savedCents),
       progress: share,
-      lines: [
-        (
-          l10n.goalsOfTarget(money(all.targetCents)),
-          '${(share * 100).floor()}%',
-        ),
+      figures: [
         (l10n.goalLeft, money(all.targetCents - all.savedCents)),
-        (l10n.goalsReached, l10n.amountOf('${all.reached}', '${goals.length}')),
         if (monthly > 0) (l10n.goalsMonthlyPace, money(monthly)),
+        (l10n.goalsReached, l10n.amountOf('${all.reached}', '${goals.length}')),
       ],
     );
   }

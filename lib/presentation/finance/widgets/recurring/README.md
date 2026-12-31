@@ -11,7 +11,7 @@ Render recurring payments. The form is made of the pieces in `../form/`.
 | File | Lines | Role |
 |------|------:|------|
 | `recurring_payment_card.dart` | 79 | One recurring payment with the switch that pauses it; a paused one is dimmed, its switch is not |
-| `recurring_summary.dart` | 31 | Monthly recurring income (MRR), expenses and what is left, from `monthly_recurring.dart` |
+| `recurring_summary.dart` | 31 | Net profit per month, over income (MRR) and expenses, from `monthly_recurring.dart` |
 | `cycle_name.dart` | 15 | The name of a cycle, for the row and the form |
 
 ## Conventions in this slice

@@ -70,7 +70,7 @@ void main() {
         ),
         scale,
       );
-      expect(find.text('Receita recorrente mensal (MRR)'), findsOneWidget);
+      expect(find.text('Receitas (MRR)'), findsOneWidget);
       expect(find.textContaining('4.000,00'), findsOneWidget);
       expect(find.textContaining('1.350,00'), findsOneWidget);
       expect(find.textContaining('2.650,00'), findsOneWidget);
@@ -88,7 +88,6 @@ void main() {
       );
       expect(find.textContaining('1.400,00'), findsOneWidget);
       expect(find.textContaining('2.600,00'), findsOneWidget);
-      expect(find.text('35%'), findsOneWidget);
       expect(find.text('1 de 2'), findsOneWidget);
       expect(t.takeException(), isNull);
     });

@@ -89,6 +89,9 @@ class _TodayScreenState extends State<TodayScreen> {
                   if (!asks.contains(p)) p,
               ],
               today: day,
+              below:
+                  (ink) =>
+                      NearGoals(today: day, payments: entries, ink: ink),
               onBalance: () => appTab.value = AppTab.finance,
               onDue:
                   () => FinanceSectionScreen.open(
@@ -98,7 +101,6 @@ class _TodayScreenState extends State<TodayScreen> {
             ),
             for (final p in asks)
               DueCard(key: ValueKey(p.id), payment: p, today: day),
-            NearGoals(today: day, payments: entries),
             const SizedBox(height: 8),
             switch (state) {
               TodayLoading() => const Padding(

@@ -12,12 +12,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// The goals with a close deadline, on Hoje. Two at most, or they would push
 /// the tasks off the screen.
 class NearGoals extends StatelessWidget {
-  const NearGoals({required this.today, required this.payments, super.key});
+  const NearGoals({
+    required this.today,
+    required this.payments,
+    required this.ink,
+    super.key,
+  });
 
   static const int _max = 2;
 
   final DateTime today;
   final List<RecurringPayment> payments;
+
+  /// The text colour of the strip.
+  final Color ink;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +42,7 @@ class NearGoals extends StatelessWidget {
               goal: goal,
               taggedCents: tagged[goal.id] ?? 0,
               plan: plan,
-              today: today,
+              ink: ink,
               onTap:
                   () => unawaited(
                     Navigator.of(context).push(

@@ -2,21 +2,18 @@ import 'package:agenda/config/theme/agenda_colors.dart';
 import 'package:agenda/config/theme/agenda_type.dart';
 import 'package:agenda/domain/finance/goal/goal_plan.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
-import 'package:agenda/domain/notifications/quotes/goal_quotes.dart';
-import 'package:agenda/domain/notifications/rules/day_math.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
-import 'package:agenda/presentation/finance/goals/widgets/goal_plan_card.dart';
 import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 
-/// A goal with a close deadline, on Hoje: how far it is, how to get there and
-/// a push. A tap opens the goal.
+/// A goal with a close deadline, on the dark strip of Hoje under the balance:
+/// the days to go, a bar and what is left. A tap opens the goal.
 class GoalCard extends StatelessWidget {
   const GoalCard({
     required this.goal,
     required this.taggedCents,
     required this.plan,
-    required this.today,
+    required this.ink,
     required this.onTap,
     super.key,
   });
@@ -26,7 +23,9 @@ class GoalCard extends StatelessWidget {
   /// Sum of the transactions linked to the goal.
   final int taggedCents;
   final GoalPlan plan;
-  final DateTime today;
+
+  /// The text colour of the strip.
+  final Color ink;
   final VoidCallback onTap;
 
   @override
@@ -34,60 +33,50 @@ class GoalCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
     final text = Theme.of(context).textTheme;
-    final colors = AgendaColors.of(context);
-    final ink = colors.onBlock;
-    final progress = goal.progressPercent(taggedCents);
-    final small = text.bodyMedium!.copyWith(color: ink);
-    final stage = goalStage(progress: progress, daysLeft: plan.daysLeft);
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Material(
-        color: colors.coral,
-        borderRadius: BorderRadius.circular(26),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  '${goal.title} · ${l10n.goalDaysLeft(plan.daysLeft)}',
-                  style: small,
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  l10n.amountOf(
-                    shownAmount(
-                      context,
-                      goal.amountSavedCents(taggedCents),
-                      locale,
-                    ),
-                    shownAmount(context, goal.targetAmountCents, locale),
-                  ),
-                  style: agendaNumbers(text.titleLarge!.copyWith(color: ink)),
-                ),
-                const SizedBox(height: 10),
-                ExcludeSemantics(
-                  child: LinearProgressIndicator(
-                    value: progress.clamp(0, 1).toDouble(),
-                    minHeight: 10,
-                    borderRadius: BorderRadius.circular(5),
-                    color: ink,
-                    backgroundColor: ink.withValues(alpha: 0.18),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(goalVerdict(context, plan), style: small),
-                const SizedBox(height: 6),
-                Text(
-                  goalQuote(locale.languageCode, stage, epochDay(today)),
-                  style: text.titleSmall?.copyWith(color: ink),
-                ),
-              ],
+    final sun = AgendaColors.of(context).sun;
+    final small = text.labelMedium!.copyWith(color: ink);
+    final numbers = agendaNumbers(small);
+    String money(int cents) => shownAmount(context, cents, locale);
+    Widget line(Widget start, Widget end) => Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 12,
+      children: [start, end],
+    );
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 7,
+          children: [
+            line(
+              Text(goal.title, style: text.titleSmall?.copyWith(color: ink)),
+              Text(
+                l10n.goalDaysLeft(plan.daysLeft),
+                style: small.copyWith(color: sun),
+              ),
             ),
-          ),
+            ExcludeSemantics(
+              child: LinearProgressIndicator(
+                value: goal.progressPercent(taggedCents).clamp(0, 1).toDouble(),
+                minHeight: 6,
+                borderRadius: BorderRadius.circular(3),
+                color: sun,
+                backgroundColor: ink.withValues(alpha: 0.2),
+              ),
+            ),
+            line(
+              Text(l10n.goalPlanGap(money(plan.leftCents)), style: numbers),
+              Text(
+                plan.gapCents == 0
+                    ? l10n.goalPlanCovered
+                    : l10n.amountPerDay(money(plan.gapPerDayCents)),
+                style: numbers,
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -267,8 +267,7 @@ void main() {
     tester,
   ) async {
     await pump(tester, const FinanceSectionScreen(FinanceSection.goals));
-    // Once in the summary of all goals and once on the goal itself.
-    expect(find.text('50%'), findsNWidgets(2));
+    expect(find.text('50%'), findsOneWidget);
     await pump(tester, detail());
     expect(find.text('50%'), findsOneWidget);
   });

@@ -3708,19 +3708,19 @@ abstract class AppLocalizations {
   /// No description provided for @estimateIncoming.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Ainda a receber este mês'**
+  /// **'A receber'**
   String get estimateIncoming;
 
   /// No description provided for @estimateOutgoing.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Ainda a pagar este mês'**
+  /// **'A pagar'**
   String get estimateOutgoing;
 
   /// No description provided for @estimateMonthEnd.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Patrimônio estimado no fim do mês'**
+  /// **'Patrimônio no fim do mês'**
   String get estimateMonthEnd;
 
   /// No description provided for @notifIncomeDueTitle.
@@ -3822,26 +3822,20 @@ abstract class AppLocalizations {
   /// No description provided for @recurringIncomeMonthly.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Receita recorrente mensal (MRR)'**
+  /// **'Receitas (MRR)'**
   String get recurringIncomeMonthly;
 
   /// No description provided for @recurringExpenseMonthly.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Despesas recorrentes'**
+  /// **'Despesas'**
   String get recurringExpenseMonthly;
 
   /// No description provided for @recurringMonthlyNet.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Sobra por mês'**
+  /// **'Lucro líquido por mês'**
   String get recurringMonthlyNet;
-
-  /// No description provided for @recurringMonthlyNote.
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'Média de um mês. As pausadas não contam.'**
-  String get recurringMonthlyNote;
 
   /// No description provided for @recurringIncomes.
   ///
@@ -3858,26 +3852,20 @@ abstract class AppLocalizations {
   /// No description provided for @goalsSaved.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Guardado nos objetivos'**
+  /// **'Guardado'**
   String get goalsSaved;
 
   /// No description provided for @goalsReached.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Objetivos alcançados'**
+  /// **'Alcançados'**
   String get goalsReached;
 
   /// No description provided for @goalsMonthlyPace.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Guardar por mês'**
+  /// **'Por mês'**
   String get goalsMonthlyPace;
-
-  /// No description provided for @goalsOfTarget.
-  ///
-  /// In pt_BR, this message translates to:
-  /// **'de {amount}'**
-  String goalsOfTarget(String amount);
 
   /// No description provided for @goalDaysLeft.
   ///
@@ -3894,26 +3882,32 @@ abstract class AppLocalizations {
   /// No description provided for @goalPlanNone.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Nenhuma receita recorrente entra antes do prazo.'**
+  /// **'Nenhuma receita antes do prazo.'**
   String get goalPlanNone;
 
   /// No description provided for @goalPlanCovered.
   ///
   /// In pt_BR, this message translates to:
-  /// **'O que entra até lá cobre o que falta. Separe assim que cair.'**
+  /// **'As suas receitas cobrem.'**
   String get goalPlanCovered;
 
   /// No description provided for @goalPlanGap.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Ainda precisa de {amount} de outra fonte.'**
+  /// **'Falta {amount}'**
   String goalPlanGap(String amount);
 
   /// No description provided for @goalPlanGapDaily.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Ainda precisa de {amount} de outra fonte: {daily} por dia.'**
+  /// **'Falta {amount} · {daily} por dia'**
   String goalPlanGapDaily(String amount, String daily);
+
+  /// No description provided for @amountPerDay.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{amount} por dia'**
+  String amountPerDay(String amount);
 }
 
 class _AppLocalizationsDelegate

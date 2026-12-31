@@ -2076,13 +2076,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get nextIncome => 'Próximo recebimento';
 
   @override
-  String get estimateIncoming => 'Ainda a receber este mês';
+  String get estimateIncoming => 'A receber';
 
   @override
-  String get estimateOutgoing => 'Ainda a pagar este mês';
+  String get estimateOutgoing => 'A pagar';
 
   @override
-  String get estimateMonthEnd => 'Patrimônio estimado no fim do mês';
+  String get estimateMonthEnd => 'Patrimônio no fim do mês';
 
   @override
   String get notifIncomeDueTitle => 'Dinheiro a receber amanhã';
@@ -2151,16 +2151,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get guidesFailed => 'Não foi possível abrir o navegador';
 
   @override
-  String get recurringIncomeMonthly => 'Receita recorrente mensal (MRR)';
+  String get recurringIncomeMonthly => 'Receitas (MRR)';
 
   @override
-  String get recurringExpenseMonthly => 'Despesas recorrentes';
+  String get recurringExpenseMonthly => 'Despesas';
 
   @override
-  String get recurringMonthlyNet => 'Sobra por mês';
-
-  @override
-  String get recurringMonthlyNote => 'Média de um mês. As pausadas não contam.';
+  String get recurringMonthlyNet => 'Lucro líquido por mês';
 
   @override
   String get recurringIncomes => 'Receitas';
@@ -2169,18 +2166,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get recurringExpenses => 'Despesas';
 
   @override
-  String get goalsSaved => 'Guardado nos objetivos';
+  String get goalsSaved => 'Guardado';
 
   @override
-  String get goalsReached => 'Objetivos alcançados';
+  String get goalsReached => 'Alcançados';
 
   @override
-  String get goalsMonthlyPace => 'Guardar por mês';
-
-  @override
-  String goalsOfTarget(String amount) {
-    return 'de $amount';
-  }
+  String get goalsMonthlyPace => 'Por mês';
 
   @override
   String goalDaysLeft(int count) {
@@ -2198,20 +2190,24 @@ class AppLocalizationsPt extends AppLocalizations {
   String get goalPlanTitle => 'Como chegar lá';
 
   @override
-  String get goalPlanNone => 'Nenhuma receita recorrente entra antes do prazo.';
+  String get goalPlanNone => 'Nenhuma receita antes do prazo.';
 
   @override
-  String get goalPlanCovered =>
-      'O que entra até lá cobre o que falta. Separe assim que cair.';
+  String get goalPlanCovered => 'As suas receitas cobrem.';
 
   @override
   String goalPlanGap(String amount) {
-    return 'Ainda precisa de $amount de outra fonte.';
+    return 'Falta $amount';
   }
 
   @override
   String goalPlanGapDaily(String amount, String daily) {
-    return 'Ainda precisa de $amount de outra fonte: $daily por dia.';
+    return 'Falta $amount · $daily por dia';
+  }
+
+  @override
+  String amountPerDay(String amount) {
+    return '$amount por dia';
   }
 }
 
@@ -4287,13 +4283,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get nextIncome => 'Próximo recebimento';
 
   @override
-  String get estimateIncoming => 'Ainda a receber este mês';
+  String get estimateIncoming => 'A receber';
 
   @override
-  String get estimateOutgoing => 'Ainda a pagar este mês';
+  String get estimateOutgoing => 'A pagar';
 
   @override
-  String get estimateMonthEnd => 'Patrimônio estimado no fim do mês';
+  String get estimateMonthEnd => 'Patrimônio no fim do mês';
 
   @override
   String get notifIncomeDueTitle => 'Dinheiro a receber amanhã';
@@ -4362,16 +4358,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get guidesFailed => 'Não foi possível abrir o navegador';
 
   @override
-  String get recurringIncomeMonthly => 'Receita recorrente mensal (MRR)';
+  String get recurringIncomeMonthly => 'Receitas (MRR)';
 
   @override
-  String get recurringExpenseMonthly => 'Despesas recorrentes';
+  String get recurringExpenseMonthly => 'Despesas';
 
   @override
-  String get recurringMonthlyNet => 'Sobra por mês';
-
-  @override
-  String get recurringMonthlyNote => 'Média de um mês. As pausadas não contam.';
+  String get recurringMonthlyNet => 'Lucro líquido por mês';
 
   @override
   String get recurringIncomes => 'Receitas';
@@ -4380,18 +4373,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get recurringExpenses => 'Despesas';
 
   @override
-  String get goalsSaved => 'Guardado nos objetivos';
+  String get goalsSaved => 'Guardado';
 
   @override
-  String get goalsReached => 'Objetivos alcançados';
+  String get goalsReached => 'Alcançados';
 
   @override
-  String get goalsMonthlyPace => 'Guardar por mês';
-
-  @override
-  String goalsOfTarget(String amount) {
-    return 'de $amount';
-  }
+  String get goalsMonthlyPace => 'Por mês';
 
   @override
   String goalDaysLeft(int count) {
@@ -4409,19 +4397,23 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get goalPlanTitle => 'Como chegar lá';
 
   @override
-  String get goalPlanNone => 'Nenhuma receita recorrente entra antes do prazo.';
+  String get goalPlanNone => 'Nenhuma receita antes do prazo.';
 
   @override
-  String get goalPlanCovered =>
-      'O que entra até lá cobre o que falta. Separe assim que cair.';
+  String get goalPlanCovered => 'As suas receitas cobrem.';
 
   @override
   String goalPlanGap(String amount) {
-    return 'Ainda precisa de $amount de outra fonte.';
+    return 'Falta $amount';
   }
 
   @override
   String goalPlanGapDaily(String amount, String daily) {
-    return 'Ainda precisa de $amount de outra fonte: $daily por dia.';
+    return 'Falta $amount · $daily por dia';
+  }
+
+  @override
+  String amountPerDay(String amount) {
+    return '$amount por dia';
   }
 }

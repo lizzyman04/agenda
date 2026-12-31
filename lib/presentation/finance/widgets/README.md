@@ -30,7 +30,7 @@ widgets/
 | `money_row.dart` | 83 | `MoneyRow`: title, line below and amount; with large text the amount goes under the title |
 | `swipe_to_delete.dart` | 49 | `SwipeToDelete`: swipe left to delete, with the same action for screen readers |
 | `finance_list.dart` | 38 | `FinanceList`: the scrolling body of a finance page and its add button |
-| `summary_hero.dart` | 87 | `SummaryHero`: the figures at the top of a finance list, with an optional bar |
+| `summary_hero.dart` | 109 | `SummaryHero`: one large amount at the top of a list, an optional bar and smaller figures side by side |
 
 ## Conventions in this slice
 

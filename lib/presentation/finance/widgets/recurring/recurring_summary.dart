@@ -5,8 +5,7 @@ import 'package:agenda/presentation/finance/widgets/summary_hero.dart';
 import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 
-/// Monthly recurring income (MRR), monthly recurring expenses and what is
-/// left between them.
+/// The net profit of an average month, over its income (MRR) and expenses.
 class RecurringSummary extends StatelessWidget {
   const RecurringSummary({required this.payments, super.key});
 
@@ -19,13 +18,12 @@ class RecurringSummary extends StatelessWidget {
     final (:incomeCents, :expenseCents) = monthlyRecurring(payments);
     String money(int cents) => shownAmount(context, cents, locale);
     return SummaryHero(
-      label: l10n.recurringIncomeMonthly,
-      amount: money(incomeCents),
-      lines: [
+      label: l10n.recurringMonthlyNet,
+      amount: money(incomeCents - expenseCents),
+      figures: [
+        (l10n.recurringIncomeMonthly, money(incomeCents)),
         (l10n.recurringExpenseMonthly, money(expenseCents)),
-        (l10n.recurringMonthlyNet, money(incomeCents - expenseCents)),
       ],
-      note: l10n.recurringMonthlyNote,
     );
   }
 }
