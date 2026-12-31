@@ -24,7 +24,7 @@ Em **Finanças > Objetivos**, dê um nome, um valor e um prazo. Por exemplo: um 
 
 ![Objetivo com contribuições](/agenda/assets/img/guide/pt/goal.webp)
 
-Use **Adicionar contribuição** sempre que separar dinheiro. Você vê logo quanto falta.
+Use **Adicionar contribuição** sempre que separar dinheiro. Escolha de qual carteira ele sai, ou **Fora do saldo** se ainda não estava no app. Você vê logo quanto falta.
 
 ## Acompanhe todos juntos
 

@@ -24,7 +24,7 @@ In **Finance > Goals**, give it a name, an amount and a deadline. For example: a
 
 ![Goal with contributions](/agenda/assets/img/guide/en/goal.webp)
 
-Use **Add contribution** whenever you put money aside. You see at once how much is left.
+Use **Add contribution** whenever you put money aside. Choose the wallet it comes from, or **Outside the balance** if it was not in the app yet. You see at once how much is left.
 
 ## Follow them all together
 
