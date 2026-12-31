@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:agenda/application/finance/dashboard/home_dashboard_cubit.dart';
 import 'package:agenda/application/finance/dashboard/home_dashboard_state.dart';
+import 'package:agenda/application/finance/goal/goal_list_cubit.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_state.dart';
 import 'package:agenda/application/tasks/today/today_cubit.dart';
 import 'package:agenda/application/tasks/today/today_state.dart';
+import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payments.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/screens/finance_section_screen.dart';
@@ -15,6 +17,7 @@ import 'package:agenda/presentation/tasks/task_actions.dart';
 import 'package:agenda/presentation/tasks/task_routes.dart';
 import 'package:agenda/presentation/today/widgets/due_card.dart';
 import 'package:agenda/presentation/today/widgets/money_strip.dart';
+import 'package:agenda/presentation/today/widgets/near_goals.dart';
 import 'package:agenda/presentation/today/widgets/today_board.dart';
 import 'package:agenda/presentation/today/widgets/today_header.dart';
 import 'package:flutter/material.dart';
@@ -37,6 +40,7 @@ class _TodayScreenState extends State<TodayScreen> {
     unawaited(context.read<TodayCubit>().start());
     unawaited(context.read<HomeDashboardCubit>().start());
     unawaited(context.read<RecurringPaymentCubit>().start());
+    unawaited(context.read<GoalListCubit>().start());
     // The app may come back on another day.
     _lifecycle = AppLifecycleListener(
       onResume: () => unawaited(context.read<TodayCubit>().reload()),
@@ -56,10 +60,11 @@ class _TodayScreenState extends State<TodayScreen> {
     final money = context.watch<HomeDashboardCubit>().state;
     final payments = context.watch<RecurringPaymentCubit>().state;
     final day = state is TodayLoaded ? state.day : DateTime.now();
-    final due = MoneyStrip.dueBy(
-      day,
-      payments is RecurringPaymentLoaded ? payments.payments : const [],
-    );
+    final entries =
+        payments is RecurringPaymentLoaded
+            ? payments.payments
+            : const <RecurringPayment>[];
+    final due = MoneyStrip.dueBy(day, entries);
     final asks = [
       for (final p in due)
         if (p.asksAt(day)) p,
@@ -93,6 +98,7 @@ class _TodayScreenState extends State<TodayScreen> {
             ),
             for (final p in asks)
               DueCard(key: ValueKey(p.id), payment: p, today: day),
+            NearGoals(today: day, payments: entries),
             const SizedBox(height: 8),
             switch (state) {
               TodayLoading() => const Padding(

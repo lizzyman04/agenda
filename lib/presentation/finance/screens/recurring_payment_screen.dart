@@ -9,6 +9,8 @@ import 'package:agenda/presentation/finance/screens/recurring_payment_form_scree
 import 'package:agenda/presentation/finance/widgets/finance_empty_state.dart';
 import 'package:agenda/presentation/finance/widgets/finance_list.dart';
 import 'package:agenda/presentation/finance/widgets/recurring/recurring_payment_card.dart';
+import 'package:agenda/presentation/finance/widgets/recurring/recurring_summary.dart';
+import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
 import 'package:agenda/presentation/tasks/task_actions.dart';
 import 'package:agenda/presentation/tasks/widgets/detail/detail_row.dart';
 import 'package:flutter/material.dart';
@@ -68,6 +70,14 @@ class _RecurringPaymentScreenState
     if (!saved) messenger.showSnackBar(SnackBar(content: Text(failed)));
   }
 
+  Widget _row(RecurringPayment payment, Locale locale) => RecurringPaymentCard(
+    payment: payment,
+    locale: locale,
+    onTap: () => _open(RecurringDetailScreen(paymentId: payment.id)),
+    onToggleActive: () => unawaited(_toggle(payment)),
+    onDelete: () => _delete(context, payment),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -92,21 +102,15 @@ class _RecurringPaymentScreenState
             addLabel: l10n.addRecurring,
             onAdd: _openForm,
             children: [
-              DetailCard(
-                children: [
-                  for (final payment in payments)
-                    RecurringPaymentCard(
-                      payment: payment,
-                      locale: locale,
-                      onTap:
-                          () => _open(
-                            RecurringDetailScreen(paymentId: payment.id),
-                          ),
-                      onToggleActive: () => unawaited(_toggle(payment)),
-                      onDelete: () => _delete(context, payment),
-                    ),
+              RecurringSummary(payments: payments),
+              for (final (heading, rows) in [
+                (l10n.recurringIncomes, payments.where((p) => p.isIncome)),
+                (l10n.recurringExpenses, payments.where((p) => !p.isIncome)),
+              ])
+                if (rows.isNotEmpty) ...[
+                  FormHeading(heading),
+                  DetailCard(children: [for (final p in rows) _row(p, locale)]),
                 ],
-              ),
             ],
           ),
         };

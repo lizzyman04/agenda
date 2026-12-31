@@ -1,4 +1,6 @@
 import 'package:agenda/application/finance/goal/goal_cubit.dart';
+import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart';
+import 'package:agenda/application/finance/recurring/recurring_payment_state.dart';
 import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/core/failures/result.dart';
 import 'package:agenda/domain/finance/goal/goal_repository.dart';
@@ -8,7 +10,9 @@ import 'package:agenda/domain/finance/transaction/transaction.dart';
 import 'package:agenda/domain/finance/transaction/transaction_repository.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/goals/screens/goal_detail_screen.dart';
+import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -16,6 +20,9 @@ import 'package:mocktail/mocktail.dart';
 class MockGoalRepository extends Mock implements GoalRepository {}
 
 class MockTransactionRepository extends Mock implements TransactionRepository {}
+
+class _Payments extends MockCubit<RecurringPaymentState>
+    implements RecurringPaymentCubit {}
 
 class _FakeContribution extends Fake implements SavingsGoalContribution {}
 
@@ -71,16 +78,24 @@ void main() {
   });
 
   Widget harness() {
-    return const MaterialApp(
-      locale: Locale('pt'),
-      localizationsDelegates: [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      supportedLocales: [Locale('pt'), Locale('en')],
-      home: GoalDetailScreen(goalId: 1),
+    // Provided above MaterialApp in the app too.
+    final payments = _Payments();
+    when(() => payments.state).thenReturn(
+      const RecurringPaymentLoaded(payments: []),
+    );
+    return BlocProvider<RecurringPaymentCubit>.value(
+      value: payments,
+      child: const MaterialApp(
+        locale: Locale('pt'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: [Locale('pt'), Locale('en')],
+        home: GoalDetailScreen(goalId: 1),
+      ),
     );
   }
 

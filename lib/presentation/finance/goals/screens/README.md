@@ -13,7 +13,7 @@ built by `../../goal_form_logic.dart`.
 
 | File | Lines | Role |
 |------|------:|------|
-| `goal_list_screen.dart` | 89 | Objetivos tab — lists active goals, entry point to create/detail |
+| `goal_list_screen.dart` | 91 | Objetivos tab — the summary of all goals, then the active ones, entry point to create/detail |
 | `goal_detail_screen.dart` | 127 | One goal: progress, contributions, edit/delete actions |
 | `goal_form_screen.dart` | 95 | Create/edit a goal; owns the controllers and delegates the build to `goal_form_logic.dart` |
 

@@ -190,7 +190,7 @@ void main() {
         reason: 'a paused payment must still be listed — the screen holds '
             'the only control that can resume it.',
       );
-      expect(find.textContaining(l10n.recurringPaused), findsOneWidget);
+      expect(find.textContaining('${l10n.recurringPaused} · '), findsOneWidget);
       expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
 
       final opacity = tester.widget<Opacity>(
@@ -212,7 +212,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
-      expect(find.textContaining(l10n.recurringPaused), findsNothing);
+      expect(find.textContaining('${l10n.recurringPaused} · '), findsNothing);
 
       final opacity = tester.widget<Opacity>(
         find.byKey(const Key('recurring-dim-4')),

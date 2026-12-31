@@ -4,6 +4,7 @@ import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/goals/screens/goal_detail_screen.dart';
 import 'package:agenda/presentation/finance/goals/screens/goal_form_screen.dart';
 import 'package:agenda/presentation/finance/goals/widgets/goal_progress_card.dart';
+import 'package:agenda/presentation/finance/goals/widgets/goals_summary.dart';
 import 'package:agenda/presentation/finance/widgets/finance_empty_state.dart';
 import 'package:agenda/presentation/finance/widgets/finance_list.dart';
 import 'package:flutter/material.dart';
@@ -70,6 +71,7 @@ class _GoalListScreenState extends State<GoalListScreen> {
             addLabel: l10n.addGoal,
             onAdd: _openForm,
             children: [
+              GoalsSummary(goals: goals, taggedCents: taggedCents),
               for (final goal in goals)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),

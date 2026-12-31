@@ -1,5 +1,7 @@
 import 'package:agenda/application/finance/goal/goal_cubit.dart';
 import 'package:agenda/application/finance/goal/goal_state.dart';
+import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart';
+import 'package:agenda/application/finance/recurring/recurring_payment_state.dart';
 import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/domain/finance/goal/savings_goal_contribution.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
@@ -82,6 +84,7 @@ class _GoalDetailView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = context.watch<GoalCubit>().state;
+    final recurring = context.watch<RecurringPaymentCubit>().state;
 
     return Scaffold(
       appBar: AppBar(
@@ -110,6 +113,10 @@ class _GoalDetailView extends StatelessWidget {
           GoalDetailBody(
             goal: goal,
             taggedTransactionsCents: taggedTransactionsCents,
+            payments:
+                recurring is RecurringPaymentLoaded
+                    ? recurring.payments
+                    : const [],
           ),
       },
       bottomNavigationBar:

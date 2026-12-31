@@ -3818,6 +3818,102 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Não foi possível abrir o navegador'**
   String get guidesFailed;
+
+  /// No description provided for @recurringIncomeMonthly.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Receita recorrente mensal (MRR)'**
+  String get recurringIncomeMonthly;
+
+  /// No description provided for @recurringExpenseMonthly.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Despesas recorrentes'**
+  String get recurringExpenseMonthly;
+
+  /// No description provided for @recurringMonthlyNet.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Sobra por mês'**
+  String get recurringMonthlyNet;
+
+  /// No description provided for @recurringMonthlyNote.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Média de um mês. As pausadas não contam.'**
+  String get recurringMonthlyNote;
+
+  /// No description provided for @recurringIncomes.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Receitas'**
+  String get recurringIncomes;
+
+  /// No description provided for @recurringExpenses.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Despesas'**
+  String get recurringExpenses;
+
+  /// No description provided for @goalsSaved.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Guardado nos objetivos'**
+  String get goalsSaved;
+
+  /// No description provided for @goalsReached.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Objetivos alcançados'**
+  String get goalsReached;
+
+  /// No description provided for @goalsMonthlyPace.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Guardar por mês'**
+  String get goalsMonthlyPace;
+
+  /// No description provided for @goalsOfTarget.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'de {amount}'**
+  String goalsOfTarget(String amount);
+
+  /// No description provided for @goalDaysLeft.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'{count, plural, =0{Último dia} one{Falta 1 dia} other{Faltam {count} dias}}'**
+  String goalDaysLeft(int count);
+
+  /// No description provided for @goalPlanTitle.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Como chegar lá'**
+  String get goalPlanTitle;
+
+  /// No description provided for @goalPlanNone.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nenhuma receita recorrente entra antes do prazo.'**
+  String get goalPlanNone;
+
+  /// No description provided for @goalPlanCovered.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'O que entra até lá cobre o que falta. Separe assim que cair.'**
+  String get goalPlanCovered;
+
+  /// No description provided for @goalPlanGap.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Ainda precisa de {amount} de outra fonte.'**
+  String goalPlanGap(String amount);
+
+  /// No description provided for @goalPlanGapDaily.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Ainda precisa de {amount} de outra fonte: {daily} por dia.'**
+  String goalPlanGapDaily(String amount, String daily);
 }
 
 class _AppLocalizationsDelegate

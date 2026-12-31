@@ -1,11 +1,13 @@
+import 'package:agenda/application/finance/goal/goal_list_cubit.dart';
+import 'package:agenda/application/finance/goal/goal_list_state.dart';
 import 'package:agenda/application/lock/app_lock_cubit.dart';
 import 'package:agenda/application/lock/app_lock_state.dart';
 import 'package:agenda/application/shared/daily_quote/daily_quote_cubit.dart';
 import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/shell/shell_navigation.dart';
-import 'package:agenda/presentation/today/widgets/daily_quote_dialog.dart';
-import 'package:agenda/presentation/today/widgets/daily_quote_gate.dart';
+import 'package:agenda/presentation/today/widgets/quote/daily_quote_dialog.dart';
+import 'package:agenda/presentation/today/widgets/quote/daily_quote_gate.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,6 +15,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/app_fonts.dart';
+
+class _Goals extends MockCubit<GoalListState> implements GoalListCubit {}
 
 class _Lock extends MockCubit<AppLockState> implements AppLockCubit {}
 
@@ -24,6 +28,7 @@ void main() {
 
   late DailyQuoteCubit quotes;
   late _Lock lock;
+  late _Goals goals;
   final dialog = find.byType(DailyQuoteDialog);
 
   setUp(() async {
@@ -31,6 +36,12 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     quotes = DailyQuoteCubit(await SharedPreferences.getInstance());
     lock = _Lock();
+    goals = _Goals();
+    whenListen(
+      goals,
+      const Stream<GoalListState>.empty(),
+      initialState: const GoalListLoaded(goals: []),
+    );
     whenListen(lock, const Stream<AppLockState>.empty(), initialState: _open);
   });
 
@@ -40,6 +51,7 @@ void main() {
       providers: [
         BlocProvider<DailyQuoteCubit>.value(value: quotes),
         BlocProvider<AppLockCubit>.value(value: lock),
+        BlocProvider<GoalListCubit>.value(value: goals),
       ],
       child: const MaterialApp(
         locale: Locale('pt', 'BR'),
@@ -164,4 +176,19 @@ void main() {
       });
     }
   }
+
+  testWidgets('a close goal takes the place of the usual quote', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('pt', 'BR'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: DailyQuoteDialog(
+          now: DateTime(2026, 12, 31, 9),
+          goal: (title: 'Reserva', progress: 0.1, daysLeft: 10),
+        ),
+      ),
+    );
+    expect(find.text('Reserva · Faltam 10 dias'), findsOneWidget);
+  });
 }

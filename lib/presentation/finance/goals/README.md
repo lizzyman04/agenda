@@ -35,6 +35,8 @@ forms' logic files.
 | File | Role |
 |------|------|
 | `goal_detail_body.dart` | Loaded-state body of the detail screen |
+| `goal_plan_card.dart` | The recurring income and bills before the deadline |
+| `goals_summary.dart` | All goals together, at the top of the list |
 | `goal_progress_card.dart` | Progress header — amount saved, target, percentage |
 | `contribution_history_list.dart` | Newest-first list of manual contributions |
 | `add_contribution_sheet.dart` | Bottom sheet that builds a `SavingsGoalContribution` |

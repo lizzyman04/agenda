@@ -2149,6 +2149,70 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get guidesFailed => 'Não foi possível abrir o navegador';
+
+  @override
+  String get recurringIncomeMonthly => 'Receita recorrente mensal (MRR)';
+
+  @override
+  String get recurringExpenseMonthly => 'Despesas recorrentes';
+
+  @override
+  String get recurringMonthlyNet => 'Sobra por mês';
+
+  @override
+  String get recurringMonthlyNote => 'Média de um mês. As pausadas não contam.';
+
+  @override
+  String get recurringIncomes => 'Receitas';
+
+  @override
+  String get recurringExpenses => 'Despesas';
+
+  @override
+  String get goalsSaved => 'Guardado nos objetivos';
+
+  @override
+  String get goalsReached => 'Objetivos alcançados';
+
+  @override
+  String get goalsMonthlyPace => 'Guardar por mês';
+
+  @override
+  String goalsOfTarget(String amount) {
+    return 'de $amount';
+  }
+
+  @override
+  String goalDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Faltam $count dias',
+      one: 'Falta 1 dia',
+      zero: 'Último dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalPlanTitle => 'Como chegar lá';
+
+  @override
+  String get goalPlanNone => 'Nenhuma receita recorrente entra antes do prazo.';
+
+  @override
+  String get goalPlanCovered =>
+      'O que entra até lá cobre o que falta. Separe assim que cair.';
+
+  @override
+  String goalPlanGap(String amount) {
+    return 'Ainda precisa de $amount de outra fonte.';
+  }
+
+  @override
+  String goalPlanGapDaily(String amount, String daily) {
+    return 'Ainda precisa de $amount de outra fonte: $daily por dia.';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -4296,4 +4360,68 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get guidesFailed => 'Não foi possível abrir o navegador';
+
+  @override
+  String get recurringIncomeMonthly => 'Receita recorrente mensal (MRR)';
+
+  @override
+  String get recurringExpenseMonthly => 'Despesas recorrentes';
+
+  @override
+  String get recurringMonthlyNet => 'Sobra por mês';
+
+  @override
+  String get recurringMonthlyNote => 'Média de um mês. As pausadas não contam.';
+
+  @override
+  String get recurringIncomes => 'Receitas';
+
+  @override
+  String get recurringExpenses => 'Despesas';
+
+  @override
+  String get goalsSaved => 'Guardado nos objetivos';
+
+  @override
+  String get goalsReached => 'Objetivos alcançados';
+
+  @override
+  String get goalsMonthlyPace => 'Guardar por mês';
+
+  @override
+  String goalsOfTarget(String amount) {
+    return 'de $amount';
+  }
+
+  @override
+  String goalDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Faltam $count dias',
+      one: 'Falta 1 dia',
+      zero: 'Último dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalPlanTitle => 'Como chegar lá';
+
+  @override
+  String get goalPlanNone => 'Nenhuma receita recorrente entra antes do prazo.';
+
+  @override
+  String get goalPlanCovered =>
+      'O que entra até lá cobre o que falta. Separe assim que cair.';
+
+  @override
+  String goalPlanGap(String amount) {
+    return 'Ainda precisa de $amount de outra fonte.';
+  }
+
+  @override
+  String goalPlanGapDaily(String amount, String daily) {
+    return 'Ainda precisa de $amount de outra fonte: $daily por dia.';
+  }
 }

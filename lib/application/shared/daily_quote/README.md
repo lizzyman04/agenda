@@ -9,7 +9,7 @@ the last day it was shown.
 |------|------:|------|
 | `daily_quote_cubit.dart` | 37 | `DailyQuoteCubit` — a `Cubit<bool>` with the choice; `isDue` and `markShown` keep it to one quote a day, and a day starts at 05:00 |
 
-`presentation/today/widgets/daily_quote_gate.dart` decides the moment.
+`presentation/today/widgets/quote/daily_quote_gate.dart` decides the moment.
 
 ## Upstream dependencies
 

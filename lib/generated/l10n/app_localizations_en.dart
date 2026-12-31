@@ -2128,4 +2128,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidesFailed => 'Could not open the browser';
+
+  @override
+  String get recurringIncomeMonthly => 'Monthly recurring income (MRR)';
+
+  @override
+  String get recurringExpenseMonthly => 'Recurring expenses';
+
+  @override
+  String get recurringMonthlyNet => 'Left each month';
+
+  @override
+  String get recurringMonthlyNote => 'Average month. Paused ones do not count.';
+
+  @override
+  String get recurringIncomes => 'Income';
+
+  @override
+  String get recurringExpenses => 'Expenses';
+
+  @override
+  String get goalsSaved => 'Saved for your goals';
+
+  @override
+  String get goalsReached => 'Goals reached';
+
+  @override
+  String get goalsMonthlyPace => 'To save each month';
+
+  @override
+  String goalsOfTarget(String amount) {
+    return 'of $amount';
+  }
+
+  @override
+  String goalDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'Last day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalPlanTitle => 'How to get there';
+
+  @override
+  String get goalPlanNone =>
+      'No recurring income comes in before the deadline.';
+
+  @override
+  String get goalPlanCovered =>
+      'What comes in by then covers what is left. Set it aside as soon as it arrives.';
+
+  @override
+  String goalPlanGap(String amount) {
+    return 'You still need $amount from elsewhere.';
+  }
+
+  @override
+  String goalPlanGapDaily(String amount, String daily) {
+    return 'You still need $amount from elsewhere: $daily a day.';
+  }
 }

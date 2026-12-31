@@ -1,5 +1,7 @@
 import 'package:agenda/application/finance/dashboard/home_dashboard_cubit.dart';
 import 'package:agenda/application/finance/dashboard/home_dashboard_state.dart';
+import 'package:agenda/application/finance/goal/goal_list_cubit.dart';
+import 'package:agenda/application/finance/goal/goal_list_state.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_state.dart';
 import 'package:agenda/application/notifications/reminder_access_cubit.dart';
@@ -9,6 +11,7 @@ import 'package:agenda/application/tasks/today/today_cubit.dart';
 import 'package:agenda/application/tasks/today/today_state.dart';
 import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:agenda/core/failures/failure.dart';
+import 'package:agenda/domain/finance/goal/savings_goal.dart';
 import 'package:agenda/domain/finance/recurring/recurring_cycle.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
 import 'package:agenda/domain/tasks/item.dart';
@@ -40,6 +43,8 @@ class _Money extends MockCubit<HomeDashboardState>
 
 class _Payments extends MockCubit<RecurringPaymentState>
     implements RecurringPaymentCubit {}
+
+class _Goals extends MockCubit<GoalListState> implements GoalListCubit {}
 
 class _Access extends MockCubit<ReminderAccess>
     implements ReminderAccessCubit {}
@@ -111,6 +116,7 @@ void main() {
   late _Money money;
   late _Payments payments;
   late _Access access;
+  late _Goals goals;
 
   setUp(() {
     appTab.value = AppTab.today;
@@ -119,6 +125,9 @@ void main() {
     money = _Money();
     payments = _Payments();
     access = _Access();
+    goals = _Goals();
+    when(() => goals.start()).thenAnswer((_) async {});
+    when(() => goals.state).thenReturn(const GoalListLoaded(goals: []));
     when(() => access.state).thenReturn(ReminderAccess.ok);
     when(() => access.refresh()).thenAnswer((_) async {});
     when(() => today.start()).thenAnswer((_) async {});
@@ -167,6 +176,7 @@ void main() {
           BlocProvider<TodayCubit>.value(value: today),
           BlocProvider<ReminderAccessCubit>.value(value: access),
           BlocProvider<TaskListCubit>.value(value: tasks),
+          BlocProvider<GoalListCubit>.value(value: goals),
           BlocProvider<HomeDashboardCubit>.value(value: money),
           BlocProvider<RecurringPaymentCubit>.value(value: payments),
         ],
@@ -372,4 +382,31 @@ void main() {
     expect(find.text(l10n.errorLoadFailed), findsOneWidget);
     expect(find.text(l10n.todayEmptyTitle), findsNothing);
   });
+
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('a close goal shows the way to it at $scale', (tester) async {
+      when(() => goals.state).thenReturn(
+        GoalListLoaded(
+          goals: [
+            SavingsGoal(
+              id: 1,
+              title: 'Reserva',
+              targetAmountCents: 1000000,
+              contributions: const [],
+              isCompleted: false,
+              deadline: DateTime(2026, 3, 20),
+              createdAt: _day,
+              updatedAt: _day,
+            ),
+          ],
+        ),
+      );
+      show(const []);
+      await pump(tester, size: const Size(320, 2400), text: scale);
+      expect(find.text('Reserva · Faltam 10 dias'), findsOneWidget);
+      // 2.500 in, two bills of 2.500 out: nothing is left for the goal.
+      expect(find.textContaining('1.000,00'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

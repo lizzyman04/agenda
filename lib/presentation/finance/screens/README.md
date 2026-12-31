@@ -20,7 +20,7 @@ files in `../`.
 | `budget_overview_screen.dart` | 148 | This month's total, the categories with a limit and those without one |
 | `debt_list_screen.dart` | 131 | Totals and the debts to pay, to receive and paid; the check marks as paid, a swipe deletes, with undo |
 | `debt_form_screen.dart` | 111 | Create/edit a debt |
-| `recurring_payment_screen.dart` | 116 | Recurring payments, paused ones included, each with a switch; a swipe deletes, with undo |
+| `recurring_payment_screen.dart` | 120 | The monthly totals, then income and expenses, paused ones included, each with a switch; a swipe deletes, with undo |
 | `recurring_payment_form_screen.dart` | 150 | Create/edit a recurring bill or income |
 
 ## Conventions in this slice
