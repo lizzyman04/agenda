@@ -54,11 +54,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final l10n = AppLocalizations.of(context);
     final state = context.watch<CalendarCubit>().state;
     return Scaffold(
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(8, 0, 8, 20),
+      // The views and the date stay in place; only the tasks scroll.
+      body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
             child: ViewSwitcher<CalendarView>(
               options: {
                 CalendarView.day: l10n.calendarDay,
@@ -70,18 +70,29 @@ class _CalendarScreenState extends State<CalendarScreen> {
               onSelected: _show,
             ),
           ),
-          CalendarHeader(
-            state: state,
-            onStep: (by) => unawaited(_cubit.step(by)),
-            onToday: () => unawaited(_cubit.goToToday()),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: CalendarHeader(
+              state: state,
+              onStep: (by) => unawaited(_cubit.step(by)),
+              onToday: () => unawaited(_cubit.goToToday()),
+            ),
           ),
-          if (state.failed)
-            Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text(l10n.errorLoadFailed),
-            )
-          else
-            _body(state),
+          Expanded(
+            child: ListView(
+              key: ValueKey(state.view),
+              padding: const EdgeInsets.fromLTRB(8, 0, 8, 20),
+              children: [
+                if (state.failed)
+                  Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(l10n.errorLoadFailed),
+                  )
+                else
+                  _body(state),
+              ],
+            ),
+          ),
         ],
       ),
     );

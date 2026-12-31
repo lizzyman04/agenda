@@ -176,6 +176,8 @@ void main() {
     await tester.tap(find.text(l10n.calendarYear));
     await tester.pumpAndSettle();
     expect(screen.contains(tester.getCenter(find.text('Dezembro'))), isTrue);
+    // The views stay within reach after the jump.
+    expect(find.text(l10n.calendarDay).hitTestable(), findsOneWidget);
   });
 
   testWidgets('a task on the day opens', (tester) async {

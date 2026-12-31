@@ -6,7 +6,7 @@ order: 10
 permalink: /guide/first-steps/
 ---
 
-## Conheça os três abas
+## Conheça as três abas
 
 **Hoje** mostra o que fazer agora e o seu saldo. **Tarefas** guarda tudo o que você tem para fazer. **Finanças** mostra o que entra, o que sai e quanto você tem.
 

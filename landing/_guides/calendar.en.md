@@ -8,7 +8,7 @@ permalink: /guide/calendar/
 
 ## Open the calendar
 
-In **Tasks**, tap the calendar icon, next to the Matrix. Choose **Day**, **Week**, **Month** or **Year**.
+In **Tasks**, tap **Calendar**. Choose **Day**, **Week**, **Month** or **Year**.
 
 ## Day: the hours
 

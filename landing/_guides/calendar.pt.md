@@ -8,7 +8,7 @@ permalink: /guide/calendar/
 
 ## Abra o calendário
 
-Em **Tarefas**, toque no ícone de calendário, ao lado da Matriz. Escolha **Dia**, **Semana**, **Mês** ou **Ano**.
+Em **Tarefas**, toque em **Calendário**. Escolha **Dia**, **Semana**, **Mês** ou **Ano**.
 
 ## Dia: as horas
 

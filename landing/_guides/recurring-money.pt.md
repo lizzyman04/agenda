@@ -8,7 +8,7 @@ permalink: /guide/recurring-money/
 
 ## Crie a recorrência
 
-Em **Finanças > Recorrências**, crie uma nova. Escolha **Receita** ou **Despesa**, o valor, a frequência e a próxima data.
+Em **Finanças > Recorrências**, crie uma nova. Escolha **Receita** ou **Despesa**, o valor, o ciclo e a próxima data.
 
 ## Responda no dia
 
