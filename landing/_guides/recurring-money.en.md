@@ -34,4 +34,8 @@ Tap **Not yet** and AGENDA asks again later. If it runs late, the card stays the
 
 **Finance** shows what is still to come in, what is still to go out and your **estimated net worth at the end of the month**.
 
+## See what a month brings and costs
+
+At the top of **Finance > Recurring** are your **monthly recurring income (MRR)**, your **recurring expenses** and what is left. Weekly, quarterly and yearly amounts are converted to one month; paused ones do not count.
+
 > Open an entry to see its history: dates, delays and how much the amount went up or down.

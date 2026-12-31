@@ -26,4 +26,12 @@ In **Finance > Goals**, give it a name, an amount and a deadline. For example: a
 
 Use **Add contribution** whenever you put money aside. You see at once how much is left.
 
+## Follow them all together
+
+At the top of the goals list you see how much you have saved in all, how much is left, how many you have reached and, for those with a deadline, how much to save each month.
+
+## See how to get there
+
+With 30 days or less to go, the goal appears in **Today**. Tap it to see **How to get there**: the recurring income that comes in before the deadline, the bills that go out and how much still has to come from elsewhere.
+
 > Start with a limit for one category: the one that weighs most at the end of the month.

@@ -34,4 +34,8 @@ Toque em **Ainda não** e o AGENDA pergunta mais tarde. Se atrasar dias, o cart�
 
 **Finanças** mostra o que falta receber, o que falta pagar e o **patrimônio estimado no fim do mês**.
 
+## Veja quanto entra e sai por mês
+
+No topo de **Finanças > Recorrências** estão a **receita recorrente mensal (MRR)**, as **despesas recorrentes** e o que sobra. Valores semanais, trimestrais e anuais entram convertidos para um mês; as recorrências pausadas não contam.
+
 > Abra uma recorrência para ver o histórico: datas, atrasos e quanto o valor subiu ou desceu.

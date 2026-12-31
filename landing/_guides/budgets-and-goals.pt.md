@@ -26,4 +26,12 @@ Em **Finanças > Objetivos**, dê um nome, um valor e um prazo. Por exemplo: um 
 
 Use **Adicionar contribuição** sempre que separar dinheiro. Você vê logo quanto falta.
 
+## Acompanhe todos juntos
+
+No topo da lista de objetivos você vê quanto já guardou no total, quanto falta, quantos alcançou e, para os que têm prazo, quanto guardar por mês.
+
+## Veja como chegar lá
+
+Quando faltam 30 dias ou menos, o objetivo aparece em **Hoje**. Toque nele para ver **Como chegar lá**: as receitas recorrentes que entram antes do prazo, as contas que saem e quanto ainda precisa vir de outra fonte.
+
 > Comece com o limite de uma só categoria, a que mais pesa no fim do mês.
