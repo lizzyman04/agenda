@@ -1,3 +1,4 @@
+import 'package:agenda/data/finance/wallet/wallet_model.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payments.dart';
 import 'package:agenda/application/finance/payment/payment_ledger.dart';
 import 'package:agenda/application/finance/payment/payment_recorder.dart';
@@ -51,6 +52,7 @@ void main() {
     final isar = await harness.open([
       DebtModelSchema,
       RecurringPaymentModelSchema,
+      WalletModelSchema,
       TransactionModelSchema,
     ]);
     final service = _Service();
@@ -91,9 +93,9 @@ void main() {
 
   test('a debt is paid in parts, each with its expense', () async {
     final id = await debt();
-    await recorder.payDebt(id, (amountCents: 400, date: day, categoryId: 7));
+    await recorder.payDebt(id, (amountCents: 400, date: day, categoryId: 7, walletId: null));
     expect((await read(id)).remainingCents, 600);
-    await recorder.payDebt(id, (amountCents: 600, date: day, categoryId: 7));
+    await recorder.payDebt(id, (amountCents: 600, date: day, categoryId: 7, walletId: null));
 
     final paid = await read(id);
     expect((paid.isPaid, paid.payments.length), (true, 2));
@@ -106,9 +108,9 @@ void main() {
 
   test('money received is booked as income, or not at all', () async {
     final id = await debt(DebtDirection.toReceive);
-    await recorder.payDebt(id, (amountCents: 100, date: day, categoryId: null));
+    await recorder.payDebt(id, (amountCents: 100, date: day, categoryId: null, walletId: null));
     expect(await booked(), isEmpty);
-    await recorder.payDebt(id, (amountCents: 100, date: day, categoryId: 2));
+    await recorder.payDebt(id, (amountCents: 100, date: day, categoryId: 2, walletId: null));
     expect((await booked()).single.type, TransactionType.income);
   });
 
@@ -117,7 +119,7 @@ void main() {
     final undo = await recorder.payDebt(id, (
       amountCents: 1000,
       date: day,
-      categoryId: 7,
+      categoryId: 7, walletId: null,
     ));
     await undo!();
     final open = await read(id);
@@ -127,7 +129,7 @@ void main() {
 
   test('taking a payment back takes its expense, undo returns both', () async {
     final id = await debt();
-    await recorder.payDebt(id, (amountCents: 1000, date: day, categoryId: 7));
+    await recorder.payDebt(id, (amountCents: 1000, date: day, categoryId: 7, walletId: null));
     final undo = await recorder.removeFromDebt(id, 0);
     expect((await read(id)).isPaid, isFalse);
     expect(await booked(), isEmpty);
@@ -138,7 +140,7 @@ void main() {
 
   test('the check records what was left and takes it back', () async {
     final id = await debt();
-    await recorder.payDebt(id, (amountCents: 300, date: day, categoryId: null));
+    await recorder.payDebt(id, (amountCents: 300, date: day, categoryId: null, walletId: null));
     final paid = _ok(await debts.togglePaid(id));
     expect(paid.payments.map((p) => p.amountCents), [300, 700]);
     final open = _ok(await debts.togglePaid(id));
@@ -173,7 +175,7 @@ void main() {
     await recorder.payRecurring(bill.id, (
       amountCents: entry.amountCents,
       date: day,
-      categoryId: entry.categoryId,
+      categoryId: entry.categoryId, walletId: null,
     ));
     final paid = _ok(await bills.getPayment(bill.id));
     expect(paid.nextDueDate, DateTime(2026, 4));
@@ -199,7 +201,7 @@ void main() {
       failing,
       bills,
       PaymentLedger(transactions),
-    ).payDebt(id, (amountCents: 100, date: day, categoryId: 7));
+    ).payDebt(id, (amountCents: 100, date: day, categoryId: 7, walletId: null));
     expect(undo, isNull);
     expect(await booked(), isEmpty);
   });
@@ -230,6 +232,7 @@ void main() {
         amountCents: 150000,
         date: day,
         categoryId: 3,
+        walletId: null,
       ), restPending: true);
       final open = await bill(id);
       expect(open.isIncome, isTrue);
@@ -241,6 +244,7 @@ void main() {
         amountCents: 50000,
         date: day,
         categoryId: 3,
+        walletId: null,
       ), restPending: true);
       expect((await bill(id)).nextDueDate, DateTime(2026, 4, 23));
       final found = await booked();

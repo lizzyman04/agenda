@@ -16,6 +16,9 @@ abstract final class BackupJsonKeys {
   static const String goals = 'goals';
   static const String debts = 'debts';
   static const String recurringPayments = 'recurringPayments';
+
+  /// Missing in backups made before wallets existed.
+  static const String wallets = 'wallets';
 }
 
 /// Builds the top-level backup document.

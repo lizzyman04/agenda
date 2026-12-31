@@ -3,12 +3,13 @@ import 'package:agenda/application/finance/goal/goal_state.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_state.dart';
 import 'package:agenda/config/di/injection.dart';
-import 'package:agenda/domain/finance/goal/savings_goal_contribution.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/goals/screens/goal_form_screen.dart';
 import 'package:agenda/presentation/finance/goals/widgets/add_contribution_sheet.dart';
 import 'package:agenda/presentation/finance/goals/widgets/delete_goal_dialog.dart';
 import 'package:agenda/presentation/finance/goals/widgets/goal_detail_body.dart';
+import 'package:agenda/presentation/finance/payments/payment_apply.dart';
+import 'package:agenda/presentation/finance/wallets/save_to_goal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -45,16 +46,25 @@ class _GoalDetailView extends StatelessWidget {
   Future<void> _addContribution(BuildContext context) async {
     final cubit = context.read<GoalCubit>();
 
-    final contribution = await showModalBottomSheet<SavingsGoalContribution>(
+    final answer = await showModalBottomSheet<ContributionAnswer>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => const AddContributionSheet(),
     );
 
-    if (contribution != null) {
-      await cubit.addContribution(goalId, contribution);
-    }
+    if (answer == null) return;
+    final (:contribution, :walletId) = answer;
+    if (walletId == null) return cubit.addContribution(goalId, contribution);
+    final state = cubit.state;
+    if (state is! GoalLoaded || !context.mounted) return;
+    await applyPayment(
+      context,
+      AppLocalizations.of(context).moveDone,
+      () => saveContribution(state.goal, contribution, walletId),
+      // The undo outlives the page.
+      () async => cubit.isClosed ? null : await cubit.loadGoal(goalId),
+    );
   }
 
   Future<void> _confirmDelete(BuildContext context) async {
@@ -109,10 +119,15 @@ class _GoalDetailView extends StatelessWidget {
           child: CircularProgressIndicator(),
         ),
         GoalError() => Center(child: Text(l10n.errorLoadFailed)),
-        GoalLoaded(:final goal, :final taggedTransactionsCents) =>
+        GoalLoaded(
+          :final goal,
+          :final taggedTransactionsCents,
+          :final tagged,
+        ) =>
           GoalDetailBody(
             goal: goal,
             taggedTransactionsCents: taggedTransactionsCents,
+            tagged: tagged,
             payments:
                 recurring is RecurringPaymentLoaded
                     ? recurring.payments

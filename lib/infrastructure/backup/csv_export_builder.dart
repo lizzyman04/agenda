@@ -29,6 +29,7 @@ List<BackupFile> buildCsvExport(
       for (final c in rows.categories)
         c.id: english && c.nameEn != null ? c.nameEn! : c.namePtBr,
     },
+    walletNames: {for (final w in rows.wallets) w.id: w.name},
   );
 
   BackupFile file(

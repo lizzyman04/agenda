@@ -17,6 +17,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../support/fake_wallets.dart';
+
 class MockGoalRepository extends Mock implements GoalRepository {}
 
 class MockTransactionRepository extends Mock implements TransactionRepository {}
@@ -83,8 +85,11 @@ void main() {
     when(() => payments.state).thenReturn(
       const RecurringPaymentLoaded(payments: []),
     );
-    return BlocProvider<RecurringPaymentCubit>.value(
-      value: payments,
+    return MultiBlocProvider(
+      providers: [
+        walletsProvider(),
+        BlocProvider<RecurringPaymentCubit>.value(value: payments),
+      ],
       child: const MaterialApp(
         locale: Locale('pt'),
         localizationsDelegates: [

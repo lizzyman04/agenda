@@ -4,6 +4,7 @@ import 'package:agenda/application/finance/debt/debt_cubit.dart';
 import 'package:agenda/application/finance/goal/goal_list_cubit.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart';
 import 'package:agenda/application/finance/transaction/transaction_cubit.dart';
+import 'package:agenda/application/finance/wallet/wallet_cubit.dart';
 import 'package:agenda/application/lock/app_lock_cubit.dart';
 import 'package:agenda/application/notifications/auto_start_cubit.dart';
 import 'package:agenda/application/notifications/reminder_access_cubit.dart';
@@ -70,6 +71,7 @@ class AgendaApp extends StatelessWidget {
         ),
         BlocProvider<BudgetCubit>(create: (_) => getIt<BudgetCubit>()),
         BlocProvider<GoalListCubit>(create: (_) => getIt<GoalListCubit>()),
+        BlocProvider<WalletCubit>(create: (_) => getIt<WalletCubit>()),
         BlocProvider<DebtCubit>(create: (_) => getIt<DebtCubit>()),
         BlocProvider<RecurringPaymentCubit>(
           create: (_) => getIt<RecurringPaymentCubit>(),

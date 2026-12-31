@@ -2209,6 +2209,87 @@ class AppLocalizationsPt extends AppLocalizations {
   String amountPerDay(String amount) {
     return '$amount por dia';
   }
+
+  @override
+  String get wallet => 'Carteira';
+
+  @override
+  String get wallets => 'Carteiras';
+
+  @override
+  String get walletDefault => 'Carteira';
+
+  @override
+  String get walletNew => 'Nova carteira';
+
+  @override
+  String get walletEdit => 'Editar carteira';
+
+  @override
+  String get walletSave => 'Salvar';
+
+  @override
+  String get walletDelete => 'Excluir carteira';
+
+  @override
+  String get walletName => 'Nome';
+
+  @override
+  String get walletHint => 'M-Pesa, e-Mola, banco…';
+
+  @override
+  String get walletNameRequired => 'Informe um nome.';
+
+  @override
+  String get moveMoney => 'Mover dinheiro';
+
+  @override
+  String get moveAction => 'Mover';
+
+  @override
+  String get moveFrom => 'De';
+
+  @override
+  String get moveTo => 'Para';
+
+  @override
+  String get moveGoal => 'Objetivo';
+
+  @override
+  String get moveBill => 'Conta';
+
+  @override
+  String get moveDone => 'Dinheiro movido';
+
+  @override
+  String get moveNowhere =>
+      'Crie antes um objetivo, uma conta ou outra carteira.';
+
+  @override
+  String get outsideBalance => 'Fora do saldo';
+
+  @override
+  String get savedToGoal => 'Objetivo';
+
+  @override
+  String get walletTransfer => 'Transferir';
+
+  @override
+  String get walletsTotal => 'Saldo em todas as carteiras';
+
+  @override
+  String get transferFee => 'Taxa de transferência';
+
+  @override
+  String get transferFeeFrom => 'Descontar a taxa de';
+
+  @override
+  String get transferFeeTooHigh => 'A taxa é maior que o valor.';
+
+  @override
+  String transferSummary(String from, String out, String to, String arrives) {
+    return 'Sai de $from: $out\nChega a $to: $arrives';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -4415,5 +4496,86 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String amountPerDay(String amount) {
     return '$amount por dia';
+  }
+
+  @override
+  String get wallet => 'Carteira';
+
+  @override
+  String get wallets => 'Carteiras';
+
+  @override
+  String get walletDefault => 'Carteira';
+
+  @override
+  String get walletNew => 'Nova carteira';
+
+  @override
+  String get walletEdit => 'Editar carteira';
+
+  @override
+  String get walletSave => 'Salvar';
+
+  @override
+  String get walletDelete => 'Excluir carteira';
+
+  @override
+  String get walletName => 'Nome';
+
+  @override
+  String get walletHint => 'M-Pesa, e-Mola, banco…';
+
+  @override
+  String get walletNameRequired => 'Informe um nome.';
+
+  @override
+  String get moveMoney => 'Mover dinheiro';
+
+  @override
+  String get moveAction => 'Mover';
+
+  @override
+  String get moveFrom => 'De';
+
+  @override
+  String get moveTo => 'Para';
+
+  @override
+  String get moveGoal => 'Objetivo';
+
+  @override
+  String get moveBill => 'Conta';
+
+  @override
+  String get moveDone => 'Dinheiro movido';
+
+  @override
+  String get moveNowhere =>
+      'Crie antes um objetivo, uma conta ou outra carteira.';
+
+  @override
+  String get outsideBalance => 'Fora do saldo';
+
+  @override
+  String get savedToGoal => 'Objetivo';
+
+  @override
+  String get walletTransfer => 'Transferir';
+
+  @override
+  String get walletsTotal => 'Saldo em todas as carteiras';
+
+  @override
+  String get transferFee => 'Taxa de transferência';
+
+  @override
+  String get transferFeeFrom => 'Descontar a taxa de';
+
+  @override
+  String get transferFeeTooHigh => 'A taxa é maior que o valor.';
+
+  @override
+  String transferSummary(String from, String out, String to, String arrives) {
+    return 'Sai de $from: $out\nChega a $to: $arrives';
   }
 }

@@ -25,6 +25,7 @@ import 'package:agenda/data/finance/debt/debt_model.dart';
 import 'package:agenda/data/finance/goal/savings_goal_model.dart';
 import 'package:agenda/data/finance/recurring/recurring_payment_model.dart';
 import 'package:agenda/data/finance/transaction/transaction_model.dart';
+import 'package:agenda/data/finance/wallet/wallet_model.dart';
 import 'package:agenda/data/tasks/item_model.dart';
 import 'package:agenda/domain/backup/backup_file.dart';
 import 'package:agenda/domain/backup/backup_repository.dart';
@@ -60,6 +61,7 @@ void main() {
         SavingsGoalModelSchema,
         DebtModelSchema,
         RecurringPaymentModelSchema,
+        WalletModelSchema,
       ]);
       final service = MockIsarService();
       when(() => service.db).thenReturn(isar);
@@ -171,6 +173,7 @@ void main() {
             BackupJsonKeys.goals,
             BackupJsonKeys.debts,
             BackupJsonKeys.recurringPayments,
+            BackupJsonKeys.wallets,
           },
         );
 

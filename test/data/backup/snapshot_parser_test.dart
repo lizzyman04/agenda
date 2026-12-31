@@ -43,6 +43,13 @@ void main() {
       expect(snapshotJson(parsed), snapshotJson(source));
     });
 
+    test('a backup from before wallets existed restores without any', () {
+      final file = jsonWith(
+        (e) => (e['collections']! as Map<String, Object?>).remove('wallets'),
+      );
+      expect(parse([file]).wallets, isEmpty);
+    });
+
     test('a BOM before the document is tolerated', () {
       final file = fileOfText('﻿${jsonEncode(envelopeOf(seedSnapshot()))}');
       expect(parse([file]).source, ImportSource.json);

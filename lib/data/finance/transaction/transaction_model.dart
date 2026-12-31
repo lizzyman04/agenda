@@ -36,6 +36,9 @@ class TransactionModel {
   /// Optional FK to SavingsGoalModel.id (D-11).
   int? linkedGoalId;
 
+  /// FK to WalletModel.id. Null means the default wallet.
+  int? walletId;
+
   /// Soft delete — non-null means this record is deleted.
   @Index()
   DateTime? deletedAt;

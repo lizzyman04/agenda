@@ -5,10 +5,11 @@ import 'package:agenda/data/finance/debt/debt_model.dart';
 import 'package:agenda/data/finance/goal/savings_goal_model.dart';
 import 'package:agenda/data/finance/recurring/recurring_payment_model.dart';
 import 'package:agenda/data/finance/transaction/transaction_model.dart';
+import 'package:agenda/data/finance/wallet/wallet_model.dart';
 import 'package:agenda/data/tasks/item_model.dart';
 import 'package:isar_community/isar.dart';
 
-/// Every row of all seven collections, read as one consistent snapshot.
+/// Every row of all eight collections, read as one consistent snapshot.
 class BackupRows {
   const BackupRows({
     required this.items,
@@ -18,6 +19,7 @@ class BackupRows {
     required this.goals,
     required this.debts,
     required this.recurringPayments,
+    this.wallets = const [],
   });
 
   final List<ItemModel> items;
@@ -27,6 +29,7 @@ class BackupRows {
   final List<SavingsGoalModel> goals;
   final List<DebtModel> debts;
   final List<RecurringPaymentModel> recurringPayments;
+  final List<WalletModel> wallets;
 }
 
 /// Raw, whole-collection Isar reads used to build a backup.
@@ -43,7 +46,7 @@ class BackupDao {
   /// the same database without changing the DI graph.
   final IsarService isarService;
 
-  /// Reads all seven collections inside ONE read transaction, so the export
+  /// Reads all eight collections inside ONE read transaction, so the export
   /// is a consistent snapshot even if a write lands mid-export.
   Future<BackupRows> readAll() async {
     final isar = isarService.db;
@@ -59,6 +62,7 @@ class BackupDao {
         debts: await isar.collection<DebtModel>().where().findAll(),
         recurringPayments:
             await isar.collection<RecurringPaymentModel>().where().findAll(),
+        wallets: await isar.collection<WalletModel>().where().findAll(),
       ),
     );
   }

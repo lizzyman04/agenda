@@ -6,7 +6,8 @@ enum BackupEntity {
   budgets('budgets', 'budgets'),
   goals('goals', 'goals'),
   debts('debts', 'debts'),
-  recurringPayments('recurringPayments', 'recurring_payments');
+  recurringPayments('recurringPayments', 'recurring_payments'),
+  wallets('wallets', null);
 
   const BackupEntity(this.jsonKey, this.csvStem);
 
@@ -15,6 +16,6 @@ enum BackupEntity {
   final String jsonKey;
 
   /// File stem of the entity's CSV export, or null when it has no CSV file
-  /// (categories travel only in JSON).
+  /// (categories and wallets travel only in JSON).
   final String? csvStem;
 }

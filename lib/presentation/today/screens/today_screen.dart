@@ -5,6 +5,7 @@ import 'package:agenda/application/finance/dashboard/home_dashboard_state.dart';
 import 'package:agenda/application/finance/goal/goal_list_cubit.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_state.dart';
+import 'package:agenda/application/finance/wallet/wallet_cubit.dart';
 import 'package:agenda/application/tasks/today/today_cubit.dart';
 import 'package:agenda/application/tasks/today/today_state.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
@@ -41,6 +42,7 @@ class _TodayScreenState extends State<TodayScreen> {
     unawaited(context.read<HomeDashboardCubit>().start());
     unawaited(context.read<RecurringPaymentCubit>().start());
     unawaited(context.read<GoalListCubit>().start());
+    unawaited(context.read<WalletCubit>().start());
     // The app may come back on another day.
     _lifecycle = AppLifecycleListener(
       onResume: () => unawaited(context.read<TodayCubit>().reload()),

@@ -16,6 +16,7 @@ class TransactionMapper {
       date: model.date,
       note: model.note,
       linkedGoalId: model.linkedGoalId,
+      walletId: model.walletId,
       deletedAt: model.deletedAt,
       createdAt: model.createdAt,
       updatedAt: model.updatedAt,
@@ -38,6 +39,7 @@ class TransactionMapper {
       ..date = tx.date
       ..note = tx.note
       ..linkedGoalId = tx.linkedGoalId
+      ..walletId = tx.walletId
       ..deletedAt = tx.deletedAt
       ..createdAt = tx.createdAt
       ..updatedAt = tx.updatedAt;

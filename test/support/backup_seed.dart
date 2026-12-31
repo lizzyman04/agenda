@@ -22,13 +22,14 @@ import 'package:agenda/data/finance/goal/savings_goal_model.dart';
 import 'package:agenda/data/finance/payment/payment_record_model.dart';
 import 'package:agenda/data/finance/recurring/recurring_payment_model.dart';
 import 'package:agenda/data/finance/transaction/transaction_model.dart';
+import 'package:agenda/data/finance/wallet/wallet_model.dart';
 import 'package:agenda/data/tasks/item_model.dart';
 import 'package:agenda/domain/backup/backup_file.dart';
 import 'package:agenda/domain/backup/import_preview.dart';
 import 'package:agenda/infrastructure/backup/csv_export_builder.dart';
 import 'package:isar_community/isar.dart';
 
-/// All seven schemas, in the order the app opens them.
+/// All eight schemas, in the order the app opens them.
 List<CollectionSchema<dynamic>> backupSchemas() => [
   ItemModelSchema,
   TransactionModelSchema,
@@ -37,11 +38,12 @@ List<CollectionSchema<dynamic>> backupSchemas() => [
   SavingsGoalModelSchema,
   DebtModelSchema,
   RecurringPaymentModelSchema,
+  WalletModelSchema,
 ];
 
 final DateTime seedNow = DateTime(2026, 3, 4, 5, 6);
 
-/// A JSON-style snapshot (all seven collections) with ids from [idBase] + 1.
+/// A JSON-style snapshot (all eight collections) with ids from [idBase] + 1.
 ///
 /// [tag] is woven into titles so two data sets are distinguishable. Rows
 /// reference each other (parent, goal, category) so a restore keeps links.
@@ -145,6 +147,20 @@ BackupSnapshot seedSnapshot({int idBase = 100, String tag = 'B'}) {
       ..createdAt = at
       ..updatedAt = at,
   ];
+  final wallets = [
+    WalletModel()
+      ..id = id(1)
+      ..name = 'Wallet $tag'
+      ..isDefault = true
+      ..transfers = [
+        WalletTransferEmbedded()
+          ..toWalletId = id(2)
+          ..amountCents = 300
+          ..date = at,
+      ]
+      ..createdAt = at
+      ..updatedAt = at,
+  ];
   return BackupSnapshot(
     source: ImportSource.json,
     exportedAt: at,
@@ -155,6 +171,7 @@ BackupSnapshot seedSnapshot({int idBase = 100, String tag = 'B'}) {
     goals: goals,
     debts: debts,
     recurringPayments: payments,
+    wallets: wallets,
   );
 }
 
@@ -168,6 +185,7 @@ Future<void> seedDatabase(Isar isar, BackupSnapshot s) async {
     await isar.savingsGoalModels.clear();
     await isar.debtModels.clear();
     await isar.recurringPaymentModels.clear();
+    await isar.walletModels.clear();
     await isar.itemModels.putAll(s.items ?? []);
     await isar.transactionModels.putAll(s.transactions ?? []);
     await isar.transactionCategoryModels.putAll(s.categories ?? []);
@@ -175,6 +193,7 @@ Future<void> seedDatabase(Isar isar, BackupSnapshot s) async {
     await isar.savingsGoalModels.putAll(s.goals ?? []);
     await isar.debtModels.putAll(s.debts ?? []);
     await isar.recurringPaymentModels.putAll(s.recurringPayments ?? []);
+    await isar.walletModels.putAll(s.wallets ?? []);
   });
 }
 
@@ -187,6 +206,7 @@ Map<String, List<Map<String, Object?>>> rowsJson(BackupRows r) => {
   'goals': r.goals.map(goalToJson).toList(),
   'debts': r.debts.map(debtToJson).toList(),
   'recurringPayments': r.recurringPayments.map(paymentToJson).toList(),
+  'wallets': r.wallets.map(walletToJson).toList(),
 };
 
 /// The rows of [s] as [BackupRows]; unsupplied collections are empty.
@@ -198,6 +218,7 @@ BackupRows snapshotRows(BackupSnapshot s) => BackupRows(
   goals: s.goals ?? [],
   debts: s.debts ?? [],
   recurringPayments: s.recurringPayments ?? [],
+  wallets: s.wallets ?? [],
 );
 
 /// Same shape as [rowsJson] for a snapshot; unsupplied collections are empty.
@@ -215,6 +236,7 @@ Map<String, Object?> envelopeOf(BackupSnapshot s) => buildBackupEnvelope(
     BackupJsonKeys.goals: snapshotJson(s)['goals']!,
     BackupJsonKeys.debts: snapshotJson(s)['debts']!,
     BackupJsonKeys.recurringPayments: snapshotJson(s)['recurringPayments']!,
+    BackupJsonKeys.wallets: snapshotJson(s)['wallets']!,
   },
 );
 

@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:agenda/application/finance/dashboard/home_dashboard_cubit.dart';
 import 'package:agenda/application/finance/dashboard/home_dashboard_state.dart';
+import 'package:agenda/application/finance/wallet/wallet_cubit.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/screens/finance_section_screen.dart';
+import 'package:agenda/presentation/finance/wallets/screens/wallet_list_screen.dart';
 import 'package:agenda/presentation/finance/widgets/dashboard/dashboard_figures.dart';
 import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +25,7 @@ class _FinanceOverviewScreenState extends State<FinanceOverviewScreen> {
   void initState() {
     super.initState();
     unawaited(context.read<HomeDashboardCubit>().start());
+    unawaited(context.read<WalletCubit>().start());
   }
 
   @override
@@ -70,6 +73,8 @@ class _FinanceOverviewScreenState extends State<FinanceOverviewScreen> {
                   },
             ),
             const SizedBox(height: 24),
+            const MoveMoneyButton(),
+            const SizedBox(height: 12),
             const _Sections(),
           ],
         ),

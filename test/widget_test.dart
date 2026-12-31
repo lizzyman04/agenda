@@ -17,12 +17,15 @@ import 'package:agenda/domain/finance/recurring/recurring_payment_repository.dar
 import 'package:agenda/domain/finance/transaction/transaction.dart';
 import 'package:agenda/domain/finance/transaction/transaction_repository.dart';
 import 'package:agenda/domain/finance/transaction/transaction_type.dart';
+import 'package:agenda/domain/finance/wallet/wallet.dart';
+import 'package:agenda/domain/finance/wallet/wallet_repository.dart';
 import 'package:agenda/domain/notifications/local_notification_gateway.dart';
 import 'package:agenda/domain/tasks/eisenhower_quadrant.dart';
 import 'package:agenda/domain/tasks/item.dart';
 import 'package:agenda/domain/tasks/item_repository.dart';
 import 'package:agenda/domain/tasks/item_type.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/finance/screens/finance_overview_screen.dart';
 import 'package:agenda/presentation/finance/screens/finance_section_screen.dart';
 import 'package:agenda/presentation/finance/screens/transaction_form_screen.dart';
 import 'package:agenda/presentation/lock/screens/lock_screen.dart';
@@ -185,6 +188,17 @@ class _StubBudgetRepository implements BudgetRepository {
   Stream<void> watchChanges() => const Stream.empty();
 }
 
+class _StubWalletRepository implements WalletRepository {
+  @override
+  AsyncResult<List<Wallet>> getWallets() async => const Success([]);
+
+  @override
+  AsyncResult<Wallet> saveWallet(Wallet wallet) async => Success(wallet);
+
+  @override
+  Stream<void> watchChanges() => const Stream.empty();
+}
+
 class _StubGoalRepository implements GoalRepository {
   @override
   AsyncResult<SavingsGoal> createGoal(SavingsGoal goal) async => Success(goal);
@@ -311,6 +325,8 @@ void main() {
       )
       ..unregister<BudgetRepository>()
       ..registerLazySingleton<BudgetRepository>(_StubBudgetRepository.new)
+      ..unregister<WalletRepository>()
+      ..registerLazySingleton<WalletRepository>(_StubWalletRepository.new)
       ..unregister<GoalRepository>()
       ..registerLazySingleton<GoalRepository>(_StubGoalRepository.new)
       ..unregister<DebtRepository>()
@@ -345,6 +361,20 @@ void main() {
   group('Three tabs (UX-06)', () {
     final l10n = lookupAppLocalizations(const Locale('pt', 'BR'));
 
+    // The page builds its rows as it scrolls.
+    Future<void> scrollFinanceTo(WidgetTester tester, Finder row) =>
+        tester.scrollUntilVisible(
+          row,
+          150,
+          scrollable:
+              find
+                  .descendant(
+                    of: find.byType(FinanceOverviewScreen),
+                    matching: find.byType(Scrollable),
+                  )
+                  .first,
+        );
+
     testWidgets('opens on Hoje and switches to Tarefas and Finanças', (
       tester,
     ) async {
@@ -360,6 +390,7 @@ void main() {
 
       await tester.tap(find.text(l10n.financeTabLabel));
       await tester.pumpAndSettle();
+      await scrollFinanceTo(tester, find.text(l10n.debtsTabLabel));
       expect(find.text(l10n.debtsTabLabel), findsOneWidget);
     });
 
@@ -382,7 +413,7 @@ void main() {
       await tester.pumpAndSettle();
       for (final section in FinanceSection.values) {
         final row = find.widgetWithText(ListTile, section.title(l10n));
-        await tester.ensureVisible(row);
+        await scrollFinanceTo(tester, row);
         await tester.pumpAndSettle();
         await tester.tap(row);
         await tester.pumpAndSettle();

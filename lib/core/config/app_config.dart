@@ -20,7 +20,8 @@ abstract final class AppConfig {
   /// MigrationRunner._runMigration every time the Isar schema changes.
   /// v3: Finance collections added; MigrationRunner case 3 seeds
   ///     default transaction categories (D-04, D-05).
-  static const int schemaVersion = 3;
+  /// v4: Wallets added; transactions may name one.
+  static const int schemaVersion = 4;
 
   // ---------------------------------------------------------------------------
   // Notification ID namespaces

@@ -49,6 +49,7 @@ Transaction buildTransactionToSave({
   required DateTime now,
   String? note,
   int? linkedGoalId,
+  int? walletId,
 }) {
   if (original != null) {
     return original.copyWith(
@@ -58,6 +59,7 @@ Transaction buildTransactionToSave({
       date: date,
       note: note,
       linkedGoalId: linkedGoalId,
+      walletId: walletId,
       updatedAt: now,
     );
   }
@@ -69,6 +71,7 @@ Transaction buildTransactionToSave({
     date: date,
     note: note,
     linkedGoalId: linkedGoalId,
+    walletId: walletId,
     createdAt: now,
     updatedAt: now,
   );

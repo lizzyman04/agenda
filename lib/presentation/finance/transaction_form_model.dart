@@ -22,6 +22,9 @@ class TransactionFormModel {
   int? categoryId;
   int? goalId;
 
+  /// Null means the default wallet.
+  int? walletId;
+
   List<TransactionCategory> allCategories = [];
   List<SavingsGoal> activeGoals = [];
 

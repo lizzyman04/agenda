@@ -35,12 +35,16 @@ final class CsvContext {
   const CsvContext({
     required this.dialect,
     this.categoryNames = const <int, String>{},
+    this.walletNames = const <int, String>{},
   });
 
   final CsvDialect dialect;
 
   /// Category id to display name, in the export language.
   final Map<int, String> categoryNames;
+
+  /// Wallet id to the name the user gave it.
+  final Map<int, String> walletNames;
 }
 
 String _two(int v) => v.toString().padLeft(2, '0');

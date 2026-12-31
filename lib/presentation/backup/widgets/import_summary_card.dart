@@ -21,6 +21,7 @@ class ImportSummaryCard extends StatelessWidget {
       BackupEntity.goals => l10n.backupEntityGoals,
       BackupEntity.debts => l10n.backupEntityDebts,
       BackupEntity.recurringPayments => l10n.backupEntityPayments,
+      BackupEntity.wallets => l10n.wallets,
     };
   }
 

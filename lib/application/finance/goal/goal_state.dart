@@ -1,5 +1,6 @@
 import 'package:agenda/core/failures/failure.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
+import 'package:agenda/domain/finance/transaction/transaction.dart';
 import 'package:equatable/equatable.dart';
 
 /// Base sealed class for all GoalCubit states (single goal view).
@@ -31,6 +32,7 @@ final class GoalLoaded extends GoalState {
   const GoalLoaded({
     required this.goal,
     required this.taggedTransactionsCents,
+    this.tagged = const [],
   });
 
   final SavingsGoal goal;
@@ -38,8 +40,11 @@ final class GoalLoaded extends GoalState {
   /// Sum of amountCents for all active transactions tagged to this goal.
   final int taggedTransactionsCents;
 
+  /// The transactions behind [taggedTransactionsCents].
+  final List<Transaction> tagged;
+
   @override
-  List<Object?> get props => [goal, taggedTransactionsCents];
+  List<Object?> get props => [goal, taggedTransactionsCents, tagged];
 }
 
 /// Emitted when the repository returns an Err.

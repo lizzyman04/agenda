@@ -40,6 +40,7 @@ ImportPreview buildImportPreview(BackupSnapshot s, ValidationReport report) {
     (m) => m.deletedAt,
     (m) => m.createdAt,
   );
+  add(BackupEntity.wallets, s.wallets, (m) => m.deletedAt, (m) => m.createdAt);
 
   created.sort();
   return ImportPreview(

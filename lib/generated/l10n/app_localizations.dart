@@ -3908,6 +3908,162 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'{amount} por dia'**
   String amountPerDay(String amount);
+
+  /// No description provided for @wallet.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Carteira'**
+  String get wallet;
+
+  /// No description provided for @wallets.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Carteiras'**
+  String get wallets;
+
+  /// No description provided for @walletDefault.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Carteira'**
+  String get walletDefault;
+
+  /// No description provided for @walletNew.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nova carteira'**
+  String get walletNew;
+
+  /// No description provided for @walletEdit.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Editar carteira'**
+  String get walletEdit;
+
+  /// No description provided for @walletSave.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Salvar'**
+  String get walletSave;
+
+  /// No description provided for @walletDelete.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Excluir carteira'**
+  String get walletDelete;
+
+  /// No description provided for @walletName.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Nome'**
+  String get walletName;
+
+  /// No description provided for @walletHint.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'M-Pesa, e-Mola, banco…'**
+  String get walletHint;
+
+  /// No description provided for @walletNameRequired.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Informe um nome.'**
+  String get walletNameRequired;
+
+  /// No description provided for @moveMoney.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Mover dinheiro'**
+  String get moveMoney;
+
+  /// No description provided for @moveAction.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Mover'**
+  String get moveAction;
+
+  /// No description provided for @moveFrom.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'De'**
+  String get moveFrom;
+
+  /// No description provided for @moveTo.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Para'**
+  String get moveTo;
+
+  /// No description provided for @moveGoal.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Objetivo'**
+  String get moveGoal;
+
+  /// No description provided for @moveBill.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Conta'**
+  String get moveBill;
+
+  /// No description provided for @moveDone.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Dinheiro movido'**
+  String get moveDone;
+
+  /// No description provided for @moveNowhere.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Crie antes um objetivo, uma conta ou outra carteira.'**
+  String get moveNowhere;
+
+  /// No description provided for @outsideBalance.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Fora do saldo'**
+  String get outsideBalance;
+
+  /// No description provided for @savedToGoal.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Objetivo'**
+  String get savedToGoal;
+
+  /// No description provided for @walletTransfer.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Transferir'**
+  String get walletTransfer;
+
+  /// No description provided for @walletsTotal.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Saldo em todas as carteiras'**
+  String get walletsTotal;
+
+  /// No description provided for @transferFee.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Taxa de transferência'**
+  String get transferFee;
+
+  /// No description provided for @transferFeeFrom.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Descontar a taxa de'**
+  String get transferFeeFrom;
+
+  /// No description provided for @transferFeeTooHigh.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'A taxa é maior que o valor.'**
+  String get transferFeeTooHigh;
+
+  /// No description provided for @transferSummary.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Sai de {from}: {out}\nChega a {to}: {arrives}'**
+  String transferSummary(String from, String out, String to, String arrives);
 }
 
 class _AppLocalizationsDelegate

@@ -67,7 +67,7 @@ int computeNetWorth({
 }
 
 /// Filters [transactions] to [year]/[month] expenses; groups by categoryId
-/// (D-09). Single-pass Dart loop — no additional Isar query (no N+1).
+/// (D-09), money moved to goals aside. Single-pass Dart loop — no additional Isar query (no N+1).
 Map<int, int> computeCategorySpend(
   List<Transaction> transactions, {
   required int year,
@@ -75,7 +75,7 @@ Map<int, int> computeCategorySpend(
 }) {
   final categorySpend = <int, int>{};
   for (final tx in transactions) {
-    if (tx.type == TransactionType.expense &&
+    if (tx.isSpending &&
         tx.date.year == year &&
         tx.date.month == month &&
         tx.deletedAt == null) {

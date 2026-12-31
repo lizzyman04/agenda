@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:agenda/application/finance/payment/payment_ledger.dart';
+import 'package:agenda/application/finance/wallet/wallet_cubit.dart';
 import 'package:agenda/core/utils/amount_parser.dart';
 import 'package:agenda/domain/finance/category/transaction_category.dart';
 import 'package:agenda/domain/finance/transaction/transaction_type.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/finance/wallets/widgets/wallet_strip.dart';
 import 'package:agenda/presentation/finance/widgets/form/amount_field.dart';
 import 'package:agenda/presentation/finance/widgets/form/category_strip.dart';
 import 'package:agenda/presentation/finance/widgets/form/date_pills.dart';
@@ -10,6 +14,7 @@ import 'package:agenda/presentation/finance/widgets/form/finance_sheet.dart';
 import 'package:agenda/presentation/shared/widgets/view_switcher.dart';
 import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// The payment typed, and whether what is missing is still to come.
 typedef PayAnswer = ({PaymentEntry entry, bool restPending});
@@ -53,6 +58,7 @@ class _PaySheetState extends State<PaySheet> {
   );
   late int? _categoryId = widget.categoryId;
   late bool _book = widget.categories.isNotEmpty;
+  late int? _walletId = context.read<WalletCubit>().state.lastUsedId;
   DateTime _date = dayFromToday();
   bool _restPending = true;
 
@@ -73,14 +79,18 @@ class _PaySheetState extends State<PaySheet> {
     super.dispose();
   }
 
-  void _submit() => Navigator.of(context).pop<PayAnswer>((
+  void _submit() {
+    if (_book) unawaited(context.read<WalletCubit>().markUsed(_walletId));
+    Navigator.of(context).pop<PayAnswer>((
     entry: (
       amountCents: parseAmountCentsOrNull(_amount.text)!,
       date: _date,
       categoryId: _book ? _categoryId : null,
+      walletId: _walletId,
     ),
     restPending: _hasRest && _restPending,
-  ));
+    ));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -121,12 +131,17 @@ class _PaySheetState extends State<PaySheet> {
             value: _book,
             onChanged: (value) => setState(() => _book = value),
           ),
-        if (_book)
+        if (_book) ...[
+          WalletStrip(
+            selectedId: _walletId,
+            onSelected: (id) => setState(() => _walletId = id),
+          ),
           CategoryStrip(
             categories: widget.categories,
             selectedId: _categoryId,
             onSelected: (id) => setState(() => _categoryId = id),
           ),
+        ],
       ],
     );
   }

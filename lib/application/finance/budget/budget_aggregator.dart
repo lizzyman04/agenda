@@ -6,6 +6,8 @@ import 'package:agenda/domain/finance/transaction/transaction.dart';
 /// Extracted from `BudgetCubit._reload()` — pure aggregation, no cubit
 /// state, no repository access.
 ///
+/// Money moved to goals is saved, not spent, and does not count.
+///
 /// Includes every category id that appears in either the spend or limit
 /// data, plus a backfill pass for categories that have a configured budget
 /// limit but no transactions this month (spentCents defaults to 0).
@@ -15,7 +17,7 @@ Map<int, ({int limitCents, int spentCents})> mergeBudgetData({
 }) {
   // Group by categoryId to get spentCents per category
   final spentMap = <int, int>{};
-  for (final tx in transactions) {
+  for (final tx in transactions.where((t) => t.linkedGoalId == null)) {
     spentMap[tx.categoryId] = (spentMap[tx.categoryId] ?? 0) + tx.amountCents;
   }
 

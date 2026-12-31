@@ -64,7 +64,7 @@ class SummaryHero extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: 16),
+          if (figures.isNotEmpty) const SizedBox(height: 16),
           if (large)
             for (final figure in figures) _Figure(figure)
           else

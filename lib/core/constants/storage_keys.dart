@@ -30,6 +30,9 @@ abstract final class StorageKeys {
   /// The day the quote was last shown, `yyyy-MM-dd`.
   static const String dailyQuoteShownOn = 'daily_quote_shown_on';
 
+  /// Id of the wallet used last, offered first on the next transaction.
+  static const String lastWalletId = 'last_wallet_id';
+
   /// Whether the first-launch privacy statement has been shown (UX-03).
   static const String privacyStatementShown = 'privacy_statement_shown';
 

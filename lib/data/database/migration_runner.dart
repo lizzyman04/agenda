@@ -48,6 +48,10 @@ class MigrationRunner {
         // TransactionCategories (D-04, D-05).
         await _seedDefaultCategories(isar);
         return;
+      case 4:
+        // Wallets added. The default one is created on first read, and
+        // transactions without a wallet count in it.
+        return;
     }
   }
 

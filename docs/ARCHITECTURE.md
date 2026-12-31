@@ -93,7 +93,7 @@ that `lib/app.dart` provides to the whole app.
 
 ## Database
 
-Isar holds seven collections:
+Isar holds eight collections:
 
 | Collection | Holds |
 |------------|-------|
@@ -104,6 +104,7 @@ Isar holds seven collections:
 | `SavingsGoalModel` | Goals and their contributions |
 | `DebtModel` | Money to pay and to receive, with the payments made |
 | `RecurringPaymentModel` | Bills and income on a cycle, with the payments made |
+| `WalletModel` | Wallets and the money moved between them; a transaction without one counts in the default |
 
 - Money is stored as integer cents
 - Enums are stored by name

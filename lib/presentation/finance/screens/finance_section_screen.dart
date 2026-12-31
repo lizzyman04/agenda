@@ -6,11 +6,13 @@ import 'package:agenda/presentation/finance/screens/budget_overview_screen.dart'
 import 'package:agenda/presentation/finance/screens/debt_list_screen.dart';
 import 'package:agenda/presentation/finance/screens/recurring_payment_screen.dart';
 import 'package:agenda/presentation/finance/screens/transaction_list_screen.dart';
+import 'package:agenda/presentation/finance/wallets/screens/wallet_list_screen.dart';
 import 'package:flutter/material.dart';
 
 /// The finance lists that open from the overview.
 enum FinanceSection {
   transactions(Icons.swap_vert),
+  wallets(Icons.account_balance_wallet_outlined),
   budgets(Icons.pie_chart_outline),
   goals(Icons.flag_outlined),
   debts(Icons.handshake_outlined),
@@ -22,6 +24,7 @@ enum FinanceSection {
 
   String title(AppLocalizations l10n) => switch (this) {
     transactions => l10n.transactionsTabLabel,
+    wallets => l10n.wallets,
     budgets => l10n.budgetsTabLabel,
     goals => l10n.goalsTabLabel,
     debts => l10n.debtsTabLabel,
@@ -53,6 +56,7 @@ class FinanceSectionScreen extends StatelessWidget {
     appBar: AppBar(title: Text(section.title(AppLocalizations.of(context)))),
     body: switch (section) {
       FinanceSection.transactions => const TransactionListScreen(),
+      FinanceSection.wallets => const WalletListScreen(),
       FinanceSection.budgets => const BudgetOverviewScreen(),
       FinanceSection.goals => const GoalListScreen(),
       FinanceSection.debts => const DebtListScreen(),

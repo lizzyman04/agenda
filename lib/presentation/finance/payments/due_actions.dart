@@ -1,5 +1,6 @@
 import 'package:agenda/application/finance/payment/payment_recorder.dart';
 import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dart';
+import 'package:agenda/application/finance/wallet/wallet_cubit.dart';
 import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/domain/finance/recurring/ask_later.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
@@ -16,6 +17,7 @@ import 'package:intl/intl.dart';
 /// with undo.
 Future<void> confirmDue(BuildContext context, RecurringPayment payment) async {
   final reload = context.read<RecurringPaymentCubit>().start;
+  final walletId = context.read<WalletCubit>().state.lastUsedId;
   final categories = await categoriesOf(
     payment.isIncome ? TransactionType.income : TransactionType.expense,
   );
@@ -27,6 +29,7 @@ Future<void> confirmDue(BuildContext context, RecurringPayment payment) async {
       amountCents: payment.remainingCents,
       date: dayFromToday(),
       categoryId: categoryFor(payment, categories) ?? otherIn(categories),
+      walletId: walletId,
     )),
     reload,
   );

@@ -33,6 +33,7 @@ class Transaction {
     required this.updatedAt,
     this.note,
     this.linkedGoalId,
+    this.walletId,
     this.deletedAt,
   });
 
@@ -58,11 +59,18 @@ class Transaction {
   /// Optional FK to SavingsGoal.id — enables D-11 goal contribution tracking.
   final int? linkedGoalId;
 
+  /// FK to Wallet.id. Null means the default wallet.
+  final int? walletId;
+
   /// Non-null = soft-deleted. Excluded from all active queries.
   final DateTime? deletedAt;
 
   final DateTime createdAt;
   final DateTime updatedAt;
+
+  /// Money that is gone. An expense linked to a goal is saved, not spent.
+  bool get isSpending =>
+      type == TransactionType.expense && linkedGoalId == null;
 
   /// Returns a copy with the specified fields replaced.
   ///
@@ -76,6 +84,7 @@ class Transaction {
     DateTime? date,
     Object? note = clearField,
     Object? linkedGoalId = clearField,
+    int? walletId,
     Object? deletedAt = clearField,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -89,6 +98,7 @@ class Transaction {
       note: note is _Absent ? this.note : note as String?,
       linkedGoalId:
           linkedGoalId is _Absent ? this.linkedGoalId : linkedGoalId as int?,
+      walletId: walletId ?? this.walletId,
       deletedAt: deletedAt is _Absent ? this.deletedAt : deletedAt as DateTime?,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,

@@ -2188,4 +2188,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String amountPerDay(String amount) {
     return '$amount a day';
   }
+
+  @override
+  String get wallet => 'Wallet';
+
+  @override
+  String get wallets => 'Wallets';
+
+  @override
+  String get walletDefault => 'Wallet';
+
+  @override
+  String get walletNew => 'New wallet';
+
+  @override
+  String get walletEdit => 'Edit wallet';
+
+  @override
+  String get walletSave => 'Save';
+
+  @override
+  String get walletDelete => 'Delete wallet';
+
+  @override
+  String get walletName => 'Name';
+
+  @override
+  String get walletHint => 'Bank, cash, M-Pesa…';
+
+  @override
+  String get walletNameRequired => 'Enter a name.';
+
+  @override
+  String get moveMoney => 'Move money';
+
+  @override
+  String get moveAction => 'Move';
+
+  @override
+  String get moveFrom => 'From';
+
+  @override
+  String get moveTo => 'To';
+
+  @override
+  String get moveGoal => 'Goal';
+
+  @override
+  String get moveBill => 'Bill';
+
+  @override
+  String get moveDone => 'Money moved';
+
+  @override
+  String get moveNowhere => 'Create a goal, a bill or another wallet first.';
+
+  @override
+  String get outsideBalance => 'Outside the balance';
+
+  @override
+  String get savedToGoal => 'Goal';
+
+  @override
+  String get walletTransfer => 'Transfer';
+
+  @override
+  String get walletsTotal => 'Balance in all wallets';
+
+  @override
+  String get transferFee => 'Transfer fee';
+
+  @override
+  String get transferFeeFrom => 'Fee paid by';
+
+  @override
+  String get transferFeeTooHigh => 'The fee takes the whole amount.';
+
+  @override
+  String transferSummary(String from, String out, String to, String arrives) {
+    return 'Leaves $from: $out\nReaches $to: $arrives';
+  }
 }

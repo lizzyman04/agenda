@@ -96,6 +96,12 @@ class GoalCubit extends Cubit<GoalState> {
         tagged = value;
     }
     final taggedCents = tagged.fold(0, (sum, tx) => sum + tx.amountCents);
-    emit(GoalLoaded(goal: goal, taggedTransactionsCents: taggedCents));
+    emit(
+      GoalLoaded(
+        goal: goal,
+        taggedTransactionsCents: taggedCents,
+        tagged: tagged,
+      ),
+    );
   }
 }

@@ -2,6 +2,7 @@ import 'package:agenda/domain/finance/goal/goal_plan.dart';
 import 'package:agenda/domain/finance/goal/goals_progress.dart';
 import 'package:agenda/domain/finance/goal/savings_goal.dart';
 import 'package:agenda/domain/finance/recurring/recurring_payment.dart';
+import 'package:agenda/domain/finance/transaction/transaction.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/goals/widgets/contribution_history_list.dart';
 import 'package:agenda/presentation/finance/goals/widgets/goal_plan_card.dart';
@@ -17,6 +18,7 @@ class GoalDetailBody extends StatelessWidget {
     required this.goal,
     required this.taggedTransactionsCents,
     this.payments = const [],
+    this.tagged = const [],
     super.key,
   });
 
@@ -25,6 +27,9 @@ class GoalDetailBody extends StatelessWidget {
 
   /// The recurring entries that can help to reach it.
   final List<RecurringPayment> payments;
+
+  /// The transactions linked to the goal.
+  final List<Transaction> tagged;
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +76,7 @@ class GoalDetailBody extends StatelessWidget {
         if (plan != null) GoalPlanCard(plan: plan),
         ContributionHistoryList(
           contributions: goal.contributions,
+          tagged: tagged,
           locale: locale,
         ),
       ],

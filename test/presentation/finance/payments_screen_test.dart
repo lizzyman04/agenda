@@ -27,6 +27,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/fake_wallets.dart';
 import '../../support/app_fonts.dart';
 import '../../support/screen_check.dart';
 
@@ -166,6 +167,7 @@ void main() {
       MultiBlocProvider(
         key: UniqueKey(),
         providers: [
+          walletsProvider(),
           BlocProvider(
             create: (_) => DebtCubit(debts, transactions)..start().ignore(),
           ),

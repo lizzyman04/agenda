@@ -9,6 +9,7 @@ import 'package:agenda/data/finance/debt/debt_model.dart';
 import 'package:agenda/data/finance/goal/savings_goal_model.dart';
 import 'package:agenda/data/finance/recurring/recurring_payment_model.dart';
 import 'package:agenda/data/finance/transaction/transaction_model.dart';
+import 'package:agenda/data/finance/wallet/wallet_model.dart';
 import 'package:agenda/data/tasks/item_model.dart';
 import 'package:flutter/material.dart';
 
@@ -38,6 +39,7 @@ Future<void> main() async {
     SavingsGoalModelSchema,
     DebtModelSchema,
     RecurringPaymentModelSchema,
+    WalletModelSchema,
   ]);
   await startNotifications();
   await startAppLock();

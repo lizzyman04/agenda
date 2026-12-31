@@ -9,6 +9,7 @@ import 'package:agenda/data/finance/debt/debt_model.dart';
 import 'package:agenda/data/finance/goal/savings_goal_model.dart';
 import 'package:agenda/data/finance/recurring/recurring_payment_model.dart';
 import 'package:agenda/data/finance/transaction/transaction_model.dart';
+import 'package:agenda/data/finance/wallet/wallet_model.dart';
 import 'package:agenda/data/tasks/item_model.dart';
 import 'package:agenda/domain/backup/backup_entity.dart';
 import 'package:agenda/domain/backup/import_preview.dart';
@@ -38,69 +39,48 @@ class BackupImporter {
     return isar.writeTxn(() async {
       await _resolveCsvCategories(isar, snapshot, now);
       final counts = <String, int>{};
-      final categories = snapshot.categories;
-      final goals = snapshot.goals;
-      final debts = snapshot.debts;
-      final items = snapshot.items;
-      final transactions = snapshot.transactions;
-      final budgets = snapshot.budgets;
-      final payments = snapshot.recurringPayments;
-      if (categories != null) await isar.transactionCategoryModels.clear();
-      if (goals != null) await isar.savingsGoalModels.clear();
-      if (debts != null) await isar.debtModels.clear();
-      if (items != null) await isar.itemModels.clear();
-      if (transactions != null) await isar.transactionModels.clear();
-      if (budgets != null) await isar.budgetModels.clear();
-      if (payments != null) await isar.recurringPaymentModels.clear();
-      if (categories != null) {
-        await _put(
-          isar.transactionCategoryModels,
-          categories,
-          counts,
-          BackupJsonKeys.categories,
-        );
+      Future<void> replace<T>(
+        IsarCollection<T> collection,
+        List<T>? rows,
+        String key,
+      ) async {
+        if (rows != null) await _replace(collection, rows, counts, key);
       }
-      if (goals != null) {
-        await _put(isar.savingsGoalModels, goals, counts, BackupJsonKeys.goals);
-      }
-      if (debts != null) {
-        await _put(isar.debtModels, debts, counts, BackupJsonKeys.debts);
-      }
-      if (items != null) {
-        await _put(isar.itemModels, items, counts, BackupJsonKeys.items);
-      }
-      if (transactions != null) {
-        await _put(
-          isar.transactionModels,
-          transactions,
-          counts,
-          BackupJsonKeys.transactions,
-        );
-      }
-      if (budgets != null) {
-        await _put(isar.budgetModels, budgets, counts, BackupJsonKeys.budgets);
-      }
-      if (payments != null) {
-        await _put(
-          isar.recurringPaymentModels,
-          payments,
-          counts,
-          BackupJsonKeys.recurringPayments,
-        );
-      }
+
+      await replace(
+        isar.transactionCategoryModels,
+        snapshot.categories,
+        BackupJsonKeys.categories,
+      );
+      await replace(isar.savingsGoalModels, snapshot.goals, BackupJsonKeys.goals);
+      await replace(isar.debtModels, snapshot.debts, BackupJsonKeys.debts);
+      await replace(isar.itemModels, snapshot.items, BackupJsonKeys.items);
+      await replace(
+        isar.transactionModels,
+        snapshot.transactions,
+        BackupJsonKeys.transactions,
+      );
+      await replace(isar.budgetModels, snapshot.budgets, BackupJsonKeys.budgets);
+      await replace(
+        isar.recurringPaymentModels,
+        snapshot.recurringPayments,
+        BackupJsonKeys.recurringPayments,
+      );
+      await replace(isar.walletModels, snapshot.wallets, BackupJsonKeys.wallets);
       return counts;
     });
   }
 
-  // Writes [rows] into the (already cleared) [collection] and checks that all
+  // Clears [collection], writes [rows] into it and checks that all
   // of them are stored. A shortfall means rows overwrote each other;
   // throwing here makes Isar abort the transaction and restore the clears.
-  Future<void> _put<T>(
+  Future<void> _replace<T>(
     IsarCollection<T> collection,
     List<T> rows,
     Map<String, int> counts,
     String key,
   ) async {
+    await collection.clear();
     await collection.putAll(rows);
     if (await collection.count() != rows.length) {
       throw StateError('rows lost while importing $key');

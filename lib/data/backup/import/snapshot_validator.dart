@@ -62,6 +62,11 @@ ValidationReport validateSnapshot(
   ids('goals', s.goals?.map((m) => m.id).toList());
   ids('debts', s.debts?.map((m) => m.id).toList());
   ids('recurringPayments', s.recurringPayments?.map((m) => m.id).toList());
+  ids('wallets', s.wallets?.map((m) => m.id).toList());
+  negative(
+    'wallets',
+    s.wallets?.expand((w) => w.transfers).map((t) => t.amountCents),
+  );
 
   for (final m in s.items ?? const <ItemModel>[]) {
     final minutes = m.timeInfo?.dueTimeMinutes;

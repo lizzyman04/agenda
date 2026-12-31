@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:agenda/application/finance/transaction/transaction_cubit.dart';
+import 'package:agenda/application/finance/wallet/wallet_cubit.dart';
 import 'package:agenda/config/di/injection.dart';
 import 'package:agenda/core/utils/amount_parser.dart';
 import 'package:agenda/domain/finance/category/transaction_category_repository.dart';
@@ -10,6 +11,7 @@ import 'package:agenda/domain/finance/transaction/transaction_type.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/transaction_form_logic.dart';
 import 'package:agenda/presentation/finance/transaction_form_model.dart';
+import 'package:agenda/presentation/finance/wallets/widgets/wallet_strip.dart';
 import 'package:agenda/presentation/finance/widgets/form/amount_display.dart';
 import 'package:agenda/presentation/finance/widgets/form/category_strip.dart';
 import 'package:agenda/presentation/finance/widgets/form/date_pills.dart';
@@ -40,6 +42,8 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
     super.initState();
     _note = TextEditingController(text: widget.transaction?.note ?? '');
     _model = TransactionFormModel.from(widget.transaction);
+    final wallets = context.read<WalletCubit>().state;
+    _model.walletId = wallets.idFor(widget.transaction);
     unawaited(_load());
   }
 
@@ -66,6 +70,7 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
     final original = widget.transaction;
     final note = _note.text.trim();
     final cubit = context.read<TransactionCubit>();
+    unawaited(context.read<WalletCubit>().markUsed(_model.walletId));
     final transaction = buildTransactionToSave(
       original: original,
       type: _model.type,
@@ -74,6 +79,7 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
       date: _model.date,
       note: note.isEmpty ? null : note,
       linkedGoalId: _model.goalId,
+      walletId: _model.walletId,
       now: DateTime.now(),
     );
     return original == null
@@ -109,6 +115,10 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
           categories: _model.categories,
           selectedId: _model.categoryId,
           onSelected: (id) => setState(() => _model.categoryId = id),
+        ),
+        WalletStrip(
+          selectedId: _model.walletId,
+          onSelected: (id) => setState(() => _model.walletId = id),
         ),
         const SizedBox(height: 12),
         FormInput(controller: _note, label: l10n.fieldNote),

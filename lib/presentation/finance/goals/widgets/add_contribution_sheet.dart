@@ -1,13 +1,21 @@
+import 'package:agenda/application/finance/wallet/wallet_cubit.dart';
 import 'package:agenda/core/utils/amount_parser.dart';
 import 'package:agenda/domain/finance/goal/savings_goal_contribution.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/finance/wallets/widgets/wallet_strip.dart';
 import 'package:agenda/presentation/finance/widgets/form/amount_field.dart';
 import 'package:agenda/presentation/finance/widgets/form/date_pills.dart';
 import 'package:agenda/presentation/finance/widgets/form/finance_sheet.dart';
 import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Pops with a contribution to a goal; the caller saves it once the sheet has
+/// What was typed, and the wallet it comes from; null when it was not in the
+/// balance.
+typedef ContributionAnswer =
+    ({SavingsGoalContribution contribution, int? walletId});
+
+/// Pops with a [ContributionAnswer]; the caller saves it once the sheet has
 /// closed.
 ///
 /// The controllers live here, not in the caller: disposed there, they were
@@ -23,6 +31,7 @@ class _AddContributionSheetState extends State<AddContributionSheet> {
   final _amount = TextEditingController();
   final _note = TextEditingController();
   DateTime _date = DateTime.now();
+  late int? _walletId = context.read<WalletCubit>().state.lastUsedId;
 
   @override
   void dispose() {
@@ -33,13 +42,14 @@ class _AddContributionSheetState extends State<AddContributionSheet> {
 
   void _submit() {
     final note = _note.text.trim();
-    Navigator.of(context).pop(
-      SavingsGoalContribution(
+    Navigator.of(context).pop<ContributionAnswer>((
+      contribution: SavingsGoalContribution(
         amountCents: parseAmountCentsOrNull(_amount.text)!,
         date: _date,
         note: note.isEmpty ? null : note,
       ),
-    );
+      walletId: _walletId,
+    ));
   }
 
   @override
@@ -51,6 +61,12 @@ class _AddContributionSheetState extends State<AddContributionSheet> {
       onSubmit: _submit,
       children: [
         AmountField(controller: _amount, autofocus: true),
+        WalletStrip(
+          heading: l10n.moveFrom,
+          outsideLabel: l10n.outsideBalance,
+          selectedId: _walletId,
+          onSelected: (id) => setState(() => _walletId = id),
+        ),
         FormInput(controller: _note, label: l10n.fieldNote),
         DatePills(
           heading: l10n.fieldDate,

@@ -31,6 +31,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../support/fake_wallets.dart';
 import '../../support/app_fonts.dart';
 import '../../support/screen_check.dart';
 
@@ -173,6 +174,7 @@ void main() {
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: [
+          walletsProvider(),
           BlocProvider<TodayCubit>.value(value: today),
           BlocProvider<ReminderAccessCubit>.value(value: access),
           BlocProvider<TaskListCubit>.value(value: tasks),

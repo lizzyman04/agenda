@@ -15,6 +15,7 @@ import 'package:agenda/data/finance/debt/debt_model.dart';
 import 'package:agenda/data/finance/goal/savings_goal_model.dart';
 import 'package:agenda/data/finance/recurring/recurring_payment_model.dart';
 import 'package:agenda/data/finance/transaction/transaction_model.dart';
+import 'package:agenda/data/finance/wallet/wallet_model.dart';
 import 'package:agenda/data/tasks/item_model.dart';
 import 'package:agenda/domain/backup/import_preview.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -124,6 +125,12 @@ void main() {
             ..categoryId = 101
             ..cycle = RecurringCycle.weekly
             ..nextDueDate = seedNow
+            ..createdAt = seedNow
+            ..updatedAt = seedNow,
+        );
+        ids['wallets'] = await isar.walletModels.put(
+          WalletModel()
+            ..name = 'new'
             ..createdAt = seedNow
             ..updatedAt = seedNow,
         );

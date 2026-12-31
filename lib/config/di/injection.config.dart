@@ -24,6 +24,8 @@ import 'package:agenda/application/finance/recurring/recurring_payment_cubit.dar
     as _i275;
 import 'package:agenda/application/finance/transaction/transaction_cubit.dart'
     as _i1065;
+import 'package:agenda/application/finance/wallet/money_mover.dart' as _i177;
+import 'package:agenda/application/finance/wallet/wallet_cubit.dart' as _i170;
 import 'package:agenda/application/lock/app_lock_cubit.dart' as _i368;
 import 'package:agenda/application/lock/lock_device_auth.dart' as _i265;
 import 'package:agenda/application/lock/lock_screen_cubit.dart' as _i384;
@@ -83,6 +85,8 @@ import 'package:agenda/data/finance/recurring/recurring_payment_mapper.dart'
 import 'package:agenda/data/finance/transaction/transaction_dao.dart' as _i357;
 import 'package:agenda/data/finance/transaction/transaction_mapper.dart'
     as _i536;
+import 'package:agenda/data/finance/wallet/wallet_dao.dart' as _i695;
+import 'package:agenda/data/finance/wallet/wallet_mapper.dart' as _i985;
 import 'package:agenda/data/tasks/item_dao.dart' as _i409;
 import 'package:agenda/data/tasks/item_mapper.dart' as _i546;
 import 'package:agenda/domain/backup/backup_file_gateway.dart' as _i1027;
@@ -96,6 +100,7 @@ import 'package:agenda/domain/finance/recurring/recurring_payment_repository.dar
     as _i385;
 import 'package:agenda/domain/finance/transaction/transaction_repository.dart'
     as _i585;
+import 'package:agenda/domain/finance/wallet/wallet_repository.dart' as _i402;
 import 'package:agenda/domain/help/guide_opener.dart' as _i30;
 import 'package:agenda/domain/lock/device_auth_gateway.dart' as _i944;
 import 'package:agenda/domain/lock/excursion_guard.dart' as _i152;
@@ -132,6 +137,8 @@ import 'package:agenda/infrastructure/finance/transaction_category_repository_im
     as _i986;
 import 'package:agenda/infrastructure/finance/transaction_repository_impl.dart'
     as _i47;
+import 'package:agenda/infrastructure/finance/wallet_repository_impl.dart'
+    as _i641;
 import 'package:agenda/infrastructure/help/guide_channel.dart' as _i735;
 import 'package:agenda/infrastructure/lock/excursion_guard_impl.dart' as _i548;
 import 'package:agenda/infrastructure/lock/local_auth_gateway.dart' as _i673;
@@ -197,6 +204,7 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i233.BudgetMapper>(() => financeModule.budgetMapper);
     gh.lazySingleton<_i249.GoalMapper>(() => financeModule.goalMapper);
+    gh.lazySingleton<_i985.WalletMapper>(() => financeModule.walletMapper);
     gh.lazySingleton<_i539.DebtMapper>(() => financeModule.debtMapper);
     gh.lazySingleton<_i568.RecurringPaymentMapper>(
       () => financeModule.recurringPaymentMapper,
@@ -231,6 +239,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i514.SavingsGoalDao>(
       () => financeModule.savingsGoalDao(gh<_i43.IsarService>()),
+    );
+    gh.lazySingleton<_i695.WalletDao>(
+      () => financeModule.walletDao(gh<_i43.IsarService>()),
     );
     gh.lazySingleton<_i731.DebtDao>(
       () => financeModule.debtDao(gh<_i43.IsarService>()),
@@ -308,6 +319,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i460.SharedPreferences>(),
         gh<_i368.AppLockCubit>(),
         gh<_i944.DeviceAuthGateway>(),
+      ),
+    );
+    gh.lazySingleton<_i402.WalletRepository>(
+      () => _i641.WalletRepositoryImpl(
+        gh<_i695.WalletDao>(),
+        gh<_i985.WalletMapper>(),
       ),
     );
     gh.factory<_i794.AutoStartCubit>(
@@ -447,6 +464,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i460.SharedPreferences>(),
       ),
     );
+    gh.factory<_i177.MoneyMover>(
+      () => _i177.MoneyMover(
+        gh<_i585.TransactionRepository>(),
+        gh<_i402.WalletRepository>(),
+      ),
+    );
     gh.factory<_i265.LockDeviceAuth>(
       () => _i265.LockDeviceAuth(
         gh<_i944.DeviceAuthGateway>(),
@@ -471,6 +494,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i585.TransactionRepository>(),
         gh<_i944.NotificationPrefsRepository>(),
         gh<_i183.AlertStateStore>(),
+        gh<_i460.SharedPreferences>(),
+      ),
+    );
+    gh.factory<_i170.WalletCubit>(
+      () => _i170.WalletCubit(
+        gh<_i402.WalletRepository>(),
+        gh<_i585.TransactionRepository>(),
         gh<_i460.SharedPreferences>(),
       ),
     );

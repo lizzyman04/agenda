@@ -64,9 +64,9 @@ void main() {
     mockPrefs = MockSharedPreferences();
   });
 
-  group('MigrationRunner.run — schemaVersion 3', () {
+  group('MigrationRunner.run — schemaVersion 4', () {
     test(
-      'runs migrations v1→v3 on fresh install (no stored version)',
+      'runs migrations v1→v4 on fresh install (no stored version)',
       () async {
         // Arrange
         when(() => mockPrefs.getInt('schema_version')).thenReturn(null);
@@ -79,16 +79,27 @@ void main() {
         // Act
         await MigrationRunner.run(fakeIsar, mockPrefs);
 
-        // Assert — versions 1, 2, and 3 all written to prefs
+        // Assert — versions 1 to 4 all written to prefs
         verify(() => mockPrefs.setInt('schema_version', 1)).called(1);
         verify(() => mockPrefs.setInt('schema_version', 2)).called(1);
         verify(() => mockPrefs.setInt('schema_version', 3)).called(1);
+        verify(() => mockPrefs.setInt('schema_version', 4)).called(1);
       },
     );
 
-    test('is a no-op when stored version equals current target (3)', () async {
-      // Arrange — already at target version
+    test('a phone on version 3 only gets the wallets', () async {
       when(() => mockPrefs.getInt('schema_version')).thenReturn(3);
+      when(
+        () => mockPrefs.setInt(any(), any()),
+      ).thenAnswer((_) async => true);
+      await MigrationRunner.run(fakeIsar, mockPrefs);
+      verify(() => mockPrefs.setInt('schema_version', 4)).called(1);
+      verifyNoMoreInteractions(mockCollection);
+    });
+
+    test('is a no-op when stored version equals current target (4)', () async {
+      // Arrange — already at target version
+      when(() => mockPrefs.getInt('schema_version')).thenReturn(4);
 
       // Act
       await MigrationRunner.run(fakeIsar, mockPrefs);

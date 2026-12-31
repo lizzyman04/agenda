@@ -24,6 +24,8 @@ final class TransactionCsvMapper {
     'date',
     'note',
     'linked_goal_id',
+    'wallet_id',
+    'wallet',
     'created_at',
     'updated_at',
   ];
@@ -38,6 +40,8 @@ final class TransactionCsvMapper {
     formatCsvDate(m.date),
     guardCsvText(m.note ?? ''),
     m.linkedGoalId,
+    m.walletId,
+    guardCsvText(ctx.walletNames[m.walletId] ?? ''),
     formatCsvDate(m.createdAt),
     formatCsvDate(m.updatedAt),
   ];
@@ -63,6 +67,7 @@ final class TransactionCsvMapper {
           ..date = r.requireDate('date')
           ..note = r.optText('note')
           ..linkedGoalId = r.optInt('linked_goal_id')
+          ..walletId = r.optInt('wallet_id')
           ..createdAt = r.optDate('created_at') ?? now
           ..updatedAt = r.optDate('updated_at') ?? now;
     return ParsedCsvRow(

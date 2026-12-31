@@ -59,6 +59,7 @@ class BackupRepositoryImpl implements BackupRepository {
           BackupJsonKeys.debts: rows.debts.map(debtToJson).toList(),
           BackupJsonKeys.recurringPayments:
               rows.recurringPayments.map(paymentToJson).toList(),
+          BackupJsonKeys.wallets: rows.wallets.map(walletToJson).toList(),
         },
       );
       final bytes = Uint8List.fromList(utf8.encode(jsonEncode(envelope)));

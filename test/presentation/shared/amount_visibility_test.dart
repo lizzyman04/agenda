@@ -47,10 +47,11 @@ class _HostState extends State<_Host> {
       body: ListView(
         children: [
           const HideAmountsButton(),
-          const DashboardSummaryCard(
+          DashboardSummaryCard(
+            onTap: () {},
             balanceCents: 4825050,
             netWorthCents: 6000000,
-            estimate: (incomingCents: 400000, outgoingCents: 135000),
+            estimate: const (incomingCents: 400000, outgoingCents: 135000),
             locale: _pt,
           ),
           BudgetProgressBar(

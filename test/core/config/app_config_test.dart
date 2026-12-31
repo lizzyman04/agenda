@@ -12,9 +12,9 @@ void main() {
     });
 
     test(
-      'schemaVersion is 3 (Phase 3: finance collections + category seeding)',
+      'schemaVersion is 4 (wallets)',
       () {
-        expect(AppConfig.schemaVersion, 3);
+        expect(AppConfig.schemaVersion, 4);
       },
     );
 

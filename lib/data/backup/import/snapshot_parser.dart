@@ -141,5 +141,9 @@ BackupSnapshot _readJson(String text) {
       BackupJsonKeys.recurringPayments,
       paymentFromJson,
     ),
+    wallets:
+        envelope.collections.containsKey(BackupJsonKeys.wallets)
+            ? decode(BackupJsonKeys.wallets, walletFromJson)
+            : const [],
   );
 }

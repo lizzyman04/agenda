@@ -168,7 +168,7 @@ void main() {
       expect(preview.counts[BackupEntity.categories], 2);
       expect(preview.counts[BackupEntity.budgets], 1);
       expect(preview.softDeletedCount, 1);
-      expect(preview.totalRecords, 2 + 1 + 2 + 1 + 1 + 1 + 1);
+      expect(preview.totalRecords, 2 + 1 + 2 + 1 + 1 + 1 + 1 + 1);
       expect(preview.isPartial, isFalse);
       expect(preview.replaced, BackupEntity.values.toSet());
       expect(preview.exportedAt, seedNow);

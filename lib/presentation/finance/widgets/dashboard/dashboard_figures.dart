@@ -1,6 +1,7 @@
 import 'package:agenda/application/finance/dashboard/home_dashboard_cubit.dart';
 import 'package:agenda/application/finance/dashboard/home_dashboard_state.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/finance/screens/finance_section_screen.dart';
 import 'package:agenda/presentation/finance/widgets/dashboard/dashboard_month_header.dart';
 import 'package:agenda/presentation/finance/widgets/dashboard/dashboard_summary_card.dart';
 import 'package:agenda/presentation/finance/widgets/dashboard/spending_bar_chart.dart';
@@ -32,6 +33,11 @@ class DashboardFigures extends StatelessWidget {
           netWorthCents: state.netWorthCents,
           estimate: state.estimate,
           locale: locale,
+          onTap:
+              () => FinanceSectionScreen.open(
+                Navigator.of(context),
+                FinanceSection.wallets,
+              ),
         ),
         const SizedBox(height: 24),
         MonthNavigationHeader(

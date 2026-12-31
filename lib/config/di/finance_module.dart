@@ -11,6 +11,8 @@ import 'package:agenda/data/finance/recurring/recurring_payment_dao.dart';
 import 'package:agenda/data/finance/recurring/recurring_payment_mapper.dart';
 import 'package:agenda/data/finance/transaction/transaction_dao.dart';
 import 'package:agenda/data/finance/transaction/transaction_mapper.dart';
+import 'package:agenda/data/finance/wallet/wallet_dao.dart';
+import 'package:agenda/data/finance/wallet/wallet_mapper.dart';
 import 'package:injectable/injectable.dart';
 
 /// DI registrations for the Finance domain.
@@ -39,6 +41,9 @@ abstract class FinanceModule {
       SavingsGoalDao(isarService);
 
   @lazySingleton
+  WalletDao walletDao(IsarService isarService) => WalletDao(isarService);
+
+  @lazySingleton
   DebtDao debtDao(IsarService isarService) => DebtDao(isarService);
 
   @lazySingleton
@@ -59,6 +64,9 @@ abstract class FinanceModule {
 
   @lazySingleton
   GoalMapper get goalMapper => const GoalMapper();
+
+  @lazySingleton
+  WalletMapper get walletMapper => const WalletMapper();
 
   @lazySingleton
   DebtMapper get debtMapper => const DebtMapper();

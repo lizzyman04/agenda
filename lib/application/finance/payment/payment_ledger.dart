@@ -7,7 +7,8 @@ import 'package:injectable/injectable.dart';
 
 /// What the user typed about a payment. A category asks for a transaction
 /// too.
-typedef PaymentEntry = ({int amountCents, DateTime date, int? categoryId});
+typedef PaymentEntry =
+    ({int amountCents, DateTime date, int? categoryId, int? walletId});
 
 /// Puts everything back as it was before a payment was added or removed.
 typedef PaymentUndo = Future<void> Function();
@@ -38,6 +39,7 @@ class PaymentLedger {
           type: type,
           amountCents: entry.amountCents,
           categoryId: categoryId,
+          walletId: entry.walletId,
           date: entry.date,
           note: title,
           createdAt: now,

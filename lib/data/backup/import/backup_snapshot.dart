@@ -4,6 +4,7 @@ import 'package:agenda/data/finance/debt/debt_model.dart';
 import 'package:agenda/data/finance/goal/savings_goal_model.dart';
 import 'package:agenda/data/finance/recurring/recurring_payment_model.dart';
 import 'package:agenda/data/finance/transaction/transaction_model.dart';
+import 'package:agenda/data/finance/wallet/wallet_model.dart';
 import 'package:agenda/data/tasks/item_model.dart';
 import 'package:agenda/domain/backup/import_preview.dart';
 
@@ -22,6 +23,7 @@ final class BackupSnapshot {
     this.goals,
     this.debts,
     this.recurringPayments,
+    this.wallets,
     this.exportedAt,
     this.transactionCategoryNames,
     this.budgetCategoryNames,
@@ -37,6 +39,7 @@ final class BackupSnapshot {
   final List<SavingsGoalModel>? goals;
   final List<DebtModel>? debts;
   final List<RecurringPaymentModel>? recurringPayments;
+  final List<WalletModel>? wallets;
 
   /// CSV only: category display names aligned by index with the model list.
   final List<String?>? transactionCategoryNames;
