@@ -132,6 +132,11 @@ void main() {
     expect(find.textContaining('1.700,00'), findsOneWidget);
     expect(find.textContaining('1.200,00'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'Transferir'), findsOneWidget);
+    // The balance is under the name, which has the whole line.
+    expect(
+      tester.getTopLeft(find.textContaining('1.200,00')).dx,
+      tester.getTopLeft(find.text('M-Pesa')).dx,
+    );
   });
 
   testWidgets('a wallet never moves into itself', (tester) async {

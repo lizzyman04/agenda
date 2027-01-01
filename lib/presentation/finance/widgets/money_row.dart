@@ -13,6 +13,7 @@ class MoneyRow extends StatelessWidget {
     this.leading,
     this.trailing,
     this.onTap,
+    this.stacked = false,
     super.key,
   });
 
@@ -27,10 +28,13 @@ class MoneyRow extends StatelessWidget {
   final Widget? trailing;
   final VoidCallback? onTap;
 
+  /// Always puts the amount under the title, for names of any length.
+  final bool stacked;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final below = MediaQuery.textScalerOf(context).scale(10) > 14;
+    final below = stacked || MediaQuery.textScalerOf(context).scale(10) > 14;
     final money = Text(
       amount,
       style: agendaNumbers(

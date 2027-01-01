@@ -47,6 +47,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
           children: [
             for (final wallet in state.wallets)
               MoneyRow(
+                stacked: true,
                 leading: const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 12),
                   child: Icon(Icons.account_balance_wallet_outlined),
