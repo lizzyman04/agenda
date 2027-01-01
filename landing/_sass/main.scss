@@ -125,7 +125,8 @@ body {
   display: inline-flex; align-items: center; gap: .5rem;
   background: var(--primary); color: #fff; border: none; border-radius: .75rem;
   padding: .875rem 2rem; font-size: 1rem; font-weight: 600;
-  opacity: .65; cursor: default;
+  text-decoration: none; transition: background var(--ease), transform var(--ease);
+  &:hover { background: var(--primary-dark); transform: translateY(-2px); }
   animation: rise .7s .28s cubic-bezier(.22,1,.36,1) both; font-family: inherit;
 }
 

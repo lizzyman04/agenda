@@ -2,6 +2,7 @@ title: AGENDA
 description: "Your tasks and your money, together. A private, offline planner for Android and iOS."
 url: "https://lizzyman04.com"
 baseurl: "/agenda"
+play_store: "https://play.google.com/store/apps/details?id=com.lizzyman04.agenda"
 
 # jekyll-polyglot
 languages: ["en", "pt"]

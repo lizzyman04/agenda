@@ -12,7 +12,8 @@ A private, offline planner for Android and iOS.
 [![Privacy](https://img.shields.io/badge/100%25-offline-0366ff?style=flat-square)](#privacy)
 [![License](https://img.shields.io/badge/license-MIT-0366ff?style=flat-square)](LICENSE)
 
-**[Try the demo](https://lizzyman04.com/agenda/demo/)** &nbsp;·&nbsp;
+**[Google Play](https://play.google.com/store/apps/details?id=com.lizzyman04.agenda)** &nbsp;·&nbsp;
+[Try the demo](https://lizzyman04.com/agenda/demo/) &nbsp;·&nbsp;
 [Website](https://lizzyman04.com/agenda/) &nbsp;·&nbsp;
 [Documentation](#documentation) &nbsp;·&nbsp;
 [Contributing](CONTRIBUTING.md)
@@ -35,8 +36,9 @@ Open AGENDA at any moment and see **what needs doing** and **where your money
 stands**, without an internet connection.
 
 > [!NOTE]
-> AGENDA is in development and not on the app stores yet. The
-> [demo](https://lizzyman04.com/agenda/demo/) shows its design in your browser.
+> AGENDA is in closed testing on [Google Play](https://play.google.com/store/apps/details?id=com.lizzyman04.agenda),
+> so the page opens only for testers until the public release. The
+> [demo](https://lizzyman04.com/agenda/demo/) works in your browser today.
 
 ## Features
 
@@ -49,6 +51,7 @@ stands**, without an internet connection.
 - The day as 1 big, 3 medium and 5 small tasks
 - Eisenhower Matrix, moved by drag and drop
 - GTD contexts and a step-by-step guide
+- Calendar by day, week, month and year
 - Projects, subtasks and recurring tasks
 
 </td>
@@ -57,6 +60,7 @@ stands**, without an internet connection.
 ### Money
 
 - Income and expenses, in the currency you choose
+- Wallets, and transfers between them with the bank's fee
 - Monthly budgets with alerts
 - Savings goals, debts, and recurring income and bills, with a history of what was paid and when
 - Net worth now and its estimate for the end of the month
