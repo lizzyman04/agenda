@@ -349,9 +349,160 @@ Informe a pessoa ou empresa.|Enter the person or company.
 Banco|Bank
 Saldo ao longo de dezembro|Balance through December
 em dezembro|in December
-Próximo mês|Next month`.split('\n').map(l=>l.split('|')));
-const MO={janeiro:'January',março:'March',dezembro:'December',dez:'Dec',nov:'Nov',out:'Oct'},SZE={grande:'big',médias:'medium',pequenas:'small'};
-const RX=[[/^Faltam? (\d+) de (\d+)$/,'$1 of $2 left'],[/^(.+) em dezembro$/,'$1 in December'],[/^(\d+)\/(\d+) subtarefas$/,'$1/$2 subtasks'],[/^Restam (.+) MT$/,'$1 MT left'],[/^Passou (.+) MT do limite$/,'$1 MT over the limit'],[/^de (.+) MT em limites$/,'of $1 MT in limits'],[/^([\d\s]+) de ([\d\s]+)( MT)?$/,'$1 of $2$3'],[/^(\d+) em curso$/,'$1 in progress'],[/^A pagar (.+ MT)$/,'$1 to pay'],[/^Hoje, sem hora$/,'Today, no time'],[/^Hoje, (\d.+)$/,'Today, $1'],[/^De ([A-Z].+)$/,'From $1'],[/^Mais (\d+)$/,'$1 more'],[/^Mais (\d+), (\d+) concluídas?$/,'$1 more, $2 done'],[/^(\d+) concluídas?$/,'$1 done'],[/^(\d) de 4 dígitos digitados$/,'$1 of 4 digits entered'],[/^“(.+)” será removida\. Você terá alguns segundos para desfazer\.$/,(_,a)=>`“${t1(a)}” will be removed. You will have a few seconds to undo.`],[/^Prioridade (.+)$/,(_,a)=>`${t1(a[0].toUpperCase()+a.slice(1))} priority`],[/^Vai para: (.+)$/,(_,a)=>`Goes to: ${t1(a)}`],[/^(.+) vence hoje$/,(_,a)=>`${t1(a)} due today`],[/^Movida para (.+)$/,(_,a)=>`Moved to ${t1(a)}`],[/^O dia já tem (\d) (\S+)\. Escolha outro tamanho\.$/,(_,n,s)=>`The day already has ${n} ${SZE[s]}. Pick another size.`],[/^PIN incorreto\. Restam? (\d) tentativas?\. \(Nesta demo: 1234\)$/,'Wrong PIN. $1 attempts left. (In this demo: 1234)'],[/^(Concluir|Reabrir|Mover|Alternar|Abrir) (.+?)(, \d+)?$/,(_,v,a,n)=>`${{Concluir:'Complete',Reabrir:'Reopen',Mover:'Move',Alternar:'Toggle',Abrir:'Open'}[v]} ${t1(a)}${n||''}`],[/^(.+), até (.+)$/,(_,a,b)=>`${t1(a)}, by ${t1(b)}`],[/^(\d+) (?:de )?([a-zç]+)$/,(m,d,o)=>MO[o]?`${MO[o]} ${d}`:m],[/^(.+), (mensal|anual|semanal|ativo)$/,(_,a,c)=>`${t1(a)}, ${{mensal:'monthly',anual:'yearly',semanal:'weekly',ativo:'active'}[c]}`]];
+Próximo mês|Next month
+Sexta-feira, 25 de dezembro|Friday, December 25
+Calendário|Calendar
+Tarefas: calendário|Tasks: calendar
+Carteiras|Wallets
+Carteira|Wallet
+Dívida|Debt
+Projeto|Project
+Recorrência|Recurring entry
+Nova recorrência|New recurring entry
+Adicionar recorrência|Add recurring entry
+Patrimônio líquido|Net worth
+Fim do mês|Month end
+dezembro 2026|December 2026
+Gastos por categoria|Spending by category
+Mover dinheiro|Move money
+Mover|Move
+Transferir|Transfer
+Saldo em todas as carteiras|Balance in all wallets
+Nova carteira|New wallet
+Editar carteira|Edit wallet
+Nome|Name
+M-Pesa, e-Mola, banco…|Bank, cash, M-Pesa…
+Informe um nome.|Enter a name.
+De|From
+Para|To
+Conta|Bill
+Taxa de transferência|Transfer fee
+Descontar a taxa de|Fee paid by
+A taxa é maior que o valor.|The fee takes the whole amount.
+Dinheiro movido|Money moved
+Lucro líquido por mês|Net profit per month
+Receitas (MRR)|Income (MRR)
+Próximo:|Next:
+Próximo recebimento:|Next income:
+Próximo vencimento:|Next due:
+Próximo recebimento|Next income
+Recebi|Received
+Paguei|I paid this
+Outro valor|Another amount
+Ainda não|Not yet
+Certo. O AGENDA pergunta de novo em 4 horas.|Fine. AGENDA asks again in 4 hours.
+E o resto?|What about the rest?
+Pendente|Still owed
+Perdoado|Forgiven
+Registrar pagamento|Record payment
+Registrar recebimento|Record money received
+Pagamento registrado|Payment recorded
+Contribuição adicionada|Contribution added
+Fora do saldo|Outside the balance
+Guardado|Saved
+Falta|Left
+Por mês|Per month
+Alcançados|Reached
+Como chegar lá|How to get there
+As suas receitas cobrem.|Your income covers it.
+Nenhuma receita antes do prazo.|No income before the deadline.
+Falta 1 dia|1 day left
+Histórico|History
+Histórico de contribuições|Contribution history
+No prazo|On time
+2 dias depois do prazo|2 days late
+Pago:|Paid:
+Com quem|With
+Viagem de férias|Holiday trip
+Aulas particulares|Private lessons
+Comprar pão|Buy bread
+Dia|Day
+Semana|Week
+Mês|Month
+Ano|Year
+Manhã|Morning
+Tarde|Afternoon
+Noite|Evening
+Sem hora|No time
+Anterior|Previous
+Próximo|Next
+Período|Period
+Dezembro de 2026|December 2026
+Janeiro|January
+Fevereiro|February
+Março|March
+Abril|April
+Maio|May
+Junho|June
+Julho|July
+Agosto|August
+Setembro|September
+Outubro|October
+Novembro|November
+Dezembro|December
+seg|Mon
+ter|Tue
+qua|Wed
+qui|Thu
+sex|Fri
+sáb|Sat
+dom|Sun
+Consulta médica|Doctor's appointment
+Entregar relatório|Hand in the report
+Comprar presentes|Buy presents
+Reunião de equipe|Team meeting
+Almoço com Marta|Lunch with Marta
+Embrulhar presentes|Wrap presents
+Preparar a ceia|Prepare the dinner
+Visitar a família|Visit the family
+Planejar a semana|Plan the week
+Fazer as malas|Pack the bags
+Revisar objetivos|Review goals
+Horário|Time
+Escolher hora|Pick a time
+Faz parte de|Part of
+Sem projeto|No project
+Escolher projeto|Pick a project
+Objetivo ou dívida|Goal or debt
+Sem vínculo|Not linked
+Nova subtarefa|New subtask
+Ciclo|Cycle
+Quinzenal|Every two weeks
+Trimestral|Quarterly
+Receita|Income
+Moeda|Currency
+Posição|Position
+Direita|Right
+Esquerda|Left
+MT · Direita|MT · Right
+MT · Esquerda|MT · Left
+MZN · Direita|MZN · Right
+MZN · Esquerda|MZN · Left
+Frase do dia|Quote of the day
+Ao abrir o app, uma vez por dia|When the app opens, once a day
+Conhecer as funções|Feature introductions
+Uma função que você ainda não usou, uma vez por semana|One feature you have not used yet, once a week
+Guias|Guides
+Passo a passo, no navegador|Step by step, in your browser
+Os guias abrem no navegador.|Guides open in the browser.
+Versão|Version
+Lembretes de tarefas recorrentes|Recurring task reminders
+Lembretes pouco antes de uma tarefa vencer|Reminders shortly before a task is due
+Lembretes de tarefas que se repetem|Reminders for tasks that repeat
+Um resumo das tarefas de hoje|A summary of today's tasks
+Alertas quando os gastos chegam a 80% e 100% de um orçamento|Alerts when spending reaches 80% and 100% of a budget
+Um lembrete um dia antes do vencimento de uma dívida|A reminder a day before a debt is due
+Alertas quando um objetivo de poupança fica atrasado|Alerts when a savings goal falls behind
+Um lembrete um dia antes de um pagamento recorrente|A reminder a day before a recurring payment
+Tarefas com hora marcada tocam sempre na hora. O resto é entregue quando este período terminar.|Tasks with a time always ring at that time. Everything else in this window is delivered when it ends.
+Tudo em um arquivo, pronto para restaurar.|Everything in one file, ready to restore.
+Exportar backup completo (JSON)|Export full backup (JSON)
+8 arquivos salvos.|8 files saved.
+Para abrir em uma planilha.|To open in a spreadsheet.
+De um backup JSON ou de arquivos CSV.|From a JSON backup or CSV files.
+Cópias feitas antes de cada importação. Ficam as 3 mais recentes.|Copies made before each import. The newest 3 are kept.`.split('\n').map(l=>l.split('|')));
+const MO={janeiro:'January',março:'March',dezembro:'December',dez:'Dec',nov:'Nov',out:'Oct',jan:'Jan',fev:'Feb',mar:'Mar',jun:'Jun'},SZE={grande:'big',médias:'medium',pequenas:'small'};
+const RX=[[/^Faltam? (\d+) de (\d+)$/,'$1 of $2 left'],[/^(.+) em dezembro$/,'$1 in December'],[/^(\d+)\/(\d+) subtarefas$/,'$1/$2 subtasks'],[/^de (.+) em limites$/,'of $1 in limits'],[/^((?:(?:MT|MZN)\s)?[\d.,]+(?:\s(?:MT|MZN))?) de ((?:(?:MT|MZN)\s)?[\d.,]+(?:\s(?:MT|MZN))?)$/,'$1 of $2'],[/^(Limite mensal|Valor|Taxa de transferência) \((\S+)\)$/,(_,a,c)=>`${{'Limite mensal':'Monthly limit','Valor':'Amount','Taxa de transferência':'Transfer fee'}[a]} (${c})`],[/^Faltam (\d+) dias$/,'$1 days left'],[/^Falta (.+) · (.+) por dia$/,'$1 to go · $2 a day'],[/^Falta (.+)$/,'$1 to go'],[/^Faltam (.+)$/,'$1 left'],[/^(.+) por dia$/,'$1 a day'],[/^(\d+) tarefas$/,'$1 tasks'],[/^(\d+) de ([a-z]{3})\. de (\d{4})$/,(m,d,o,y)=>MO[o]?`${MO[o]} ${d}, ${y}`:m],[/^(\S{3}), (\d+) de dez\.$/i,(_,w,d)=>`${t1(w.toLowerCase())}, Dec ${d}`],[/^(\d+) – (\d+) de dez\.$/,'Dec $1 – $2'],[/^(\d+) de dez\. – (\d+) de jan\.$/,'Dec $1 – Jan $2'],[/^Sai de (.+): (.+)$/,(_,a,b)=>`Leaves ${t1(a)}: ${b}`],[/^Chega a (.+): (.+)$/,(_,a,b)=>`Reaches ${t1(a)}: ${b}`],[/^(.+) · (A receber hoje|Vence hoje|Banco|M-Pesa|e-Mola)$/,(_,a,b)=>`${t1(a)} · ${{'A receber hoje':'To receive today','Vence hoje':'Due today',Banco:'Bank'}[b]||b}`],[/^Adicionar tarefa: (.+)$/,'Add a task: $1'],[/^(\d+) em curso$/,'$1 in progress'],[/^A pagar (.+ MT)$/,'$1 to pay'],[/^Hoje, sem hora$/,'Today, no time'],[/^Hoje, (\d.+)$/,'Today, $1'],[/^De ([A-Z].+)$/,'From $1'],[/^Mais (\d+)$/,'$1 more'],[/^Mais (\d+), (\d+) concluídas?$/,'$1 more, $2 done'],[/^(\d+) concluídas?$/,'$1 done'],[/^(\d) de 4 dígitos digitados$/,'$1 of 4 digits entered'],[/^“(.+)” será removida\. Você terá alguns segundos para desfazer\.$/,(_,a)=>`“${t1(a)}” will be removed. You will have a few seconds to undo.`],[/^Prioridade (.+)$/,(_,a)=>`${t1(a[0].toUpperCase()+a.slice(1))} priority`],[/^Vai para: (.+)$/,(_,a)=>`Goes to: ${t1(a)}`],[/^(.+) vence hoje$/,(_,a)=>`${t1(a)} due today`],[/^Movida para (.+)$/,(_,a)=>`Moved to ${t1(a)}`],[/^O dia já tem (\d) (\S+)\. Escolha outro tamanho\.$/,(_,n,s)=>`The day already has ${n} ${SZE[s]}. Pick another size.`],[/^PIN incorreto\. Restam? (\d) tentativas?\. \(Nesta demo: 1234\)$/,'Wrong PIN. $1 attempts left. (In this demo: 1234)'],[/^(Concluir|Reabrir|Mover|Alternar|Abrir) (.+?)(, \d+)?$/,(_,v,a,n)=>`${{Concluir:'Complete',Reabrir:'Reopen',Mover:'Move',Alternar:'Toggle',Abrir:'Open'}[v]} ${t1(a)}${n||''}`],[/^(.+), até (.+)$/,(_,a,b)=>`${t1(a)}, by ${t1(b)}`],[/^(\d+) (?:de )?([a-zç]+)$/,(m,d,o)=>MO[o]?`${MO[o]} ${d}`:m],[/^(.+), (mensal|anual|semanal|ativo)$/,(_,a,c)=>`${t1(a)}, ${{mensal:'monthly',anual:'yearly',semanal:'weekly',ativo:'active'}[c]}`]];
 function t1(s){const k=s.replace(/\u00a0/g,' ').trim();if(!k)return s;if(EN[k])return s.replace(s.trim(),EN[k]);const src=s.trim();for(const [r,o] of RX)if(r.test(src)){const x=src.replace(r,o);if(x!=src)return s.replace(src,x)}return s}
 function tr(root){if(LANG!='en')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){if(n.parentNode.closest?.('script,style'))continue;const v=t1(n.nodeValue);if(v!=n.nodeValue)n.nodeValue=v}
 root.querySelectorAll?.('[aria-label],[placeholder]').forEach(e=>['aria-label','placeholder'].forEach(a=>{const v=e.getAttribute(a);if(v){const t=t1(v);if(t!=v)e.setAttribute(a,t)}}))}
