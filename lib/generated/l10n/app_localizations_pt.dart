@@ -2082,7 +2082,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get estimateOutgoing => 'A pagar';
 
   @override
-  String get estimateMonthEnd => 'Patrimônio no fim do mês';
+  String get estimateMonthEnd => 'Fim do mês';
 
   @override
   String get notifIncomeDueTitle => 'Dinheiro a receber amanhã';
@@ -4370,7 +4370,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get estimateOutgoing => 'A pagar';
 
   @override
-  String get estimateMonthEnd => 'Patrimônio no fim do mês';
+  String get estimateMonthEnd => 'Fim do mês';
 
   @override
   String get notifIncomeDueTitle => 'Dinheiro a receber amanhã';

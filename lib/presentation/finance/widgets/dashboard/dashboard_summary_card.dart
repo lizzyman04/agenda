@@ -3,13 +3,14 @@ import 'package:agenda/config/theme/agenda_theme.dart';
 import 'package:agenda/config/theme/agenda_type.dart';
 import 'package:agenda/domain/finance/recurring/month_estimate.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/finance/widgets/summary_hero.dart';
 import 'package:agenda/presentation/shared/widgets/amount_visibility.dart';
 import 'package:flutter/material.dart';
 
 /// Primary visual anchor of the dashboard Resumo tab.
 ///
-/// Shows the lifetime balance (D-07) in `displaySmall` as the dominant value,
-/// with net worth (D-08) below it in `bodyLarge`.
+/// The lifetime balance (D-07) in large figures, net worth (D-08) below it, and
+/// one line with what the month still brings and costs and how it ends.
 ///
 /// Pure presentation widget — both amounts are formatted via [shownAmount]
 /// and shown; a tap opens the wallets.
@@ -47,19 +48,10 @@ class DashboardSummaryCard extends StatelessWidget {
     final ink = colors.onFill;
 
     String money(int cents) => shownAmount(context, cents, locale);
-    Widget line(String label, int cents) => Wrap(
-      spacing: 8,
-      children: [
-        Text(label, style: text.bodyMedium?.copyWith(color: ink)),
-        Text(
-          money(cents),
-          style: agendaNumbers(text.bodyMedium!.copyWith(color: ink)),
-        ),
-      ],
-    );
     final (:incomingCents, :outgoingCents) = estimate;
 
     final content = Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
@@ -82,25 +74,35 @@ class DashboardSummaryCard extends StatelessWidget {
           child: Text(
             shownAmount(context, balanceCents, locale),
             style: agendaNumbers(
-              TextStyle(fontSize: 38, color: ink, height: 1.2),
+              TextStyle(fontSize: 34, color: ink, height: 1.2),
             ).copyWith(fontWeight: FontWeight.w600),
           ),
         ),
-        const SizedBox(height: 12),
-        line(l10n.netWorth, netWorthCents),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text.rich(
+            TextSpan(
+              text: '${l10n.netWorth}  ',
+              style: text.bodyMedium?.copyWith(color: ink),
+              children: [
+                TextSpan(
+                  text: money(netWorthCents),
+                  style: agendaNumbers(text.bodyMedium!.copyWith(color: ink)),
+                ),
+              ],
+            ),
+          ),
+        ),
         if (incomingCents + outgoingCents > 0) ...[
-          Divider(height: 24, color: ink.withValues(alpha: 0.25)),
-          if (incomingCents > 0) line(l10n.estimateIncoming, incomingCents),
-          if (outgoingCents > 0) line(l10n.estimateOutgoing, outgoingCents),
-          const SizedBox(height: 4),
-          Text(
-            l10n.estimateMonthEnd,
-            style: text.bodyMedium?.copyWith(color: ink),
-          ),
-          Text(
-            money(netWorthCents + incomingCents - outgoingCents),
-            style: agendaNumbers(text.titleLarge!.copyWith(color: ink)),
-          ),
+          const SizedBox(height: 14),
+          HeroFigures(small: true, [
+            (l10n.estimateIncoming, money(incomingCents)),
+            (l10n.estimateOutgoing, money(outgoingCents)),
+            (
+              l10n.estimateMonthEnd,
+              money(netWorthCents + incomingCents - outgoingCents),
+            ),
+          ]),
         ],
       ],
     );
@@ -110,7 +112,10 @@ class DashboardSummaryCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: Padding(padding: const EdgeInsets.all(22), child: content),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 16, 22, 18),
+          child: content,
+        ),
       ),
     );
   }

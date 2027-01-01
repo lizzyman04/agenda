@@ -30,7 +30,6 @@ class SummaryHero extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final colors = AgendaColors.of(context);
     final ink = colors.onFill;
-    final large = MediaQuery.textScalerOf(context).scale(10) > 14;
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(22),
@@ -65,26 +64,45 @@ class SummaryHero extends StatelessWidget {
             ),
           ],
           if (figures.isNotEmpty) const SizedBox(height: 16),
-          if (large)
-            for (final figure in figures) _Figure(figure)
-          else
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 12,
-              children: [
-                for (final figure in figures) Expanded(child: _Figure(figure)),
-              ],
-            ),
+          HeroFigures(figures),
         ],
       ),
     );
   }
 }
 
+/// Names and their amounts, side by side on a coloured card; one below the
+/// other with large text.
+class HeroFigures extends StatelessWidget {
+  const HeroFigures(this.figures, {this.small = false, super.key});
+
+  final List<(String, String)> figures;
+
+  /// Amounts small enough for three long ones to keep the same size.
+  final bool small;
+
+  @override
+  Widget build(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(10) > 14
+          ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [for (final figure in figures) _Figure(figure, small)],
+          )
+          : Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 12,
+            children: [
+              for (final figure in figures)
+                Expanded(child: _Figure(figure, small)),
+            ],
+          );
+}
+
 class _Figure extends StatelessWidget {
-  const _Figure(this.figure);
+  const _Figure(this.figure, this.small);
 
   final (String, String) figure;
+  final bool small;
 
   @override
   Widget build(BuildContext context) {
@@ -99,7 +117,11 @@ class _Figure extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: Text(
               figure.$2,
-              style: agendaNumbers(text.bodyLarge!.copyWith(color: ink)),
+              style: agendaNumbers(
+                (small ? text.bodySmall! : text.bodyLarge!).copyWith(
+                  color: ink,
+                ),
+              ),
             ),
           ),
         ],

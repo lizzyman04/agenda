@@ -3720,7 +3720,7 @@ abstract class AppLocalizations {
   /// No description provided for @estimateMonthEnd.
   ///
   /// In pt_BR, this message translates to:
-  /// **'Patrimônio no fim do mês'**
+  /// **'Fim do mês'**
   String get estimateMonthEnd;
 
   /// No description provided for @notifIncomeDueTitle.

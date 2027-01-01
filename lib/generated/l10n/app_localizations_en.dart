@@ -2061,7 +2061,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get estimateOutgoing => 'To pay';
 
   @override
-  String get estimateMonthEnd => 'Net worth at month end';
+  String get estimateMonthEnd => 'Month end';
 
   @override
   String get notifIncomeDueTitle => 'Money to receive tomorrow';

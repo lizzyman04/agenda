@@ -1431,7 +1431,7 @@
   "@estimateIncoming": {},
   "estimateOutgoing": "To pay",
   "@estimateOutgoing": {},
-  "estimateMonthEnd": "Net worth at month end",
+  "estimateMonthEnd": "Month end",
   "@estimateMonthEnd": {},
   "notifIncomeDueTitle": "Money to receive tomorrow",
   "@notifIncomeDueTitle": {},

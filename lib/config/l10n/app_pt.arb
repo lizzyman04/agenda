@@ -1431,7 +1431,7 @@
   "@estimateIncoming": {},
   "estimateOutgoing": "A pagar",
   "@estimateOutgoing": {},
-  "estimateMonthEnd": "Patrimônio no fim do mês",
+  "estimateMonthEnd": "Fim do mês",
   "@estimateMonthEnd": {},
   "notifIncomeDueTitle": "Dinheiro a receber amanhã",
   "@notifIncomeDueTitle": {},
