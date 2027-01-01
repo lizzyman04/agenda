@@ -1,6 +1,7 @@
 import 'package:agenda/application/finance/wallet/wallet_cubit.dart';
 import 'package:agenda/core/utils/amount_parser.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
+import 'package:agenda/presentation/finance/wallets/widgets/move_answer.dart';
 import 'package:agenda/presentation/finance/wallets/widgets/transfer_fee.dart';
 import 'package:agenda/presentation/finance/wallets/widgets/wallet_strip.dart';
 import 'package:agenda/presentation/finance/widgets/form/amount_field.dart';
@@ -10,31 +11,23 @@ import 'package:agenda/presentation/tasks/form/widgets/form_primitives.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Where money can go.
-enum MoveKind { goal, bill, wallet }
-
-/// One place money can go; [amountCents] is offered as the amount.
-typedef MoveTarget = ({int id, String title, int? amountCents});
-
-/// What the user chose.
-typedef MoveAnswer =
-    ({
-      int fromId,
-      int amountCents,
-      MoveKind kind,
-      int toId,
-      ({int cents, int walletId})? fee,
-    });
-
 /// Asks for a wallet, an amount and where it goes. Pops with a [MoveAnswer].
 class MoveSheet extends StatefulWidget {
-  const MoveSheet({required this.fromId, required this.targets, super.key});
+  const MoveSheet({
+    required this.fromId,
+    required this.targets,
+    this.header,
+    super.key,
+  });
 
   /// The wallet offered first.
   final int fromId;
 
   /// Only the kinds with somewhere to go; at least one target in all.
   final Map<MoveKind, List<MoveTarget>> targets;
+
+  /// Shown above the amount.
+  final Widget? header;
 
   @override
   State<MoveSheet> createState() => _MoveSheetState();
@@ -115,7 +108,8 @@ class _MoveSheetState extends State<MoveSheet> {
       actionLabel: transfer ? l10n.walletTransfer : l10n.moveAction,
       onSubmit: _submit,
       children: [
-        AmountField(controller: _amount, autofocus: true),
+        if (widget.header case final header?) header,
+        AmountField(controller: _amount, autofocus: widget.header == null),
         WalletStrip(
           heading: l10n.moveFrom,
           selectedId: _fromId,

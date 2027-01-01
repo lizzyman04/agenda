@@ -8,7 +8,8 @@ import 'package:agenda/domain/finance/wallet/wallet_repository.dart';
 import 'package:injectable/injectable.dart';
 
 /// Moves money out of a wallet: into a goal or into another wallet. Net worth
-/// stays the same, and neither counts as spending; only a fee does.
+/// stays the same, and neither counts as spending; only a fee does. Also
+/// records a deposit or a withdrawal.
 ///
 /// Every method answers null when nothing was saved.
 @injectable
@@ -27,16 +28,35 @@ class MoneyMover {
     required int amountCents,
     required DateTime date,
     required int categoryId,
+  }) => record(
+    type: TransactionType.expense,
+    walletId: walletId,
+    amountCents: amountCents,
+    categoryId: categoryId,
+    date: date,
+    note: title,
+    goalId: goalId,
+  );
+
+  /// Money that enters or leaves [walletId], as an ordinary transaction.
+  Future<PaymentUndo?> record({
+    required TransactionType type,
+    required int? walletId,
+    required int amountCents,
+    required int categoryId,
+    required DateTime date,
+    String? note,
+    int? goalId,
   }) async {
     final now = DateTime.now();
     final saved = await _transactions.createTransaction(
       Transaction(
         id: 0,
-        type: TransactionType.expense,
+        type: type,
         amountCents: amountCents,
         categoryId: categoryId,
         date: date,
-        note: title,
+        note: note,
         linkedGoalId: goalId,
         walletId: walletId,
         createdAt: now,
@@ -87,23 +107,17 @@ class MoneyMover {
     required int? categoryId,
   }) async {
     if (categoryId != null) {
-      final now = DateTime.now();
-      final saved = await _transactions.createTransaction(
-        Transaction(
-          id: 0,
-          type: TransactionType.expense,
-          amountCents: amountCents,
-          categoryId: categoryId,
-          date: date,
-          note: note,
-          walletId: walletId,
-          createdAt: now,
-          updatedAt: now,
-        ),
+      final undoFee = await record(
+        type: TransactionType.expense,
+        walletId: walletId,
+        amountCents: amountCents,
+        categoryId: categoryId,
+        date: date,
+        note: note,
       );
-      if (saved is Success<Transaction>) {
+      if (undoFee != null) {
         return () async {
-          await _transactions.softDelete(saved.value.id);
+          await undoFee();
           await undoMove();
         };
       }

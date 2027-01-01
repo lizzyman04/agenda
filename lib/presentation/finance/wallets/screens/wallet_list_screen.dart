@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:agenda/application/finance/wallet/wallet_cubit.dart';
 import 'package:agenda/generated/l10n/app_localizations.dart';
 import 'package:agenda/presentation/finance/wallets/wallet_actions.dart';
+import 'package:agenda/presentation/finance/wallets/wallet_operations.dart';
+import 'package:agenda/presentation/finance/wallets/widgets/operation_buttons.dart';
+import 'package:agenda/presentation/finance/wallets/widgets/operation_sheet.dart';
 import 'package:agenda/presentation/finance/wallets/widgets/wallet_strip.dart';
 import 'package:agenda/presentation/finance/widgets/finance_list.dart';
 import 'package:agenda/presentation/finance/widgets/money_row.dart';
@@ -12,8 +15,8 @@ import 'package:agenda/presentation/tasks/widgets/detail/detail_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// All the money, the wallets it is in and what each holds. A tap moves money
-/// out of a wallet; the pencil renames or deletes it.
+/// All the money, the wallets it is in and what each holds. A tap deposits,
+/// withdraws or transfers; the pencil renames or deletes the wallet.
 class WalletListScreen extends StatefulWidget {
   const WalletListScreen({super.key});
 
@@ -54,12 +57,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
                 ),
                 title: walletName(l10n, wallet),
                 amount: money(state.balances[wallet.id] ?? 0),
-                onTap:
-                    () => unawaited(
-                      several
-                          ? moveMoney(context, from: wallet.id)
-                          : editWallet(context, wallet),
-                    ),
+                onTap: () => unawaited(operateWallet(context, wallet.id)),
                 trailing: IconButton(
                   icon: const Icon(Icons.edit_outlined),
                   tooltip: l10n.walletEdit,
@@ -68,13 +66,16 @@ class _WalletListScreenState extends State<WalletListScreen> {
               ),
           ],
         ),
-        if (several) ...[
+        if (state.lastUsedId case final wallet?) ...[
           const SizedBox(height: 12),
-          FilledButton.icon(
-            onPressed:
-                () => unawaited(moveMoney(context, from: state.lastUsedId)),
-            icon: const Icon(Icons.swap_horiz),
-            label: Text(l10n.walletTransfer),
+          OperationButtons(
+            operations: [
+              for (final operation in WalletOperation.values)
+                if (several || operation != WalletOperation.transfer) operation,
+            ],
+            onSelected:
+                (operation) =>
+                    unawaited(operateWallet(context, wallet, operation)),
           ),
         ],
       ],

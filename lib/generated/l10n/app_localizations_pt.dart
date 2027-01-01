@@ -2290,6 +2290,34 @@ class AppLocalizationsPt extends AppLocalizations {
   String transferSummary(String from, String out, String to, String arrives) {
     return 'Sai de $from: $out\nChega a $to: $arrives';
   }
+
+  @override
+  String get walletDeposit => 'Depositar';
+
+  @override
+  String get walletWithdraw => 'Levantar';
+
+  @override
+  String get walletDeposited => 'Depósito registrado';
+
+  @override
+  String get walletWithdrawn => 'Levantamento registrado';
+
+  @override
+  String get noteOptional => 'Descrição (opcional)';
+
+  @override
+  String budgetLeftOf(String left, String limit) {
+    return 'Orçamento: restam $left de $limit';
+  }
+
+  @override
+  String budgetOver(String over) {
+    return 'Orçamento: $over acima do limite';
+  }
+
+  @override
+  String get goalKeepsMoney => 'Fica guardado no objetivo e sai do saldo.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -4578,4 +4606,32 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String transferSummary(String from, String out, String to, String arrives) {
     return 'Sai de $from: $out\nChega a $to: $arrives';
   }
+
+  @override
+  String get walletDeposit => 'Depositar';
+
+  @override
+  String get walletWithdraw => 'Levantar';
+
+  @override
+  String get walletDeposited => 'Depósito registrado';
+
+  @override
+  String get walletWithdrawn => 'Levantamento registrado';
+
+  @override
+  String get noteOptional => 'Descrição (opcional)';
+
+  @override
+  String budgetLeftOf(String left, String limit) {
+    return 'Orçamento: restam $left de $limit';
+  }
+
+  @override
+  String budgetOver(String over) {
+    return 'Orçamento: $over acima do limite';
+  }
+
+  @override
+  String get goalKeepsMoney => 'Fica guardado no objetivo e sai do saldo.';
 }

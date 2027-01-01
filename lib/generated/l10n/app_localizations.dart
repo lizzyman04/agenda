@@ -4064,6 +4064,54 @@ abstract class AppLocalizations {
   /// In pt_BR, this message translates to:
   /// **'Sai de {from}: {out}\nChega a {to}: {arrives}'**
   String transferSummary(String from, String out, String to, String arrives);
+
+  /// No description provided for @walletDeposit.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Depositar'**
+  String get walletDeposit;
+
+  /// No description provided for @walletWithdraw.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Levantar'**
+  String get walletWithdraw;
+
+  /// No description provided for @walletDeposited.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Depósito registrado'**
+  String get walletDeposited;
+
+  /// No description provided for @walletWithdrawn.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Levantamento registrado'**
+  String get walletWithdrawn;
+
+  /// No description provided for @noteOptional.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Descrição (opcional)'**
+  String get noteOptional;
+
+  /// No description provided for @budgetLeftOf.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Orçamento: restam {left} de {limit}'**
+  String budgetLeftOf(String left, String limit);
+
+  /// No description provided for @budgetOver.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Orçamento: {over} acima do limite'**
+  String budgetOver(String over);
+
+  /// No description provided for @goalKeepsMoney.
+  ///
+  /// In pt_BR, this message translates to:
+  /// **'Fica guardado no objetivo e sai do saldo.'**
+  String get goalKeepsMoney;
 }
 
 class _AppLocalizationsDelegate

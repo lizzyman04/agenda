@@ -1553,5 +1553,21 @@
       "to": {"type": "String"},
       "arrives": {"type": "String"}
     }
-  }
+  },
+  "walletDeposit": "Depositar",
+  "@walletDeposit": {},
+  "walletWithdraw": "Levantar",
+  "@walletWithdraw": {},
+  "walletDeposited": "Depósito registrado",
+  "@walletDeposited": {},
+  "walletWithdrawn": "Levantamento registrado",
+  "@walletWithdrawn": {},
+  "noteOptional": "Descrição (opcional)",
+  "@noteOptional": {},
+  "budgetLeftOf": "Orçamento: restam {left} de {limit}",
+  "@budgetLeftOf": {"placeholders": {"left": {"type": "String"}, "limit": {"type": "String"}}},
+  "budgetOver": "Orçamento: {over} acima do limite",
+  "@budgetOver": {"placeholders": {"over": {"type": "String"}}},
+  "goalKeepsMoney": "Fica guardado no objetivo e sai do saldo.",
+  "@goalKeepsMoney": {}
 }

@@ -2268,4 +2268,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String transferSummary(String from, String out, String to, String arrives) {
     return 'Leaves $from: $out\nReaches $to: $arrives';
   }
+
+  @override
+  String get walletDeposit => 'Deposit';
+
+  @override
+  String get walletWithdraw => 'Withdraw';
+
+  @override
+  String get walletDeposited => 'Deposit recorded';
+
+  @override
+  String get walletWithdrawn => 'Withdrawal recorded';
+
+  @override
+  String get noteOptional => 'Description (optional)';
+
+  @override
+  String budgetLeftOf(String left, String limit) {
+    return 'Budget: $left of $limit left';
+  }
+
+  @override
+  String budgetOver(String over) {
+    return 'Budget: $over over the limit';
+  }
+
+  @override
+  String get goalKeepsMoney =>
+      'It is saved in the goal and leaves your balance.';
 }
