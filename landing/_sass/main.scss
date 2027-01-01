@@ -130,6 +130,11 @@ body {
   animation: rise .7s .28s cubic-bezier(.22,1,.36,1) both; font-family: inherit;
 }
 
+.cta-soon, .cta-soon:hover {
+  background: transparent; color: #46597d; box-shadow: inset 0 0 0 1.5px #b9c6dc;
+  cursor: default; transform: none;
+}
+
 // Dev hero
 .dev-hero {
   background: var(--bg-dark); padding: 4rem 2rem 3.5rem; text-align: center;

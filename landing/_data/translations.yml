@@ -16,6 +16,7 @@ en:
   hero-sub: "Plan your day and track your money in one app. No account, no internet, no servers."
   hero-privacy: "100% offline — Your data never leaves the device"
   hero-cta: "Get it on Google Play"
+  hero-soon: "Coming soon on the App Store"
   hero-demo: "Try the demo"
 
   demo-title: "Try AGENDA"
@@ -161,6 +162,7 @@ pt:
   hero-sub: "Planeje seu dia e acompanhe seu dinheiro em um só app. Sem conta, sem internet, sem servidores."
   hero-privacy: "100% offline — Seus dados nunca saem do dispositivo"
   hero-cta: "Baixar no Google Play"
+  hero-soon: "Em breve na App Store"
   hero-demo: "Experimentar a demo"
 
   demo-title: "Experimente o AGENDA"
