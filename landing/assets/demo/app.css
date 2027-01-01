@@ -103,3 +103,5 @@ h1{font-size:2.2rem;font-weight:750;letter-spacing:-.025em;line-height:1.04;text
 .mo{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;text-align:center}.mo>*{min-height:54px;display:grid;justify-items:center;align-content:start;gap:3px}.mo>.sm{min-height:26px}.mo b,.mo>.mute{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-weight:650}.mo>.mute{font-weight:400;justify-self:center}.mo .tod{background:var(--pri);color:#fff}.mo span{display:flex;gap:3px}.mo i{width:7px;height:7px;border-radius:50%;background:#3fae86}.mo i.rp{background:#d89d00}.mo i.dn{background:var(--mute);opacity:.5}
 .yr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.yr .card{display:grid;gap:4px;border-radius:20px;padding:14px;width:100%}.yr .on{box-shadow:inset 0 0 0 2px var(--acc)}.yr .bar{height:6px;display:block}.big .yr{grid-template-columns:1fr}.big .figs{grid-auto-flow:row}
 .sw{display:block}.cash .gs .row{display:flex}.cash .gs b{font-weight:650}
+
+.ops{display:flex;gap:8px;margin-top:12px}.ops .cta{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;min-width:0;padding:10px 4px;border-radius:24px}

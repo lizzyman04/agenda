@@ -18,6 +18,14 @@ The app comes with one, called **Wallet**. Everything you recorded before is in 
 
 When you add a transaction, choose the **Wallet**. The last one you used is already selected. The same goes for paying a bill or receiving money.
 
+## Deposit and withdraw
+
+![Deposit, Withdraw and Transfer inside a wallet](/agenda/assets/img/guide/en/operations.webp)
+
+On the wallets page, tap a wallet and choose **Deposit** or **Withdraw**. Only the amount is required. The description, category and goal are optional.
+
+A deposit is recorded as income and a withdrawal as an expense. When you withdraw in a category with a budget, you see how much is left. With a goal selected, the money is saved in it and leaves your balance.
+
 ## Move money
 
 In **Finance**, tap **Move money**. Say how much, from which wallet and where to:
@@ -32,7 +40,7 @@ Made a mistake? Tap **Undo** right after.
 
 ![A transfer with a fee](/agenda/assets/img/guide/en/transfer.webp)
 
-On the wallets page, tap the wallet the money leaves. Type the amount, choose where it goes and tap **Transfer**.
+On the wallets page, tap the wallet the money leaves and choose **Transfer**. Type the amount, choose where it goes and tap **Transfer**.
 
 Did the bank charge you? Type the **transfer fee**. The origin pays it, or the destination if you choose so, and it is recorded as an expense. For example, moving 6,000 with a fee of 35 takes 6,035 from one wallet and puts 6,000 in the other.
 
