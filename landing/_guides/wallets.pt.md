@@ -8,6 +8,8 @@ permalink: /guide/wallets/
 
 ## Crie as suas carteiras
 
+![Carteiras com o saldo de cada uma](/agenda/assets/img/guide/pt/wallets.webp)
+
 Em **Finanças**, toque no **saldo atual**: ele soma todas as carteiras. Toque em **+** e escreva o nome que quiser: M-Pesa, e-Mola, banco, dinheiro vivo.
 
 O app já vem com uma, a **Carteira**. Tudo o que você registrou antes está nela. Toque no lápis para mudar o nome.
@@ -27,6 +29,8 @@ Em **Finanças**, toque em **Mover dinheiro**. Diga quanto, de qual carteira e p
 Errou? Toque em **Desfazer** logo a seguir.
 
 ## Transfira entre carteiras
+
+![Transferência com taxa](/agenda/assets/img/guide/pt/transfer.webp)
 
 Na página das carteiras, toque na carteira de onde sai o dinheiro. Escreva o valor, escolha o destino e toque em **Transferir**.
 

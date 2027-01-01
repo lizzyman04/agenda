@@ -8,6 +8,8 @@ permalink: /guide/wallets/
 
 ## Create your wallets
 
+![Wallets with the balance of each](/agenda/assets/img/guide/en/wallets.webp)
+
 In **Finance**, tap your **current balance**: it adds up every wallet. Tap **+** and type any name: bank, cash, M-Pesa.
 
 The app comes with one, called **Wallet**. Everything you recorded before is in it. Tap the pencil to change its name.
@@ -27,6 +29,8 @@ In **Finance**, tap **Move money**. Say how much, from which wallet and where to
 Made a mistake? Tap **Undo** right after.
 
 ## Transfer between wallets
+
+![A transfer with a fee](/agenda/assets/img/guide/en/transfer.webp)
 
 On the wallets page, tap the wallet the money leaves. Type the amount, choose where it goes and tap **Transfer**.
 
